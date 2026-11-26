@@ -192,6 +192,25 @@ results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` p
   day from 11-10 with 2-3 extra blocks'. Trey: *"From now on always do the schedule that way."* (2026-11-10)
 
 - 2026-11-18 (Trey: "I want a full schedule update. Planned out until the end of December. I want to see it organized on an html in calendar format ... Include everything not just school"): a long-range schedule is a CALENDAR (month view first, then week and day) built with `scripts/planCalendar.mjs` from studyPlan.js, never a text list. It covers everything: classes, ROTC, deadlines with points, workouts, holidays, personal errands, break-time study. On his PC, open the HTML in his browser; for his phone, a PDF copy in Drive (Drive cannot preview HTML, and HTML sent in chat errors for him).
+- **Study documents built from course files: keep the source's own formatting.** Anything that is already a laid-out
+  document (student readers, handouts, syllabi, AF publications) goes in as its ORIGINAL pages, never rebuilt in Word; a
+  rebuilt handout table spread over ~10 pages (Trey: *"the formatting is wild and insane and definitely does not match what
+  would have been seen in the original source material"*). Slides get one clean box each (the slide's own title and
+  text, no "Slide N" labels, photo credits and image links removed, picture-only slides shown as the picture with their
+  words typed out so search finds them). Explanations I add are allowed but sit in a marked "Added note" box, never mixed
+  into the verbatim text. Long reference publications (Tongue & Quill, DAFIs) go in a separate PDF from the lessons.
+  He wants the PDF only, not a Word copy. Builder: `teams-capture/learningsuite/build-guide.py`. (2026-11-20)
+
+- **An editing or trim pass is finished work, not a menu.** Merge every repeated idea and cut every filler phrase myself;
+  offer only real judgment calls as options. Leaving two "introspective" sentences and a redundant mission phrase as
+  optional ticks got: *"This introspective paragraph is something you should have fixed"* and *"that is OBVIOUSLY superfluous
+  and should have been edited out or merged in somehow."* When he writes replacement text himself, fix grammar only and
+  list each fix. (2026-11-21)
+- **Every suggested cut needs a reason I would defend, and never targets a line he specifically asked for.** Before
+  listing a cut, check it against what he dictated or added; rank by meaning lost per character saved, not by size.
+  Generic self-claims ("I have the personality of a leader") are fair targets; his chosen points are not. I offered to
+  cut his "when the leader is not the one to go first" line as "tangled", and he asked: *"are you just half-assing it
+  by suggesting random shit to cut?"* (2026-11-21)
 
 ## Where the other preference-style files are
 - Root `CLAUDE.md` (project rules) and `src/pages/theknowledgebase/CLAUDE.md` (TKB/AFOQT/courses).
