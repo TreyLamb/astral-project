@@ -29,6 +29,7 @@ export default defineConfig({
       'src/pages/afrotc/**/*.test.js',
       // Shared engines used by more than one sub-app (currently the TTS adapter).
       'src/pages/shared/**/*.test.js',
+      'src/pages/listen/**/*.test.js',
       'api/_lib/**/*.test.js',
     ],
     environment: 'node',

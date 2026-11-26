@@ -460,6 +460,18 @@ async function synthesizePiperSegment(ctx, seg, opts) {
   });
 }
 
+let resolvedKokoroDevice = null;
+
+async function kokoroDeviceProbe() {
+  if (resolvedKokoroDevice) return resolvedKokoroDevice;
+  let device = 'wasm';
+  try {
+    if (typeof navigator !== 'undefined' && navigator.gpu && (await navigator.gpu.requestAdapter())) device = 'webgpu';
+  } catch { /* no adapter: the CPU it is */ }
+  resolvedKokoroDevice = device;
+  return device;
+}
+
 // The model, not a per-utterance handle, is what is expensive to load — cached
 // once per voice and reused for every segment and every later call.
 async function kokoroModel(voiceName) {
@@ -468,12 +480,19 @@ async function kokoroModel(voiceName) {
   if (!tts) {
     const mod = await loadKokoro();
     const TTS = mod.KokoroTTS ?? mod.default;
-    tts = await TTS.from_pretrained(KOKORO_MODEL_ID, {
-      dtype: 'q8',
-      // WebGPU is several times faster where it exists, and this model is big
-      // enough that the difference is the difference between usable and not.
-      device: typeof navigator !== 'undefined' && navigator.gpu ? 'webgpu' : 'wasm',
-    });
+    // WebGPU is several times faster where it exists, and this model is big enough that the
+    // difference is the difference between usable and not. But `navigator.gpu` existing is NOT
+    // the same as having a GPU: found 2026-11-26, Chrome exposed it, returned no adapter, and
+    // from_pretrained threw "no available backend found", so the voice never loaded at all. Ask
+    // for an adapter first, and if the WebGPU load still fails, load again on the CPU.
+    const device = await kokoroDeviceProbe();
+    try {
+      tts = await TTS.from_pretrained(KOKORO_MODEL_ID, { dtype: 'q8', device });
+    } catch (err) {
+      if (device !== 'webgpu') throw err;
+      resolvedKokoroDevice = 'wasm';
+      tts = await TTS.from_pretrained(KOKORO_MODEL_ID, { dtype: 'q8', device: 'wasm' });
+    }
     modelCache.set(cacheKey, tts);
   }
   return tts;
@@ -482,7 +501,7 @@ async function kokoroModel(voiceName) {
 async function synthesizeKokoroSegment(ctx, seg, opts) {
   return cachedSynthesis('kokoro', ctx, seg, opts, async () => {
     const tts = await kokoroModel(opts.voiceName);
-    const audio = await tts.generate(seg.text, { voice: opts.voiceName || KOKORO_DEFAULT_VOICE });
+    const audio = await tts.generate(seg.text, { voice: opts.voiceName || KOKORO_DEFAULT_VOICE, speed: opts.speed || 1 });
     return { samples: audio.audio, rate: audio.sampling_rate || 24000 };
   });
 }
@@ -496,7 +515,10 @@ async function synthesizeKokoroSegment(ctx, seg, opts) {
  * while the previous question was on screen - collapses to nothing.
  */
 async function cachedSynthesis(providerId, ctx, seg, opts, synthesize) {
-  const key = cacheKey(providerId, opts.voiceName, seg.text);
+  // A Kokoro clip made at another speed is different audio, so the speed is part of its key. Speed
+  // 1 keeps the bare text, so every clip cached before speed existed still hits.
+  const keyText = opts.speed && opts.speed !== 1 ? `${seg.text}@${opts.speed}` : seg.text;
+  const key = cacheKey(providerId, opts.voiceName, keyText);
   const hit = await getClip(ctx, key);
   if (hit) return hit;
   const { samples, rate } = await synthesize();
@@ -662,4 +684,31 @@ export async function readyCount(segments, opts = {}) {
     if (await hasClip(cacheKey(providerId, opts.voiceName, seg.text))) n += 1;
   }
   return n;
+}
+
+/**
+ * One clip, synthesised (or read from the cache) into the primed AudioContext, NOT played.
+ *
+ * For a caller that runs its own playback. The Listen page reads a long chat reply sentence by
+ * sentence while synthesis runs ahead of it; speakSegments() cannot do that, because it makes
+ * every segment before the first sound, which for a long reply on a phone is minutes of silence.
+ * `speed` is Kokoro's own speaking rate (it keeps the pitch); Piper has none, so a Piper caller
+ * applies speed as playbackRate.
+ *
+ * @param {string} text
+ * @param {{provider: 'kokoro'|'piper', voiceName?: string, speed?: number}} opts
+ * @returns {Promise<AudioBuffer|null>}
+ */
+export async function synthesizeClip(text, opts = {}) {
+  const ctx = primeAudio();
+  if (!ctx) throw new Error('no AudioContext');
+  const seg = { text };
+  if (opts.provider === 'piper') return synthesizePiperSegment(ctx, seg, { voiceName: opts.voiceName });
+  if (opts.provider === 'kokoro') return synthesizeKokoroSegment(ctx, seg, { voiceName: opts.voiceName, speed: opts.speed });
+  throw new Error(`synthesizeClip: ${opts.provider} makes no clips`);
+}
+
+/** Which compute the Kokoro model ended up on ('webgpu' or 'wasm'), or null before it has loaded. */
+export function kokoroDevice() {
+  return resolvedKokoroDevice;
 }
