@@ -1676,6 +1676,52 @@
 .eft-map-hint, .eft-map-stats { left: 304px; }
 .eft-map-stats { max-width: calc(100% - 316px); }
 
+/* Trey, 2026-11-23: "if one is open it can overlap and cover the filters ... it makes it so u HAVE to keep
+   menus closed or else u cant access all ur filters." The rail is a fixed-height flex column, and flex items
+   shrink by default: opening Zones/Routes/Presets squeezed the Filters panel to less than its content, and the
+   list ran on underneath the next panel, which painted over it. No panel shrinks; the rail itself scrolls.
+   2026-11-24, Trey: "look how scrunched all the menus are." The first fix let the filter LIST shrink to a
+   240px floor to make room, which cured the overlap and left the filters a cramped slot. The list now keeps
+   a fixed, generous height no matter what else is open, and the panels below it are reached by scrolling
+   the rail. */
+.eft-map-rail > * { flex-shrink: 0; }
+.eft-map-rail .eft-panel-filters .eft-map-filters { max-height: 62vh; min-height: 0; }
+
+/* Quick erase: above the map (1000) and the context menu (2000). */
+.eft-erase-back {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(6, 6, 4, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.eft-erase {
+  width: min(440px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  background: var(--eft-panel);
+  border: 1px solid var(--eft-line-bright);
+  padding: 16px 18px;
+}
+.eft-erase-title { margin: 0 0 8px; font-size: 16px; letter-spacing: 0.06em; color: var(--eft-gold); }
+.eft-erase-lead { margin: 0 0 8px; font-size: 13.5px; }
+.eft-erase-list { list-style: none; margin: 0 0 10px; padding: 0; }
+.eft-erase-list li { border-top: 1px solid var(--eft-line); }
+.eft-erase-list label { display: flex; align-items: baseline; gap: 8px; padding: 8px 2px; cursor: pointer; font-size: 13.5px; }
+.eft-erase-list label span { opacity: 0.7; font-size: 12.5px; }
+.eft-erase-kept { margin: 0 0 12px; font-size: 12px; opacity: 0.65; }
+.eft-erase-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.eft-erase-actions .eft-btn { padding: 7px 16px; }
+.eft-erase-yes { border-color: #b4544a; color: #ffb4ab; }
+
+/* Favorites: the first group of the filter list, plus a star on the row in its home group. */
+.eft-map-group-fav .eft-map-group-head > span:first-child { color: var(--eft-gold); }
+.eft-cat-fav { color: var(--eft-gold); font-size: 11px; line-height: 1; }
+.eft-ctxmenu-item.eft-is-fav { color: var(--eft-gold); border-bottom: 1px solid var(--eft-line); margin-bottom: 2px; }
+
 @media (max-width: 900px) {
   .eft-map-rail { width: auto; left: 8px; top: auto; height: 45%; }
   .eft-map-stats { max-width: calc(100% - 16px); }

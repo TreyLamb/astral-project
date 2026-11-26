@@ -492,6 +492,15 @@ async function main() {
       Object.assign(allPositions, spritePositions);
       spriteUrl = spriteUrl || url;
       const file = path.join(OUT_DIR, `${map.key}.json`);
+      // Found 2026-11-23: /api/v1/maps/{id}/data started answering 200 with `locations: []` for every
+      // Pro map (Lighthouse, Streets, Reserve, Ground Zero, Icebreaker) while `locations_count` still
+      // reads 1,209 for Lighthouse. A re-run would have overwritten five good snapshots with empty maps.
+      // An empty answer for a map we already hold markers for is a gate, not news; keep what we have.
+      const prevCount = fs.existsSync(file)
+        ? (JSON.parse(fs.readFileSync(file, 'utf8')).markers || []).length : 0;
+      if (!data.markers.length && prevCount) {
+        throw new Error(`mapgenie returned 0 markers; kept the committed ${prevCount}`);
+      }
       fs.writeFileSync(file, JSON.stringify(data));
       const kb = (fs.statSync(file).size / 1024).toFixed(0);
       console.log(

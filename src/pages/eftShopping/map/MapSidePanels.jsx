@@ -256,7 +256,7 @@ export function RoutePanel({
               other end</b>. End-to-end is a same-route gesture only; it never reaches across to
               another route.</li>
             <li><b>Merge two routes</b> — only where they genuinely run together, and only from
-              the picker below. Two routes merge when at least <b>{minMergePoints} waypoints in a
+              the picker below. Two routes merge when at least <b>{minMergePoints} points in a
               row</b>, counting inward from each route&apos;s end, sit on top of each other. The
               whole shared run merges, so if they run together for thirty points all thirty
               collapse into one. Neither line is re-routed.</li>
@@ -350,7 +350,7 @@ export function RoutePanel({
                   // An empty route is nothing to lose, so it goes without a prompt.
                   if (!r.waypoints.length || window.confirm(
                     `Delete the route “${r.name}”?`
-                    + `\n\nThis removes the route and its ${r.waypoints.length} waypoint`
+                    + `\n\nThis removes the route and its ${r.waypoints.length} point`
                     + `${r.waypoints.length === 1 ? '' : 's'}. Ctrl+Z undoes it.`,
                   )) onRemove(r.id);
                 }}>✕</button>
@@ -375,7 +375,7 @@ export function RoutePanel({
                   <button type="button" className="eft-btn eft-btn-sm"
                     disabled={r.waypoints.length < 3}
                     onClick={() => onUpdate(r.id, { closed: !r.closed })}
-                    title="Join the last waypoint back to the first, linking that vertex rather than duplicating it">
+                    title="Join the last point back to the first, linking that vertex rather than duplicating it">
                     {r.closed ? 'Open loop' : 'Close loop'}
                   </button>
                 </div>
@@ -394,11 +394,11 @@ export function RoutePanel({
                     }}>Save</button>
                   <button type="button" className="eft-btn eft-btn-sm eft-is-danger"
                     disabled={!r.waypoints.length}
-                    title="Delete every waypoint on this route, keeping the route itself"
+                    title="Delete every point on this route, keeping the route itself"
                     onClick={() => {
                       const n = r.waypoints.length;
                       if (window.confirm(
-                        `Clear all ${n} waypoint${n === 1 ? '' : 's'} from “${r.name}”?`
+                        `Clear all ${n} point${n === 1 ? '' : 's'} from “${r.name}”?`
                         + '\n\nThe route itself stays. Ctrl+Z undoes this.',
                       )) onClear(r.id);
                     }}>Clear</button>
@@ -485,14 +485,14 @@ export function RoutePanel({
 
                 <div className="eft-controls" style={{ marginTop: 8 }}>
                   <span className="eft-note" style={{ flex: 1 }}>
-                    {r.waypoints.length} waypoint{r.waypoints.length === 1 ? '' : 's'}
+                    {r.waypoints.length} point{r.waypoints.length === 1 ? '' : 's'}
                     {r.closed ? ' · closed loop' : ''}
                   </span>
                 </div>
               </>
             ) : (
               <div className="eft-note">
-                {r.waypoints.length} waypoints · {r.radius}{metresPerUnit ? 'm' : 'u'} corridor
+                {r.waypoints.length} points · {r.radius}{metresPerUnit ? 'm' : 'u'} corridor
                 {r.closed ? ' · loop' : ''}
               </div>
             )}

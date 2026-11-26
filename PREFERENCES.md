@@ -27,6 +27,9 @@ Do not wait to be told to write it down. Mention in your reply, in one line, whi
   textbook refs ("on MMAHP Ch 11"), the tool it is done in ("(Learning Suite)"), scores ("(63%)"), "this week".
   Full detail lives in the hover tooltip and the notes, never in the chip. (2026-11-03)
 - **No SHOUTING.** All-caps words (INITIATIVE, SUBMIT, QUIZ) read as noise. Keep only real acronyms and course codes.
+- (2026-11-24) **Two different things never share one name.** On the EFT map "waypoints and routes are 2 different
+  systems": a waypoint is one of his saved pins (My Waypoints); the dots that make up a route are "points". When he
+  says a word, answer about the thing the app labels with it, and keep the on-screen text from using one word for two things.
 - **Cross-listed duplicates are one item**, not two ("3200 Week 4 Discussion" + "2026-XLIST Week 4 Discussion").
 - The shared implementation is `src/pages/fitnesstracker/calendarText.js` (`tidyTitle`, `tidyCourseName`, `dedupeCrossListed`),
   and its test fails if a plan title regresses. Add a rule there, not a one-off string edit.
@@ -54,6 +57,20 @@ Do not wait to be told to write it down. Mention in your reply, in one line, whi
 - **Optional side panels (rails, stats columns) default OFF**; he turns them on. (2026-11-03)
 - **Items stack from the top** of a cell/column, never pinned to the bottom. (2026-11-03)
 - **Zooming a view must change the size and layout**, not just the container (Day view ≠ a taller Week view).
+
+- (2026-11-23) **Opening one panel must never cover, clip or hide another.** Trey, on the EFT map rail: *"if one is open it can
+  overlap and cover the filters... it makes it so u HAVE to keep menus closed or else u cant access all ur filters."* In a stacked
+  side rail, panels keep their full height (`flex-shrink: 0`) and the RAIL scrolls. A long list keeps a fixed, generous height
+  (about 60% of the window) with its own scrollbar, and is never squeezed to make room for other panels (2026-11-24:
+  squeezing it to a floor left it *"scrunched"*). Test with every panel open at a short window height before saying done.
+  Pinned for the EFT map by `map/eftMapRail.test.js`.
+- (2026-11-24) **A map tool shows only what you are working on.** Drawing a zone hid nothing else, so the selected route's
+  translucent corridor (wider than the screen when zoomed in) washed the whole map pink. Overlays from another tool stay
+  out of the way while one tool is in use.
+- (2026-11-24) **Any page where he builds up temporary state gets a Quick erase:** one button, a dialog that lists exactly what
+  will be erased with counts (ticked by default) and what is never erased, Yes or No, then an Undo.
+- (2026-11-23) **A long filter or category list gets a Favorites group at the top**, filled by right-clicking an item.
+  Favourites stay in their home group too (marked ★), so a tick in either place is the same filter.
 
 ## Quizzes and tests (every one, without being asked)
 Back/Next + change answers, 5-7 step hint ladder (no values, no answer), NO letter hotkeys, never fire on Ctrl/Cmd/Alt,
@@ -126,6 +143,11 @@ results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` p
   adds the matching reference. The final edit of a paper is mine: citations, reference lists, formatting, typos and the
   word count, in a separate _FINAL copy, with his wording left as his. Don't flag his placeholders as mistakes. (2026-11-04)
   The whole workflow is the user-level **`paper-final-edit` skill** (`~/.claude/skills/paper-final-edit/`), made because "we always have this conversation".
+- (2026-11-20) **Personal essays (application questions such as the commissioning essays) get a lighter touch than homework.**
+  Change his words only to fix grammar or something that really sounds wrong; never reword for style, never add ideas.
+  List every change made, and give the character count (spaces included) after each piece he sends. He sends the text in
+  chat; I keep the working document, currently `SupplementalCourseDocs/AFROTC/Commissioning_Essays.docx`. Trey: *"in this case
+  it's much more important that you only adjust my words to fix grammar or if something must sounds wrong."*
 
 - **A special event does not cancel his regular classes unless he or the event notice says so.** Keep the class blocks in the plan and ask once if it is unclear. The 11-5 Presidential Review plan dropped AERO 1100 and AERO 2100 and filled 8-9 AM with homework; both classes were still on. (2026-11-05)
 
@@ -211,6 +233,14 @@ results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` p
   Generic self-claims ("I have the personality of a leader") are fair targets; his chosen points are not. I offered to
   cut his "when the leader is not the one to go first" line as "tangled", and he asked: *"are you just half-assing it
   by suggesting random shit to cut?"* (2026-11-21)
+- 2026-11-19 (Trey, after I said "no pre-lab today" while Lab Notebook #10 was due before lab: "That's technically a prelab"): answer "is anything due before X" by DUE TIME, not by the Canvas assignment name. Anything due before a class or lab is pre-work for it, whatever it is called: lead with it ("Yes: Lab Notebook #10, due 4 PM, before lab"), then say which named categories have nothing due.
+- 2026-11-19 (Trey: "I told you I'm driving to Idaho tomorrow."): on a TRAVEL day, plan around the departure time. Only what fits before he leaves stays in the daytime; anything due that night goes to the evening at the destination; everything else moves to a named later day, and the brief says where each item went. Never hand him a full workday list (workout, essays, papers, practice) for a day he is driving.
+- 2026-11-19 (Trey, on the ESMG Assignment 6 brief: "assignment decided for you ... Wtf is this garbage shorthand out of context garbage ... CLARIFY IT AND BRIEF APPROPRIATELY"): a brief opens with what the paper is about, in plain full sentences (what he writes, who it is written to, the topic and its parts). Never open with, or include, talk about me or the process ("the decision already made for you", "the research and structure are mine", "this replaces the old brief"). Every brief gets the depth rule above (several paragraphs of sourced research per section, 3-6x its word target), never one-line bullets or table cells; the instructor's comments on the last paper go under the section they apply to; point values copied from a rubric must match the rubric's rows (several sections can share one row).
+- 2026-11-19 (Trey, on the ESMG Assignment 5 brief: "this brief looks like its telling me which one to do but still giving me a choice ... Give me a damn useful brief so i can write"): once he has a topic, the brief MAKES the content decisions: one incident (no backup incidents), one argument, the named decision points, standards, lessons and recommendations to use. No "pick two of these four", no "thesis options", no "candidate" lists. Give one recommended layout per section ("How to lay it out"). The skeleton's gray prompts must name the same choices.
+- 2026-11-19 (Trey, A5: "what actually happened in this incident? the brief is too vague on the real story" and "why is decision 1 alternative an alternative? i thought that was 99% of the main idea"): a brief about a real incident or case tells the whole story first, in order, with the people, times, places and quotes from the sources, before any analysis section. When a brief lists an alternative, it says concretely how it differs from what actually happened, and how it relates to the thesis.
+- 2026-11-19 (Trey, after writing 438 words in an A5 section budgeted at 220: "don't give me stupid word counts that are impossible to meet ... Be sensible about which sections deserve more words"): size each section's word target from what it must contain (count the required elements, about 20-40 words each; two decision points x six questions is about 400 words, not 220) and weight it by the rubric points, then check the targets sum to the assignment's range. Once he has written some sections, re-budget the remaining ones against what he actually wrote, and say the projected total.
+- 2026-11-19 (Trey: "id rather get closer to the 1000 words and keep other sections short. i will go over on words anyways. give me MINIMUMS"): word budgets in skeletons are MINIMUMS aimed near the BOTTOM of the assignment's range ("At least N words"), each just enough to cover that section's required elements. He runs long on his own.
+- 2026-11-19 (Trey: "Citations dont count against the word count"): every word count I give him EXCLUDES in-text citations (and the title page, headings, references, AI note). Count with scratchpad nocite_count.py logic or strip parenthetical citations first; the paper-final-edit wordcount.py includes them.
 
 ## Where the other preference-style files are
 - Root `CLAUDE.md` (project rules) and `src/pages/theknowledgebase/CLAUDE.md` (TKB/AFOQT/courses).
@@ -245,3 +275,10 @@ results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` p
 - 2026-11-18 (Trey: "I posted nothing tuesday night. you know that. you didn't update me and i missed everything the past 2 days"): whenever he messages during a day that has open must-dos, my reply ends with the list of what is still open today and tomorrow, with due times and points, even if he asked about something else. Answering side questions (forms, contacts, uniforms) without that list is how two days of deadlines went by unmentioned. Never write 'if not posted Tuesday night' in a plan when the data already shows it was not posted.
 - 2026-11-18 (Trey: "you know basically all my time before microlab goes to lab prep. stop trying to fill that time with other stuff. it's travel time and microlab time."): on a MICR 2065 lab day, the time between his last class/LLAB and the 4 PM lab is travel + lab prep (Lab Notebook, flow chart, fact sheet). Never schedule other coursework, calls or quizzes in it; move them to the night before or after lab.
 - 2026-11-18 (Trey: "im not using my PT pass tomorrow, just because i ran doesnt mean i need to use my pass"): PT passes are his to spend. Do not recommend using one because he ran or is tired; plan PT as attended unless he says otherwise.
+- 2026-11-18 (Trey: "you gave me a list multiple times of what was left tonight and you didnt include it"): a "what's left" list includes EVERY open item, late ones first, even if I planned it for another day. An item moved to later stays on the list with its new day written next to it ("ESMG Week 6 post: late, planned Thu after lab"). Never drop an item from a list because it was rescheduled.
+- 2026-11-18 (Trey: "My brief should take seriously his brief ... the brief for me does not need to quote him. you need to write your brief for me in a way so that when i write my paper it is coming from a place that covers everything he wants covered"): every paper brief is built FROM the instructor's own guidance for that assignment (Dr. Lindquist's weekly announcement, Fisher's prompt and his feedback on the last paper), but written as plain direction, not quotes: page one lists, under each heading, what that paragraph must cover, so writing from the brief covers everything he asked for. Outside research supports it; it never replaces it. If his guidance for the week is not out yet, say so and update the brief when it posts.
+- 2026-11-18 (Trey: "WHY DIDNT YOU JUST MAKE AN EDIT TO MY PAPER WITH THE NEW UPDATED WORD COUNTS? ... I closed it so you could, we have done that every single time"): when he asks for a word-count update on a draft, he has closed the file: edit the draft itself (make the trims, rewrite the gray targets to the real remaining budget) and then report. Do not just tell him the numbers.
+- 2026-11-20 (Trey: "Why did you say us", on a reply to his recruiter's mass email): a message in his voice speaks for him alone (I, me) unless he is writing for his flight or a team he leads. Replying to a group email does not make him its spokesman. Rule also in _ChiefOfStaff/voice/VOICE.md section 6.
+- 2026-11-20 (Trey: "I can't see the whole message the way it's formatted in my phone. Show it to me out of the code block"): a message he will copy and paste (email, text, Teams post) goes in the reply as plain text, never inside a code block, which cuts off long lines on his phone. Signature lines end with two spaces so they stay on separate lines.
+- 2026-11-24 (Trey: "i need to see two plans, one if i go to idaho thur/fri ... so i need to see what its like if i miss 2 days"): when a trip or event is undecided, give two plans side by side (with it and without it), state the hours each one has and exactly what moves or gets cut, and keep the days before the decision identical in both so he can decide as late as possible. The calendar shows the default plan; the other plan's changes go in each affected entry's note.
+- 2026-11-24 (Trey: "the ots reports arent in yet ... they need finalized and sent in", after a rebuilt plan left them out): when a block of days is rebuilt, every open item from the days being replaced (and every overdue must from before them) is carried into the new block or the open list, or named as cut. Diff the old block against the new one before saying it is done. Undated items with no hard deadline (OTS essays, the standing to-do list) are the ones that fall out, so check them by name.

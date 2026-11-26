@@ -12,6 +12,8 @@ import { useMapDrawing, routePolyline } from '../map/useMapDrawing';
 import { isLiveMap, withMap } from '../map/mapSafety';
 import { ZonePanel, RoutePanel, ManifestPanel, CatIcon } from '../map/MapSidePanels';
 import FloatingShoppingList from '../map/FloatingShoppingList';
+import QuickEraseDialog from '../map/QuickEraseDialog';
+import { eraseItems, describeErased } from '../map/quickErase';
 import {
   fetchWaypoints, saveWaypoint, deleteWaypoint, pushWaypoints, mergeWaypoints,
   fetchSavedRoutes, pushSavedRoutes,
@@ -140,6 +142,10 @@ const uid = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice
 // localStorage, not session: it is a speed bump, not a secret, and re-typing it
 // every time the tab was reopened on the same machine was pure friction.
 const PASSWORD = 'trogdor';
+
+// The pseudo-group the filter list draws first. Its rows are the same categories
+// that still appear in their own group below, so ticking one ticks both.
+const FAVORITES_GROUP = '★ Favorites';
 const UNLOCK_KEY = 'eftmap-unlocked';
 
 // Belt and braces, because the failure mode is silent: if localStorage.setItem
@@ -227,6 +233,8 @@ export default function MapView() {
   const [presets, setPresetsState] = useState([]);
   // { x, y, cat } while a filter's right-click menu is open.
   const [ctxMenu, setCtxMenu] = useState(null);
+  // Category ids, drawn as a "Favorites" group at the top of the filter list.
+  const [favorites, setFavoritesState] = useState(() => MapStore.getFavorites());
   // Deliberately NOT persisted. It was a stored pref, so opening it once left
   // it open on every future visit and reload — the map is the point of this
   // page, and a panel covering a third of it should never be the state you
@@ -235,6 +243,9 @@ export default function MapView() {
   // 'tiles' = mapgenie's own pyramid, exact and calibration-free.
   // 'svg'   = tarkov.dev's open vector map, needs calibrating.
   const [base, setBase] = useState('tiles');
+  const [eraseOpen, setEraseOpen] = useState(false);
+  // What the last quick erase removed, for its one-step undo. Dropped on a map switch.
+  const [eraseBackup, setEraseBackup] = useState(null);
 
   const mapRef = useRef(null);
 
@@ -301,6 +312,8 @@ export default function MapView() {
   const unitsPerMetre = metresPerUnit ? 1 / metresPerUnit : null;
 
   const draw = useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast: showToast });
+
+  useEffect(() => { setEraseBackup(null); setEraseOpen(false); }, [mapKey]);
 
   // --- load the selected map ---------------------------------------------
   useEffect(() => {
@@ -545,8 +558,11 @@ export default function MapView() {
       if (!byGroup.has(c.group)) byGroup.set(c.group, []);
       byGroup.get(c.group).push(c);
     }
-    return [...byGroup.entries()];
-  }, [data]);
+    const favs = favorites
+      .map((id) => data.categories.find((c) => c.id === id))
+      .filter(Boolean);
+    return [...(favs.length ? [[FAVORITES_GROUP, favs]] : []), ...byGroup.entries()];
+  }, [data, favorites]);
 
   const toggleCat = (id) => setVisibleCats((prev) => {
     const next = new Set(prev);
@@ -596,6 +612,17 @@ export default function MapView() {
     showToast(`New preset "${cat.title}"`);
   };
 
+  const isFavorite = (catId) => favorites.includes(catId);
+  const toggleFavorite = (cat) => {
+    const next = favorites.includes(cat.id)
+      ? favorites.filter((id) => id !== cat.id)
+      : [...favorites, cat.id];
+    setFavoritesState(next);
+    MapStore.setFavorites(next);
+    setCtxMenu(null);
+    showToast(next.includes(cat.id) ? `★ ${cat.title} added to Favorites` : `${cat.title} removed from Favorites`);
+  };
+
   const removePreset = (id) => setPresets((prev) => prev.filter((p) => p.id !== id));
 
   // Whether this preset's categories auto-apply the next time the map loads.
@@ -643,6 +670,45 @@ export default function MapView() {
   const clearPins = () => {
     setPinned({});
     MapStore.setPinned(mapKey, {});
+  };
+
+  // --- quick erase ----------------------------------------------------------
+  const eraseList = eraseOpen ? eraseItems({
+    zones: draw.zones.length,
+    routes: draw.routes.length,
+    visibleCats,
+    defaultCats: defaultVisibleFromPresets(presets, data?.categories),
+    search,
+    pinned: Object.keys(pinned).length,
+  }) : [];
+
+  const confirmErase = (keys) => {
+    const has = (k) => keys.includes(k);
+    const drawn = draw.eraseDrawings({ zones: has('zones'), routes: has('routes') });
+    setEraseBackup({
+      keys,
+      drawn,
+      visibleCats: new Set(visibleCats),
+      search,
+      pinned,
+    });
+    if (has('filters')) setVisibleCats(defaultVisibleFromPresets(presets, data?.categories));
+    if (has('search')) setSearch('');
+    if (has('pinned')) clearPins();
+    setEraseOpen(false);
+    showToast(`Erased ${describeErased(keys, eraseList)}. Undo erase brings it back.`);
+  };
+
+  const undoErase = () => {
+    const b = eraseBackup;
+    if (!b) return;
+    const has = (k) => b.keys.includes(k);
+    draw.restoreDrawings(b.drawn, { zones: has('zones'), routes: has('routes') });
+    if (has('filters')) setVisibleCats(b.visibleCats);
+    if (has('search')) setSearch(b.search);
+    if (has('pinned')) { setPinned(b.pinned); MapStore.setPinned(mapKey, b.pinned); }
+    setEraseBackup(null);
+    showToast('Quick erase undone');
   };
 
   const handleMarkerClick = (marker) => {
@@ -714,12 +780,17 @@ export default function MapView() {
   const onMapUp = () => { draw.handleUp(); };
 
   // --- overlays -----------------------------------------------------------
+  const editingPinId = draft?.id;
+  const drawingZone = draw.tool === 'zone-rect' || draw.tool === 'zone-poly';
   const overlays = useMemo(() => {
     const out = [];
 
     // The user's own pins sit on top of everything: they are the one thing on
     // this map that nobody else published.
+    // The pin being moved is skipped: its draggable draft IS it, and drawing the
+    // saved copy too left a ghost at the old spot for the whole edit.
     for (const wp of waypoints) {
+      if (wp.id === editingPinId) continue;
       out.push({ kind: 'pin', point: [wp.lat, wp.lng], label: wp.name || 'Waypoint', color: wp.color || '#e0c07a' });
     }
 
@@ -750,7 +821,10 @@ export default function MapView() {
         active: isActive,
         // Drawn as a fat translucent stroke so the corridor reads as the
         // catchment area it is, at whatever the current zoom happens to be.
-        corridorUnits: isActive && r.radius
+        // Not while a zone is being drawn: zoomed in, an 80 m band is wider than
+        // the screen and turned the whole map pink (Trey, 2026-11-24, "why is the
+        // WHOLE map pink not just the zone area"). Route 1 is magenta.
+        corridorUnits: isActive && r.radius && !drawingZone
           ? (unitsPerMetre ? r.radius * unitsPerMetre : r.radius)
           : 0,
       });
@@ -812,7 +886,7 @@ export default function MapView() {
     return out;
   }, [draw.zones, draw.routes, draw.activeZoneId, draw.activeRouteId, draw.previewRing,
     draw.previewSegment, draw.snapTarget, draw.editTarget, unitsPerMetre,
-    calMode, calPairs, pendingMarker, calibration, waypoints, draw.tool]);
+    calMode, calPairs, pendingMarker, calibration, waypoints, editingPinId, draw.tool]);
 
   if (!unlocked) {
     return (
@@ -839,10 +913,10 @@ export default function MapView() {
     if (draw.tool === 'route') {
       return draw.curveArmed ? (
         <><b>Curve armed</b> — scroll to bend, scroll past centre to flip it the other way.
-          {' '}Click to commit this waypoint. Bulge {draw.pendingBulge.toFixed(2)}.</>
+          {' '}Click to commit this point. Bulge {draw.pendingBulge.toFixed(2)}.</>
       ) : (
-        <>Click to place a waypoint. Hold <kbd>C</kbd> and scroll to curve the next segment.
-          {' '}Click the <b>first waypoint</b> to link back and close the loop.
+        <>Click to place a point. Hold <kbd>C</kbd> and scroll to curve the next segment.
+          {' '}Click the <b>first point</b> to link back and close the loop.
           {' '}<kbd>Backspace</kbd> undoes a point, <kbd>Enter</kbd> finishes.</>
       );
     }
@@ -851,7 +925,7 @@ export default function MapView() {
     // a mid-route point exists never rendered and the feature looked missing.
     if (activeRoute?.waypoints.length >= 2) {
       return draw.editTarget?.kind === 'segment' ? (
-        <><b>Drag here to insert a waypoint</b> between those two points — it stays in order and follows the cursor.</>
+        <><b>Drag here to insert a point</b> between those two points — it stays in order and follows the cursor.</>
       ) : draw.editTarget?.kind === 'vertex' ? (
         <>Drag to move this point · <kbd>Shift</kbd>+click deletes it{draw.editTarget.index === activeRoute.waypoints.length - 1 ? ' · click it to carry on drawing' : ''}.</>
       ) : (
@@ -949,6 +1023,16 @@ export default function MapView() {
           >
             {prefs.shoppingListOpen ? '▾' : '▸'} List
           </button>
+          {eraseBackup ? (
+            <button type="button" className="eft-btn eft-btn-sm eft-is-on" onClick={undoErase}
+              title="Put back what the last quick erase removed">
+              ↶ Undo erase
+            </button>
+          ) : null}
+          <button type="button" className="eft-btn eft-btn-sm eft-erase-btn" onClick={() => setEraseOpen(true)}
+            title="Erase this session's zones, routes, filters and search on this map. Asks first.">
+            Quick erase
+          </button>
         </div>
       ) : (
         // The toolbar hides itself entirely when collapsed — that's the whole
@@ -965,6 +1049,15 @@ export default function MapView() {
           {prefs.shoppingListOpen ? '▾' : '▸'} List
         </button>
       )}
+
+      {eraseOpen ? (
+        <QuickEraseDialog
+          mapName={mapConfig.name}
+          items={eraseList}
+          onConfirm={confirmErase}
+          onCancel={() => setEraseOpen(false)}
+        />
+      ) : null}
 
       <FloatingShoppingList
         open={prefs.shoppingListOpen}
@@ -1223,7 +1316,10 @@ export default function MapView() {
       {ctxMenu ? (
         <div
           className="eft-ctxmenu"
-          style={{ left: ctxMenu.x, top: ctxMenu.y }}
+          style={{
+            left: Math.max(4, Math.min(ctxMenu.x, window.innerWidth - 270)),
+            top: Math.max(4, Math.min(ctxMenu.y, window.innerHeight - 150 - presets.length * 32)),
+          }}
           onClick={(e) => e.stopPropagation()}
           onContextMenu={(e) => e.preventDefault()}
         >
@@ -1231,6 +1327,10 @@ export default function MapView() {
             <CatIcon icon={ctxMenu.cat.icon} color={ctxMenu.cat.color} />
             <span className="eft-line-text">{ctxMenu.cat.title}</span>
           </div>
+          <button type="button" className="eft-ctxmenu-item eft-is-fav"
+            onClick={() => toggleFavorite(ctxMenu.cat)}>
+            {isFavorite(ctxMenu.cat.id) ? '☆ Remove from Favorites' : '★ Add to Favorites'}
+          </button>
           <div className="eft-ctxmenu-label">Add to preset</div>
           {presets.length ? presets.map((p) => {
             const already = p.categories.includes(ctxMenu.cat.id);
@@ -1273,6 +1373,7 @@ export default function MapView() {
 
           <Panel
             title="Filters"
+            className="eft-panel-filters"
             flush
             collapsible
             open={panelOpen('filters')}
@@ -1283,7 +1384,10 @@ export default function MapView() {
                   The map-wide layer — the bottom of three tiers. Zones override it inside their
                   outline, and a route&apos;s corridor overrides both.
                 </p>
-                <p><b>Right-click any category</b> to drop it into a preset.</p>
+                <p>
+                  <b>Right-click any category</b> to add it to your <b>Favorites</b> (pinned at the top of
+                  this list, on every map) or drop it into a preset.
+                </p>
               </>
             )}
             actions={(
@@ -1307,7 +1411,8 @@ export default function MapView() {
               {groups.map(([groupName, cats]) => {
                 const on = cats.filter((c) => visibleCats.has(c.id)).length;
                 return (
-                  <div key={groupName} className="eft-map-group">
+                  <div key={groupName}
+                    className={`eft-map-group${groupName === FAVORITES_GROUP ? ' eft-map-group-fav' : ''}`}>
                     <div className="eft-map-group-head">
                       <span>{groupName}</span>
                       <span className="eft-note">{on}/{cats.length}</span>
@@ -1328,6 +1433,9 @@ export default function MapView() {
                         <input type="checkbox" checked={visibleCats.has(c.id)} onChange={() => toggleCat(c.id)} />
                         <CatIcon icon={c.icon} color={c.color} />
                         <span className="eft-line-text">{c.title}</span>
+                        {groupName !== FAVORITES_GROUP && isFavorite(c.id) ? (
+                          <span className="eft-cat-fav" title="In your Favorites">★</span>
+                        ) : null}
                         {c.icon === 'minefield' ? (
                           <span className="eft-cat-warn" title={MINE_WARNING} aria-label={MINE_WARNING}>!</span>
                         ) : null}
@@ -1349,7 +1457,7 @@ export default function MapView() {
             help={(
               <>
                 <p>
-                  Your own pins, separate from the route waypoints below. <b>+ Waypoint</b> drops a
+                  Your own pins, separate from the points of a route. <b>+ Waypoint</b> drops a
                   draggable dot — place it, name it, save it. It lands exactly where you let go,
                   so zoom in for a finer placement.
                 </p>

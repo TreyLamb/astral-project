@@ -23,6 +23,9 @@ const KEY = {
   // Not per-map: each entry carries its own mapKey, and the common read is
   // "everything I have saved" on sign-in.
   savedRoutes: `${P}savedroutes_v1`,
+  // Not per-map either: mapgenie's category ids are game-wide, so a category
+  // favourited on Woods is the same favourite on every map that has it.
+  favorites: `${P}favorites_v1`,
 };
 
 // v2 reset the key deliberately: the v1 defaults (big markers, every category
@@ -202,6 +205,14 @@ export const MapStore = {
     return null;
   },
   setPresets: (map, v) => write(KEY.presets(map), v),
+
+  // Category ids in the order they were favourited; drawn as the first group
+  // of the filter list.
+  getFavorites: () => {
+    const v = read(KEY.favorites, []);
+    return Array.isArray(v) ? v.filter((id) => Number.isFinite(Number(id))).map(Number) : [];
+  },
+  setFavorites: (v) => write(KEY.favorites, v),
 
   getPresetsDefaultMigrated: (map) => read(KEY.presetsDefaultMigrated(map), false),
   setPresetsDefaultMigrated: (map, v) => write(KEY.presetsDefaultMigrated(map), v),

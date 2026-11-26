@@ -181,7 +181,7 @@ export function Seg({ options, value, onChange }) {
  * paragraphs is what the controls have to be found between.
  */
 export function Panel({
-  title, actions, help, children, flush, collapsible, open, onToggle, defaultOpen = true,
+  title, actions, help, children, flush, collapsible, open, onToggle, defaultOpen = true, className = '',
 }) {
   const [selfOpen, setSelfOpen] = useState(defaultOpen);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -189,7 +189,7 @@ export function Panel({
   const toggle = () => (onToggle ? onToggle(!open) : setSelfOpen((v) => !v));
 
   return (
-    <section className={`eft-panel${collapsible ? ' eft-is-collapsible' : ''}${isOpen ? '' : ' eft-is-closed'}`}>
+    <section className={`eft-panel${collapsible ? ' eft-is-collapsible' : ''}${isOpen ? '' : ' eft-is-closed'}${className ? ` ${className}` : ''}`}>
       {(title || actions || help) && (
         <header className="eft-panel-head">
           {collapsible ? (

@@ -300,7 +300,7 @@ export default function MapCanvas({
           layer.addLayer(L.polyline(o.points, {
             color: o.color || '#e0c07a',
             weight: corridorPx,
-            opacity: 0.16,
+            opacity: 0.1,
             lineCap: 'round',
             lineJoin: 'round',
             interactive: false,

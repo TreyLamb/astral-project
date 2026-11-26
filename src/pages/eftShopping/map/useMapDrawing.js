@@ -272,7 +272,7 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
     setRoutes((prev) => prev.map((r) => (
       r.id === id ? { ...r, waypoints: [], closed: false } : r
     )));
-    onToast?.(`Cleared ${route.waypoints.length} waypoints — Ctrl+Z undoes it`);
+    onToast?.(`Cleared ${route.waypoints.length} points — Ctrl+Z undoes it`);
   }, [routes, snapshot, setRoutes, onToast]);
 
   const removeRoute = useCallback((id) => {
@@ -290,6 +290,29 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
     });
     onToast?.('Route deleted — Ctrl+Z undoes it');
   }, [snapshot, setRoutes, onToast]);
+
+  /** Quick erase: wipes this map's zones and/or routes and hands back what was
+   *  there, so the caller can offer a one-step undo. */
+  const eraseDrawings = useCallback(({ zones: wipeZones, routes: wipeRoutes }) => {
+    const backup = { zones, routes };
+    if (wipeZones) { setZones([]); setActiveZoneId(null); }
+    if (wipeRoutes) {
+      setRoutes([]);
+      setActiveRouteId(null);
+      history.current = { past: [], future: [] };
+      syncHist();
+    }
+    setDraft(null);
+    setTool(null);
+    setPendingBulge(0);
+    setCurveArmed(false);
+    return backup;
+  }, [zones, routes, setZones, setRoutes]);
+
+  const restoreDrawings = useCallback((backup, { zones: z, routes: r }) => {
+    if (z) setZones(backup.zones);
+    if (r) setRoutes(backup.routes);
+  }, [setZones, setRoutes]);
 
   // --- the saved library --------------------------------------------------
   // Whatever zones are on the map go with the route: they are the other half
@@ -474,7 +497,7 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
         updateRoute(activeRoute.id, { closed: true, closeBulge: curveArmed ? pendingBulge : 0 });
         setTool(null);
         setPendingBulge(0);
-        onToast?.('Loop closed on the original waypoint');
+        onToast?.('Loop closed on the original point');
         return;
       }
 
@@ -582,7 +605,7 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
     // adding points behind your back.
     if (!moved && index === wps.length - 1 && !activeRoute.closed) {
       setTool(TOOLS.route);
-      onToast?.('Carrying on from that waypoint — click to place, Enter to stop');
+      onToast?.('Carrying on from that point — click to place, Enter to stop');
       return;
     }
     if (!moved || activeRoute.closed) return;
@@ -711,6 +734,7 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
     setTool, setActiveZoneId, setActiveRouteId,
     addZone, updateZone, removeZone, moveZone,
     newRoute, updateRoute, removeRoute, clearRoute, joinTo,
+    eraseDrawings, restoreDrawings,
     savedRoutes: savedForMap(savedRoutes, mapKey),
     allSavedRoutes: savedRoutes,
     setSavedRoutes,

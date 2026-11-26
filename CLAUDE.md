@@ -563,6 +563,18 @@ Consequences worth knowing before touching this:
   523s). Per Trey, that is fine — if none of the sources have it, the player
   base doesn't either. Build with what's there.
 
+- 🔴 **2026-11-23: the Pro-map path is shut, and Lighthouse is pre-rework.** `/api/v1/maps/{id}/data` now
+  answers 200 with `locations: []` for all five Pro maps (Woods, a free map, still returns its 809). The
+  committed Pro snapshots are the last good copies; `fetchEftMapMarkers.mjs` now refuses to overwrite a map
+  with zero markers. Separately, **mapgenie never updated Lighthouse for patch 1.1.5's rework** (its
+  `locations_count` is still 1,209, the same as our 10-19 snapshot): it still shows Rogues and machine guns at
+  the water treatment plant, which 1.1.5 removed, and it has **no BTR Stop category on Lighthouse at all**,
+  though the BTR runs there since 1.1.5 (wiki: BTR Driver page lists Lighthouse, Streets, Woods). Eight
+  stop NAMES are known (allthings.how, north to south: WTP Building 2 Parking, Northern Checkpoint, WTP
+  Building 1 Parking, Construction Site, UN Checkpoint, Road to Lighthouse, Southern Road, Village Crossroads)
+  but no source checked had coordinates: mapgenie (no category), tarkov.dev (`GraphQL server unavailable`),
+  wand.com (no BTR), tarkov-market (not in page data), the wiki (an image, `Lighthouse BTR stops map.png`).
+
 ### Map reference sites (Trey's, 2026-08-16 — also in `EftShoppingPlan.md`)
 Use these in order when mapgenie doesn't have something. **mapgenie treats
 public information as Pro; that does not make it secret** — but the gate is

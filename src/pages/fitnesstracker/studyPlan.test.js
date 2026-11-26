@@ -74,7 +74,9 @@ describe('study plan', () => {
     const mondays = dates.filter((d) => new Date(`${d}T12:00:00Z`).getUTCDay() === 1 && dates.includes(shift(d, 3)) && d <= '2026-11-30' && !NO_DISCUSSION[d]);
     expect(mondays.length).toBeGreaterThan(0);
     for (const mon of mondays) {
-      const week = [-1, 0, 1, 2, 3].map((n) => shift(mon, n));
+      // Week 7 opened early and Thanksgiving break is the time to bank it (Trey, 11-24: "i want to get ahead"), so that week counts from Tue 11-24.
+      const EARLY_START = { '2026-11-30': -6 };
+      const week = Array.from({ length: 4 + (EARLY_START[mon] ? -EARLY_START[mon] : 1) }, (_, i) => shift(mon, (EARLY_START[mon] ?? -1) + i));
       const days = new Set(PLAN.filter((e) => week.includes(e.date) && /ESMG 3200 (W|Week )\d+ (discussion|reply)/.test(e.title)).map((e) => e.date));
       expect({ mon, days: days.size >= 3 }).toEqual({ mon, days: true });
     }
