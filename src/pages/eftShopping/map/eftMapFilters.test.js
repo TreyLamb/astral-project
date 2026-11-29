@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
 
 import {
-  makeResolver, resolveMarkers, routeManifest, routeSettings, needsKey, isExtractCategory,
+  makeResolver, resolveMarkers, routeManifest, routeSettings, needsKey, isExtractCategory, isMineCategory,
 } from './eftMapFilters';
 import {
   pointInPolygon, distanceToPolyline, nearestVertex, nearestSegment,
@@ -9,6 +10,7 @@ import {
   arcBetween, routeToPolyline, boxRing, polylineLength,
 } from './eftMapGeometry';
 import { autoFit, solveFromPairs, project, calibrationError } from './eftMapProject';
+import { keepRouteSettings } from './useMapDrawing';
 
 // A..E as five categories, laid out along a horizontal line so a route drawn
 // along it is easy to reason about.
@@ -79,10 +81,24 @@ describe('route settings, every combination', () => {
     expect(at('outside', null)).toEqual(['A', 'B', 'C']);
   });
 
-  it('defaults (a route with no settings yet): map filters inside, nothing outside', () => {
-    expect(at('corridor', base)).toEqual(['A', 'B', 'C']);
-    expect(at('zoneOnly', base)).toEqual([]);
-    expect(at('outside', base)).toEqual([]);
+  it('defaults (Trey, 2026-11-29): Custom, Hide, Leave out', () => {
+    expect(routeSettings({}).rule.mode).toBe('only');
+    expect(routeSettings({}).outside).toBe('hide');
+    expect(routeSettings({}).locked).toBe('exclude');
+    // A stored Map-filters route keeps its choice.
+    expect(routeSettings({ rule: { mode: 'inherit' } }).rule.mode).toBe('inherit');
+    const r = { ...base, rule: { categories: ['A', 'B'] } };
+    expect(at('corridor', r, lockedMarkers)).toEqual(['A']);
+    expect(at('zoneOnly', r)).toEqual([]);
+    expect(at('outside', r)).toEqual([]);
+  });
+
+  it('undo and redo never change a route\'s settings, only its drawing', () => {
+    const before = [{ id: 'r1', waypoints: [{ y: 0, x: 0 }], radius: 100, outside: 'hide', rule: { mode: 'only' } }];
+    const now = [{ id: 'r1', waypoints: [{ y: 0, x: 0 }, { y: 5, x: 5 }], radius: 5, outside: 'show', rule: { mode: 'inherit' } }];
+    const back = keepRouteSettings(before, now)[0];
+    expect(back.waypoints).toHaveLength(1);
+    expect([back.radius, back.outside, back.rule.mode]).toEqual([5, 'show', 'inherit']);
   });
 
   for (const mode of ['inherit', 'only']) {
@@ -99,9 +115,11 @@ describe('route settings, every combination', () => {
     }
   }
 
-  it('a 0 m corridor or no line filters nothing, whatever the settings', () => {
+  it('a 0 m corridor still hides the outside; nothing is inside it (Trey, 2026-11-29)', () => {
     const r = { ...base, radius: 0, outside: 'hide' };
-    expect(at('outside', r)).toEqual(['A', 'B', 'C']);
+    expect(at('outside', r)).toEqual([]);
+    expect(at('zoneOnly', r)).toEqual([]);
+    expect(at('outside', { ...r, outside: 'show' })).toEqual(['A', 'B', 'C']);
   });
 
   it('reads the retired "maximal" route mode as map filters', () => {
@@ -127,6 +145,26 @@ describe('route settings, every combination', () => {
   it('only Extraction and Transit count as extracts, never stairs ("Transition")', () => {
     expect([{ icon: 'exit' }, { icon: 'transit' }, { icon: 'transition' }].map(isExtractCategory))
       .toEqual([true, true, false]);
+  });
+
+  it('mines are recognised on every map that has them (Trey, 2026-11-29: a route must not hide mines)', () => {
+    for (const key of ['lighthouse', 'shoreline', 'streets-of-tarkov', 'ground-zero']) {
+      const rec = JSON.parse(fs.readFileSync(new URL(`./data/markers/${key}.json`, import.meta.url), 'utf8'));
+      expect([key, rec.categories.some(isMineCategory)]).toEqual([key, true]);
+    }
+  });
+
+  it('right-clicked icons hide all together, or come back all together (Trey, 2026-11-29)', () => {
+    const extract = markers.find((m) => m.where === 'corridor' && m.cat === 'E');
+    const a = markers.find((m) => m.where === 'corridor' && m.cat === 'A');
+    const r = { ...base, rule: { mode: 'inherit' }, clickedIds: [a.id, extract.id] };
+    const ids = (route) => resolveMarkers(markers, { globalCategories: ALL, zones: [], route, mapOnlyCategories: ['E'] })
+      .visible.map((m) => m.id);
+    expect(ids(r)).not.toContain(a.id);
+    expect(ids(r)).not.toContain(extract.id); // he picked it himself, so even an extract goes
+    expect(ids({ ...r, hideClicked: false })).toEqual(expect.arrayContaining([a.id, extract.id]));
+    const { hidden } = resolveMarkers(markers, { globalCategories: ALL, zones: [], route: r });
+    expect(hidden.byScope.picked).toBe(2);
   });
 
   it('counts what the hidden outside held', () => {
@@ -178,9 +216,9 @@ describe('tier behaviour', () => {
     expect(visibleAt('zoneOnly', opts)).toEqual(['A', 'B', 'C', 'D', 'E']);
   });
 
-  it('a zero-radius route falls through to the tiers below', () => {
+  it('a 0 m route with outside Show leaves the tiers below in charge', () => {
     const opts = { globalCategories: ALL, zones: [zone], route: { ...route, radius: 0 } };
-    expect(visibleAt('corridor', opts)).toEqual(['A', 'B', 'C']);
+    expect(visibleAt('zoneOnly', opts)).toEqual(['A', 'B', 'C']);
   });
 
   it('counts what each tier hid', () => {

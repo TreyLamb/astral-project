@@ -7,22 +7,24 @@
 // settings. 'minimal' is a useless setting [name]. Maximal is the same as inherit. I will never use a real
 // maximal, so inherit is the only one i would use, and that's the map FILTERS."
 //
-// So a route (the OPEN one, with a corridor wider than 0) has exactly two settings, each independent:
+// The route switched ON governs the map, being edited or not (with several ON, the one opened most recently;
+// OFF releases the map). At any width, 0 m included (nothing is inside). Its settings, each independent:
 //
-//   Inside the route   'inherit' = "Map filters" (DEFAULT): the map-wide category ticks decide.
-//                      'only'    = "Custom": the route's own category picks decide. The map ticks are untouched.
+//   Inside the route   'only'    = "Custom" (DEFAULT, Trey 2026-11-29): the route's own category picks decide;
+//                      a new route's picks start as a copy of the map ticks. The map ticks are untouched.
+//                      'inherit' = "Map filters": the map-wide category ticks decide.
 //   Outside the route  'hide' (DEFAULT): nothing is shown outside the corridor.
 //                      'show': outside the corridor the map works as if there were no route (zones, then the
 //                      map-wide ticks).
-//   Locked doors       'include' (DEFAULT) or 'exclude': inside the corridor, leave out markers behind a locked
+//   Locked doors       'exclude' = "Leave out" (DEFAULT) or 'include': inside the corridor, leave out markers behind a locked
 //                      door / needing a key (Trey, 2026-11-29: "another setting within the route, to include
 //                      icons behind locked doors"). Known from mapgenie's descriptions only; see needsKey().
 //
-// EXTRACTS (Extraction + Transit) are ALWAYS decided by the map filter ticks alone, route or not, zone or not
+// EXTRACTS (Extraction + Transit) and MINES are ALWAYS decided by the map filter ticks alone, route or not, zone or not
 // (Trey, 2026-11-29: "Extracts should ALWAYS show regardless of route filter. that's going to be ALWAYS
 // controlled by map filter"). `isExtractCategory()` names them; MapView passes their ids as `mapOnlyCategories`.
-// Pins and search hits are shown whatever these say (MapView). No route, a hidden route or a 0 m corridor:
-// the map filters (and zones) are the source, exactly as before. A route stored with the retired 'all'
+// Pins and search hits are shown whatever these say (MapView). No route or a hidden (OFF) route: the map
+// filters (and zones) are the source, exactly as before. A route stored with the retired 'all'
 // ("maximal") mode is read as 'inherit'.
 //
 // Zones are a separate, lower tier: inside a zone, 'inherit' = map filters, 'only' = the zone's own picks,
@@ -59,13 +61,18 @@ export const ROUTE_LOCKED = [
 /** Extraction and Transit categories, matched on mapgenie's icon (ids are mapgenie's and have moved before). */
 export const isExtractCategory = (category) => category?.icon === 'exit' || category?.icon === 'transit';
 
+/** Mines: like extracts, never hidden by a route or zone, and always on at load (Trey, 2026-11-29). */
+export const isMineCategory = (category) => category?.icon === 'minefield';
+
 /** A stored route's settings, with the defaults and the retired 'all' mode folded in. */
 export function routeSettings(route) {
-  const mode = route?.rule?.mode === 'only' ? 'only' : 'inherit';
+  // A stored 'inherit' or the retired 'all' is Map filters; no mode at all takes the default, Custom.
+  const stored = route?.rule?.mode;
+  const mode = stored === 'inherit' || stored === 'all' ? 'inherit' : 'only';
   return {
     rule: { ...(route?.rule || {}), mode, categories: route?.rule?.categories || [] },
     outside: route?.outside === 'show' ? 'show' : 'hide',
-    locked: route?.locked === 'exclude' ? 'exclude' : 'include',
+    locked: route?.locked === 'include' ? 'include' : 'exclude',
   };
 }
 
@@ -108,7 +115,7 @@ export function makeResolver({ globalCategories, zones, route, mapOnlyCategories
     .reverse()
     .map((z) => ({ ...z, bounds: ringBounds(z.ring) }));
 
-  const corridor = route?.polyline?.length && route.radius > 0
+  const corridor = route?.polyline?.length && route.radius >= 0
     ? { polyline: route.polyline, radius: route.radius, ...routeSettings(route) }
     : null;
 
@@ -161,9 +168,13 @@ export function makeResolver({ globalCategories, zones, route, mapOnlyCategories
 export function resolveMarkers(markers, opts) {
   const resolve = makeResolver(opts);
   const visible = [];
-  const hidden = { total: 0, byScope: { route: 0, outside: 0, zone: 0, global: 0 } };
+  const hidden = { total: 0, byScope: { route: 0, outside: 0, zone: 0, global: 0, picked: 0 } };
+  // Icons right-clicked away on the governing route (Trey, 2026-11-29). All or nothing: while `hideClicked` is
+  // on every one of them is hidden, whatever its category, extracts and mines included (he chose each one).
+  const picked = opts?.route && opts.route.hideClicked !== false ? new Set(opts.route.clickedIds || []) : null;
 
   for (const m of markers || []) {
+    if (picked?.has(m.id)) { hidden.total += 1; hidden.byScope.picked += 1; continue; }
     const point = [m.y, m.x];
     const r = resolve(point, m.cat, !!m.locked);
     if (r.visible) {

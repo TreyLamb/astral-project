@@ -64,6 +64,8 @@ export default function MapCanvas({
   onMapDown,
   onMapUp,
   onMapRightClick,
+  onMapDoubleClick,
+  rightClickHides = false,
   onReady,
 }) {
   const hostRef = useRef(null);
@@ -79,7 +81,7 @@ export default function MapCanvas({
   s.current = {
     markers, categories, found, locks, toPoint, markersInteractive,
     onMarkerClick, onMapClick, onMapMove, onMapDown, onMapUp, onDraftMove,
-    onMapRightClick, onMarkerRightClick,
+    onMapRightClick, onMarkerRightClick, onMapDoubleClick, rightClickHides,
   };
 
   const showTip = useCallback((marker, containerPoint) => {
@@ -111,6 +113,8 @@ export default function MapCanvas({
       // Web Mercator wraps the globe; these maps do not.
       worldCopyJump: false,
       maxBoundsViscosity: 1,
+      // Handled below: a double-click on one of your waypoints renames it instead of zooming.
+      doubleClickZoom: false,
     });
     mapRef.current = map;
     L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -139,13 +143,20 @@ export default function MapCanvas({
       s.current.onMapMove?.([e.latlng.lat, e.latlng.lng], e.originalEvent);
     });
     map.on('mouseout', () => showTip(null));
+    // Trey, 2026-11-29: "if I double click a waypoint I want to be able to edit the name". The handler says
+    // whether it took the gesture; otherwise it is the usual double-click zoom (Shift zooms out).
+    map.on('dblclick', (e) => {
+      if (s.current.onMapDoubleClick?.(e.containerPoint, e.originalEvent)) return;
+      map.setZoomAround(e.containerPoint, map.getZoom() + (e.originalEvent?.shiftKey ? -1 : 1));
+    });
     // Right-click is "I'm done" — Leaflet fires `contextmenu` for it, and the
     // browser menu is suppressed so the gesture only means the one thing.
     // Over a pin it opens that pin's menu instead — but only when pins are
     // interactive, so a right-click that ends a route being drawn still ends it.
     map.on('contextmenu', (e) => {
       e.originalEvent?.preventDefault();
-      const marker = hit(e);
+      // With "Right-click hides icons" on, an icon is right-clickable even while a route is being edited.
+      const marker = s.current.rightClickHides ? hover(e) : hit(e);
       if (marker && s.current.onMarkerRightClick) {
         s.current.onMarkerRightClick(marker, e.originalEvent);
         return;

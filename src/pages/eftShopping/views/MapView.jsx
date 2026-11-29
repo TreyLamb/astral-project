@@ -7,7 +7,7 @@ import {
   autoFit, solveFromPairs, calibrationError, project,
   metresPerMapUnit, metresPerSourceUnit,
 } from '../map/eftMapProject';
-import { resolveMarkers, routeManifest, needsKey, isExtractCategory } from '../map/eftMapFilters';
+import { resolveMarkers, routeManifest, needsKey, isExtractCategory, isMineCategory } from '../map/eftMapFilters';
 import { markerSearchText, searchMatcher } from '../map/eftMapSearch';
 import { readQuestNames, questSpots, buildLayer } from '../map/eftQuestLayer';
 import { withGameSpots } from '../map/eftGameSpots';
@@ -141,9 +141,11 @@ const defaultVisible = (categories) => new Set(
 // The union of every preset flagged `isDefault` is what actually auto-applies when the map
 // loads — see the comment on DEFAULT_ON above. Filtered against this map's real category ids
 // so a stale id from a preset saved under a different snapshot never sneaks in silently.
+// Mines are ALWAYS on at load, on every map, preset or not (Trey, 2026-11-29: "Just make mines always default
+// to on for every filter"), the one exception to "only what a preset holds auto-selects". None still clears them.
 const defaultVisibleFromPresets = (presetList, categories) => {
   const validIds = new Set((categories || []).map((c) => c.id));
-  const ids = new Set();
+  const ids = new Set((categories || []).filter(isMineCategory).map((c) => c.id));
   for (const p of presetList || []) {
     if (!p.isDefault) continue;
     for (const id of p.categories || []) if (validIds.has(id)) ids.add(id);
@@ -591,6 +593,13 @@ export default function MapView() {
     showToast(userId ? `${wp.name} saved to your account` : `${wp.name} saved on this device`);
   }, [draft, waypoints, writeWaypoints, userId, data, showToast]);
 
+  // Double-click a waypoint (on the map or in the list) to rename it: opens its form with the name selected.
+  const renameWaypoint = useCallback((wp) => {
+    setPrefs({ railOpen: true });
+    setPanel('waypoints', true);
+    setDraft({ ...wp });
+  }, [setPrefs, setPanel]);
+
   const removeWaypoint = useCallback((id) => {
     writeWaypoints(waypoints.filter((w) => w.id !== id));
     if (userId) deleteWaypoint(userId, id).catch(() => {});
@@ -653,32 +662,76 @@ export default function MapView() {
 
   const activeRoute = draw.activeRoute;
 
-  // The route tier only exists when there is a drawn line with a real corridor.
-  const routeFilter = useMemo(() => {
-    if (!activeRoute || activeRoute.hidden) return null;
-    const polyline = routePolyline(activeRoute);
-    if (polyline.length < 2 || !activeRoute.radius) return null;
-    // The slider is in metres; the geometry is in map units.
-    const radius = unitsPerMetre ? activeRoute.radius * unitsPerMetre : activeRoute.radius;
-    return { polyline, radius, rule: activeRoute.rule, outside: activeRoute.outside, locked: activeRoute.locked };
-  }, [activeRoute, unitsPerMetre]);
+  // The route in charge of the map is the one switched ON once you are done editing it (Trey, 2026-11-29: "if i
+  // stop editing the route ALL ICONS come back" and then "i dont want the route to start hiding other icons until
+  // it's saved. in editing mode, everything should show as if there's no route filter"). So while any route is
+  // open for editing the map has no route tier at all; Done or Save hands the map to it. With several ON, the one
+  // opened most recently governs; OFF releases the map.
+  const [lastRouteId, setLastRouteId] = useState(null);
+  useEffect(() => { if (draw.activeRouteId) setLastRouteId(draw.activeRouteId); }, [draw.activeRouteId]);
+  const routeEditing = !!draw.activeRouteId;
+  const governingRoute = useMemo(() => {
+    const on = (r) => r && !r.hidden && r.waypoints?.length >= 2;
+    if (on(activeRoute)) return activeRoute;
+    const last = draw.routes.find((r) => r.id === lastRouteId);
+    if (on(last)) return last;
+    return [...draw.routes].reverse().find(on) || null;
+  }, [activeRoute, draw.routes, lastRouteId]);
 
-  // Extracts and transits answer to the map filter ticks only, whatever a route or zone says.
+  // The route tier exists whenever the governing route has a line, at ANY width: a 0 m corridor has nothing
+  // inside it but still hides the outside (Trey, 2026-11-29: "0m corridor doesn't work right. it defaults to
+  // showing everything"). It used to switch the whole route off at 0 m.
+  const routeFilter = useMemo(() => {
+    const route = governingRoute;
+    if (!route) return null;
+    const polyline = routePolyline(route);
+    if (polyline.length < 2) return null;
+    // The slider is in metres; the geometry is in map units.
+    const radius = unitsPerMetre ? route.radius * unitsPerMetre : route.radius;
+    return {
+      polyline, radius, rule: route.rule, outside: route.outside, locked: route.locked,
+      clickedIds: route.clickedIds, hideClicked: route.hideClicked,
+    };
+  }, [governingRoute, unitsPerMetre]);
+  // What the map obeys. While editing it is nothing; `routeFilter` itself still feeds the corridor count and the
+  // Along route list, which preview what the route will do once it is done.
+  const mapRouteFilter = routeEditing ? null : routeFilter;
+
+  // "Right-click hides icons" on the governing route: a right-click toggles that icon in its list. Not while
+  // editing, because nothing hides then and a right-click that changed nothing on screen would look broken.
+  const clickHideOn = !routeEditing && !!governingRoute?.clickHide;
+  const toggleClicked = useCallback((marker) => {
+    const r = governingRoute;
+    if (!r) return;
+    const ids = new Set(r.clickedIds || []);
+    if (ids.has(marker.id)) ids.delete(marker.id); else ids.add(marker.id);
+    draw.updateRoute(r.id, { clickedIds: [...ids] });
+  }, [governingRoute, draw]);
+
+  // Extracts, transits and mines answer to the map filter ticks only, whatever a route or zone says.
   const mapOnlyCategories = useMemo(
-    () => new Set((data?.categories || []).filter(isExtractCategory).map((c) => c.id)),
+    () => new Set((data?.categories || []).filter((c) => isExtractCategory(c) || isMineCategory(c)).map((c) => c.id)),
     [data],
   );
 
   const resolverOpts = useMemo(() => ({
     globalCategories: visibleCats,
     zones: draw.zones,
-    route: routeFilter,
+    route: mapRouteFilter,
     mapOnlyCategories,
-  }), [visibleCats, draw.zones, routeFilter, mapOnlyCategories]);
+  }), [visibleCats, draw.zones, mapRouteFilter, mapOnlyCategories]);
+  const previewOpts = useMemo(
+    () => (mapRouteFilter === routeFilter ? resolverOpts : { ...resolverOpts, route: routeFilter }),
+    [resolverOpts, mapRouteFilter, routeFilter],
+  );
 
   const { visible: filteredMarkers, hidden } = useMemo(
     () => resolveMarkers(placed, resolverOpts),
     [placed, resolverOpts],
+  );
+  const preview = useMemo(
+    () => (previewOpts === resolverOpts ? { visible: filteredMarkers, hidden } : resolveMarkers(placed, previewOpts)),
+    [previewOpts, resolverOpts, filteredMarkers, hidden, placed],
   );
 
   // Pins skip every filter — category, zone, route and the text search — which is
@@ -705,16 +758,19 @@ export default function MapView() {
     const base = searchHits ? placed.filter((m) => searchHits.has(m.id)) : prefs.pinsOnly ? [] : filteredMarkers;
     if (!data || !Object.keys(pinned).length) return base;
     const shown = new Set(base.map((m) => m.id));
+    // An icon right-clicked away stays away even when it is pinned; only a search brings it back to un-hide it.
+    const clicked = mapRouteFilter && mapRouteFilter.hideClicked !== false
+      ? new Set(mapRouteFilter.clickedIds || []) : null;
     const extra = [];
     for (const m of data.markers) {
-      if (!pinned[m.id] || shown.has(m.id)) continue;
+      if (!pinned[m.id] || shown.has(m.id) || clicked?.has(m.id)) continue;
       if (!prefs.showFound && found[m.id]) continue;
       const pt = toPoint(m);
       if (pt) extra.push({ ...m, y: pt[0], x: pt[1] });
     }
     return extra.length ? [...base, ...extra] : base;
   }, [data, filteredMarkers, placed, searchHits, pinned, found, prefs.showFound, prefs.pinsOnly, toPoint, layerOn,
-    questBadges]);
+    questBadges, mapRouteFilter]);
 
   const jumpToQuest = useCallback((markers) => {
     const pts = markers.map((m) => toPoint(m)).filter(Boolean);
@@ -727,9 +783,9 @@ export default function MapView() {
 
   const manifest = useMemo(
     () => (routeFilter
-      ? routeManifest(placed, resolverOpts, { metresPerUnit, speeds: data?.speeds || [] })
+      ? routeManifest(placed, previewOpts, { metresPerUnit, speeds: data?.speeds || [] })
       : { rows: [], totalUnits: 0, totalMetres: null, times: [] }),
-    [placed, resolverOpts, routeFilter, metresPerUnit, data],
+    [placed, previewOpts, routeFilter, metresPerUnit, data],
   );
 
   const groups = useMemo(() => {
@@ -744,6 +800,27 @@ export default function MapView() {
       .filter(Boolean);
     return [...(favs.length ? [[FAVORITES_GROUP, favs]] : []), ...byGroup.entries()];
   }, [data, favorites]);
+
+  // The filter box ends exactly where its first group (Loot; Favorites above it too) ends, so at the top of the
+  // box nothing of Enemies or later shows and the panels below stay in view; scroll inside the box for the rest
+  // (Trey, 2026-11-29). Measured, not a fixed height, because every map's first group is a different length.
+  const filtersBoxRef = useRef(null);
+  useEffect(() => {
+    const box = filtersBoxRef.current;
+    if (!box) return undefined;
+    const fit = () => {
+      const all = [...box.querySelectorAll(':scope > .eft-map-group')];
+      const first = all.find((g) => !g.classList.contains('eft-map-group-fav'));
+      if (!first || all.length < 2) { box.style.maxHeight = ''; return; }
+      const end = first.getBoundingClientRect().bottom - box.getBoundingClientRect().top + box.scrollTop;
+      box.style.maxHeight = `min(${Math.ceil(end) + 2}px, 62vh)`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    for (const g of box.children) ro.observe(g);
+    window.addEventListener('resize', fit);
+    return () => { ro.disconnect(); window.removeEventListener('resize', fit); };
+  }, [groups, prefs.railOpen]);
 
   const toggleCat = (id) => setVisibleCats((prev) => {
     const next = new Set(prev);
@@ -1155,9 +1232,11 @@ export default function MapView() {
             draftWaypoint={draft}
             onDraftMove={({ lat, lng }) => setDraft((d) => (d ? { ...d, lat, lng } : d))}
             onMarkerClick={handleMarkerClick}
+            rightClickHides={clickHideOn && !calMode}
             onMarkerRightClick={(marker, ev) => {
               // Mid-calibration a right-click is not a menu gesture.
               if (calMode) return;
+              if (clickHideOn) { toggleClicked(marker); return; }
               const box = ev?.currentTarget?.getBoundingClientRect?.();
               setCtxMenu(null);
               setMarkerMenu({ x: ev?.clientX ?? box?.left ?? 0, y: ev?.clientY ?? box?.top ?? 0, marker });
@@ -1170,6 +1249,19 @@ export default function MapView() {
               // Cancels a waypoint placement too — same "I'm done" gesture.
               if (draft) { setDraft(null); return; }
               draw.handleRightClick();
+            }}
+            onMapDoubleClick={(cp) => {
+              const map = mapRef.current;
+              if (!isLiveMap(map)) return false;
+              let best = null;
+              for (const wp of waypoints) {
+                const p = map.latLngToContainerPoint([wp.lat, wp.lng]);
+                const d = Math.hypot(p.x - cp.x, p.y - cp.y);
+                if (d <= 14 && (!best || d < best.d)) best = { wp, d };
+              }
+              if (!best) return false;
+              renameWaypoint(best.wp);
+              return true;
             }}
             onReady={(map) => { mapRef.current = map; }}
           />
@@ -1430,7 +1522,7 @@ export default function MapView() {
             sub={data ? `of ${data.markers.length}` : '—'} />
           <Stat label="Hidden" value={hidden.total}
             sub={hidden.total
-              ? `${hidden.byScope.route} route · ${hidden.byScope.outside} outside route · ${hidden.byScope.zone} zone · ${hidden.byScope.global} map`
+              ? `${hidden.byScope.route} route · ${hidden.byScope.outside} outside route · ${hidden.byScope.picked} right-clicked · ${hidden.byScope.zone} zone · ${hidden.byScope.global} map`
               : 'nothing filtered'} />
           <Stat label="Found" value={Object.keys(found).length} tone="green" />
           <Stat label="Scale" value={metresPerUnit ? `${Math.round(metresPerUnit)} m/u` : '—'}
@@ -1618,7 +1710,7 @@ export default function MapView() {
               </>
             )}
           >
-            <div className="eft-map-filters">
+            <div className="eft-map-filters" ref={filtersBoxRef}>
               {groups.map(([groupName, cats]) => {
                 const on = cats.filter((c) => visibleCats.has(c.id)).length;
                 return (
@@ -1667,13 +1759,17 @@ export default function MapView() {
             activeRouteId={draw.activeRouteId}
             tool={draw.tool}
             metresPerUnit={metresPerUnit}
+            corridorCount={routeFilter
+              ? preview.visible.filter((m) => m.along !== undefined).length + preview.hidden.byScope.route : null}
+            routeEditing={routeEditing}
+            governingRouteId={governingRoute?.id || null}
             mergeTolerance={draw.mergeTolerance}
             minMergePoints={draw.minMergePoints}
             canUndo={draw.canUndo}
             canRedo={draw.canRedo}
             open={panelOpen('routes')}
             onToggleOpen={(v) => setPanel('routes', v)}
-            onNew={draw.newRoute}
+            onNew={() => draw.newRoute([...visibleCats])}
             onSelect={(id) => {
               // Clearing the tool is the fix for "clicking edit made me start a
               // new line": `tool` is global, so it stayed on 'route' from the
@@ -1689,11 +1785,18 @@ export default function MapView() {
             onRedo={draw.redo}
             onJoin={draw.joinTo}
             savedRoutes={draw.savedRoutes}
-            onSaveAs={draw.saveRouteAs}
-            onUpdateSaved={draw.updateSavedFrom}
+            // Saving finishes the edit, so the route starts filtering the map; a loaded route is already saved,
+            // so it comes back filtering instead of opening for editing.
+            onSaveAs={(id, name) => { draw.saveRouteAs(id, name); draw.setTool(null); draw.setActiveRouteId(null); }}
+            onUpdateSaved={(sid, id) => { draw.updateSavedFrom(sid, id); draw.setTool(null); draw.setActiveRouteId(null); }}
             onRenameSaved={draw.renameSavedRoute}
             onDeleteSaved={draw.deleteSavedRoute}
-            onLoadSaved={draw.loadSavedRoute}
+            onLoadSaved={(sid) => {
+              const id = draw.loadSavedRoute(sid);
+              if (!id) return;
+              setLastRouteId(id);
+              draw.setActiveRouteId(null);
+            }}
           />
 
           <Panel
@@ -1733,6 +1836,7 @@ export default function MapView() {
                 <input
                   className="eft-input"
                   autoFocus
+                  onFocus={(e) => e.target.select()}
                   placeholder="Name this spot…"
                   value={draft.name}
                   onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
@@ -1775,8 +1879,9 @@ export default function MapView() {
                     <button
                       type="button"
                       className="eft-line-text eft-wp-jump"
-                      title="Centre the map on this waypoint"
+                      title="Centre the map on this waypoint · double-click to rename"
                       onClick={() => withMap(mapRef.current, (m) => m.panTo([wp.lat, wp.lng]))}
+                      onDoubleClick={() => renameWaypoint(wp)}
                     >
                       {wp.name}
                     </button>
@@ -1833,7 +1938,7 @@ export default function MapView() {
             <ManifestPanel
               manifest={manifest}
               categories={data?.categories || []}
-              route={activeRoute}
+              route={governingRoute}
               metresPerUnit={metresPerUnit}
               open={panelOpen('manifest')}
               onToggleOpen={(v) => setPanel('manifest', v)}

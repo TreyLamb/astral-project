@@ -139,6 +139,29 @@ function RouteSettings({ route, categories, visibleCats, onUpdate }) {
       ) : null}
       {row('Outside the route', ROUTE_OUTSIDE, s.outside, (v) => onUpdate({ outside: v }))}
       {row('Behind locked doors', ROUTE_LOCKED, s.locked, (v) => onUpdate({ locked: v }))}
+
+      {/* Trey, 2026-11-29: right-click icons away while this route is on, and an all-or-nothing switch for them. */}
+      <div className="eft-field" style={{ marginBottom: 6 }}>
+        <span className="eft-label">Hand-picked icons</span>
+        <label className="eft-checkline">
+          <input type="checkbox" checked={!!route.clickHide}
+            onChange={(e) => onUpdate({ clickHide: e.target.checked })} />
+          <span className="eft-line-text">Right-click hides icons</span>
+        </label>
+        <label className="eft-checkline">
+          <input type="checkbox" checked={route.hideClicked !== false}
+            onChange={(e) => onUpdate({ hideClicked: e.target.checked })} />
+          <span className="eft-line-text">Hide the icons I&apos;ve right-clicked ({(route.clickedIds || []).length})</span>
+          <button type="button" className="eft-btn eft-btn-sm" disabled={!(route.clickedIds || []).length}
+            onClick={(e) => { e.preventDefault(); onUpdate({ clickedIds: [] }); }}
+            title="Forget every icon on this list">Forget all</button>
+        </label>
+        <div className="eft-note eft-note-tight">
+          {route.clickHide
+            ? 'After done, right-click an icon on the map to hide it; search for a hidden one and right-click it to bring it back.'
+            : 'Tick the first box, press done, then right-click icons on the map to hide them for this route.'}
+        </div>
+      </div>
     </>
   );
 }
@@ -249,7 +272,8 @@ const gap = (units, metresPerUnit) => (metresPerUnit
   : `${units.toFixed(3)} u`);
 
 export function RoutePanel({
-  routes, categories, visibleCats, activeRouteId, tool, metresPerUnit,
+  routes, categories, visibleCats, activeRouteId, tool, metresPerUnit, corridorCount = null, governingRouteId = null,
+  routeEditing = false,
   mergeTolerance = 0, minMergePoints = 3,
   canUndo, canRedo, open, onToggleOpen,
   onNew, onSelect, onUpdate, onRemove, onClear, onSetTool, onUndo, onRedo, onJoin,
@@ -264,8 +288,9 @@ export function RoutePanel({
       help={(
         <>
           <p>
-            While a route is open (and its corridor is wider than 0 m) it decides what the map shows,
-            and it also lists what you pass and roughly when. Three settings, any combination:
+            While you are editing a route the map shows everything as if there were no route. Press
+            <b> done</b> or <b>Save</b> and the route takes over: while it is switched ON it decides what the
+            map shows, and it lists what you pass and roughly when. Three settings, any combination:
           </p>
           <ul className="eft-help-keys">
             <li><b>Inside the route</b>: <b>Map filters</b> (the default) shows what your filter ticks
@@ -276,8 +301,8 @@ export function RoutePanel({
             <li><b>Behind locked doors</b>: <b>Leave out</b> hides markers mapgenie says are behind a
               locked door or need a key. Not every locked room&apos;s loot is tagged by mapgenie.</li>
           </ul>
-          <p>Extracts and transits always follow your map filter ticks, route or not. Pins and search hits
-            always show. No route, a hidden route or a 0 m corridor: your map filters decide everything.</p>
+          <p>Extracts, transits and mines always follow your map filter ticks, route or not (mines are on at load). Pins and search hits
+            always show. No route, or every route switched OFF: your map filters decide everything.</p>
           <p><b>Hit <span className="eft-kbdish">edit</span> on a route first — that puts it in edit mode.</b> Then, on the map:</p>
           <ul className="eft-help-keys">
             <li><b>Add a point mid-route</b> — press on the <b>line itself</b>, between two
@@ -378,7 +403,8 @@ export function RoutePanel({
               <button type="button" className="eft-btn eft-btn-sm"
                 onClick={() => onUpdate(r.id, { hidden: !r.hidden })}>{r.hidden ? 'off' : 'on'}</button>
               <button type="button" className="eft-btn eft-btn-sm"
-                onClick={() => onSelect(open ? null : r.id)}>{open ? '−' : 'edit'}</button>
+                title={open ? 'Finish editing; the route starts filtering the map' : 'Edit this route; the map shows everything while you do'}
+                onClick={() => onSelect(open ? null : r.id)}>{open ? 'done' : 'edit'}</button>
               {/* Delete lived at the bottom of the expanded card, which meant
                   scrolling past the rule editor to get rid of a route made by
                   accident. It belongs on the row itself. */}
@@ -495,7 +521,12 @@ export function RoutePanel({
                 <div className="eft-field">
                   <span className="eft-label">
                     Corridor — {r.radius} {metresPerUnit ? 'm' : 'units'}
+                    {corridorCount != null && r.id === governingRouteId ? ` · ${corridorCount} marker${corridorCount === 1 ? '' : 's'} inside` : ''}
                   </span>
+                  <div className="eft-note eft-note-tight">
+                    Editing: the map shows everything as if there were no route. Press <b>done</b> or <b>Save</b> and
+                    these settings start filtering it.
+                  </div>
                   <input
                     type="range"
                     min="0"
@@ -507,7 +538,7 @@ export function RoutePanel({
                   />
                   <div className="eft-note eft-note-tight">
                     {r.radius === 0
-                      ? 'Zero — draws only, filters nothing.'
+                      ? '0 m: nothing is inside the route, so only what the settings below allow outside it shows.'
                       : 'Markers inside the band follow the settings below.'}
                   </div>
                 </div>
@@ -535,6 +566,7 @@ export function RoutePanel({
                 {` · ${routeSettings(r).rule.mode === 'only' ? 'custom picks' : 'map filters'}`}
                 {routeSettings(r).outside === 'hide' ? ' · outside hidden' : ''}
                 {routeSettings(r).locked === 'exclude' ? ' · no locked' : ''}
+                {r.id === governingRouteId && !routeEditing ? ' · filtering the map' : ''}
               </div>
             )}
           </div>

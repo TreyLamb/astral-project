@@ -49,6 +49,21 @@ const ROUTE_COLOURS = [
 ];
 
 const uid = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+// A route's settings, which undo/redo never touch (see `restore`). Everything else is drawing.
+const ROUTE_SETTING_KEYS = ['radius', 'rule', 'outside', 'locked', 'name', 'color', 'hidden',
+  'clickHide', 'clickedIds', 'hideClicked'];
+
+/** A restored undo/redo version, with every surviving route's CURRENT settings laid back over it. */
+export function keepRouteSettings(restoredList, currentList) {
+  const now = new Map(currentList.map((r) => [r.id, r]));
+  return restoredList.map((r) => {
+    const cur = now.get(r.id);
+    if (!cur) return r;
+    const keep = {};
+    for (const k of ROUTE_SETTING_KEYS) if (k in cur) keep[k] = cur[k];
+    return { ...r, ...keep };
+  });
+}
 const pick = (list, n) => list[n % list.length];
 
 /** Snap radius in screen pixels, converted per-zoom so it feels constant. */
@@ -180,23 +195,29 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
     syncHist();
   }, [routes]);
 
+  // Undo/redo walk back DRAWING only. Each surviving route keeps the settings it has now (corridor width,
+  // inside/outside/locked rules, name, colour, on/off): Trey, 2026-11-29, "changing the corridor width is
+  // affected by ctrl+z ctrl+y. That is NOT SUPPOSED TO HAPPEN". A version holds the whole list, so restoring it
+  // raw also restored the width from before the last point edit.
+  const restore = useCallback((saved) => keepRouteSettings(JSON.parse(saved), routes), [routes]);
+
   const undo = useCallback(() => {
     const h = history.current;
     if (!h.past.length) return;
     const restored = h.past.pop();
     h.future.push(JSON.stringify(routes));
-    setRoutes(JSON.parse(restored));
+    setRoutes(restore(restored));
     syncHist();
-  }, [routes, setRoutes]);
+  }, [routes, setRoutes, restore]);
 
   const redo = useCallback(() => {
     const h = history.current;
     if (!h.future.length) return;
     const restored = h.future.pop();
     h.past.push(JSON.stringify(routes));
-    setRoutes(JSON.parse(restored));
+    setRoutes(restore(restored));
     syncHist();
-  }, [routes, setRoutes]);
+  }, [routes, setRoutes, restore]);
 
   // --- zone / route CRUD --------------------------------------------------
   const addZone = useCallback((ring) => {
@@ -236,7 +257,10 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
     });
   }, [setZones]);
 
-  const newRoute = useCallback(() => {
+  // Defaults (Trey, 2026-11-29): Custom, Hide, Leave out, 100 m. The Custom picks start as a copy of the map
+  // filter ticks at the moment the route is made (`startCategories`), so a new route shows what the map showed,
+  // only inside the corridor, and is narrowed from there. The map ticks themselves never change.
+  const newRoute = useCallback((startCategories = []) => {
     const id = uid();
     setRoutes((prev) => [...prev, {
       id,
@@ -245,9 +269,12 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
       closed: false,
       closeBulge: 0,
       radius: 100,
-      rule: { mode: 'inherit', categories: [] },
+      rule: { mode: 'only', categories: [...startCategories] },
       outside: 'hide',
-      locked: 'include',
+      locked: 'exclude',
+      clickHide: false,
+      clickedIds: [],
+      hideClicked: true,
       color: pick(ROUTE_COLOURS, prev.length),
       hidden: false,
     }]);
