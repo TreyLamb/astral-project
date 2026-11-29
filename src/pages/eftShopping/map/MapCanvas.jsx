@@ -47,6 +47,8 @@ export default function MapCanvas({
   activeFloor,
   found,
   pinned,
+  highlighted,
+  badges,
   locks,
   markerSize = 'normal',
   detailZoom,
@@ -252,6 +254,10 @@ export default function MapCanvas({
         colour: cat?.color ? `#${String(cat.color).replace('#', '')}` : '#cdbb96',
         dim: !!found?.[m.id],
         pinned: !!pinned?.[m.id],
+        // A search match: same size, cyan glow (Trey, 2026-11-27).
+        glow: !!highlighted?.has(m.id),
+        // The quest layer's number for this spot (its row in the My quests list).
+        badge: badges?.get(m.id) ?? null,
         // The source decides pin vs place-name per category, with the one override we
         // make on top of it (BTR stops draw as their name) — see drawsPin.
         pin: drawsPin(cat),
@@ -266,23 +272,17 @@ export default function MapCanvas({
     layer.setScale(MARKER_SCALES[markerSize] ?? MARKER_SCALES.normal);
     layer.setDetailZoom(detailZoom);
     layer.setItems(items);
-  }, [markers, categories, found, pinned, locks, toPoint, markerSize, detailZoom]);
+  }, [markers, categories, found, pinned, highlighted, badges, locks, toPoint, markerSize, detailZoom]);
 
   // --- overlays -----------------------------------------------------------
-  // A corridor is a real distance on the ground, so its stroke width has to be
-  // recomputed from the current zoom rather than stored as a pixel count.
+  // Every overlay is positioned in lat/lng with a fixed pixel weight or
+  // radius, so Leaflet reprojects them on zoom by itself. Nothing here is
+  // zoom-dependent any more — the corridor band was the only thing that was.
   const drawOverlays = useCallback(() => {
     const layer = overlayLayerRef.current;
     const map = mapRef.current;
     if (!layer || !map) return;
     layer.clearLayers();
-
-    const unitsToPixels = (units, near) => {
-      if (!units) return 0;
-      const a = map.latLngToLayerPoint(near);
-      const b = map.latLngToLayerPoint([near[0] + units, near[1]]);
-      return Math.abs(b.y - a.y);
-    };
 
     for (const o of overlaysRef.current || []) {
       if (o.kind === 'polygon' && o.ring?.length >= 3) {
@@ -294,18 +294,12 @@ export default function MapCanvas({
           interactive: false,
         }));
       } else if (o.kind === 'line' && o.points?.length >= 2) {
-        // Diameter, so a 40 m radius reads as an 80 m band.
-        const corridorPx = unitsToPixels(o.corridorUnits, o.points[0]) * 2;
-        if (corridorPx > 1) {
-          layer.addLayer(L.polyline(o.points, {
-            color: o.color || '#e0c07a',
-            weight: corridorPx,
-            opacity: 0.1,
-            lineCap: 'round',
-            lineJoin: 'round',
-            interactive: false,
-          }));
-        }
+        // No corridor band. A route's radius used to be painted as a fat
+        // translucent stroke along the line; at any real zoom an 80 m band is
+        // wider than the screen, so it read as the whole map being one zone
+        // (Trey, 2026-11-24 and again 2026-11-27: "it should just be known
+        // that the whole layer is on so it should not show this"). The radius
+        // still does its job — it is what `routeFilter` catches markers with.
         layer.addLayer(L.polyline(o.points, {
           color: o.color || '#e0c07a',
           weight: o.active ? 3 : 2,
@@ -408,13 +402,6 @@ export default function MapCanvas({
     if (Math.abs(at.lat - draftWaypoint.lat) < 1e-12 && Math.abs(at.lng - draftWaypoint.lng) < 1e-12) return;
     marker.setLatLng([draftWaypoint.lat, draftWaypoint.lng]);
   }, [draftWaypoint]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return undefined;
-    map.on('zoomend', drawOverlays);
-    return () => { map.off('zoomend', drawOverlays); };
-  }, [drawOverlays, base]);
 
   useEffect(() => {
     if (hostRef.current) hostRef.current.style.cursor = cursor || '';

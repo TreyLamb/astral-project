@@ -1,0 +1,633 @@
+{
+ "generatedAt": "2026-11-28T03:56:10.450Z",
+ "maps": {
+  "customs": {
+   "30053": {
+    "was": "Farming - Part 3",
+    "quests": [
+     {
+      "quest": "Farming",
+      "id": "farming",
+      "via": "guide"
+     }
+    ]
+   },
+   "30291": {
+    "was": "Operation Aquarius - Part 1",
+    "quests": [
+     {
+      "quest": "Operation Aquarius",
+      "id": "operation-aquarius",
+      "via": "part-1"
+     }
+    ]
+   },
+   "37425": {
+    "was": "The Cult - Part 2",
+    "quests": [
+     {
+      "quest": "Historical Prospects",
+      "id": "historical-prospects",
+      "via": "guide"
+     }
+    ]
+   },
+   "37428": {
+    "was": "Chemical - Part 4 _or_ Out of Curiosity _or_ Big Customer",
+    "quests": [
+     {
+      "quest": "Chemical - Part 4",
+      "id": "chemical-part-4",
+      "via": "split"
+     },
+     {
+      "quest": "Out of Curiosity",
+      "id": "out-of-curiosity",
+      "via": "split"
+     },
+     {
+      "quest": "Big Customer",
+      "id": "big-customer",
+      "via": "split"
+     }
+    ]
+   }
+  },
+  "factory": {
+   "30432": {
+    "was": "Sanitary Standards - Part 1",
+    "quests": [
+     {
+      "quest": "Sanitary Standards",
+      "id": "sanitary-standards",
+      "via": "part-1"
+     }
+    ]
+   },
+   "33741": {
+    "was": "Farming - Part 1",
+    "quests": [
+     {
+      "quest": "Playing the Market",
+      "id": "playing-the-market",
+      "via": "guide"
+     }
+    ]
+   },
+   "402317": {
+    "was": "Farming - Part 1",
+    "quests": [
+     {
+      "quest": "Playing the Market",
+      "id": "playing-the-market",
+      "via": "guide"
+     }
+    ]
+   }
+  },
+  "ground-zero": {
+   "504749": {
+    "was": "New Day, New Paths",
+    "quests": [
+     {
+      "quest": "New Paths",
+      "id": "new-paths",
+      "via": "split"
+     }
+    ]
+   }
+  },
+  "interchange": {
+   "28351": {
+    "was": "The Blood of War - Part 1",
+    "quests": [
+     {
+      "quest": "Fuel Crisis",
+      "id": "fuel-crisis",
+      "via": "guide"
+     }
+    ]
+   },
+   "28411": {
+    "was": "The Blood of War - Part 1",
+    "quests": [
+     {
+      "quest": "Fuel Crisis",
+      "id": "fuel-crisis",
+      "via": "guide"
+     }
+    ]
+   },
+   "28412": {
+    "was": "The Blood of War - Part 1",
+    "quests": [
+     {
+      "quest": "Fuel Crisis",
+      "id": "fuel-crisis",
+      "via": "guide"
+     }
+    ]
+   },
+   "33707": {
+    "was": "Database - Part 1",
+    "quests": [
+     {
+      "quest": "Inventory Files",
+      "id": "inventory-files",
+      "via": "guide"
+     }
+    ]
+   },
+   "33708": {
+    "was": "Database - Part 1",
+    "quests": [
+     {
+      "quest": "Inventory Files",
+      "id": "inventory-files",
+      "via": "guide"
+     }
+    ]
+   },
+   "33709": {
+    "was": "Database - Part 1",
+    "quests": [
+     {
+      "quest": "Inventory Files",
+      "id": "inventory-files",
+      "via": "guide"
+     }
+    ]
+   },
+   "33890": {
+    "was": "Database - Part 2",
+    "quests": [
+     {
+      "quest": "A Big Loss",
+      "id": "a-big-loss",
+      "via": "guide"
+     }
+    ]
+   },
+   "507756": {
+    "was": "The Blood of War - Part 1",
+    "quests": [
+     {
+      "quest": "Fuel Crisis",
+      "id": "fuel-crisis",
+      "via": "guide"
+     }
+    ]
+   }
+  },
+  "lighthouse": {
+   "153638": {
+    "was": "Easy Job - Part 1",
+    "quests": [
+     {
+      "quest": "Easy Job",
+      "id": "easy-job",
+      "via": "part-1"
+     }
+    ]
+   },
+   "153643": {
+    "was": "Counteraction/Our Own Land",
+    "quests": [
+     {
+      "quest": "Counteraction",
+      "id": "counteraction",
+      "via": "split"
+     },
+     {
+      "quest": "Our Own Land",
+      "id": "our-own-land",
+      "via": "split"
+     }
+    ]
+   }
+  },
+  "reserve": {
+   "63852": {
+    "was": "The Bunker - Part 1",
+    "quests": [
+     {
+      "quest": "The Bunker",
+      "id": "the-bunker",
+      "via": "part-1"
+     }
+    ]
+   },
+   "86374": {
+    "was": "Inventory Check",
+    "quests": [
+     {
+      "quest": "Reserve Expert",
+      "id": "reserve-expert",
+      "via": "guide"
+     }
+    ]
+   },
+   "86375": {
+    "was": "Inventory Check",
+    "quests": [
+     {
+      "quest": "Reserve Expert",
+      "id": "reserve-expert",
+      "via": "guide"
+     }
+    ]
+   },
+   "86376": {
+    "was": "Inventory Check",
+    "quests": [
+     {
+      "quest": "Reserve Expert",
+      "id": "reserve-expert",
+      "via": "guide"
+     }
+    ]
+   },
+   "86377": {
+    "was": "Inventory Check",
+    "quests": [
+     {
+      "quest": "Reserve Expert",
+      "id": "reserve-expert",
+      "via": "guide"
+     }
+    ]
+   },
+   "86378": {
+    "was": "Inventory Check",
+    "quests": [
+     {
+      "quest": "Reserve Expert",
+      "id": "reserve-expert",
+      "via": "guide"
+     }
+    ]
+   },
+   "89746": {
+    "was": "Revision",
+    "quests": [
+     {
+      "quest": "Revision - Reserve",
+      "id": "revision-reserve",
+      "via": "guide"
+     }
+    ]
+   },
+   "89747": {
+    "was": "Revision",
+    "quests": [
+     {
+      "quest": "Revision - Reserve",
+      "id": "revision-reserve",
+      "via": "guide"
+     }
+    ]
+   }
+  },
+  "shoreline": {
+   "27836": {
+    "was": "Signal - Part 1, Signal - Part 3",
+    "quests": [
+     {
+      "quest": "Signal - Part 3",
+      "id": "signal-part-3",
+      "via": "split"
+     }
+    ]
+   },
+   "27880": {
+    "was": "The Cult - Part 1",
+    "quests": [
+     {
+      "quest": "The Cult",
+      "id": "the-cult",
+      "via": "part-1"
+     }
+    ]
+   },
+   "28162": {
+    "was": "Signal - Part 1, Signal - Part 3",
+    "quests": [
+     {
+      "quest": "Signal - Part 3",
+      "id": "signal-part-3",
+      "via": "split"
+     }
+    ]
+   },
+   "28217": {
+    "was": "Cargo X - Part 1",
+    "quests": [
+     {
+      "quest": "Cargo X",
+      "id": "cargo-x",
+      "via": "part-1"
+     }
+    ]
+   },
+   "47968": {
+    "was": "Colleagues - Part 1",
+    "quests": [
+     {
+      "quest": "Colleagues",
+      "id": "colleagues",
+      "via": "part-1"
+     }
+    ]
+   },
+   "47969": {
+    "was": "Colleagues - Part 1",
+    "quests": [
+     {
+      "quest": "Colleagues",
+      "id": "colleagues",
+      "via": "part-1"
+     }
+    ]
+   },
+   "47970": {
+    "was": "Colleagues - Part 1",
+    "quests": [
+     {
+      "quest": "Colleagues",
+      "id": "colleagues",
+      "via": "part-1"
+     }
+    ]
+   },
+   "64656": {
+    "was": "The Chemistry Closet",
+    "quests": [
+     {
+      "quest": "Chemistry Closet",
+      "id": "chemistry-closet",
+      "via": "contains"
+     }
+    ]
+   }
+  },
+  "streets-of-tarkov": {
+   "249454": {
+    "was": "Ballet Lover and Audiophile",
+    "quests": [
+     {
+      "quest": "Audiophile",
+      "id": "audiophile",
+      "via": "contains"
+     },
+     {
+      "quest": "Ballet Lover",
+      "id": "ballet-lover",
+      "via": "contains"
+     }
+    ]
+   },
+   "249478": {
+    "was": "Road Closed/ Green Corridor",
+    "quests": [
+     {
+      "quest": "Road Closed",
+      "id": "road-closed",
+      "via": "split"
+     },
+     {
+      "quest": "Green Corridor",
+      "id": "green-corridor",
+      "via": "split"
+     }
+    ]
+   },
+   "249480": {
+    "was": "Road Closed/ Green Corridor",
+    "quests": [
+     {
+      "quest": "Road Closed",
+      "id": "road-closed",
+      "via": "split"
+     },
+     {
+      "quest": "Green Corridor",
+      "id": "green-corridor",
+      "via": "split"
+     }
+    ]
+   },
+   "272323": {
+    "was": "House Arrest - Part 1",
+    "quests": [
+     {
+      "quest": "House Arrest",
+      "id": "house-arrest",
+      "via": "part-1"
+     }
+    ]
+   },
+   "305644": {
+    "was": "Pets Won't Need It - Part 1",
+    "quests": [
+     {
+      "quest": "Pets Won't Need It",
+      "id": "pets-won-t-need-it",
+      "via": "part-1"
+     }
+    ]
+   },
+   "305655": {
+    "was": "Beyond the Red Meat - Part 1",
+    "quests": [
+     {
+      "quest": "Beyond the Red Meat",
+      "id": "beyond-the-red-meat",
+      "via": "part-1"
+     }
+    ]
+   },
+   "305656": {
+    "was": "Beyond the Red Meat - Part 1",
+    "quests": [
+     {
+      "quest": "Beyond the Red Meat",
+      "id": "beyond-the-red-meat",
+      "via": "part-1"
+     }
+    ]
+   },
+   "305657": {
+    "was": "Beyond the Red Meat - Part 1",
+    "quests": [
+     {
+      "quest": "Beyond the Red Meat",
+      "id": "beyond-the-red-meat",
+      "via": "part-1"
+     }
+    ]
+   },
+   "314856": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "314857": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "316405": {
+    "was": "Developer's Secrets - Part 1",
+    "quests": [
+     {
+      "quest": "Corporate Perks",
+      "id": "corporate-perks",
+      "via": "guide"
+     }
+    ]
+   },
+   "317280": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "317281": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "317282": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "317288": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "317289": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "317290": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "317291": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "317293": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "398067": {
+    "was": "Beyond the Red Meat- Part 1",
+    "quests": [
+     {
+      "quest": "Beyond the Red Meat",
+      "id": "beyond-the-red-meat",
+      "via": "part-1"
+     }
+    ]
+   },
+   "400706": {
+    "was": "Ambulances Again",
+    "quests": [
+     {
+      "quest": "Paramedic",
+      "id": "paramedic",
+      "via": "guide"
+     }
+    ]
+   },
+   "467540": {
+    "was": "New Day, New Paths",
+    "quests": [
+     {
+      "quest": "New Paths",
+      "id": "new-paths",
+      "via": "split"
+     }
+    ]
+   },
+   "498045": {
+    "was": "Gendarmerie - District Patrol",
+    "quests": [
+     {
+      "quest": "District Patrol",
+      "id": "district-patrol",
+      "via": "contains"
+     }
+    ]
+   }
+  },
+  "woods": {
+   "499628": {
+    "was": "A Proper Comeback",
+    "quests": [
+     {
+      "quest": "Proper Comeback",
+      "id": "proper-comeback",
+      "via": "contains"
+     }
+    ]
+   }
+  }
+ }
+}

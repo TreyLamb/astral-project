@@ -207,8 +207,7 @@ export default function ListenPage() {
 
   const allReady = provider !== 'webspeech' && st.total > 0 && st.ready >= st.total;
   let status = '';
-  if (st.error) status = `The voice could not load (${st.error}). Try Piper or the iPhone voice in Settings.`;
-  else if (st.waiting && st.ready === 0) status = `Getting the voice ready… ${waitSecs}s. The first time downloads it; after that it starts in a few seconds.`;
+  if (st.waiting && st.ready === 0) status = `Getting the voice ready… ${waitSecs}s. The first time downloads it; after that it starts in a few seconds.`;
   else if (st.waiting) status = `Making the next sentence… ${waitSecs}s`;
   else if (st.total) status = `Sentence ${Math.min(st.index + 1, st.total)} of ${st.total}${provider !== 'webspeech' ? ` · ${st.ready} made` : ''}`;
 
@@ -301,6 +300,13 @@ export default function ListenPage() {
               ))}
             </div>
             <p className="lsn-status" aria-live="polite">{status}</p>
+            {st.notes?.length > 0 && (
+              <div className="lsn-note">
+                {st.notes.map((n, k) => <p key={k}>{n}</p>)}
+                <p>Now using {st.provider === 'piper' ? 'Piper' : 'the iPhone voice'}. {st.provider === 'webspeech' && !st.playing ? 'Tap Play.' : ''}</p>
+                <button type="button" className="lsn-link" onClick={() => navigator.clipboard?.writeText(st.notes.join(' ')).catch(() => {})}>Copy the error</button>
+              </div>
+            )}
 
             {allReady && !wavUrl && (
               <button type="button" className="lsn-wav" onClick={makeWav}>Make an audio file (plays with the screen locked)</button>

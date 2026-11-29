@@ -42,6 +42,7 @@
     "eft:prices": "node scripts/fetchEftPrices.mjs",
     "eft:loops": "node scripts/reportEftCraftLoops.mjs",
     "eft:locks": "node scripts/buildEftLocks.mjs",
+    "eft:markerquests": "node scripts/buildEftMarkerQuests.mjs",
     "vercel:prune": "node scripts/pruneVercelDeployments.mjs",
     "eft:space": "node scripts/fetchEftSpace.mjs",
     "afoqt:concept-audit": "node scripts/afoqtConceptAudit.mjs",
@@ -64,6 +65,7 @@
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.12.0",
     "remark-gfm": "^4.0.1",
+    "tesseract.js": "^7.0.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useEft } from '../eftContext';
 import { Panel, ItemCell, fmtRub } from '../EftBits';
 import { buildCraftIndex } from '../eftCraftGraph';
@@ -137,7 +138,8 @@ export default function ItemUsesView() {
     hideoutData: data, questIndex, craftIndex, barterData: barterSnapshot, gearCatalog, itemNames,
   }), [data, questIndex, craftIndex]);
 
-  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(() => params.get('q') || '');   // ?q= links in from other tabs
   const [open, setOpen] = useState(() => new Set());
   const [filters, setFilters] = useState({ hideout: true, craft: true, toolFor: true });
 

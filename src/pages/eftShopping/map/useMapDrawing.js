@@ -6,7 +6,7 @@ import {
   savedForMap, routeFromSaved, zonesFromSaved,
 } from './eftRouteLibrary';
 import {
-  boxRing, nearestVertex, nearestSegment, routeToPolyline, arcBetween, dist,
+  boxRing, nearestVertex, nearestRouteSegment, routeToPolyline, arcBetween, dist,
   joinRoutes, bestJoin,
 } from './eftMapGeometry';
 
@@ -553,15 +553,24 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
       return true;
     }
 
-    const sIdx = nearestSegment(point, pts, snapUnits());
-    if (sIdx >= 0) {
+    const hit = nearestRouteSegment(point, activeRoute, snapUnits());
+    if (hit) {
       snapshot();
       const wps = [...activeRoute.waypoints];
-      // Inserting keeps the arriving segment's bulge on the segment that still
-      // arrives at the old vertex, so the curve does not jump when split.
-      wps.splice(sIdx + 1, 0, { y: point[0], x: point[1], bulge: 0 });
-      updateRoute(activeRoute.id, { waypoints: wps });
-      setDrag({ index: sIdx + 1, moved: true });
+      // Splitting a bend keeps its shape: each half takes the bulge that
+      // reproduces its own part of the original arc. Giving the new point a
+      // bulge of 0 and leaving the old one alone straightened the first half
+      // and over-bent the second, so the line jumped on every insert.
+      if (hit.closing) {
+        wps.push({ y: hit.point[0], x: hit.point[1], bulge: hit.first });
+        updateRoute(activeRoute.id, { waypoints: wps, closeBulge: hit.second });
+      } else {
+        const arriving = wps[hit.index + 1];
+        wps[hit.index + 1] = { ...arriving, bulge: hit.second };
+        wps.splice(hit.index + 1, 0, { y: hit.point[0], x: hit.point[1], bulge: hit.first });
+        updateRoute(activeRoute.id, { waypoints: wps });
+      }
+      setDrag({ index: hit.index + 1, moved: true });
       return true;
     }
     return false;
@@ -693,8 +702,10 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
     const pts = activeRoute.waypoints.map((w) => [w.y, w.x]);
     const v = nearestVertex(cursorPoint, pts, snapUnits());
     if (v >= 0) return { kind: 'vertex', index: v, point: pts[v] };
-    const seg = nearestSegment(cursorPoint, pts, snapUnits());
-    if (seg >= 0) return { kind: 'segment', index: seg, point: cursorPoint };
+    // Same arc-aware hit test handleDown uses, or the green insert dot would
+    // appear in places a click does nothing and never appear over a bend.
+    const seg = nearestRouteSegment(cursorPoint, activeRoute, snapUnits());
+    if (seg) return { kind: 'segment', index: seg.index, point: seg.point };
     return null;
   }, [activeRoute, cursorPoint, tool, snapUnits]);
 

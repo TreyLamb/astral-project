@@ -93,7 +93,12 @@ export function nearestVertex(p, pts, threshold) {
   return bestIdx;
 }
 
-/** Which segment a click landed on, for drag-to-insert. */
+/**
+ * Which segment a click landed on, measured against the straight chords.
+ *
+ * Only correct for a route with no curves. Route editing goes through
+ * `nearestRouteSegment`, which measures against the line as it is DRAWN.
+ */
 export function nearestSegment(p, pts, threshold) {
   let bestIdx = -1;
   let bestDist = threshold;
@@ -114,19 +119,44 @@ export function nearestSegment(p, pts, threshold) {
  * length, so flipping its sign mirrors the curve to the other side and scaling
  * it opens or tightens the bend — which is exactly what a scroll wheel maps to.
  */
+/**
+ * The quadratic Bézier control point a bulge stands for.
+ *
+ * The normal is oriented so a positive bulge curves toward increasing y —
+ * otherwise scrolling "up" would bend the line downward.
+ */
+export function bulgeControl(a, b, bulge) {
+  const chord = dist(a, b);
+  if (chord < EPS) return [a[0], a[1]];
+  const ny = (b[1] - a[1]) / chord;
+  const nx = -(b[0] - a[0]) / chord;
+  const h = bulge * chord;
+  return [(a[0] + b[0]) / 2 + ny * h * 2, (a[1] + b[1]) / 2 + nx * h * 2];
+}
+
+/**
+ * Inverse of `bulgeControl` — the bulge that puts the control point there.
+ *
+ * Only the component perpendicular to the chord survives, because a bulge can
+ * only describe a symmetric arc. That is exact for a half split and a close
+ * approximation elsewhere, which is all a split needs.
+ */
+export function controlToBulge(a, b, control) {
+  const chord = dist(a, b);
+  if (chord < EPS) return 0;
+  const ny = (b[1] - a[1]) / chord;
+  const nx = -(b[0] - a[0]) / chord;
+  const oy = control[0] - (a[0] + b[0]) / 2;
+  const ox = control[1] - (a[1] + b[1]) / 2;
+  return (oy * ny + ox * nx) / (2 * chord);
+}
+
 export function arcBetween(a, b, bulge, samples = 24) {
   if (!bulge) return [a, b];
   const chord = dist(a, b);
   if (chord < EPS) return [a, b];
 
-  const my = (a[0] + b[0]) / 2;
-  const mx = (a[1] + b[1]) / 2;
-  // Unit normal to the chord, oriented so a positive bulge curves toward
-  // increasing y — otherwise scrolling "up" would bend the line downward.
-  const ny = (b[1] - a[1]) / chord;
-  const nx = -(b[0] - a[0]) / chord;
-  const h = bulge * chord;
-  const control = [my + ny * h * 2, mx + nx * h * 2];
+  const control = bulgeControl(a, b, bulge);
 
   // Quadratic Bézier through the offset control point approximates a circular
   // arc closely enough at these scales and stays cheap to re-evaluate on every
@@ -165,6 +195,117 @@ export function routeToPolyline(waypoints, samplesPerArc = 24) {
     }
   }
   return pts;
+}
+
+/**
+ * Every hop of a route as {a, b, bulge}, including the closing hop of a loop.
+ *
+ * `index` is the waypoint the hop LEAVES, so a hit on hop i inserts at i + 1.
+ * The closing hop reports the last index and `closing: true`, because its
+ * curve lives on the route as `closeBulge` rather than on a waypoint.
+ */
+export function routeHops(route) {
+  const wps = route?.waypoints || [];
+  const hops = [];
+  for (let i = 1; i < wps.length; i++) {
+    hops.push({
+      index: i - 1,
+      a: [wps[i - 1].y, wps[i - 1].x],
+      b: [wps[i].y, wps[i].x],
+      bulge: wps[i].bulge || 0,
+      closing: false,
+    });
+  }
+  if (route?.closed && wps.length > 2) {
+    const last = wps[wps.length - 1];
+    const first = wps[0];
+    hops.push({
+      index: wps.length - 1,
+      a: [last.y, last.x],
+      b: [first.y, first.x],
+      bulge: route.closeBulge || 0,
+      closing: true,
+    });
+  }
+  return hops;
+}
+
+/**
+ * Splits one hop's arc at Bézier parameter `t`, keeping the shape.
+ *
+ * De Casteljau subdivision, then each half's control point read back as a
+ * bulge. A bulge can only describe a curve SYMMETRIC about its chord, and
+ * half of a symmetric arc is NOT symmetric about the half-chord, so no split
+ * is exact — the line shifts a little. Measured worst shift over every split
+ * position, as a fraction of the chord: bulge 0.1 → 0.1%, 0.2 → 0.5%,
+ * 0.3 → 1.5%, 0.5 → 5.5%, 0.8 → 16%. Deep bends split near an end are the bad
+ * case; ordinary ones are invisible. Inserting at bulge 0 and leaving the old
+ * bulge alone — what this used to do — was 62% at worst, because it
+ * straightened one half and left the other bending just as hard over half the
+ * distance.
+ *
+ * Fitting each half through the midpoint of the stretch it replaces gives
+ * bit-identical results; it is the same quadratic. Getting below this would
+ * mean storing real asymmetric curves, which would change how every route
+ * already drawn is rendered.
+ */
+export function splitBulge(a, b, bulge, t) {
+  const lerp = (u, v) => [u[0] + t * (v[0] - u[0]), u[1] + t * (v[1] - u[1])];
+  if (!bulge || dist(a, b) < EPS) return { point: lerp(a, b), first: 0, second: 0 };
+
+  const control = bulgeControl(a, b, bulge);
+  const q0 = lerp(a, control);
+  const q1 = lerp(control, b);
+  const point = lerp(q0, q1);
+  return {
+    point,
+    first: controlToBulge(a, point, q0),
+    second: controlToBulge(point, b, q1),
+  };
+}
+
+/**
+ * Which route segment a click landed on, measured against the line AS DRAWN.
+ *
+ * This is the hit test for inserting a waypoint, and it has to walk the arc
+ * rather than the chord. A curved hop bows away from its chord by up to the
+ * bulge times the chord length, which dwarfs the few map units of click
+ * tolerance — so testing chords meant a click on a visible bend missed
+ * entirely (no waypoint could be added to a curve at all) while a click on
+ * empty ground where the invisible chord ran hit instead.
+ *
+ * Returns the hop index, the Bézier parameter along it, and the point on the
+ * line itself, so the inserted waypoint lands on the curve instead of
+ * wherever the cursor happened to be.
+ */
+export function nearestRouteSegment(p, route, threshold, samplesPerArc = 24) {
+  let best = null;
+  for (const hop of routeHops(route)) {
+    if (!hop.bulge) {
+      const { distance, t } = distanceToSegment(p, hop.a, hop.b);
+      if (distance <= threshold && (!best || distance < best.distance)) {
+        best = { ...splitBulge(hop.a, hop.b, 0, t), distance, index: hop.index, t, closing: hop.closing };
+      }
+      continue;
+    }
+    const arc = arcBetween(hop.a, hop.b, hop.bulge, samplesPerArc);
+    for (let s = 1; s < arc.length; s++) {
+      const { distance, t } = distanceToSegment(p, arc[s - 1], arc[s]);
+      if (distance > threshold || (best && distance >= best.distance)) continue;
+      // The sampled position converted back to a Bézier parameter, which is
+      // what de Casteljau needs. Not arc length — the two differ on a bend,
+      // and splitting at the wrong parameter moves the line.
+      const bt = (s - 1 + t) / samplesPerArc;
+      best = {
+        ...splitBulge(hop.a, hop.b, hop.bulge, bt),
+        distance,
+        index: hop.index,
+        t: bt,
+        closing: hop.closing,
+      };
+    }
+  }
+  return best;
 }
 
 /** Catmull-Rom through every waypoint, for the smooth-spline route mode. */

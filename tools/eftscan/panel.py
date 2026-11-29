@@ -21,6 +21,7 @@ import nicknames
 import prices
 import render
 import scanner
+import tally
 
 BG, PANEL, GOLD, TEXT, DIM, WARN, BAD, GOOD = (
     "#14171a", "#1b2025", "#c9b27a", "#d8d2c0", "#7d8790", "#e0a050", "#ff4b55", "#5fd68a")
@@ -92,6 +93,12 @@ class Panel:
         self.shot_photo = None
         self.fit = True
         self.recording = None     # which hotkey field is waiting for a key press
+        self.tally_on = False     # tally mode: a scan hotkey adds a screenshot to the batch instead of scanning
+        self.shots = []           # the batch: {"n", "at", "what", "screen", "boxes", "res"}
+        self.shot_no = 0
+        self.tally_rows = []
+        self.tally_sort = ("total", True)
+        self.tally_shown, self.tally_hl = [], set()
 
         self.root = tk.Tk()
         self.root.title("EFT bag scan")
@@ -158,11 +165,13 @@ class Panel:
         self.area_btn = self._btn(bar, "", lambda: self.trigger("area"))
         self.screen_btn = self._btn(bar, "", lambda: self.trigger("screen"))
         self.mode_btn = self._btn(bar, "", self.toggle_mode)
+        self.tally_btn = self._btn(bar, "", self.toggle_tally)
+        self.send_btn = self._btn(bar, "", self.tally_send)
+        self.clear_btn = self._btn(bar, "Clear tally", self.tally_clear)
         self.top_var = tk.BooleanVar(value=bool(self.cfg.get("always_on_top", True)))
         tk.Checkbutton(bar, text="Always on top", variable=self.top_var, command=self._apply_top, bg=BG, fg=DIM,
                        selectcolor=PANEL, activebackground=BG, activeforeground=GOLD,
                        font=("Segoe UI", 9)).pack(side="right")
-        self._refresh_labels()
 
         self.status = self._label(self.root, "Loading item icons ...", anchor="w")
         self.status.pack(fill="x", padx=10)
@@ -170,11 +179,15 @@ class Panel:
         self.nb = ttk.Notebook(self.root)
         self.nb.pack(fill="both", expand=True, padx=6, pady=(2, 6))
         self.tab_scan = tk.Frame(self.nb, bg=BG)
+        self.tab_tally = tk.Frame(self.nb, bg=BG)
         self.tab_settings = tk.Frame(self.nb, bg=BG)
         self.nb.add(self.tab_scan, text="Scan")
+        self.nb.add(self.tab_tally, text="Tally")
         self.nb.add(self.tab_settings, text="Settings")
         self._build_scan()
+        self._build_tally()
         self._build_settings()
+        self._refresh_labels()
 
     def _build_scan(self):
         """The item list on the left, the screenshot it belongs to on the right - both visible at once."""
@@ -527,6 +540,8 @@ class Panel:
                     self.trigger(payload)
                 elif kind == "result":
                     self._show_result(payload)
+                elif kind == "tally_done":
+                    self._tally_done(payload)
                 elif kind == "recompute":
                     self._recompute()
                     self._set_status(f"Re-priced at {time.strftime('%H:%M:%S')}  -  "
@@ -560,6 +575,9 @@ class Panel:
                     self._finish("Cancelled.")
                     return
                 boxes = [box]
+            if self.tally_on:
+                self._add_shot(screen, boxes)
+                return
             self.root.attributes("-alpha", 1.0)
             self._set_status("Scanning ...")
             threading.Thread(target=self._work, args=(screen, boxes), daemon=True).start()
@@ -634,6 +652,10 @@ class Panel:
                     note = f"your price - {tag}" + (f": {r['reasonNote']}" if r["reasonNote"] else "")
                 if r["unread"]:
                     note = (note + " count unread").strip()
+                if r.get("twins"):
+                    note = (note + " - same picture and label as " + " / ".join(r["twins"])).strip(" -")
+                if r.get("weak") and r["kind"] == "item":
+                    note = (note + f" - {r['weak']} of {r['qty']} found unsure").strip(" -")
                 if r["basis"] == "flea" and r.get("source"):
                     note = (note + " - read from your flea screen").strip(" -")
                 elif r["basis"] == "flea":
@@ -716,14 +738,17 @@ class Panel:
         self._render_shot()
 
     def _recompute(self):
-        """Prices, your own values, bag mode or the unsure line changed: re-value what was scanned."""
-        if not self.last:
-            return
-        book = prices.load(self.cfg["mode"])
-        rows = scanner.value_items(self.last["items"], book, self.cfg)
-        self.last.update(rows=rows, tot=scanner.summarize(rows), scanned=scanner.age_text(book))
-        self._fill()
-        self._render_shot()
+        """Prices, your own values, bag mode or the unsure line changed: re-value what was scanned, and the
+        tally too."""
+        if self.last:
+            book = prices.load(self.cfg["mode"])
+            rows = scanner.value_items(self.last["items"], book, self.cfg)
+            self.last.update(rows=rows, tot=scanner.summarize(rows), scanned=scanner.age_text(book))
+            self._fill()
+            self._render_shot()
+        if self.tally_rows:
+            self.tally_rows = self._tally_rows()
+            self._tally_fill()
 
     # --- editing a row --------------------------------------------------------------------------
 
@@ -920,18 +945,309 @@ class Panel:
                       font=("Segoe UI", 10)).pack(side="left", padx=(0, 6))
         top.bind("<Escape>", lambda _e: top.destroy())
 
+    # --- tally mode -----------------------------------------------------------------------------
+    # Trey, 2026-11-27: take several screenshots, press Send, get every item counted and valued in one list,
+    # with sorting, filters and highlights ("most items", "highest value"). No picture in the report.
+
+    def _build_tally(self):
+        f = self.tab_tally
+        top = tk.Frame(f, bg=BG)
+        top.pack(fill="x", padx=8, pady=(8, 4))
+        left = tk.Frame(top, bg=BG)
+        left.pack(side="left", fill="y")
+        self._label(left, "Screenshots in this tally", GOLD, 10, True).pack(anchor="w")
+        self.shot_list = tk.Listbox(left, height=5, width=58, bg=PANEL, fg=TEXT, selectbackground="#2f3a44",
+                                    relief="flat", highlightthickness=0, font=("Segoe UI", 10), activestyle="none")
+        self.shot_list.pack(anchor="w", pady=(2, 4))
+        row = tk.Frame(left, bg=BG)
+        row.pack(anchor="w")
+        self._btn(row, "Remove selected screenshot", self._tally_remove)
+        self._label(top, "Turn on Tally (top bar). Each scan hotkey or Scan button then ADDS a screenshot here "
+                         "instead of scanning, so you can flip through stash pages quickly. Press Send to read them "
+                         "all: every item is counted across all the screenshots and valued.\n\n"
+                         "Don't let two screenshots show the same items: they would be counted twice. Click a "
+                         "column title to sort by it (click again to flip). Double-click a row to set your own price.",
+                    DIM, 9, wraplength=560, justify="left").pack(side="left", anchor="n", padx=(16, 0))
+
+        bar = tk.Frame(f, bg=BG)
+        bar.pack(fill="x", padx=8, pady=(4, 4))
+        ent = {"bg": "#2a3036", "fg": TEXT, "insertbackground": TEXT, "relief": "flat", "font": ("Segoe UI", 10)}
+        chk = {"bg": BG, "fg": TEXT, "selectcolor": PANEL, "activebackground": BG, "activeforeground": GOLD,
+               "font": ("Segoe UI", 10)}
+        self._label(bar, "Search", TEXT, 10).pack(side="left")
+        self.tq_var = tk.StringVar()
+        tk.Entry(bar, textvariable=self.tq_var, width=16, **ent).pack(side="left", padx=(4, 12), ipady=3)
+        self._label(bar, "Highlight", TEXT, 10).pack(side="left")
+        self.hl_var = tk.StringVar(value=tally.HIGHLIGHTS["total"])
+        hl = ttk.Combobox(bar, textvariable=self.hl_var, values=list(tally.HIGHLIGHTS.values()), width=22,
+                          state="readonly")
+        hl.pack(side="left", padx=4)
+        self._label(bar, "top", TEXT, 10).pack(side="left")
+        self.hn_var = tk.StringVar(value="10")
+        tk.Entry(bar, textvariable=self.hn_var, width=4, justify="center", **ent).pack(side="left", padx=(4, 8), ipady=3)
+        self.only_var = tk.BooleanVar(value=False)
+        tk.Checkbutton(bar, text="Only highlighted", variable=self.only_var, **chk).pack(side="left")
+        self._label(bar, "Min total", TEXT, 10).pack(side="left", padx=(12, 0))
+        self.min_var = tk.StringVar()
+        tk.Entry(bar, textvariable=self.min_var, width=9, justify="right", **ent).pack(side="left", padx=(4, 8), ipady=3)
+        self.ammo_var = tk.BooleanVar(value=True)
+        tk.Checkbutton(bar, text="Ammo", variable=self.ammo_var, **chk).pack(side="left")
+        self.unsure_var = tk.BooleanVar(value=True)
+        tk.Checkbutton(bar, text="Unsure", variable=self.unsure_var, **chk).pack(side="left")
+        self._btn(bar, "Open in Excel", self._tally_excel, side="right")
+        for v in (self.tq_var, self.hl_var, self.hn_var, self.only_var, self.min_var, self.ammo_var, self.unsure_var):
+            v.trace_add("write", lambda *_a: self._tally_fill())
+
+        foot = tk.Frame(f, bg=BG)
+        foot.pack(fill="x", side="bottom", padx=8, pady=(2, 6))
+        self.tally_total = tk.Label(foot, text="Nothing tallied yet", bg=BG, fg=GOLD, anchor="w",
+                                    font=("Segoe UI", 12, "bold"))
+        self.tally_total.pack(fill="x")
+        self.tally_note = self._label(foot, "", anchor="w")
+        self.tally_note.pack(fill="x")
+
+        holder = tk.Frame(f, bg=BG)
+        holder.pack(fill="both", expand=True, padx=8)
+        self.ttree = ttk.Treeview(holder, columns=tuple(tally.COLUMNS), show="headings", selectmode="browse")
+        for c, (title, width, anchor, stretch) in tally.COLUMNS.items():
+            self.ttree.heading(c, text=title, anchor=anchor,
+                               command=(lambda k=c: self._tally_sort_by(k)) if c in tally.SORTABLE else "")
+            self.ttree.column(c, width=width, minwidth=40, anchor=anchor, stretch=stretch)
+        self.ttree.tag_configure("unsure", foreground=BAD, font=("Segoe UI", 11, "bold"))
+        self.ttree.tag_configure("hl", background="#0f7f8c", foreground="#ffffff", font=("Segoe UI", 11, "bold"))
+        sb = ttk.Scrollbar(holder, orient="vertical", command=self.ttree.yview)
+        self.ttree.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        self.ttree.pack(fill="both", expand=True)
+        self.ttree.bind("<Double-1>", self._tally_edit)
+        self._tally_list()
+
+    def toggle_tally(self):
+        self.tally_on = not self.tally_on
+        self._refresh_labels()
+        if self.tally_on:
+            self._set_status(f"Tally ON: {self.cfg['area_hotkey']} / {self.cfg['hotkey']} now ADD a screenshot to the "
+                             "tally instead of scanning. Take them all, then press Send.")
+            self.nb.select(self.tab_tally)
+        else:
+            self._set_status("Tally OFF: the hotkeys scan normally again. The tally list is kept until you clear it.")
+
+    def _add_shot(self, screen, boxes):
+        """Keep the screenshot (cropped to the dragged box, so twenty of them stay small) for Send."""
+        if boxes:
+            x, y, w, h = boxes[0]
+            screen = screen[y:y + h, x:x + w].copy()
+            what = f"area {w}x{h}"
+        else:
+            what = "whole screen"
+        self.shot_no += 1
+        self.shots.append({"n": self.shot_no, "at": time.time(), "what": what, "screen": screen,
+                           "boxes": [(0, 0, screen.shape[1], screen.shape[0])], "res": None})
+        self._tally_list()
+        self._refresh_labels()
+        waiting = sum(1 for s in self.shots if s["res"] is None)
+        self._finish(f"Screenshot {self.shot_no} added to the tally ({waiting} waiting). Take more, then press Send.")
+        self.nb.select(self.tab_tally)
+
+    @staticmethod
+    def _shot_line(s):
+        r = s["res"]
+        if r is None:
+            state = "waiting for Send"
+        elif "error" in r:
+            state = r["error"].rstrip(".")
+        elif r.get("learned"):
+            state = f"flea screen - {len(r['learned'])} price(s) read, no items counted"
+        else:
+            state = f"{len(r['items'])} items"
+        return f"{s['n']}.   {time.strftime('%H:%M:%S', time.localtime(s['at']))}   {s['what']}   -   {state}"
+
+    def _tally_list(self):
+        self.shot_list.delete(0, "end")
+        for s in self.shots:
+            self.shot_list.insert("end", self._shot_line(s))
+        if not self.shots:
+            self.shot_list.insert("end", "None yet - turn Tally on, then use your scan hotkeys.")
+
+    def tally_send(self, rebuild_only=False):
+        if self.busy:
+            return
+        if self.catalog is None:
+            self._set_status("Still loading item icons - try again in a moment.")
+            return
+        if not self.shots:
+            self._set_status("Nothing to send yet: turn Tally on and take a screenshot first.")
+            return
+        self.busy = True
+        todo = [] if rebuild_only else [s for s in self.shots if s["res"] is None]
+        threading.Thread(target=self._tally_work, args=(todo,), daemon=True).start()
+
+    def _tally_work(self, todo):
+        try:
+            for i, s in enumerate(todo, 1):
+                self.events.put(("status", f"Tallying screenshot {s['n']} ({i} of {len(todo)}) ..."))
+                try:
+                    res = scanner.run_scan(s["screen"], self.cfg, self.catalog, s["boxes"])
+                except Exception as e:  # noqa: BLE001 - one bad screenshot must not cost the rest
+                    res = {"error": f"Scan failed: {e}"}
+                if "error" not in res and not res.get("learned"):
+                    try:
+                        scanner.save_scan(s["screen"], res, self.cfg)
+                    except Exception:  # noqa: BLE001
+                        pass
+                s["res"] = {k: v for k, v in res.items() if k != "screen"}
+                s["screen"] = None     # read once; re-pricing only needs the items
+            self.events.put(("tally_done", self._tally_rows()))
+        except Exception as e:  # noqa: BLE001
+            self.events.put(("tally_done", e))
+
+    def _tally_rows(self):
+        results = [{"n": s["n"], "items": s["res"].get("items")} for s in self.shots
+                   if s["res"] and "error" not in s["res"]]
+        if not any(r["items"] for r in results):
+            return []
+        return tally.combine(results, prices.load(self.cfg["mode"]), self.cfg)
+
+    def _tally_done(self, rows):
+        self.busy = False
+        self._tally_list()
+        self._refresh_labels()
+        if isinstance(rows, Exception):
+            self._set_status(f"Tally failed: {rows}")
+            return
+        self.tally_rows = rows
+        self._tally_fill()
+        s = tally.summary(rows)
+        used = sum(1 for x in self.shots if x["res"] and x["res"].get("items"))
+        self._set_status(f"Tallied {used} of {len(self.shots)} screenshot(s) at {time.strftime('%H:%M:%S')}: "
+                         f"{s['distinct']} different items, {s['pieces']:,} pieces, {s['total']:,} RUB  -  "
+                         f"{self.cfg['mode'].upper()} prices")
+        self.nb.select(self.tab_tally)
+
+    def _tally_hl_key(self):
+        return {v: k for k, v in tally.HIGHLIGHTS.items()}.get(self.hl_var.get(), "")
+
+    def _tally_fill(self):
+        if not hasattr(self, "ttree"):
+            return
+        rows = self.tally_rows
+        key = self._tally_hl_key()
+        top = self.hn_var.get().strip()
+        hl = tally.top_ids(rows, key, int(top) if top.isdigit() else 10)
+        raw = self.min_var.get().replace(",", "").replace(" ", "").lower()
+        mult = 1000 if raw.endswith("k") else 1000000 if raw.endswith("m") else 1
+        raw = raw.rstrip("km")
+        min_total = int(float(raw) * mult) if raw.replace(".", "", 1).isdigit() else 0
+        shown = tally.filter_rows(rows, self.tq_var.get(), min_total, self.ammo_var.get(), self.unsure_var.get(),
+                                  only=hl if (self.only_var.get() and key) else None)
+        shown = tally.sort_rows(shown, *self.tally_sort)
+        self.tally_shown, self.tally_hl = shown, hl
+        self.ttree.delete(*self.ttree.get_children())
+        for n, r in enumerate(shown, 1):
+            priced = r["kind"] == "item"
+            qty = f"{r['qty']:,}" + (" stk" if r["kind"] == "ammo" else "")
+            vals = (n, tally.shown_name(r), qty,
+                    scanner.fmt(r["unit"]) if priced else "", scanner.fmt(r["total"]) if priced else "",
+                    scanner.fmt(r["perSlot"]) if priced else "", r.get("slots") or "",
+                    ", ".join(str(x) for x in r["shots"]), tally.price_note(r))
+            tags = ("hl",) if r["id"] in hl else ("unsure",) if r["kind"] == "unsure" else ()
+            self.ttree.insert("", "end", iid=r["id"], values=vals, tags=tags)
+        sk, desc = self.tally_sort
+        for c, (title, *_rest) in tally.COLUMNS.items():
+            self.ttree.heading(c, text=title + ((" ▼" if desc else " ▲") if c == sk else ""))
+        s = tally.summary(rows)
+        if rows:
+            self.tally_total.configure(text=f"{s['total']:,} RUB   |   {s['distinct']} different items   |   "
+                                            f"{s['pieces']:,} pieces   |   {s['slots']} slots")
+        else:
+            self.tally_total.configure(text="Nothing tallied yet")
+        bits = [f"showing {len(shown)} of {len(rows)} rows"]
+        if key:
+            bits.append(f"{len(hl)} highlighted ({self.hl_var.get().lower()})")
+        if s["ammo"]:
+            bits.append(f"{s['ammo']} ammo row(s) ranked by tier, not priced; their Qty is stacks")
+        if s["unsure"]:
+            bits.append(f"{s['unsure']} UNSURE row(s) not counted - double-click one to price it")
+        self.tally_note.configure(text="; ".join(bits) + "." if rows else "")
+
+    def _tally_sort_by(self, key):
+        cur, desc = self.tally_sort
+        # first click: names A-Z, numbers highest first; a second click flips it
+        self.tally_sort = (key, not desc) if key == cur else (key, key not in ("item", "price"))
+        self._tally_fill()
+
+    def _tally_edit(self, _event):
+        sel = self.ttree.selection()
+        row = next((r for r in self.tally_rows if sel and r["id"] == sel[0]), None)
+        if row:
+            self._row_dialog(row)
+
+    def _tally_remove(self):
+        if self.busy:
+            return
+        sel = self.shot_list.curselection()
+        if not sel or not self.shots:
+            self._set_status("Click a screenshot in the list first, then Remove.")
+            return
+        gone = self.shots.pop(sel[0])
+        self._tally_list()
+        self._refresh_labels()
+        self._set_status(f"Removed screenshot {gone['n']}.")
+        if self.shots and any(s["res"] for s in self.shots):
+            self.tally_send(rebuild_only=True)
+        else:
+            self.tally_rows = []
+            self._tally_fill()
+
+    def tally_clear(self):
+        if self.busy:
+            return
+        self.shots, self.tally_rows, self.shot_no = [], [], 0
+        self._tally_list()
+        self._tally_fill()
+        self._refresh_labels()
+        self._set_status("Tally cleared." + (" Tally is still ON: the next screenshot starts a new one."
+                                             if self.tally_on else ""))
+
+    def _tally_excel(self, open_after=True):
+        """The list as it is shown (filtered, sorted, highlighted) -> an .xlsx in cache/tallies, opened."""
+        if not self.tally_rows:
+            self._set_status("Nothing to export yet - Send some screenshots first.")
+            return None
+        folder = scanner.SCANS.parent / "tallies"
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / time.strftime("tally-%Y%m%d-%H%M%S.xlsx")
+        out = tally.export(self.tally_shown, path, self.tally_hl,
+                           title=f"EFT tally - {self.cfg['mode'].upper()} prices - {len(self.shots)} screenshot(s)")
+        if open_after:
+            os.startfile(out)
+        self._set_status(f"Saved {out}" + (" and opened it." if open_after else "."))
+        return out
+
     # --- controls -------------------------------------------------------------------------------
 
     def _refresh_labels(self):
         self.area_btn.configure(text=f"Scan area  ({self.cfg['area_hotkey']})")
         self.screen_btn.configure(text=f"Scan screen  ({self.cfg['hotkey']})")
         self.mode_btn.configure(text=f"Prices: {self.cfg['mode'].upper()}  (click to switch)")
+        n = len(self.shots)
+        self.tally_btn.configure(text=f"Tally: ON  ({n} screenshot{'' if n == 1 else 's'})" if self.tally_on
+                                 else "Tally: OFF", fg=GOLD if self.tally_on else TEXT,
+                                 bg="#3a444d" if self.tally_on else "#2a3036")
+        waiting = sum(1 for s in self.shots if s["res"] is None)
+        self.send_btn.configure(text=f"Send ({waiting} new)" if waiting else "Send")
+        if self.tally_on or self.shots:
+            self.send_btn.pack(side="left", padx=(0, 6), after=self.tally_btn)
+            self.clear_btn.pack(side="left", padx=(0, 6), after=self.send_btn)
+        else:
+            self.send_btn.pack_forget()
+            self.clear_btn.pack_forget()
 
     def toggle_mode(self):
         self.cfg["mode"] = "regular" if self.cfg["mode"] == "pve" else "pve"
         self._refresh_labels()
         scanner.save_config(self.cfg)
-        if not self.last:
+        if not self.last and not self.tally_rows:
             return
         self._set_status("Re-pricing ...")
 

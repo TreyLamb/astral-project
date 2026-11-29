@@ -43,6 +43,7 @@ import EftShoppingApp from './pages/eftShopping/EftShoppingApp';
 import TranscriptToolApp from './pages/TranscriptTool/TranscriptToolApp';
 import AfrotcApp from './pages/afrotc/AfrotcApp';
 import ListenPage from './pages/listen/ListenPage';
+import ShelfDbApp from './pages/shelfdb/ShelfDbApp';
 import RouteFallback from './pages/RouteFallback';
 import CrashTest from './pages/CrashTest';
 import Boundary, { RouteBoundary } from './components/errors/Boundary';
@@ -85,6 +86,7 @@ function App() {
             <Route path="/orbit/*" element={<OrbitApp />} />
             <Route path="/planning-tool" element={<PlanningToolApp />} />
             <Route path="/listen" element={<ListenPage />} />
+            <Route path="/shelfdb/*" element={<ShelfDbApp />} />
 
             {/* Abbreviated tools use their abbreviation as the URL. Old paths
                 and any casing still resolve — see routeAliases.js + the

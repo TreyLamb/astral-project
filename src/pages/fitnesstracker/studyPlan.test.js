@@ -14,6 +14,31 @@ describe('study plan', () => {
     }
   });
 
+  // Trey, 2026-11-26: "I want a new plan ... it just makes sure i'm always 2-3 days ahead of due assignemnts". Every must-do
+  // that carries a `due` date is planned at least 2 days before it, unless it is already late (then the title says overdue),
+  // and every red DUE line has a planned item carrying that date, so a deadline cannot sit in the plan with no work behind it.
+  describe('stays 2-3 days ahead from 11-26 on (Trey, 11-26)', () => {
+    const FROM = '2026-11-26';
+    const days = (a, b) => (Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5;
+    it('plans every deadline at least 2 days early', () => {
+      for (const e of PLAN.filter((x) => x.date >= FROM && x.kind === 'work' && x.due)) {
+        const lead = days(e.date, e.due);
+        const ok = lead >= 2 || (lead < 0 && /overdue/i.test(e.title));
+        expect({ d: e.date, due: e.due, t: e.title, ok }).toEqual({ d: e.date, due: e.due, t: e.title, ok: true });
+      }
+    });
+    it('puts planned work behind every DUE line', () => {
+      for (const line of PLAN.filter((x) => x.kind === 'due' && x.date > FROM && x.date <= '2026-12-15')) {
+        const ok = PLAN.some((e) => (e.kind === 'work' || e.kind === 'extra') && e.due === line.date && e.date < line.date);
+        expect({ d: line.date, t: line.title, ok }).toEqual({ d: line.date, t: line.title, ok: true });
+      }
+    });
+    it('has no CHEM study blocks (his CHEM time is the open time; the quizzes stay)', () => {
+      const study = PLAN.filter((e) => e.date >= FROM && /CHEM 1210 (final prep|real study)|ACS-style/.test(e.title));
+      expect(study.map((e) => `${e.date} ${e.title}`)).toEqual([]);
+    });
+  });
+
   it('every timed entry has a valid, ordered time range on a real day', () => {
     for (const e of PLAN) {
       expect(e.date).toMatch(/^2026-1[012]-\d\d$/);

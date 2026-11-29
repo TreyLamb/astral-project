@@ -237,9 +237,13 @@ and that reasoning is worth keeping:
   "or a literal Z" and truncated every section at its first capital Z — it cut
   "[[Ground Zero]]" in half and halved the guide count. `section()` walks by
   index instead. There is a regression test for this.
-- **Quest-only items stay out of the hideout item search.** A Secure Folder 0048
-  has one use and no sale value, so it is noise in a "can I sell this?" lookup.
-  Trey called this explicitly. They still appear inside a quest's own breakdown.
+- 🔴 **REVERSED 2026-11-27: every item a quest or barter uses IS in the hideout item search.** The old
+  rule kept quest-only items (Secure Folder 0048) out. Then Trey could not find the Golden 1GPhone (a
+  Skier barter + two quests, no station): *"EVERY item used for quest or barter should be in our
+  database of items."* The search pool is `withTradeableItems()` in `eftHideoutLogic.js`: hideout
+  items + every quest/barter item + every priced item. Priced alone misses ~200 quest/barter items with
+  no flea or trader price (VSS Vintorez, Medicine case). `items` itself is NOT widened. A row never
+  reads "safe to sell" while a quest, craft or barter still uses the item.
 
 ---
 
@@ -512,6 +516,38 @@ it once reformats every tooltip on every map.
   their links, and the links are gone.
 - On a lock the key is promoted to its own row showing the **game's** name for it, so the
   tooltip answers "what am I looking for in my stash".
+
+### 🔎 Map search reaches every marker, and knows renamed quests (2026-11-27)
+
+Search used to be one more filter over what the category ticks already showed, so a Quest Item marker in a
+switched-off category could never be found, and Trey concluded Corporate Perks and Urban Medicine had no marker.
+Both were in the data. Now (`map/eftMapSearch.js`, tested): a search shows every match on the map whatever is
+ticked, matches glow cyan at normal size, and a long word may be off by a letter or two (mapgenie spells it
+"Chemical Labotary"). **mapgenie names quest markers by the quest's OLD name** ("Developer's Secrets - Part 1" is
+Corporate Perks; "Ambulances Again" is Paramedic). The wiki keeps no redirects for these, so
+`npm run eft:markerquests` (`eftMarkerQuests.js`) joins them to `questIndex.json` and writes
+`data/markerQuests.json`; the tooltip shows the current name. A join is accepted only when exactly one quest on
+that map fits. The strongest evidence is the current quest's wiki IMAGE file names, which keep the old name;
+guide prose that merely mentions another quest is not evidence. A "Part 2" is never guessed. `--audit` prints
+every join and the ~64 old names left unmatched (still searchable as written). Re-run after `eft:markers` or
+`eft:quests`.
+
+### 🗺️ "My quests" layer: paste a quest-list screenshot, flip the map to just those spots (2026-11-27)
+
+Ctrl+V (or drop, or Choose image on a phone) on `/EFTsh/map` reads a screenshot of the in-game quest list in
+the browser with **Tesseract.js** (free; no key, which Trey cannot use; library and model load on first use).
+Each paste ADDS to the list (his list spans two screenshots); `Clear list` restarts it. The **My quests** button
+in the top bar flips between the normal map and a layer showing only those quests' spots, numbered in list
+order with cyan badges; filters, zones, routes and pins are untouched. Stored in localStorage and
+`users/{uid}/prefs/eftQuestLayer` (newest `at` wins).
+- **Reading is closed-set** (`map/eftQuestLayer.js`, tested on the exact text read from his two real
+  screenshots): each OCR line is matched word by word against `questIndex.json`, never as a whole line, because
+  trader portraits read as junk letters around the name and the in-game search highlight garbles one word
+  ("Revision - SHflBBHE of Tarkov"). One-word names must match exactly: fuzzily, the column header "Trader"
+  became the quest "Tracker".
+- **Spots come only from the map data**: a marker's `**Quest:**` name, or its `markerQuests.json` rename join.
+  Trey said he does not want hand-placed extras. A quest with none says "no spot on this map" or "on Customs".
+  Glory to CPSU has none on Streets because mapgenie only has "Part 2" and the join refuses to guess.
 
 ---
 
@@ -820,7 +856,7 @@ the skill + STATE.md + this file + the memory folder the same turn.
 📣 **AFROTC events / "what's coming up" from Teams: run the Teams capture yourself**: `npm run capture` in the private **TreyLamb/trey-ops** repo (`C:/Users/clown/projects/trey-ops` on the home PC; clone it on any other computer) (2026-11-09, Trey: *"one script that YOU can run … autonomous of me"*; moved out of astral-project 2026-11-12 at his request). ~1 min, hidden browser, saved session in that repo's `.auth/teams-profile` (one per device); reads Announcements 1-6, GMC Official, Flight Charlie, Yankee Flight - ODC, Holy War Ball Run (last 14 days) into `_ChiefOfStaff/teams-capture/teams-digest.md`. The Det's Teams is in **BYU's** tenant (he's a UVU guest). Exit 2 = session expired → `npm run login` and he signs in once. Charlie Flight GMC is informal chatter, never a source of truth. Details: `trey-ops/CHANNELS.md`.
 🎓 **BYU Learning Suite (AEROS 110 / 210 / 100R / 143R): read it yourself, it is in the same trey-ops repo** (`learningsuite/`, added 2026-11-12). `npm run ls:crawl -- <cid> <outDir>` pulls Content pages, every attached file, Schedule, Grades, Exams, Announcements; `ls:extract` turns PDFs/PPTX into text; `ls:discussion` reads a discussion board. Session expires every few days: `npm run ls:login` (one Duo push). **AEROS 110 was never in the plan and its 50% Mid-Term was missed 2026-11-11 because of it: check Learning Suite deadlines for every AEROS course whenever you plan his week.** Course ids + full usage: the repo README.
 📄 **Memorandums: use the `trey-memo` skill** (2026-11-09). Format verified against The Tongue and Quill ch. 14 + the Det 855 template; `_ChiefOfStaff/voice/memo/make_memo.py` builds the .docx/.pdf on the Det letterhead. Never hand-format a memo (his printed AERO memo had spacing errors from the template's styles); always render the PDF and look at it before handing it over.
-🧪 **Daily (Trey, 2026-11-02): CHEM 1210 gets 3 hr every day, class included** (2 hr prep the night before on the next slides,
+🧪 **SUPERSEDED 2026-11-26 (Trey: "I want a new plan that doesnt focus on chem study it just makes sure i'm always 2-3 days ahead of due assignemnts, i will study chem in the time that im free otherwise"): no CHEM study blocks; every graded item is planned 2-3 days before its due date (studyPlan.test.js enforces 2+), and the open time each day is his CHEM time. CHEM quizzes are assignments and stay in the plan.** Old rule (Trey, 2026-11-02), history only: ~~CHEM 1210 gets 3 hr every day, class included~~ (2 hr prep the night before on the next slides,
 then class), **and a workout is scheduled 5-6 days a week** (before 7 AM; Tue/Thu PT counts). Weekday model = a 7-3 "school shift";
 template `_ChiefOfStaff/Week_Template_7to3.pdf`. Block these first in every plan.
 🪖 **Daily (Trey, 2026-10-28): 30 min of Warrior Knowledge review** (roster names/faces/ranks, insignia, cards, Song and Creed; can be split into 5-minute pieces) goes in every daily plan, and the agent reminds him and calls it out when missed. **Every "do today" list accounts for the next 2-3 days**: pull work forward when later days can't hold it, and say why.
@@ -866,6 +902,7 @@ Known nested CLAUDE.md files:
 - `src/pages/pokeredPage/CLAUDE.md` — pokered (Pokemon Red port) project rules, architecture facts, checklist-sync workflow. Auto-loads when the cwd is the game folder. (Moved here 2026-07-21 from `pokemonOg/bugtracking/lastmapMarkdowns/`.) It also registers two pokered skills — `pokered-fully-wire` and `pokered-bug-sweep` — in `src/pages/pokeredPage/.claude/skills/`.
 - `src/pages/pogofilters/CLAUDE.md` — PogoFilters (Pokémon GO search-filter manager) rules. Read it before touching `src/pages/pogofilters/` **or** the `PogoFilters/` docs folder at repo root, since the two are one project. Covers the non-obvious constraints (filter length is never a concern; the tool never guesses a CP tier), which doc is authoritative for what, the Node-vs-Vite JSON import trap that makes the build pass while the safety tests silently fail to load, and the open questions only an in-game test can settle.
 - `src/pages/theknowledgebase/CLAUDE.md` — TKB + **AFOQT** rules. Read before touching `src/pages/theknowledgebase/`. Carries the two binding question-generation rules (iterate at the SAME difficulty band; no orphan concepts), why the old ASVAB deck was polluted and must not be repeated, the copyright line on the calibration books (ruler, not corpus — because they are third-party commercial test-prep products, **not** because the site is public; the repo and the Vercel deployment are both **private**, and that rule explicitly does NOT extend to `courses/`, where quoting exact definitions and real quiz questions is required), and the AFOQT facts that are easy to get wrong (Form S vs T, disputed composite count, inverted instrument bank, shifting Block Counting answer ranges). Full docs in that folder's `docs/afoqt/`, where `PLAN.md` is the live session-handoff state.
+- `src/pages/shelfdb/CLAUDE.md` — **ShelfDB** (local store price history, "SteamDB for groceries and auto parts", started 2026-11-27). Read before touching `src/pages/shelfdb/`; it points to `PROJECT.md` there, the plan / requirement checklist / decisions waiting on Trey.
 
 ---
 
@@ -1075,6 +1112,7 @@ canonical casing. Legacy paths redirect the same way. Both live in
 | `/orbit/*` | orbit/OrbitApp.jsx | |
 | `/planning-tool` | planningTool/PlanningToolApp.jsx | |
 | `/pokered/*`, `/gitmon/*`, `/bashmon/*`, `/signal-lost/*`, `/python-game/*` | games | |
+| `/shelfdb/*` | shelfdb/ShelfDbApp.jsx | **ShelfDB** — local store prices and price history. Plan: `src/pages/shelfdb/PROJECT.md`. |
 | `*` | RouteFallback.jsx | Alias redirect, else a real 404 |
 
 **`RouteFallback` is not optional.** `vercel.json` rewrites every path to

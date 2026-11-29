@@ -42,6 +42,54 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
+def fold(k):
+    """A normed name with the letters the OCR confuses made the same: i/l/1 -> l, 0 -> o, rn -> m."""
+    return k.replace("rn", "m").translate(str.maketrans("i10", "llo"))
+
+
+def is_window_title(img, box, texts=()):
+    """True if this text is an open window's title ("LBT-1476A", "BlackRock"): the game draws a small dark-red
+    close button with a white X at the right end of that same line, with nothing else written between them.
+    A title names the container you opened, not an item lying in view, and its box swallowed the real items
+    under it (2026-11-27). The button stands alone: a red-tinted item tile is red all round, and a label
+    with other labels between it and some window's button further along the line is not that window's title."""
+    x0, y0, x1, y1 = (int(v) for v in box[:4])
+    H, W = img.shape[:2]
+    cy = (y0 + y1) / 2
+    ya, yb = max(0, int(cy) - 22), min(H, int(cy) + 22)
+    xa, xb = min(W, x1), min(W, x1 + 520)
+    if xb - xa < 20 or yb - ya < 20:
+        return False
+    reg = img[ya:yb, xa:xb].astype(np.int32)
+    b, g, r = reg[..., 0], reg[..., 1], reg[..., 2]
+    red = ((r >= 45) & (r > g * 1.8) & (r > b * 1.8)).astype(np.uint8)
+    n, _lab, stats, _c = cv2.connectedComponentsWithStats(red, connectivity=8)
+    for i in range(1, n):
+        x, y, w, h, area = stats[i]
+        if not (18 <= w <= 38 and 12 <= h <= 26 and 1.25 <= w / h <= 2.4) or area < 0.45 * w * h:
+            continue
+        if not 45 <= float(np.median(r[y:y + h, x:x + w][red[y:y + h, x:x + w] > 0])) <= 105:
+            continue                                       # the button is a DARK red; red item art is brighter
+        if y == 0 or y + h >= reg.shape[0]:        # cut by the band: part of something bigger (a red tile)
+            continue
+        if abs((ya + y + h / 2) - cy) > 8:
+            continue
+        box_px = reg[y:y + h, x:x + w]
+        if int((box_px.min(axis=2) > 140).sum()) < 6:    # the white X
+            continue
+        ring = red[max(0, y - 4):y + h + 4, max(0, x - 4):x + w + 4].astype(int).sum() - int(
+            red[y:y + h, x:x + w].sum())
+        ring_px = (min(red.shape[0], y + h + 4) - max(0, y - 4)) * (min(red.shape[1], x + w + 4) - max(0, x - 4)) - w * h
+        if ring_px and ring / ring_px > 0.15:              # red all round: a tinted tile, not a button
+            continue
+        bx = xa + x
+        if any(t is not box and t[0] > x1 + 4 and t[2] < bx and abs((t[1] + t[3]) / 2 - cy) < 10
+               and len(norm(t[4])) >= 2 for t in texts):
+            continue                                       # other labels between: not this text's window
+        return True
+    return False
+
+
 # Section headings and page chrome the game prints in ALL CAPS. An item's own label is mixed case ("Items",
 # "Salewa") or a short code ("AFAK"), so only an ALL-CAPS match against this list is treated as a heading -
 # "BODY ARMOR" above an empty slot must not become a body armour, nor "DOGTAG" a dog tag.
@@ -77,15 +125,26 @@ class NameIndex:
                 if k:
                     self.exact.setdefault(k, set()).add(iid)
         self.keys = list(self.exact)
+        self.folded = {}
+        for k, ids in self.exact.items():
+            self.folded.setdefault(fold(k), set()).update(ids)
 
     def lookup(self, text):
-        """-> {item id: strength}. 1.0 exact, 0.9 truncated label, 0.85 fuzzy."""
+        """-> {item id: strength}. 1.0 exact, 0.95 exact once look-alike letters are folded, 0.9 truncated
+        label, 0.85 fuzzy."""
         t = norm(text)
         if len(t) < 2 or NOT_A_NAME.match(text or ""):
             return {}
         out = {}
         for i in self.exact.get(t, ()):
             out[i] = 1.0
+        if out:
+            return out
+        # The OCR mixes up letters that look alike: "Salt" read "Sait", "Nails" "Nalls", "H2O2" "H202". One
+        # wrong letter in a short name is below the fuzzy bar, so the label was lost and the picture-only
+        # back-up guessed (a can of salt became a foregrip, 2026-11-27).
+        for i in self.folded.get(fold(t), ()):
+            out[i] = 0.95
         if out:
             return out
         if len(t) >= 5:
@@ -120,6 +179,65 @@ def read_text(img_bgr, scale=None):
     for box, text, conf in result or []:
         xs, ys = [p[0] for p in box], [p[1] for p in box]
         out.append((min(xs) / scale, min(ys) / scale, max(xs) / scale, max(ys) / scale, text, float(conf)))
+    return out
+
+
+def _partition(words, index):
+    """Words -> the fewest runs of consecutive words that each look up as a name, or None."""
+    if not words:
+        return []
+    for k in range(len(words), 0, -1):
+        if index.lookup(" ".join(words[:k])):
+            rest = _partition(words[k:], index)
+            if rest is not None:
+                return [words[:k]] + rest
+    return None
+
+
+def split_merged(texts, index, img_bgr):
+    """The OCR joins the labels of two items side by side into one box ("Chainlet HMatches"), and the joined text
+    is no name at all, so the left item was lost. Split such a box into one box per name. The cut goes in the dark
+    gap between the words (each label's RIGHT edge is what anchors its icon), falling back to a letter-count estimate."""
+    grey = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+    out = []
+    for t in texts:
+        x0, y0, x1, y1, text, conf = t
+        words = (text or "").split()
+        if len(words) < 2 or text.isupper() or index.lookup(text):
+            out.append(t)
+            continue
+        parts = _partition(words, index)
+        if not parts or len(parts) < 2:
+            out.append(t)
+            continue
+        band = grey[max(0, int(y0)):int(y1) + 1]
+        total = len(text)
+        left, pos = x0, 0
+        for i, part in enumerate(parts):
+            s = " ".join(part)
+            pos += len(s)
+            if i == len(parts) - 1:
+                out.append((left, y0, x1, y1, s, conf))
+                break
+            est = int(round(x0 + (x1 - x0) * (pos + 0.5) / total))
+            cut = None
+            if band.size:
+                lo, hi = max(int(left) + 1, est - 12), min(int(x1) - 1, est + 12)
+                dark = [c for c in range(lo, hi + 1) if c < band.shape[1] and band[:, c].max() < 110]
+                if dark:   # the WIDEST dark run (letters have 1 px gaps too): its first column ends the word, its last starts the next
+                    runs, run = [], [dark[0]]
+                    for c in dark[1:]:
+                        if c == run[-1] + 1:
+                            run.append(c)
+                        else:
+                            runs.append(run)
+                            run = [c]
+                    runs.append(run)
+                    run = min(runs, key=lambda r: (-len(r), abs((r[0] + r[-1]) / 2 - est)))
+                    cut = (run[0] - 1, run[-1] + 1)
+            cut = cut or (est - 2, est + 2)
+            out.append((left, y0, cut[0], y1, s, conf))
+            left, pos = cut[1], pos + 1
     return out
 
 
@@ -269,14 +387,17 @@ def _measure_tile(lines, right, top, scales=CELL_SCALES, floor=6.0, max_w=10, ma
 def _confidence(strength, visual, equipped=False):
     """Name evidence is the strong part; the picture only has to agree a little. 0.85+ is 'sure'. An
     equipped slot shrinks the icon, so its picture score is naturally lower and is judged on a lower scale."""
-    lo, span = (0.05, 0.30) if equipped else (0.25, 0.45)
+    # A name read exactly (or with only look-alike letters swapped) and owned by one item is not in doubt,
+    # so the picture only has to agree a little: a slot tag over the icon or a box cut at the edge of the
+    # drag left a clearly labelled Adrenaline injector or Pack of sugar UNSURE and unpriced (2026-11-27).
+    lo, span = (0.05, 0.30) if equipped else (0.15, 0.35) if strength >= 0.95 else (0.25, 0.45)
     return round(min(0.98, strength * (0.80 + 0.2 * min(1.0, max(0.0, (visual - lo) / span)))), 3)
 
 
 def detect(img_bgr, catalog, index=None, texts=None):
     """-> (items, texts). Items carry x, y, wpx, hpx like the other scanners, plus `viaLabel`."""
     index = index or NameIndex(catalog)
-    texts = texts if texts is not None else read_text(img_bgr)
+    texts = split_merged(texts if texts is not None else read_text(img_bgr), index, img_bgr)
     lines = matcher._line_maps(cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY))
     items = []
     # The Special Slots block has a built-in, locked "Camera" slot that is not an item you own. A real
@@ -289,6 +410,17 @@ def detect(img_bgr, catalog, index=None, texts=None):
         cands = index.lookup(text)
         if not cands or conf < 0.5 or is_heading(text):
             continue
+        if is_window_title(img_bgr, (x0, y0, x1, y1), texts):
+            continue
+        if len(cands) > 1:
+            # Two items can share a name except for capitals: the CAT tourniquet and the Cat figurine. The
+            # game prints the short name with its own capitals and the OCR keeps them, so the exact spelling
+            # wins; the picture alone picked the figurine when a slot tag covered the tourniquet.
+            letters = re.sub(r"[^A-Za-z0-9]", "", text)
+            same = {i for i in cands if letters in (re.sub(r"[^A-Za-z0-9]", "", catalog.meta[i]["short"]),
+                                                      re.sub(r"[^A-Za-z0-9]", "", catalog.meta[i]["name"]))}
+            if same and len(same) < len(cands):
+                cands = {i: (s if i in same else s * 0.85) for i, s in cands.items()}
         right, top = x1 + 2, y0 - 2          # the label is right-aligned to the item's top-right corner
         slot = _slot_rect(lines, right, top)
         if slot and slot[2] >= 250 and slot[4] >= 8.0 and any(is_weapon(catalog, i) for i in cands):
@@ -348,7 +480,10 @@ def detect(img_bgr, catalog, index=None, texts=None):
                 if pool:   # the gun's picture never matches (mods), so it is accepted on its name and the tile
                     best = dict(max(pool, key=lambda e: (e["visual"] + min(e["w"] * e["h"], 8) * 0.01)), byName=True)
 
-        tile = _measure_tile(lines, right, top) if evaluated else None
+        # Guns only: a modded gun is drawn bigger than its catalogue picture. Anything else is exactly its
+        # catalogue size, and stretching it to a measured "tile" gave an adrenaline injector a 1x3 box that
+        # swallowed the MRE beneath it (2026-11-27).
+        tile = _measure_tile(lines, right, top) if evaluated and any(is_weapon(catalog, i) for i in cands) else None
         if tile and tile[5] >= 15.0 and not any((e["w"], e["h"]) == (tile[0], tile[1]) for e in evaluated):
             mw, mh, mscale, mx, my, _st = tile
             fits = [(iid, strength) for iid, strength in cands.items()
@@ -362,15 +497,44 @@ def detect(img_bgr, catalog, index=None, texts=None):
         if not best or best["visual"] < 0.40:   # grid placement is weak: maybe an equipped slot, scaled to fit
             slot = _slot_rect(lines, right, top)
             if slot and slot[4] >= 4.0:          # a rectangle really is drawn there
+                grid = best
+                fits = []
                 for iid, strength in cands.items():
                     for rot, tmpl in catalog.orientations(iid)[:1]:
                         h_px, w_px = tmpl.shape[:2]
                         score = _slot_fit(img_bgr, tmpl, slot)
-                        if score is not None and (best is None or score * strength > best["visual"] * best["strength"]):
-                            best = {"id": iid, "rot": rot, "w": round((w_px - 1) / matcher.CELL),
-                                    "h": round((h_px - 1) / matcher.CELL), "x": slot[0], "y": slot[1],
-                                    "wpx": slot[2], "hpx": slot[3], "visual": score, "strength": strength,
-                                    "equipped": True}
+                        if score is None:
+                            continue
+                        # Shape breaks a tie between items that share a label: "APS" in a wide tile is the
+                        # pistol, not its tall magazine; a square "Wyatt" is the 5-round magazine. It never
+                        # vetoes a lone candidate - a slot squeezes a 2x1 CMS kit or a tall bleach bottle square.
+                        shape = (slot[2] / slot[3]) / (w_px / h_px)
+                        fits.append((0.6 <= shape <= 1.67, score * strength, 0.34 <= shape <= 2.95, {
+                            "id": iid, "rot": rot, "w": round((w_px - 1) / matcher.CELL),
+                            "h": round((h_px - 1) / matcher.CELL), "x": slot[0], "y": slot[1],
+                            "wpx": slot[2], "hpx": slot[3], "visual": score, "strength": strength,
+                            "equipped": True}))
+                # It is a slot only if the best slot reading beats the normal grid placement CLEARLY. A real
+                # slot has no grid match at all or a far weaker one (CMS kit in a special slot: 0.65 against
+                # 0.22, the APS pistol 0.45 against 0.29); a stash column that merely looks like a slot barely
+                # beats it (an injector: 0.44 against 0.40), and that 1x3 box swallowed the MRE below it.
+                # A slot squeezes a picture to half or double its shape (a 2x1 CMS kit in a square special slot),
+                # never past 3:1: that is a stash column (an RFB rail mount "in" a 1x4 box swallowed a DVD
+                # drive, a round and a half-mask). Such a reading may still vouch for the item, not resize it.
+                slotlike = [f for f in fits if f[2]]
+                if slotlike and (grid is None or max(f[3]["visual"] for f in slotlike) >= grid["visual"] + 0.10):
+                    best = max(slotlike, key=lambda f: (f[0], f[1]))[3]
+                elif fits and grid is not None:
+                    # Not a slot, but the picture IS there: the item keeps its own cell and the slot reading
+                    # still counts as evidence. A CAT whose icon is half-covered by a slot tag fell under the
+                    # floor otherwise and vanished from the list.
+                    best = dict(grid, visual=max(grid["visual"], max(f[3]["visual"] for f in fits)))
+                elif fits:
+                    # Only a squeezed-past-3:1 reading and no grid match (a junk box cut off by the edge of the
+                    # drag "in" a 1x4 column): keep the item, but claim only the cell its label sits in, so it
+                    # cannot swallow the items stacked below it.
+                    best = dict(max(fits, key=lambda f: (f[0], f[1]))[3], x=int(right) - 65, y=int(top),
+                                wpx=65, hpx=65, clipped=True)
         if best:
             rect = (best["x"], best["y"], best["wpx"], best["hpx"])
             if any(norm(t[4]) in SPEC_MARKS and rect[0] - 4 <= (t[0] + t[2]) / 2 <= rect[0] + rect[2] + 4
@@ -398,6 +562,17 @@ def detect(img_bgr, catalog, index=None, texts=None):
                             hpx=(1 + down) * 63, clipped=clipped, byName=True)
         # A real name with weak picture evidence is still probably an item (a tag or highlight covers
         # part of the icon); a heading or button that merely LOOKS like a name has no picture at all.
+        if best and len(cands) > 1:
+            # Twins: same label AND the same picture - the Secure, Encrypted and Decrypted flash drives are pixel
+            # for pixel one icon. Nothing on screen tells them apart, so a hair's difference in score must not
+            # decide. Take the one the market trades most (the one you are likeliest to be holding) and say on
+            # the row what else it could be.
+            twins = [i for i in cands if i != best["id"] and _twins(catalog, best["id"], i)]
+            if twins:
+                market = getattr(catalog, "market", {})
+                group = [best["id"]] + twins
+                pick = max(group, key=lambda i: (market.get(i, (-1, -1, -1)), cands[i], i == best["id"]))
+                best = dict(best, id=pick, twins=sorted(catalog.meta[i]["name"] for i in group if i != pick))
         floor = 0.12 if best and best["strength"] >= 0.88 and len(norm(text)) >= 5 else 0.25
         if not best or (best["visual"] < floor and not best.get("byName")):
             continue
@@ -409,6 +584,19 @@ def detect(img_bgr, catalog, index=None, texts=None):
                            else _confidence(strength, best["visual"], best.get("equipped", False))))
         items.append(best)
     return _dedupe(items), texts
+
+
+_TWINS = {}
+
+
+def _twins(catalog, a, b):
+    """Do two items have the same catalogue picture? (0.99: the flash drives score 1.000; the CAT tourniquet
+    and the Cat figurine are nowhere near.)"""
+    key = (a, b) if a < b else (b, a)
+    if key not in _TWINS:
+        ta, tb = catalog.orientations(a)[0][1], catalog.orientations(b)[0][1]
+        _TWINS[key] = ta.shape == tb.shape and float(cv2.matchTemplate(ta, tb, cv2.TM_CCOEFF_NORMED)[0][0]) >= 0.99
+    return _TWINS[key]
 
 
 def is_weapon(catalog, iid):
@@ -433,7 +621,12 @@ def _dedupe(items):
     kept = []
     for it in items:
         rect = (it["x"], it["y"], it["wpx"], it["hpx"])
-        if any(matcher._overlap(rect, (k["x"], k["y"], k["wpx"], k["hpx"])) > 0.5 for k in kept):
+        # A duplicate is the SAME rectangle read twice, so the two boxes are also about the same size. A small
+        # item over a big one is two items: an open window's contents lying over the junk box it partly hides
+        # were all thrown away as "duplicates" of it (2026-11-27).
+        area = rect[2] * rect[3]
+        if any(matcher._overlap(rect, (k["x"], k["y"], k["wpx"], k["hpx"])) > 0.5
+               and max(area, k["wpx"] * k["hpx"]) <= 2.2 * min(area, k["wpx"] * k["hpx"]) for k in kept):
             continue
         kept.append(it)
     return kept
@@ -453,6 +646,30 @@ def assign_counts(items, texts):
                 best = int(digits)
         if best is not None:
             it["count"] = best
+
+
+def label_near(item, texts):
+    """The name-like text printed at this rectangle's top-right, or None."""
+    for (x0, y0, x1, y1, text, conf) in texts:
+        if conf < 0.5 or NOT_A_NAME.match(text) or len(norm(text)) < 2:
+            continue
+        right = item["x"] + item["wpx"]
+        if right - 14 <= x1 <= right + 6 and item["y"] - 6 <= y0 <= item["y"] + 22:
+            return text
+    return None
+
+
+def label_agrees(text, item):
+    """Could this printed label be this item's name, allowing for OCR slips and a cut-off name? A dog tag's
+    label is the dead player's name, so it can never agree and is not asked to."""
+    if item["name"].lower().startswith("dogtag"):
+        return True
+    t = fold(norm(text))
+    for nm in (item.get("short") or "", item["name"]):
+        k = fold(norm(nm))
+        if k and (k in t or (len(t) >= 3 and t in k) or difflib.SequenceMatcher(None, t, k).ratio() >= 0.6):
+            return True
+    return False
 
 
 def has_label_near(item, texts):

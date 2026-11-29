@@ -67,6 +67,18 @@ Do not wait to be told to write it down. Mention in your reply, in one line, whi
 - (2026-11-24) **A map tool shows only what you are working on.** Drawing a zone hid nothing else, so the selected route's
   translucent corridor (wider than the screen when zoomed in) washed the whole map pink. Overlays from another tool stay
   out of the way while one tool is in use.
+- (2026-11-27) **A search box searches EVERYTHING the data has, not only what the filters show, and its results stand out.**
+  Trey, on the EFT map: every quest location *"should be searchable. They don't need to permanently be ON the map"*, and matches
+  get a highlight (cyan glow, same size). A search also finds things under the names he actually uses: current names over a
+  source's stale ones (renamed quests), and it tolerates a source's typos. Pinned by `map/eftMapSearch.test.js`.
+- (2026-11-27) **A layer or view switch changes only the picture, never his settings.** Trey, on the My quests layer: *"all
+  previous settings and everything stay the same, it's just like flipping between layers real fast."* Flipping back must
+  restore exactly what was there (filters, zones, routes, pins, view), and a list he builds from a screenshot is easy to
+  swap in (paste or pick, add to it, clear it), never a re-upload chore.
+- (2026-11-27) **Every item any quest or barter uses is in every item search,** priced or not, in the game's
+  name list or not. Trey, after the EFT hideout search could not find the Golden 1GPhone: *"EVERY item used for quest or
+  barter should be in our database of items."* A box that says "search any item" must find any item. Pinned by
+  `eftHideoutLogic.test.js` (every quest and barter item is in the pool).
 - (2026-11-24) **Any page where he builds up temporary state gets a Quick erase:** one button, a dialog that lists exactly what
   will be erased with counts (ticked by default) and what is never erased, Yes or No, then an Undo.
 - (2026-11-23) **A long filter or category list gets a Favorites group at the top**, filled by right-clicking an item.

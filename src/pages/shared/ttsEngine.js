@@ -488,6 +488,17 @@ async function kokoroModel(voiceName) {
     const device = await kokoroDeviceProbe();
     try {
       tts = await TTS.from_pretrained(KOKORO_MODEL_ID, { dtype: 'q8', device });
+      // Loading is not the same as working: kokoro-js advises fp32 on WebGPU, and a q8 model can
+      // load there and then throw or produce silence/NaN on the first generate(). Prove one word
+      // before trusting it, so a phone with WebGPU (iOS 26 Safari) drops to the CPU instead of
+      // failing every sentence.
+      if (device === 'webgpu') {
+        const probe = await tts.generate('Hello.', { voice: KOKORO_DEFAULT_VOICE });
+        const d = probe?.audio;
+        let energy = 0;
+        for (let i = 0; d && i < d.length; i += 64) energy += Number.isFinite(d[i]) ? Math.abs(d[i]) : NaN;
+        if (!d?.length || !Number.isFinite(energy) || energy === 0) throw new Error('webgpu produced no audio');
+      }
     } catch (err) {
       if (device !== 'webgpu') throw err;
       resolvedKokoroDevice = 'wasm';

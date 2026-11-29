@@ -1,12 +1,17 @@
 import { describe, it, expect } from 'vitest';
 
 import snapshot from './data/hideoutSnapshot.json';
+import itemNames from './data/itemNames.json';
+import pvePrices from './data/prices/pve.json';
+import { priceFieldsFrom } from './eftPrices';
+import barterSnapshot from './data/barterSnapshot.json';
+import questIndexData from './data/questIndex.json';
 import {
   stationKey, maxLevelOf, currentLevelOf, targetLevelOf,
   pendingLevels, buildShoppingList, filterRows, groupRows, sortShoppingRows,
   levelRequirements, upgradeCandidates, suggestedBuildOrder, stationProgress,
   unitCost, traderBeatsFlea, isCurrency, itemReqsOf, CURRENCY_IDS,
-  itemNeeds, searchItemNeeds, rarityRank, compareRarity,
+  itemNeeds, searchItemNeeds, withTradeableItems, usedByQuestsAndBarters, rarityRank, compareRarity,
 } from './eftHideoutLogic';
 import { buildCraftIndex } from './eftCraftGraph';
 
@@ -468,6 +473,30 @@ describe('"do I need this?" search', () => {
     if (!withShort) return;
     const hits = searchItemNeeds(stations, items, state, withShort.shortName);
     expect(hits.some((h) => h.itemId === withShort.id)).toBe(true);
+  });
+
+  // Trey, 2026-11-27: "I CANT GET THIS ITEM TO Be searched" - the Golden 1GPhone is a barter and quest
+  // item with a sale price that no station wants, so the hideout-only pool could never find it.
+  // Then: "EVERY item used for quest or barter should be in our database of items" (reverses the old
+  // rule that kept quest-only items out of this search).
+  it('finds every item a quest or barter uses and every priced item, not only what the hideout uses', () => {
+    const { byItem } = priceFieldsFrom(pvePrices);
+    const used = usedByQuestsAndBarters(questIndexData.quests, barterSnapshot.barters);
+    const pool = withTradeableItems(items, itemNames.rows, (id) => byItem.get(id) || null, used);
+    const phone = searchItemNeeds(stations, items, state, '1gphone');
+    expect(phone).toEqual([]);                                   // the old pool: the bug
+    const hits = searchItemNeeds(stations, pool, state, 'golden 1gphone');
+    expect(hits.map((h) => h.name)).toContain('Golden 1GPhone smartphone');
+    expect(searchItemNeeds(stations, pool, state, '1GPhone').length).toBeGreaterThan(0);   // short name
+    expect(searchItemNeeds(stations, pool, state, 'secure folder 0048').length).toBe(1);  // quest-only, no price
+    for (const [id, name] of used) {
+      if (/^\(off\)|do.?not.?use/i.test(name || '')) continue;
+      expect(pool[id], `${name} (${id}) is used by a quest or barter`).toBeTruthy();
+    }
+    expect(searchItemNeeds(stations, pool, state, 'medicine case').length).toBeGreaterThan(0);   // flea-banned
+    expect(Object.values(pool).some((i) => /^\(off\)|do.?not.?use/i.test(i.name))).toBe(false);
+    for (const [id, item] of Object.entries(items)) expect(pool[id]).toBe(item);       // hideout items untouched
+    expect(Object.keys(pool).length).toBeGreaterThan(Object.keys(items).length * 5);
   });
 
   it('never offers a currency as a result', () => {

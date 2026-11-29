@@ -29,7 +29,7 @@ export class Reader {
     this.workerRunning = false;
     this.disposed = false;
     this.error = null;
-    this.firstClipAt = null;
+    this.notes = [];
   }
 
   get neural() {
@@ -44,6 +44,8 @@ export class Reader {
       ready: this.neural ? this.clips.size : this.chunks.length,
       total: this.chunks.length,
       error: this.error,
+      notes: this.notes,
+      provider: this.provider,
       waiting: this.playing && !this.paused && this.neural && !this.clips.has(this.head),
     };
   }
@@ -81,13 +83,19 @@ export class Reader {
           if (this.disposed) return;
           this.failed.add(i);
           if (this.clips.size === 0) {
-            // Nothing has ever been made, so the voice itself is broken: stop, and release the
-            // playback loop, which is waiting on this sentence.
-            this.error = String(err?.message || err);
+            // Nothing has ever been made, so this voice is broken on this device. Never just stop
+            // (Trey, 2026-11-26: "fails and does nothing"): drop to the next voice, say why, and
+            // release the playback loop, which is waiting on this sentence.
+            const label = this.provider === 'kokoro' ? 'Kokoro' : 'Piper';
+            this.notes.push(`${label} did not work on this device (${String(err?.message || err)}).`);
+            this.provider = this.provider === 'kokoro' ? 'piper' : 'webspeech';
+            this.voiceName = undefined;
+            this.failed.clear();
             this.waiters.forEach((list) => list.forEach((r) => r()));
             this.waiters.clear();
             this.emit();
-            return;
+            if (!this.neural) return;
+            continue;
           }
         }
         this.waiters.get(i)?.forEach((r) => r());
@@ -152,7 +160,7 @@ export class Reader {
       if (this.neural) {
         await this.whenReady(i);
         if (gen !== this.gen) return;
-        if (this.error) { this.playing = false; this.emit(); return; }
+        if (!this.neural) continue;
         this.emit();
         const buf = this.clips.get(i);
         if (buf) await this.playBuffer(buf);

@@ -112,7 +112,8 @@ def _fetch(mode):
 
 
 def load(mode="pve", force=False):
-    """Cached for 30 minutes; a failed refresh falls back to whatever is on disk."""
+    """Re-downloaded when the copy on disk is older than MAX_AGE_S (5 minutes), checked on each scan, never on a
+    timer. A failed refresh falls back to whatever is on disk."""
     p = _path(mode)
     p.parent.mkdir(parents=True, exist_ok=True)
     cached = json.loads(p.read_text(encoding="utf8")) if p.exists() else None

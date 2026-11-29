@@ -227,6 +227,57 @@ assert [r["label"] for r in p.last["rows"]] == [p.tree.set(i, "no") for i in p.t
 tier_now = [r["tier"] for r in p.last["rows"] if r["kind"] == "item"]
 print("tiers after regrade:", tier_now)
 
+# --- 6. tally mode: screenshots are collected, not scanned, until Send -----------------------------
+single = {r["id"]: r for r in p.last["rows"]}
+assert p.tally_btn.winfo_ismapped() and not p.send_btn.winfo_ismapped(), "Send only shows once Tally is on"
+bar = p.tally_btn.master
+order = [w for w in bar.pack_slaves()]
+assert order.index(p.tally_btn) == order.index(p.mode_btn) + 1, "Tally sits right of the Prices button"
+p.toggle_tally(); p.root.update()
+assert p.tally_on and p.send_btn.winfo_ismapped() and p.clear_btn.winfo_ismapped()
+last_before = p.last
+scan(); scan()
+assert p.last is last_before, "in tally mode a scan does not replace the Scan tab"
+assert len(p.shots) == 2 and all(s["res"] is None for s in p.shots) and "2 new" in p.send_btn.cget("text")
+assert p.shots[0]["screen"].shape[:2] == (958 - 78, 1910 - 1262), "kept cropped to the dragged box"
+p.tally_send()
+t = time.time()
+while (p.busy or not p.tally_rows) and time.time() - t < 60:
+    pump(0.2)
+assert not p.busy and p.tally_rows and all(s["res"] and s["screen"] is None for s in p.shots)
+for r in p.tally_rows:
+    one = single.get(r["id"])
+    if one and r["kind"] == "item" and not r["unread"] and one["kind"] == "item" and one["basis"] != "money":
+        assert r["qty"] == 2 * one["qty"], (r["name"], r["qty"], one["qty"])
+    assert r["shots"] == [1, 2]
+shown = [p.ttree.item(i, "values") for i in p.ttree.get_children()]
+assert len(shown) == len(p.tally_rows) and "Send" == p.send_btn.cget("text")
+# highlight + sort from the controls
+p.hl_var.set(panel.tally.HIGHLIGHTS["qty"]); p.hn_var.set("3"); p.root.update()
+hl_rows = [i for i in p.ttree.get_children() if "hl" in p.ttree.item(i, "tags")]
+assert hl_rows and set(hl_rows) == panel.tally.top_ids(p.tally_rows, "qty", 3)
+p.only_var.set(True); p.root.update()
+assert set(p.ttree.get_children()) == set(hl_rows), "Only highlighted hides the rest"
+p.only_var.set(False)
+p._tally_sort_by("item"); p.root.update()
+names = [p.ttree.item(i, "values")[1].lower() for i in p.ttree.get_children()
+         if "unsure" not in p.ttree.item(i, "tags")]
+assert names == sorted(names) and "▲" in p.ttree.heading("item", "text")
+p.min_var.set("50k"); p.root.update()
+assert all(r["total"] >= 50000 for r in p.tally_shown if r["kind"] == "item")
+p.min_var.set("")
+out = p._tally_excel(open_after=False)
+assert out and pathlib.Path(out).exists() and str(TMP) in out, "exported into the (test) cache, not the real one"
+# remove one screenshot: counts drop back to a single page
+p.shot_list.selection_set(1); p._tally_remove()
+t = time.time()
+while p.busy and time.time() - t < 30:
+    pump(0.2)
+assert len(p.shots) == 1 and all(r["shots"] == [1] for r in p.tally_rows)
+p.tally_clear(); p.toggle_tally(); p.root.update()
+assert not p.shots and not p.tally_rows and not p.tally_on and not p.send_btn.winfo_ismapped()
+print("tally mode OK")
+
 p.root.update()
 p.close.__func__  # exists
 p.hotkeys.stop()

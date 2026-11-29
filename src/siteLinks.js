@@ -38,6 +38,7 @@ export const SITE_LINKS = [
   { to: '/lexicon',                name: 'The Lexicon',      desc: 'vocabulary study tool',             icon: '🔤', bg: '#090d14', accent: '#94a3b8', rgb: '148,163,184'  },
   { to: '/VV',                     name: 'Vocab Vault',      desc: 'multi-language vocab & quiz review', icon: '🗃️', bg: '#140a1f', accent: '#c084fc', rgb: '192,132,252' },
   { to: '/listen',                 name: 'Listen',           desc: 'read a copied chat reply aloud',    icon: '🎧', bg: '#0d1219', accent: '#5eb8ff', rgb: '94,184,255'   },
+  { to: '/shelfdb',                name: 'ShelfDB',          desc: 'local store prices & price history', icon: '🛒', bg: '#0c120e', accent: '#4ade80', rgb: '74,222,128'   },
   { to: '/schedule-widget',        name: 'Schedule Widget',  desc: 'now / next / due, for a phone widget', icon: '🗓️', bg: '#0b1220', accent: '#60a5fa', rgb: '96,165,250'   },
   { to: '/daily-idiom-widget',     name: 'Chéngyǔ Widget',   desc: 'embeddable idiom display',          icon: '🪟', bg: '#141004', accent: '#fbbf24', rgb: '251,191,36'   },
 ];

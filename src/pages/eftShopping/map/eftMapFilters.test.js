@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { makeResolver, resolveMarkers, routeManifest } from './eftMapFilters';
 import {
   pointInPolygon, distanceToPolyline, nearestVertex, nearestSegment,
+  nearestRouteSegment, routeHops, splitBulge,
   arcBetween, routeToPolyline, boxRing, polylineLength,
 } from './eftMapGeometry';
 import { autoFit, solveFromPairs, project, calibrationError } from './eftMapProject';
@@ -175,6 +176,107 @@ describe('geometry', () => {
     expect(line.length).toBeGreaterThan(3);
     // The curved tail makes the drawn line longer than the straight chord.
     expect(polylineLength(line)).toBeGreaterThan(100);
+  });
+});
+
+describe('inserting a waypoint into a curved route', () => {
+  // A single hop bowing well clear of its own chord: the chord runs along
+  // y = 0, the drawn arc peaks near y = 30.
+  const curved = { waypoints: [{ y: 0, x: 0 }, { y: 0, x: 100, bulge: 0.3 }] };
+
+  it('hits a click on the DRAWN bend, which the chord test could not', () => {
+    const onArc = arcBetween([0, 0], [0, 100], 0.3)[12];
+    expect(nearestSegment(onArc, [[0, 0], [0, 100]], 6)).toBe(-1);
+    expect(nearestRouteSegment(onArc, curved, 6)).not.toBeNull();
+  });
+
+  it('does not hit empty ground where only the invisible chord runs', () => {
+    expect(nearestRouteSegment([0, 50], curved, 6)).toBeNull();
+  });
+
+  it('still hits a straight segment, and reports the point on the line', () => {
+    const straight = { waypoints: [{ y: 0, x: 0 }, { y: 0, x: 100 }] };
+    const hit = nearestRouteSegment([3, 50], straight, 10);
+    expect(hit.index).toBe(0);
+    expect(hit.point[0]).toBeCloseTo(0, 6);
+    expect(hit.point[1]).toBeCloseTo(50, 6);
+    expect(nearestRouteSegment([80, 50], straight, 10)).toBeNull();
+  });
+
+  it('puts the inserted point ON the curve, not at the cursor', () => {
+    const cursor = arcBetween([0, 0], [0, 100], 0.3)[12];
+    const hit = nearestRouteSegment([cursor[0] + 2, cursor[1]], curved, 6);
+    expect(distanceToPolyline(hit.point, routeToPolyline(curved.waypoints)).distance)
+      .toBeLessThan(0.5);
+  });
+
+  // How far the drawn line moves when a 100-unit hop is split, worst case over
+  // every split position. Guards the numbers quoted on splitBulge.
+  const worstShift = (bulge, halves) => {
+    const before = routeToPolyline([{ y: 0, x: 0 }, { y: 0, x: 100, bulge }], 128);
+    let worst = 0;
+    for (let t = 0.05; t <= 0.95; t += 0.025) {
+      const { point, first, second } = halves
+        ? halves(t)
+        : splitBulge([0, 0], [0, 100], bulge, t);
+      const after = routeToPolyline([
+        { y: 0, x: 0 },
+        { y: point[0], x: point[1], bulge: first },
+        { y: 0, x: 100, bulge: second },
+      ], 128);
+      worst = Math.max(worst, ...before.map((p) => distanceToPolyline(p, after).distance));
+    }
+    return worst;
+  };
+
+  it('splitting an ordinary bend barely moves the line', () => {
+    expect(worstShift(0.1)).toBeLessThan(0.2);
+    expect(worstShift(0.2)).toBeLessThan(1);
+    expect(worstShift(0.3)).toBeLessThan(2);
+  });
+
+  it('beats the old insert, which straightened half the arc', () => {
+    // What it used to do: new point straight, arriving waypoint keeps the
+    // whole original bulge over half the distance.
+    const old = (t) => ({ point: splitBulge([0, 0], [0, 100], 0.3, t).point, first: 0, second: 0.3 });
+    expect(worstShift(0.3)).toBeLessThan(worstShift(0.3, old) / 10);
+  });
+
+  it('a deep bend is the limit of what a bulge can hold, and stays bounded', () => {
+    // Half a symmetric arc is not symmetric about its own half-chord, so no
+    // split is exact. This pins the known ceiling so a change that makes it
+    // worse is visible.
+    expect(worstShift(0.8)).toBeLessThan(17);
+    expect(worstShift(0.5)).toBeLessThan(6);
+  });
+
+  it('a split at the midpoint gives both halves the same bend', () => {
+    const { first, second } = splitBulge([0, 0], [0, 100], 0.3, 0.5);
+    expect(first).toBeCloseTo(second, 9);
+    // Each half bends less than the whole: it spans a smaller arc.
+    expect(Math.abs(first)).toBeLessThan(0.3);
+  });
+
+  it('splitting a straight segment leaves both halves straight', () => {
+    expect(splitBulge([0, 0], [0, 100], 0, 0.25))
+      .toEqual({ point: [0, 25], first: 0, second: 0 });
+  });
+
+  it('finds the closing hop of a loop, which had no insert point at all', () => {
+    const loop = {
+      waypoints: [{ y: 0, x: 0 }, { y: 0, x: 100 }, { y: 100, x: 100 }],
+      closed: true,
+      closeBulge: 0,
+    };
+    const hit = nearestRouteSegment([50, 50], loop, 6);
+    expect(hit.closing).toBe(true);
+    expect(hit.index).toBe(2);
+  });
+
+  it('routeHops skips the closing hop when the route is open', () => {
+    const open = { waypoints: [{ y: 0, x: 0 }, { y: 0, x: 100 }, { y: 100, x: 100 }] };
+    expect(routeHops(open)).toHaveLength(2);
+    expect(routeHops({ ...open, closed: true })).toHaveLength(3);
   });
 });
 

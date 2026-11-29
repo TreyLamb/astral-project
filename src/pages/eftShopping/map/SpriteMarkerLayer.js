@@ -122,6 +122,20 @@ function drawLeader(ctx, fromX, fromY, toX, toY, color, dim) {
 // The detail-zoom dot, doubled from the 3.5px pip it shipped as. That was
 // precise and effectively invisible: a red speck on a map already full of red
 // and brown, and it is the only marker art left at this zoom.
+// A search match keeps its size and gets a cyan glow (Trey, 2026-11-27: "something that really pops up. Same
+// size, just some highlight."). Cyan because nothing else on these maps uses it.
+const SEARCH_GLOW = '#22e6ff';
+function glowOn(ctx, blur) {
+  ctx.shadowColor = SEARCH_GLOW;
+  ctx.shadowBlur = blur;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0;
+}
+function glowOff(ctx) {
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+}
+
 const DOT_R = 7;
 const DOT_RING_W = 3;
 
@@ -294,10 +308,12 @@ export const SpriteMarkerLayer = L.Layer.extend({
       if (detail) {
         // The dot IS the coordinate — no anchor offset, no artwork.
         ctx.globalAlpha = item.dim ? 0.4 : 1;
+        if (item.glow) glowOn(ctx, 14);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, DOT_R + DOT_RING_W, 0, Math.PI * 2);
-        ctx.fillStyle = DOT_RING;
+        ctx.fillStyle = item.glow ? SEARCH_GLOW : DOT_RING;
         ctx.fill();
+        if (item.glow) { ctx.fill(); glowOff(ctx); }
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, DOT_R, 0, Math.PI * 2);
         ctx.fillStyle = item.dim ? DOT_FOUND : DOT_FILL;
@@ -316,16 +332,28 @@ export const SpriteMarkerLayer = L.Layer.extend({
         // Pin art: the tip is the position, so anchor bottom-centre.
         const x = pt.x - w / 2;
         const y = pt.y - h;
+        if (item.glow) {
+          // The shadow follows the pin's own outline. Each pass stacks another layer of glow, so three
+          // make it read from across the map without the pin getting any bigger.
+          // A tight pass gives a hard cyan edge that reads on pale concrete; the wide passes give the bloom.
+          glowOn(ctx, 4);
+          for (let i = 0; i < 4; i++) ctx.drawImage(this._sheet, p.x, p.y, p.width, p.height, x, y, w, h);
+          glowOn(ctx, 16 * scale);
+          for (let i = 0; i < 3; i++) ctx.drawImage(this._sheet, p.x, p.y, p.width, p.height, x, y, w, h);
+          glowOff(ctx);
+        }
         ctx.drawImage(this._sheet, p.x, p.y, p.width, p.height, x, y, w, h);
         hits.push({ marker: item.marker, x, y, w, h });
       } else {
         const r = 5 * scale;
+        if (item.glow) glowOn(ctx, 12 * scale);
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
         ctx.fillStyle = item.colour || '#cdbb96';
         ctx.fill();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = '#0d0d0b';
+        if (item.glow) { ctx.fill(); glowOff(ctx); }
+        ctx.lineWidth = item.glow ? 2 : 1;
+        ctx.strokeStyle = item.glow ? SEARCH_GLOW : '#0d0d0b';
         ctx.stroke();
         hits.push({ marker: item.marker, x: pt.x - r, y: pt.y - r, w: r * 2, h: r * 2 });
       }
@@ -424,7 +452,17 @@ export const SpriteMarkerLayer = L.Layer.extend({
 
       ctx.font = `${style.weight || 600} ${px}px ${LABEL_FONT}`;
       ctx.globalAlpha = item.dim ? 0.35 : 1;
-      if (style.haloWidth) {
+      if (item.glow) {
+        // A matched name keeps its colour and size; the cyan goes in the halo behind it.
+        glowOn(ctx, 10);
+        ctx.strokeStyle = SEARCH_GLOW;
+        ctx.lineWidth = Math.max(3, (style.haloWidth || 1.5) * 2);
+        ctx.strokeText(style.text, pt.x, y);
+        glowOff(ctx);
+        ctx.strokeStyle = 'rgba(13, 13, 11, 0.9)';
+        ctx.lineWidth = 2;
+        ctx.strokeText(style.text, pt.x, y);
+      } else if (style.haloWidth) {
         ctx.strokeStyle = style.haloColor;
         ctx.lineWidth = style.haloWidth * 2;
         ctx.strokeText(style.text, pt.x, y);
@@ -484,6 +522,13 @@ export const SpriteMarkerLayer = L.Layer.extend({
       drawTarget(ctx, pt.x, pt.y, style.color, item.dim);
 
       ctx.globalAlpha = item.dim ? 0.42 : 1;
+      if (item.glow) {
+        glowOn(ctx, 14);
+        ctx.strokeStyle = SEARCH_GLOW;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(box.x, box.y, box.w, box.h);
+        glowOff(ctx);
+      }
       ctx.fillStyle = 'rgba(13, 13, 11, 0.86)';
       ctx.fillRect(box.x, box.y, box.w, box.h);
       ctx.strokeStyle = style.color;
@@ -504,6 +549,41 @@ export const SpriteMarkerLayer = L.Layer.extend({
       // the two you can see.
       hits.push({ marker: item.marker, ...box });
       hits.push({ marker: item.marker, x: pt.x - 7, y: pt.y - 7, w: 14, h: 14 });
+    }
+
+    // --- quest-layer numbers, over everything ----------------------------
+    // The number is the quest's row in the My quests list, set at the pin's top-right shoulder (or beside the
+    // dot at detail zoom) so it never covers the point itself.
+    ctx.globalAlpha = 1;
+    for (const item of this._items) {
+      if (item.badge == null) continue;
+      const pt = map.latLngToContainerPoint(item.point);
+      if (pt.x < -pad || pt.y < -pad || pt.x > size.x + pad || pt.y > size.y + pad) continue;
+      let bx = pt.x + 6;
+      let by = pt.y - 18;
+      const p = POSITIONS[item.marker.cat];
+      if (detail && item.pin) {
+        bx = pt.x + DOT_R + DOT_RING_W;
+        by = pt.y - DOT_R - DOT_RING_W - 8;
+      } else if (item.pin && p && this._sheet) {
+        const w = (p.width / p.pixelRatio) * scale;
+        const h = (p.height / p.pixelRatio) * scale;
+        bx = pt.x + w / 2 - 6;
+        by = pt.y - h - 6;
+      }
+      const text = String(item.badge);
+      ctx.font = `800 ${12}px ${LABEL_FONT}`;
+      const bw = Math.max(18, ctx.measureText(text).width + 9);
+      const bh = 17;
+      ctx.fillStyle = 'rgba(13, 13, 11, 0.95)';
+      ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+      ctx.fillStyle = SEARCH_GLOW;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = '#05181c';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, bx + bw / 2, by + bh / 2 + 0.5);
+      hits.push({ marker: item.marker, x: bx, y: by, w: bw, h: bh });
     }
 
     ctx.globalAlpha = 1;

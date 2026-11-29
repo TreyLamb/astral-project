@@ -168,7 +168,12 @@ def scan_boxes(screen, boxes, cfg, catalog):
     empty slot can never turn into an item (see labels.py)."""
     items = []
     try:   # which items are guns: a gun and its grip can share a printed name, and mods ruin the gun's picture
-        catalog.weapon_ids = {i for i, r in prices.load(cfg["mode"])["items"].items() if r.get("weapon")}
+        book_items = prices.load(cfg["mode"])["items"]
+        catalog.weapon_ids = {i for i, r in book_items.items() if r.get("weapon")}
+        # How much the market trades each item (on the flea, at a trader, how many offers): breaks ties between
+        # items that print the same label with the same picture.
+        catalog.market = {i: (1 if r.get("flea") else 0, 1 if r.get("trader") else 0, r.get("n") or 0)
+                          for i, r in book_items.items()}
     except Exception:  # noqa: BLE001
         catalog.weapon_ids = getattr(catalog, "weapon_ids", set())
     index = getattr(catalog, "name_index", None)
@@ -195,6 +200,9 @@ def scan_boxes(screen, boxes, cfg, catalog):
                 continue                                    # no printed name there: an empty slot
             if texts and it["score"] < 0.88:
                 continue    # the name was not recognised AND the picture is not convincing: not worth a guess
+            lab = labels.label_near(it, texts) if texts else None
+            if lab and not labels.label_agrees(lab, it):
+                continue    # the tile's own label names something else ("Sait" over a can of salt, not a foregrip)
             found.append(it)
         for it in found:
             it["region"] = n
@@ -292,7 +300,10 @@ def value_items(items, price_book, cfg):
     for gid, g in groups.items():
         its = g["its"]
         rec = learned.apply(prices.lookup(price_book, gid, g["name"]), cfg["mode"], gid, int(cfg.get("smart_depth", 8)))
-        score = min(i["score"] for i in its)
+        # The group is as sure as its BEST copy: one Pack of sugar cut off at the edge of the drag used to make
+        # every sugar in view unsure and unpriced. How many copies were weak is kept, and the list says so.
+        score = max(i["score"] for i in its)
+        weak = sum(1 for i in its if i["score"] < sure)
         slots_one = its[0]["w"] * its[0]["h"]
         slots_all = sum(i["w"] * i["h"] for i in its)
         mine = manual.get(gid)
@@ -308,7 +319,8 @@ def value_items(items, price_book, cfg):
                "age": (round((time.time() - rec["at"]) / 60) if rec.get("at") else None),
                "listings": rec.get("n"), "source": rec.get("source"), "nick": nicknames.get(gid),
                "reason": (mine or {}).get("reason", ""), "reasonNote": (mine or {}).get("note", ""),
-               "traderName": rec.get("traderName"), "qty": len(its)}
+               "traderName": rec.get("traderName"), "qty": len(its), "weak": weak,
+               "twins": sorted({t for i in its for t in i.get("twins", ())})}
         tier = ammo.tier_for(g["name"], pinned_ammo)
         if score < sure and not mine and not (tier and tier[2] == "manual"):
             row.update(kind="unsure", uncertain=True)

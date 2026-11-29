@@ -4,13 +4,15 @@ import { Link } from 'react-router-dom';
 import { useEft } from '../eftContext';
 import {
   stationKey, maxLevelOf, currentLevelOf, targetLevelOf,
-  stationProgress, upgradeCandidates, itemReqsOf, searchItemNeeds,
+  stationProgress, upgradeCandidates, itemReqsOf, searchItemNeeds, withTradeableItems, usedByQuestsAndBarters,
 } from '../eftHideoutLogic';
 import { resetAll } from '../eftStorage';
 import { buildCraftIndex } from '../eftCraftGraph';
 import { buildQuestIndex, toggleQuestDone } from '../eftQuestLogic';
 import { Seg, Panel, Counter, fmtDuration } from '../EftBits';
 import { itemIcon } from '../eftApi';
+import itemNames from '../data/itemNames.json';
+import barterSnapshot from '../data/barterSnapshot.json';
 import { QuestChip, QuestList, QuestDetail } from './QuestLookup';
 
 // What the grid is allowed to show. These are predicates over a station's
@@ -214,7 +216,7 @@ function StationFilter({
  */
 function ItemSearch({
   stations, items, levels, targets, inventory, craftIndex, questIndex,
-  questsDone, setQuestsDone, setHave,
+  questsDone, setQuestsDone, setHave, barterUses,
 }) {
   const [query, setQuery] = useState('');
   // Which row has its quest drawer open, and which quest (if any) is being read
@@ -331,12 +333,21 @@ function ItemSearch({
                           </span>
                         ) : (
                           <span className="eft-chip eft-is-met">
-                            {row.usedInCrafts ? 'not needed for a build' : 'safe to sell'}
+                            {/* never "safe to sell" while a quest, craft or barter still uses it */}
+                            {row.usedInCrafts || row.quests.remaining || barterUses?.has(row.itemId)
+                              ? 'not needed for a build' : 'safe to sell'}
                           </span>
                         )}
                         {row.usedInCrafts ? (
                           <Link className="eft-chip eft-is-info" to={`/EFTsh/crafts?item=${row.itemId}`}>
                             used in {row.usedInCrafts} recipe{row.usedInCrafts === 1 ? '' : 's'} ↗
+                          </Link>
+                        ) : null}
+                        {barterUses?.has(row.itemId) ? (
+                          <Link className="eft-chip eft-is-info" title={barterUses.get(row.itemId).join('\n')}
+                            to={`/EFTsh/uses?q=${encodeURIComponent(row.name)}`}>
+                            used in {barterUses.get(row.itemId).length} barter
+                            {barterUses.get(row.itemId).length === 1 ? '' : 's'} ↗
                           </Link>
                         ) : null}
                         {row.madeByCrafts ? (
@@ -506,7 +517,7 @@ function StationItems({ station, current, target, items, inventory, setHave, hid
 export default function HideoutView() {
   const {
     stations, items, levels, targets, disabled, inventory, profile, prefs,
-    questsDone, update, setPref, status, data, reloadStore, showToast,
+    questsDone, update, setPref, status, data, reloadStore, showToast, priceOf,
   } = useEft();
 
   const ctx = { stations, levels, targets, disabled, inventory, profile, items };
@@ -515,6 +526,22 @@ export default function HideoutView() {
   // "…or does a quest still want it?"
   const craftIndex = useMemo(() => buildCraftIndex(data), [data]);
   const questIndex = useMemo(() => buildQuestIndex(), []);
+  // "Search any item" means every item a quest or barter uses and every item with a price, not only
+  // the ~400 the hideout uses (Trey, 2026-11-27).
+  const used = useMemo(() => usedByQuestsAndBarters(questIndex.quests, barterSnapshot.barters), [questIndex]);
+  const barterUses = useMemo(() => {
+    const m = new Map();
+    for (const b of barterSnapshot.barters) {
+      for (const g of b.give || []) {
+        if (!g.itemId) continue;
+        if (!m.has(g.itemId)) m.set(g.itemId, []);
+        m.get(g.itemId).push(`${b.trader} LL${b.level}: ${g.count}x toward ${b.get?.name || '?'}`);
+      }
+    }
+    return m;
+  }, []);
+  const searchPool = useMemo(() => withTradeableItems(items, itemNames.rows, priceOf, used),
+    [items, priceOf, used]);
 
   const candidates = useMemo(() => upgradeCandidates(stations, ctx), [stations, levels, targets, disabled, inventory, profile, items]); // eslint-disable-line react-hooks/exhaustive-deps
   const candidateByKey = useMemo(
@@ -616,7 +643,7 @@ export default function HideoutView() {
     <div className="eft-hideout">
       <ItemSearch
         stations={stations}
-        items={items}
+        items={searchPool}
         levels={levels}
         targets={targets}
         inventory={inventory}
@@ -625,6 +652,7 @@ export default function HideoutView() {
         questsDone={questsDone}
         setQuestsDone={(next) => update('questsDone', next)}
         setHave={setHave}
+        barterUses={barterUses}
       />
 
       <Panel

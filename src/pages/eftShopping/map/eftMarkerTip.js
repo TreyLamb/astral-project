@@ -71,7 +71,15 @@ export function tipModel(marker, category, lock) {
   for (const section of sections) {
     const lines = foldSpawnLines(bodyLines(section.body));
     if (!lines.length) continue;
-    rows.push({ label: plainText(section.label), lines });
+    const label = plainText(section.label);
+    // mapgenie names the quest as it was when the marker was drawn; show the name the game uses now
+    // (marker.questNow comes from data/markerQuests.json, joined in MapView).
+    if (/^quest$/i.test(label) && marker?.questNow?.quests?.length) {
+      const now = marker.questNow.quests.map((q) => q.quest).join(' / ');
+      rows.push({ label, lines: [`${now} (mapgenie: ${marker.questNow.was})`] });
+      continue;
+    }
+    rows.push({ label, lines });
   }
 
   const model = {

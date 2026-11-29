@@ -54,6 +54,21 @@ export function deriveFx(offers, log = () => {}) {
  * @param {(msg:string)=>void} [args.log]
  * @returns the snapshot object written to data/prices/<mode>.json
  */
+/**
+ * When the market behind this payload was actually scanned.
+ *
+ * Per-item sample times spread over months because an item nobody trades keeps the
+ * timestamp of the last time one sold, so the median is the only stable read on "when
+ * did the scanner last run". Returns null when nothing carries a sample.
+ */
+export function medianSampleEpoch(items) {
+  const stamps = (items || [])
+    .map((i) => i?.latestPriceSample?.sampleTimeEpoch)
+    .filter((e) => typeof e === 'number' && e > 0)
+    .sort((a, b) => a - b);
+  return stamps.length ? stamps[Math.floor(stamps.length / 2)] : null;
+}
+
 export function buildPriceSnapshot({ mode, overview, assort, traderName, log = () => {} }) {
   const gameType = GAME_TYPE[mode];
   const items = overview.items || [];
@@ -148,7 +163,13 @@ export function buildPriceSnapshot({ mode, overview, assort, traderName, log = (
     scannedAt: {
       // The upstream stamps its own scan times. These are what "how fresh is this" should
       // be measured against — not generatedAt, which is only when we pulled it.
-      flea: items.find((i) => i.latestPriceSample)?.latestPriceSample?.sampleTimeEpoch || null,
+      //
+      // The MEDIAN sample, not the first item's. Each item carries the time it was last
+      // seen on the market, so a rarely-traded one can be months behind a live scan — the
+      // worst in a real PVE pull was 136 days against a median of 11.5 hours. Taking
+      // whichever item happened to sort first made the figure on screen a coin flip on
+      // that item's popularity.
+      flea: medianSampleEpoch(items),
       traders: assort.lastScannedEpoch || null,
     },
     fx,

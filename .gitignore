@@ -79,3 +79,6 @@ public/rustpunkio/
 
 # Generated from studyPlan.js by scripts/exportSchedule.mjs (prebuild/predev)
 public/schedule.json
+
+# Tesseract.js language model written by a local OCR test run (the browser downloads its own)
+eng.traineddata

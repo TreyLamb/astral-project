@@ -8,6 +8,10 @@ import {
   metresPerMapUnit, metresPerSourceUnit,
 } from '../map/eftMapProject';
 import { resolveMarkers, routeManifest } from '../map/eftMapFilters';
+import { markerSearchText, searchMatcher } from '../map/eftMapSearch';
+import { readQuestNames, questSpots, buildLayer } from '../map/eftQuestLayer';
+import { readScreenshotLines, imageFrom } from '../map/questScreenshot';
+import QuestLayerPanel from '../map/QuestLayerPanel';
 import { useMapDrawing, routePolyline } from '../map/useMapDrawing';
 import { isLiveMap, withMap } from '../map/mapSafety';
 import { ZonePanel, RoutePanel, ManifestPanel, CatIcon } from '../map/MapSidePanels';
@@ -16,7 +20,7 @@ import QuickEraseDialog from '../map/QuickEraseDialog';
 import { eraseItems, describeErased } from '../map/quickErase';
 import {
   fetchWaypoints, saveWaypoint, deleteWaypoint, pushWaypoints, mergeWaypoints,
-  fetchSavedRoutes, pushSavedRoutes,
+  fetchSavedRoutes, pushSavedRoutes, fetchQuestLayer, saveQuestLayer,
 } from '../map/eftMapFirestore';
 import { mergeSaved } from '../map/eftRouteLibrary';
 import { useAuth } from '../../../AuthContext';
@@ -42,6 +46,31 @@ const loadLockIndex = () => {
       .catch(() => ({ maps: {} }));
   }
   return lockIndexPromise;
+};
+
+// Quest markers whose quest BSG has renamed since mapgenie drew them, joined to the current name
+// (`npm run eft:markerquests`). Same shape and loading as the lock index above.
+let markerQuestsPromise = null;
+const loadMarkerQuests = () => {
+  if (!markerQuestsPromise) {
+    markerQuestsPromise = import('../data/markerQuests.json')
+      .then((mod) => mod.default || mod)
+      .catch(() => ({ maps: {} }));
+  }
+  return markerQuestsPromise;
+};
+
+// Every quest's name and map, for reading a quest-list screenshot. ~330 KB, so only fetched once the
+// "My Quests" layer is in use.
+let questIndexPromise = null;
+const loadQuestIndex = () => {
+  if (!questIndexPromise) {
+    questIndexPromise = import('../data/questIndex.json')
+      .then((mod) => mod.default || mod)
+      .then((qi) => (Array.isArray(qi) ? qi : Object.values(qi.quests || {})))
+      .catch(() => []);
+  }
+  return questIndexPromise;
 };
 
 // Opening a map with all ~40 categories on is an unreadable wall of pins. Extraction and
@@ -219,6 +248,8 @@ export default function MapView() {
   const [markerMenu, setMarkerMenu] = useState(null);
   // marker id -> lockIndex record, for the map currently open.
   const [locks, setLocks] = useState(null);
+  // marker id -> markerQuests record (the quest's current name), for the map currently open.
+  const [questRenames, setQuestRenames] = useState(null);
   // The user's own pins, and the one being placed right now. The list itself
   // is derived from storage rather than mirrored into state — `wpVersion` is
   // just the "storage changed" nudge, which keeps the map-switch case from
@@ -333,6 +364,12 @@ export default function MapView() {
       const rows = index.maps?.[mapKey] || [];
       setLocks(rows.length ? new Map(rows.map((row) => [row.id, row])) : null);
     });
+    setQuestRenames(null);
+    loadMarkerQuests().then((index) => {
+      if (cancelled) return;
+      const rows = Object.entries(index.maps?.[mapKey] || {});
+      setQuestRenames(rows.length ? new Map(rows.map(([id, row]) => [Number(id), row])) : null);
+    });
 
     setLoading(true);
     loader().then((mod) => {
@@ -417,6 +454,88 @@ export default function MapView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
+  // --- "My Quests" layer (Trey, 2026-11-27) --------------------------------
+  // A list of quest ids read off a screenshot of the in-game quest list. Flipping the layer on shows only
+  // those quests' spots on the map, numbered; every other setting is left exactly as it was.
+  const [questList, setQuestList] = useState(() => MapStore.getQuestLayer());
+  const [allQuests, setAllQuests] = useState(null);
+  const [questStatus, setQuestStatus] = useState(null);
+
+  const writeQuestList = useCallback((ids) => {
+    const next = { ids, at: Date.now() };
+    setQuestList(next);
+    MapStore.setQuestLayer(next);
+    if (userId) saveQuestLayer(userId, next).catch(() => {});
+  }, [userId]);
+
+  // Newest copy wins between this device and the account.
+  useEffect(() => {
+    if (!userId) return undefined;
+    let cancelled = false;
+    fetchQuestLayer(userId).then((remote) => {
+      if (cancelled) return;
+      const local = MapStore.getQuestLayer();
+      if (remote && (remote.at || 0) > (local.at || 0)) {
+        MapStore.setQuestLayer(remote);
+        setQuestList(remote);
+      } else if ((local.at || 0) > (remote?.at || 0)) {
+        saveQuestLayer(userId, local).catch(() => {});
+      }
+    }).catch(() => { /* offline: the local list is already on screen */ });
+    return () => { cancelled = true; };
+  }, [userId]);
+
+  const questsWanted = questList.ids.length > 0 || !!prefs.panels?.quests;
+  useEffect(() => {
+    if (!questsWanted || allQuests) return undefined;
+    let cancelled = false;
+    loadQuestIndex().then((list) => { if (!cancelled) setAllQuests(list); });
+    return () => { cancelled = true; };
+  }, [questsWanted, allQuests]);
+
+  const readQuestImage = useCallback(async (file) => {
+    setPanel('quests', true);
+    setQuestStatus({ reading: true, label: 'Loading the text reader…', progress: 0 });
+    try {
+      const quests = allQuests || await loadQuestIndex();
+      if (!allQuests) setAllQuests(quests);
+      const lines = await readScreenshotLines(file, ({ status, progress }) => {
+        setQuestStatus({
+          reading: true,
+          label: /recogni/i.test(status) ? 'Reading the screenshot…' : 'Loading the text reader…',
+          progress,
+        });
+      });
+      const found = readQuestNames(lines, quests);
+      if (!found.length) {
+        setQuestStatus({ error: true, message: 'No quest names found in that picture. Is it the in-game quest list?' });
+        return;
+      }
+      const current = MapStore.getQuestLayer().ids;
+      const added = found.map((q) => q.id).filter((id) => !current.includes(id));
+      writeQuestList([...current, ...added]);
+      setQuestStatus({
+        message: `Read ${found.length} quest${found.length === 1 ? '' : 's'}`
+          + (added.length < found.length ? `, ${added.length} new` : '')
+          + '. Remove any that are wrong with ×.',
+      });
+    } catch (err) {
+      setQuestStatus({ error: true, message: `Could not read that image (${err?.message || err}).` });
+    }
+  }, [allQuests, setPanel, writeQuestList]);
+
+  // Ctrl+V anywhere on the map page takes a screenshot straight off the clipboard.
+  useEffect(() => {
+    const onPaste = (e) => {
+      const file = imageFrom(e.clipboardData);
+      if (!file) return;
+      e.preventDefault();
+      readQuestImage(file);
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, [readQuestImage]);
+
   // Any change to the library goes up as a whole. It is a handful of documents,
   // not a hot path, and a full push means a delete cannot leave an orphan.
   useEffect(() => {
@@ -491,19 +610,34 @@ export default function MapView() {
 
   // Everything downstream works in map units, so project once here rather than
   // re-projecting inside every filter pass.
+  // Search is NOT one of these filters any more: it reaches every marker (see searchHits).
   const placed = useMemo(() => {
     if (!data) return [];
-    const q = search.trim().toLowerCase();
     const out = [];
     for (const m of data.markers) {
       if (!prefs.showFound && found[m.id]) continue;
-      if (q && !`${m.title} ${m.desc}`.toLowerCase().includes(q)) continue;
       const pt = toPoint(m);
       if (!pt) continue;
-      out.push({ ...m, y: pt[0], x: pt[1] });
+      const renamed = questRenames?.get(m.id);
+      out.push({ ...m, y: pt[0], x: pt[1], ...(renamed ? { questNow: renamed } : {}) });
     }
     return out;
-  }, [data, toPoint, search, prefs.showFound, found]);
+  }, [data, toPoint, prefs.showFound, found, questRenames]);
+
+  // What each marker can be found by, built once per map rather than on every keystroke.
+  const searchIndex = useMemo(() => {
+    if (!data) return new Map();
+    const cats = new Map(data.categories.map((c) => [c.id, c]));
+    return new Map(data.markers.map((m) => [m.id, markerSearchText(m, cats.get(m.cat), questRenames?.get(m.id))]));
+  }, [data, questRenames]);
+
+  // Trey, 2026-11-27: every quest location "should be searchable" even when its category is off. A search
+  // therefore shows every match on the map whatever is ticked (zones and routes too), highlighted, plus pins.
+  const searchHits = useMemo(() => {
+    const hit = searchMatcher(search);
+    if (!hit) return null;
+    return new Set(placed.filter((m) => hit(searchIndex.get(m.id))).map((m) => m.id));
+  }, [search, placed, searchIndex]);
 
   const activeRoute = draw.activeRoute;
 
@@ -531,9 +665,27 @@ export default function MapView() {
   // Pins skip every filter — category, zone, route and the text search — which is
   // the whole point of one. They still honour "show found", so a pin you have
   // ticked off goes away with the rest of the done markers.
+  // The quests on the list, numbered, with their spots on THIS map.
+  const questLayer = useMemo(() => {
+    if (!data || !allQuests || !questList.ids.length) return [];
+    return buildLayer(questList.ids, allQuests, questSpots(data.markers, allQuests, questRenames));
+  }, [data, allQuests, questList, questRenames]);
+
+  // marker id -> its quest's number. A marker shared by two listed quests keeps the first number.
+  const questBadges = useMemo(() => {
+    const out = new Map();
+    for (const l of questLayer) for (const m of l.markers) if (!out.has(m.id)) out.set(m.id, l.n);
+    return out;
+  }, [questLayer]);
+  const layerOn = !!prefs.questLayerOn && questBadges.size > 0;
+
   const shownMarkers = useMemo(() => {
-    if (!data || !Object.keys(pinned).length) return filteredMarkers;
-    const shown = new Set(filteredMarkers.map((m) => m.id));
+    // The quest layer is a different picture of the same map: only the listed quests' spots, no pins. The
+    // search box still narrows it.
+    if (layerOn) return placed.filter((m) => questBadges.has(m.id) && (!searchHits || searchHits.has(m.id)));
+    const base = searchHits ? placed.filter((m) => searchHits.has(m.id)) : filteredMarkers;
+    if (!data || !Object.keys(pinned).length) return base;
+    const shown = new Set(base.map((m) => m.id));
     const extra = [];
     for (const m of data.markers) {
       if (!pinned[m.id] || shown.has(m.id)) continue;
@@ -541,8 +693,17 @@ export default function MapView() {
       const pt = toPoint(m);
       if (pt) extra.push({ ...m, y: pt[0], x: pt[1] });
     }
-    return extra.length ? [...filteredMarkers, ...extra] : filteredMarkers;
-  }, [data, filteredMarkers, pinned, found, prefs.showFound, toPoint]);
+    return extra.length ? [...base, ...extra] : base;
+  }, [data, filteredMarkers, placed, searchHits, pinned, found, prefs.showFound, toPoint, layerOn, questBadges]);
+
+  const jumpToQuest = useCallback((markers) => {
+    const pts = markers.map((m) => toPoint(m)).filter(Boolean);
+    if (!pts.length) return;
+    withMap(mapRef.current, (map) => {
+      if (pts.length === 1) map.panTo(pts[0]);
+      else map.fitBounds(pts, { padding: [80, 80], maxZoom: Math.max(map.getZoom(), 13) });
+    });
+  }, [toPoint]);
 
   const manifest = useMemo(
     () => (routeFilter
@@ -781,7 +942,6 @@ export default function MapView() {
 
   // --- overlays -----------------------------------------------------------
   const editingPinId = draft?.id;
-  const drawingZone = draw.tool === 'zone-rect' || draw.tool === 'zone-poly';
   const overlays = useMemo(() => {
     const out = [];
 
@@ -819,14 +979,6 @@ export default function MapView() {
         points: pts,
         color: r.color,
         active: isActive,
-        // Drawn as a fat translucent stroke so the corridor reads as the
-        // catchment area it is, at whatever the current zoom happens to be.
-        // Not while a zone is being drawn: zoomed in, an 80 m band is wider than
-        // the screen and turned the whole map pink (Trey, 2026-11-24, "why is the
-        // WHOLE map pink not just the zone area"). Route 1 is magenta.
-        corridorUnits: isActive && r.radius && !drawingZone
-          ? (unitsPerMetre ? r.radius * unitsPerMetre : r.radius)
-          : 0,
       });
       if (isActive) {
         // Handles you cannot see are handles you cannot grab. When the route is
@@ -885,7 +1037,7 @@ export default function MapView() {
 
     return out;
   }, [draw.zones, draw.routes, draw.activeZoneId, draw.activeRouteId, draw.previewRing,
-    draw.previewSegment, draw.snapTarget, draw.editTarget, unitsPerMetre,
+    draw.previewSegment, draw.snapTarget, draw.editTarget,
     calMode, calPairs, pendingMarker, calibration, waypoints, editingPinId, draw.tool]);
 
   if (!unlocked) {
@@ -966,6 +1118,8 @@ export default function MapView() {
             activeFloor={activeFloor}
             found={found}
             pinned={pinned}
+            highlighted={layerOn ? questBadges : searchHits}
+            badges={layerOn ? questBadges : null}
             locks={locks}
             markerSize={prefs.markerSize}
             detailZoom={prefs.detailZoom}
@@ -1022,6 +1176,21 @@ export default function MapView() {
             title={prefs.shoppingListOpen ? 'Hide the shopping list' : 'Show the shopping list'}
           >
             {prefs.shoppingListOpen ? '▾' : '▸'} List
+          </button>
+          <button
+            type="button"
+            className={`eft-btn eft-btn-sm eft-ql-toggle${layerOn ? ' eft-is-on' : ''}`}
+            onClick={() => {
+              // With nothing listed there is no layer to show yet, so the button opens the panel to add one.
+              if (!questList.ids.length) { setPrefs({ railOpen: true }); setPanel('quests', true); return; }
+              setPrefs({ questLayerOn: !prefs.questLayerOn });
+            }}
+            aria-pressed={layerOn}
+            title={questList.ids.length
+              ? (layerOn ? 'Back to the normal map' : 'Show only the spots for your listed quests')
+              : 'Paste a screenshot of your quest list to make a quest layer'}
+          >
+            My quests{questList.ids.length ? ` (${questList.ids.length})` : ''}
           </button>
           {eraseBackup ? (
             <button type="button" className="eft-btn eft-btn-sm eft-is-on" onClick={undoErase}
@@ -1356,8 +1525,8 @@ export default function MapView() {
 
       {prefs.railOpen ? (
         <aside className="eft-map-rail">
-          {/* Search sits with the filters because that is what it is — a
-              text filter over the same markers the category list gates. */}
+          {/* Search sits with the filters but overrides them: it finds a marker in a switched-off
+              category too, and its matches are highlighted cyan on the map. */}
           <div className="eft-map-search">
             <input
               className="eft-input eft-input-sm"
@@ -1370,6 +1539,13 @@ export default function MapView() {
                 onClick={() => setSearch('')}>✕</button>
             ) : null}
           </div>
+          {searchHits ? (
+            <div className="eft-map-search-count">
+              {searchHits.size
+                ? `${searchHits.size} match${searchHits.size === 1 ? '' : 'es'} on this map, shown whatever the filters`
+                : 'No marker on this map matches'}
+            </div>
+          ) : null}
 
           <Panel
             title="Filters"
@@ -1448,6 +1624,23 @@ export default function MapView() {
               {!data ? <div className="eft-empty">No categories loaded.</div> : null}
             </div>
           </Panel>
+
+          <QuestLayerPanel
+            layer={questLayer.length || !questList.ids.length ? questLayer
+              : questList.ids.map((id, i) => ({ n: i + 1, id, name: id, map: null, markers: [] }))}
+            mapName={mapConfig.name}
+            on={!!prefs.questLayerOn}
+            onToggleOn={(v) => setPrefs({ questLayerOn: v })}
+            open={panelOpen('quests')}
+            onToggleOpen={(v) => setPanel('quests', v)}
+            status={questStatus}
+            onImage={readQuestImage}
+            onRemove={(id) => writeQuestList(questList.ids.filter((x) => x !== id))}
+            onClear={() => { writeQuestList([]); setQuestStatus(null); setPrefs({ questLayerOn: false }); }}
+            onAdd={(id) => writeQuestList([...questList.ids, id])}
+            allQuests={allQuests}
+            onJump={jumpToQuest}
+          />
 
           <Panel
             title={`My waypoints${waypoints.length ? ` (${waypoints.length})` : ''}`}

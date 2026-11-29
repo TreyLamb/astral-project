@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildPriceSnapshot, deriveFx } from './eftPriceBuild';
+import { buildPriceSnapshot, deriveFx, medianSampleEpoch } from './eftPriceBuild';
 
 const USD = '5696686a4bdc2da3298b456a';
 const overview = {
@@ -22,6 +22,27 @@ describe('buildPriceSnapshot', () => {
   it('derives FX from the offers and stamps the upstream scan times', () => {
     expect(snap.fx.USD).toBe(170);
     expect(snap.scannedAt).toEqual({ flea: 1000, traders: 2000 });
+  });
+
+  describe('medianSampleEpoch', () => {
+    const sample = (e) => ({ latestPriceSample: { sampleTimeEpoch: e } });
+
+    it('ignores a dead item that has not sold in months', () => {
+      // Real shape of a PVE pull: a live scan, with one item last seen long ago.
+      const items = [sample(1), sample(1000), sample(1010), sample(1020), sample(1030)];
+      expect(medianSampleEpoch(items)).toBe(1010);
+    });
+
+    it('does not depend on which item happens to come first', () => {
+      const items = [sample(1000), sample(1010), sample(1020)];
+      expect(medianSampleEpoch([...items].reverse())).toBe(medianSampleEpoch(items));
+    });
+
+    it('is null when nothing carries a sample', () => {
+      expect(medianSampleEpoch([{}, { latestPriceSample: {} }])).toBeNull();
+      expect(medianSampleEpoch([])).toBeNull();
+      expect(medianSampleEpoch(undefined)).toBeNull();
+    });
   });
 
   it('flags weapon flea averages as build-priced and keeps the best trader sell-back', () => {

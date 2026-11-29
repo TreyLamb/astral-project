@@ -23,6 +23,18 @@ Colours: five levels, thresholds and colours are yours (Settings). Ammo is ranke
 (the rule is provisional; double-click an ammo row to pin a tier). **UNSURE** rows are bold red, never valued —
 double-click one and type your own price and it becomes a normal row.
 
+## Tally: many screenshots, one count
+**Tally: OFF** (right of the Prices button) turns it on. While it is on, your scan hotkeys and buttons only
+*collect* a screenshot (cropped to the box you drag) instead of scanning, so you can flip through stash pages
+fast. **Send** reads them all and adds every item up across the screenshots: one row per item with Qty, Each,
+Total, Per slot, Slots, which screenshots it was in, and where the price came from. No pictures.
+The **Tally** tab has search, a highlight (most items / highest total / highest each / highest per slot, top N),
+*Only highlighted*, a minimum total (`50k` works), ammo and unsure switches, and sorting by clicking a column title.
+**Open in Excel** writes what the list is showing (filtered, sorted, highlighted rows filled) to
+`cache/tallies/tally-<time>.xlsx` and opens it. The tally stays until **Clear tally** or closing the app; more
+screenshots can be added and sent again. Two screenshots showing the same items count them twice.
+Ammo rows count stacks, not rounds (loose rounds are not priced). Double-click a row to set your own price.
+
 ## How it finds items (v2 — by the NAME the game prints)
 Every item shows its short name in its top-right corner. The scan OCRs the area once, looks each name up
 (exact, truncated, covered-by-the-slot-number-tag, or an OCR slip), then confirms with the icon picture in a window
@@ -42,9 +54,22 @@ below-normal priority. The panel is invisible for the instant of the screenshot 
   can pick the wrong one.
 - No price = not on the flea / no trader value in the feed → double-click to enter your own.
 - Tested at 1080p / 100% UI scale, borderless. Not yet tested: pressing the real hotkeys during a raid.
+- **Look-alike twins:** some items print the same label with a pixel-identical icon (the Secure, Encrypted and Decrypted
+  flash drives). The scan cannot tell them apart, so it takes the one the market trades most and the row says
+  "same picture and label as ...". Double-click to price it yourself if yours is the other one.
+- **Open windows:** a window's title ("LBT-1476A", "BlackRock") is not counted - it names the container you opened, not
+  an item in view. Scan the container's own tile in your stash to count it.
+- **Items newer than the game files** (the "YMXC" thermos, "Tigzresq", 2026-11-27) are not in the item list at all and
+  cannot be recognised until the SPT data catches up.
+
+How labels are read (2026-11-27 fixes): the game font makes the OCR read i as l ("Sait", "Nalls", "Pllers", "H202"), so
+look-alike letters are folded before lookup; names that differ only in capitals ("CAT" tourniquet vs "Cat" figurine)
+are told apart by the capitals; an equipped-slot reading must clearly beat the normal grid placement before it can
+resize an item; a picture-only guess is dropped when the tile's own label names something else; and a group of the
+same item is only unsure when every copy is.
 
 Every scan saves the screenshot, the marked copy and the raw result under `cache/scans/`.
-Tests: `python test_hotkeys.py`, `python test_panel.py`.
+Tests: `python test_hotkeys.py`, `python test_panel.py`, `python test_tally.py`, `python test_labels.py`, `python test_flea.py`, `python test_pricing.py`.
 
 ## Setting your own price - and saying WHY
 Double-click any row. Under the price box, **Why this price?** lets you tag it. Tick **Barter item** (and,

@@ -13,7 +13,7 @@
 // the laptop, so every call is a no-op without a signed-in user or Firebase.
 
 import {
-  collection, doc, getDocs, setDoc, deleteDoc, writeBatch,
+  collection, doc, getDoc, getDocs, setDoc, deleteDoc, writeBatch,
 } from 'firebase/firestore';
 import { db } from '../../../firebase';
 
@@ -61,6 +61,19 @@ function syncedCollection(name) {
 
 const waypointSync = syncedCollection('eft_waypoints');
 const routeSync = syncedCollection('eft_routes');
+
+// The "My Quests" list is one small document, users/{uid}/prefs/eftQuestLayer = { ids, at }, the same place
+// the Home layout keeps its copy. Newest `at` wins when the two copies disagree.
+const questLayerRef = (uid) => doc(db, 'users', uid, 'prefs', 'eftQuestLayer');
+export async function fetchQuestLayer(uid) {
+  if (!ready(uid)) return null;
+  const snap = await getDoc(questLayerRef(uid));
+  return snap.exists() ? snap.data() : null;
+}
+export async function saveQuestLayer(uid, value) {
+  if (!ready(uid)) return;
+  await setDoc(questLayerRef(uid), value);
+}
 
 export const fetchWaypoints = waypointSync.fetchAll;
 export const saveWaypoint = waypointSync.save;

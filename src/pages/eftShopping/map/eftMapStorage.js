@@ -26,6 +26,8 @@ const KEY = {
   // Not per-map either: mapgenie's category ids are game-wide, so a category
   // favourited on Woods is the same favourite on every map that has it.
   favorites: `${P}favorites_v1`,
+  // The "My Quests" layer's list: quest ids in screenshot order. Not per-map, because the in-game list is not.
+  questLayer: `${P}questlayer_v1`,
 };
 
 // v2 reset the key deliberately: the v1 defaults (big markers, every category
@@ -51,6 +53,8 @@ export const DEFAULT_PREFS = {
   shoppingListTab: 'raid',
   shoppingListPos: { x: 420, y: 60 },
   shoppingListSize: { w: 320, h: 420 },
+  // The "My Quests" layer: flipping it on shows only the listed quests' spots; nothing else changes.
+  questLayerOn: false,
 };
 
 /**
@@ -227,6 +231,10 @@ export const MapStore = {
   // offline copy, Firestore carries it between machines.
   getSavedRoutes: () => read(KEY.savedRoutes, []),
   setSavedRoutes: (v) => write(KEY.savedRoutes, v),
+
+  // { ids: [quest id...], at: ms }. Firestore mirrors it (eftMapFirestore: questLayer).
+  getQuestLayer: () => read(KEY.questLayer, { ids: [], at: 0 }),
+  setQuestLayer: (v) => write(KEY.questLayer, v),
 };
 
 export function exportMapData(mapKeys) {

@@ -30,6 +30,7 @@ export default defineConfig({
       // Shared engines used by more than one sub-app (currently the TTS adapter).
       'src/pages/shared/**/*.test.js',
       'src/pages/listen/**/*.test.js',
+      'src/pages/shelfdb/**/*.test.js',
       'api/_lib/**/*.test.js',
     ],
     environment: 'node',

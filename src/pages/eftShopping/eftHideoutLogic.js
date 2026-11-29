@@ -497,6 +497,47 @@ export function itemNeeds(stations, itemId, { levels, targets }) {
 }
 
 /**
+ * The hideout search's pool: the hideout snapshot's items, PLUS every item any quest or barter uses,
+ * PLUS every other item with a sale price.
+ *
+ * The snapshot only knows ~400 items (what stations and crafts use), so "Search any item" could not
+ * find a Golden 1GPhone (a Skier barter and two quests, no station). Trey, 2026-11-27: "EVERY item
+ * used for quest or barter should be in our database of items." That REVERSES the 2026-08 rule that
+ * kept quest-only items (Secure Folder 0048) out of this search. Priced alone is not enough: ~200
+ * quest and barter items have no flea or trader price (VSS Vintorez, Medicine case, T H I C C item
+ * case). `items` itself is not widened: the craft graph's views run on it.
+ *
+ * @param nameRows itemNames.json rows: [[id, name, shortName]]
+ * @param priceOf  (id) => price fields or null (the app context's priceOf)
+ * @param used     Map id -> name of every item a quest or barter uses (see usedByQuestsAndBarters).
+ *                 The name is the fallback for ids the game's name table lacks (new content).
+ */
+export function withTradeableItems(items, nameRows, priceOf, used = new Map()) {
+  const out = { ...items };
+  const add = (id, name, short) => {
+    if (!id || out[id] || !name || /^\(off\)|do.?not.?use/i.test(name)) return;
+    const p = priceOf?.(id);
+    const priced = p && (p.avg24hPrice != null || p.bestTraderSell != null || p.bestTraderBuy != null);
+    if (!priced && !used.has(id)) return;
+    out[id] = { id, name, shortName: short || '', ...(p || {}) };
+  };
+  for (const [id, name, short] of nameRows || []) add(id, name, short);
+  for (const [id, name] of used) add(id, name, '');
+  return out;
+}
+
+/** Map id -> name of every item a quest asks for or a barter takes or gives. */
+export function usedByQuestsAndBarters(quests, barters) {
+  const used = new Map();
+  for (const q of quests || []) for (const i of q.items || []) if (i.itemId) used.set(i.itemId, i.name);
+  for (const b of barters || []) {
+    for (const g of b.give || []) if (g.itemId) used.set(g.itemId, g.name);
+    if (b.get?.itemId) used.set(b.get.itemId, b.get.name);
+  }
+  return used;
+}
+
+/**
  * Item search for the hideout page: "is this needed for anything, now or later?"
  *
  * @param craftIndex optional buildCraftIndex() result — when supplied, an item
