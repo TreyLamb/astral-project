@@ -9,7 +9,11 @@
 
 import { normQuest, markerQuestName } from '../eftMarkerQuests.js';
 
-const tokens = (s) => String(s || '').toLowerCase().match(/[a-z0-9]+/g) || [];
+// The reader confuses i / l / 1 / | and o / 0 in the game font, so both sides are folded before comparing:
+// "Is This a Reference?" read as "ls This a Reference?" was dropped outright (2026-11-29), because its first
+// word never matched. The bag scanner (tools/eftscan/labels.py `fold`) needed the same fix for the same font.
+const fold = (s) => s.replace(/[il1|!]/g, 'l').replace(/0/g, 'o');
+const tokens = (s) => (String(s || '').toLowerCase().replace(/[|!]/g, 'l').match(/[a-z0-9]+/g) || []).map(fold);
 
 function editDistance(a, b, cap) {
   if (Math.abs(a.length - b.length) > cap) return cap + 1;
@@ -66,7 +70,11 @@ export function readQuestNames(lines, quests) {
     let best = null;
     for (const q of quests) {
       const words = tokens(q.name);
-      if (!words.length || !wordFound(words[0], lt)) continue;
+      if (!words.length) continue;
+      // The gate word is the first word, unless that is a scrap like "Is" or "A": then the longest word.
+      const gate = words[0].length > 2 || words.length === 1
+        ? words[0] : words.reduce((a, b) => (b.length > a.length ? b : a));
+      if (!wordFound(gate, lt)) continue;
       // A one-word name must be there exactly: fuzzily, the column header "Trader" became the quest "Tracker".
       if (words.length === 1 && !lt.includes(words[0])) continue;
       const coverage = nameCoverage(q.name, line);

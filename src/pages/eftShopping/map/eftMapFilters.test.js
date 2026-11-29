@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 
-import { makeResolver, resolveMarkers, routeManifest } from './eftMapFilters';
+import {
+  makeResolver, resolveMarkers, routeManifest, routeSettings, needsKey, isExtractCategory,
+} from './eftMapFilters';
 import {
   pointInPolygon, distanceToPolyline, nearestVertex, nearestSegment,
   nearestRouteSegment, routeHops, splitBulge,
@@ -33,6 +35,7 @@ const route = {
   polyline: [[0, -1000], [0, 1000]],
   radius: 40,
   rule: { mode: 'only', categories: new Set(['A']) },
+  outside: 'show',
 };
 
 const visibleAt = (where, opts) => resolveMarkers(markers, opts).visible
@@ -58,6 +61,91 @@ describe("Trey's worked example — route > zone > map-wide", () => {
     expect(resolve([0, 0], 'A').scope).toBe('route');
     expect(resolve([60, 0], 'A').scope).toBe('zone');
     expect(resolve([500, 0], 'A').scope).toBe('global');
+  });
+});
+
+// Trey's spec, 2026-11-29 (the top of eftMapFilters.js): map filters A B C; a route's three settings in every
+// combination. "I have a route ... when i open the route all other icons on the map disappear except for within
+// my route, and then i want to be able to toggle every different combination."
+describe('route settings, every combination', () => {
+  const MAP = new Set(['A', 'B', 'C']);
+  const lockedMarkers = markers.map((m) => (m.cat === 'B' ? { ...m, locked: true } : m));
+  const at = (where, r, ms = markers) => resolveMarkers(ms, { globalCategories: MAP, zones: [], route: r })
+    .visible.filter((m) => m.where === where).map((m) => m.cat).sort();
+  const base = { polyline: [[0, -1000], [0, 1000]], radius: 40 };
+
+  it('no route: the map filters are the source', () => {
+    expect(at('corridor', null)).toEqual(['A', 'B', 'C']);
+    expect(at('outside', null)).toEqual(['A', 'B', 'C']);
+  });
+
+  it('defaults (a route with no settings yet): map filters inside, nothing outside', () => {
+    expect(at('corridor', base)).toEqual(['A', 'B', 'C']);
+    expect(at('zoneOnly', base)).toEqual([]);
+    expect(at('outside', base)).toEqual([]);
+  });
+
+  for (const mode of ['inherit', 'only']) {
+    for (const outside of ['hide', 'show']) {
+      for (const locked of ['include', 'exclude']) {
+        it(`inside=${mode} outside=${outside} locked=${locked}`, () => {
+          const r = { ...base, rule: { mode, categories: ['A', 'B', 'D'] }, outside, locked };
+          let inside = mode === 'inherit' ? ['A', 'B', 'C'] : ['A', 'B', 'D'];
+          if (locked === 'exclude') inside = inside.filter((c) => c !== 'B');
+          expect(at('corridor', r, lockedMarkers)).toEqual(inside);
+          expect(at('outside', r, lockedMarkers)).toEqual(outside === 'hide' ? [] : ['A', 'B', 'C']);
+        });
+      }
+    }
+  }
+
+  it('a 0 m corridor or no line filters nothing, whatever the settings', () => {
+    const r = { ...base, radius: 0, outside: 'hide' };
+    expect(at('outside', r)).toEqual(['A', 'B', 'C']);
+  });
+
+  it('reads the retired "maximal" route mode as map filters', () => {
+    expect(routeSettings({ rule: { mode: 'all' } }).rule.mode).toBe('inherit');
+    expect(at('corridor', { ...base, rule: { mode: 'all' } })).toEqual(['A', 'B', 'C']);
+  });
+
+  it('extracts follow the map filter ticks only, whatever the route says (Trey, 2026-11-29)', () => {
+    // E stands in for Extraction: off in the map ticks -> hidden everywhere; on -> shown everywhere.
+    const r = { ...base, rule: { mode: 'only', categories: ['A'] }, outside: 'hide', locked: 'exclude' };
+    const lockedE = markers.map((m) => (m.cat === 'E' ? { ...m, locked: true } : m));
+    const atE = (where, ticks) => resolveMarkers(lockedE, { globalCategories: ticks, zones: [zone], route: r,
+      mapOnlyCategories: ['E'] }).visible.filter((m) => m.where === where && m.cat === 'E').length;
+    for (const where of ['corridor', 'zoneOnly', 'outside']) {
+      expect(atE(where, new Set(['A', 'E']))).toBe(1);
+      expect(atE(where, new Set(['A']))).toBe(0);
+    }
+    const onRoute = resolveMarkers(lockedE, { globalCategories: new Set(['E']), zones: [], route: r, mapOnlyCategories: ['E'] })
+      .visible.find((m) => m.where === 'corridor' && m.cat === 'E');
+    expect(onRoute.along).toBeDefined();
+  });
+
+  it('only Extraction and Transit count as extracts, never stairs ("Transition")', () => {
+    expect([{ icon: 'exit' }, { icon: 'transit' }, { icon: 'transition' }].map(isExtractCategory))
+      .toEqual([true, true, false]);
+  });
+
+  it('counts what the hidden outside held', () => {
+    const { hidden } = resolveMarkers(markers, { globalCategories: MAP, zones: [], route: base });
+    expect(hidden.byScope.outside).toBe(10);
+  });
+});
+
+describe('what needs a key', () => {
+  const doors = new Set([25092]);
+  it('a link to the locked-door marker, or a named key', () => {
+    expect(needsKey({ desc: 'Inside the [Locked Room](https://mapgenie.io/tarkov/maps/factory?locationIds=25092)' }, doors)).toBe(true);
+    expect(needsKey({ desc: 'Inside the truck. Requires the [Machinery Key](https://x)' }, doors)).toBe(true);
+    expect(needsKey({ desc: '**Key Required:** USEC first safe key (Jackets)' }, doors)).toBe(true);
+  });
+  it('not "Key Required: None", not a link to an ordinary marker', () => {
+    expect(needsKey({ desc: '**Location:** behind the SUV\n**Key Required:** None' }, doors)).toBe(false);
+    expect(needsKey({ desc: '**Key Required:** No' }, doors)).toBe(false);
+    expect(needsKey({ desc: 'Next to the [Bus](https://mapgenie.io/tarkov/maps/customs?locationIds=111)' }, doors)).toBe(false);
   });
 });
 

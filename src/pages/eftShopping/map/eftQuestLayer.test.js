@@ -40,6 +40,18 @@ describe('reading a quest-list screenshot', () => {
     expect(nameCoverage('Glory to CPSU - Part 1', 'Glory to CPSU')).toBeLessThan(1);
   });
 
+  it('reads a name whose first word came back with l for I ("ls This a Reference?", 2026-11-29)', () => {
+    for (const line of ['ls This a Reference?', '. = * |s Thls a Reference?', 'x A 1s This a Reference?']) {
+      expect(readQuestNames([line], quests).map((q) => q.name)).toEqual(['Is This a Reference?']);
+    }
+  });
+
+  it('finds the four Lighthouse spots for Is This a Reference? (its index map says Customs)', () => {
+    const lighthouse = read('./data/markers/lighthouse.json');
+    const spots = questSpots(lighthouse.markers, quests, new Map());
+    expect(spots.get('is-this-a-reference')?.length).toBe(4);
+  });
+
   it('survives the in-game search highlight wrecking one word', () => {
     expect(readQuestNames(['x B Revision - SHflBBHE of Tarkov'], quests).map((q) => q.name))
       .toEqual(['Revision - Streets of Tarkov']);

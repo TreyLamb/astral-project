@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 
 import { Panel, Seg } from '../EftBits';
-import { ZONE_MODES } from './eftMapFilters';
+import { ZONE_MODES, ROUTE_MODES, ROUTE_OUTSIDE, ROUTE_LOCKED, routeSettings } from './eftMapFilters';
 import { bestJoin } from './eftMapGeometry';
 import { SPRITE_GLYPHS } from './SpriteMarkerLayer';
 import { BTR_COLOR } from './eftMapLabels';
@@ -111,6 +111,34 @@ function RuleEditor({ rule, categories, onChange, visibleCats, modes = ZONE_MODE
           onUseCurrent={() => onChange({ ...rule, categories: [...visibleCats] })}
         />
       ) : null}
+    </>
+  );
+}
+
+// The route's three settings, each independent (spec: the top of eftMapFilters.js).
+function RouteSettings({ route, categories, visibleCats, onUpdate }) {
+  const s = routeSettings(route);
+  const row = (label, options, value, onChange) => (
+    <div className="eft-field" style={{ marginBottom: 6 }}>
+      <span className="eft-label">{label}</span>
+      <Seg value={value} onChange={onChange}
+        options={options.map((m) => ({ value: m.value, label: m.label, title: m.hint }))} />
+      <div className="eft-note eft-note-tight">{options.find((m) => m.value === value)?.hint}</div>
+    </div>
+  );
+  return (
+    <>
+      {row('Inside the route', ROUTE_MODES, s.rule.mode, (v) => onUpdate({ rule: { ...s.rule, mode: v } }))}
+      {s.rule.mode === 'only' ? (
+        <CategoryPicker
+          categories={categories}
+          selected={s.rule.categories}
+          onChange={(next) => onUpdate({ rule: { ...s.rule, categories: next } })}
+          onUseCurrent={() => onUpdate({ rule: { ...s.rule, categories: [...visibleCats] } })}
+        />
+      ) : null}
+      {row('Outside the route', ROUTE_OUTSIDE, s.outside, (v) => onUpdate({ outside: v }))}
+      {row('Behind locked doors', ROUTE_LOCKED, s.locked, (v) => onUpdate({ locked: v }))}
     </>
   );
 }
@@ -236,10 +264,20 @@ export function RoutePanel({
       help={(
         <>
           <p>
-            A route is the highest filter tier: whatever falls inside its corridor follows the
-            route&apos;s own rule, overriding both zones and the map-wide filters. It also lists
-            what you pass and roughly when.
+            While a route is open (and its corridor is wider than 0 m) it decides what the map shows,
+            and it also lists what you pass and roughly when. Three settings, any combination:
           </p>
+          <ul className="eft-help-keys">
+            <li><b>Inside the route</b>: <b>Map filters</b> (the default) shows what your filter ticks
+              show; <b>Custom</b> shows only the categories you pick for this route. Your filter ticks
+              are never changed.</li>
+            <li><b>Outside the route</b>: <b>Hide</b> (the default) shows nothing beyond the corridor;
+              <b> Show</b> leaves the rest of the map as normal.</li>
+            <li><b>Behind locked doors</b>: <b>Leave out</b> hides markers mapgenie says are behind a
+              locked door or need a key. Not every locked room&apos;s loot is tagged by mapgenie.</li>
+          </ul>
+          <p>Extracts and transits always follow your map filter ticks, route or not. Pins and search hits
+            always show. No route, a hidden route or a 0 m corridor: your map filters decide everything.</p>
           <p><b>Hit <span className="eft-kbdish">edit</span> on a route first — that puts it in edit mode.</b> Then, on the map:</p>
           <ul className="eft-help-keys">
             <li><b>Add a point mid-route</b> — press on the <b>line itself</b>, between two
@@ -470,16 +508,16 @@ export function RoutePanel({
                   <div className="eft-note eft-note-tight">
                     {r.radius === 0
                       ? 'Zero — draws only, filters nothing.'
-                      : 'Markers inside the band follow the rule below.'}
+                      : 'Markers inside the band follow the settings below.'}
                   </div>
                 </div>
 
                 <div style={{ marginTop: 8 }}>
-                  <RuleEditor
-                    rule={r.rule}
+                  <RouteSettings
+                    route={r}
                     categories={categories}
                     visibleCats={visibleCats}
-                    onChange={(rule) => onUpdate(r.id, { rule })}
+                    onUpdate={(patch) => onUpdate(r.id, patch)}
                   />
                 </div>
 
@@ -494,6 +532,9 @@ export function RoutePanel({
               <div className="eft-note">
                 {r.waypoints.length} points · {r.radius}{metresPerUnit ? 'm' : 'u'} corridor
                 {r.closed ? ' · loop' : ''}
+                {` · ${routeSettings(r).rule.mode === 'only' ? 'custom picks' : 'map filters'}`}
+                {routeSettings(r).outside === 'hide' ? ' · outside hidden' : ''}
+                {routeSettings(r).locked === 'exclude' ? ' · no locked' : ''}
               </div>
             )}
           </div>

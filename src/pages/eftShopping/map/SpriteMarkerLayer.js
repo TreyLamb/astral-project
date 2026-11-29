@@ -2,6 +2,7 @@ import L from 'leaflet';
 
 import sheetUrl from './data/assets/markers.png';
 import spriteData from './data/markerSprites.json';
+import { SPRITE_ALIAS } from './eftGameSpots.js';
 import {
   textSizeForZoom, DEFAULT_DETAIL_ZOOM, DOT_FILL, DOT_RING, DOT_FOUND,
 } from './eftMapLabels';
@@ -153,7 +154,9 @@ const LABEL_FONT = "'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', 'Segoe U
 // images. Hit-testing is therefore ours too, done against the same rectangles
 // that were drawn.
 
-const POSITIONS = spriteData.positions || {};
+const SHEET = spriteData.positions || {};
+// Categories added from game data borrow an existing sprite (map/eftGameSpots.js).
+const POSITIONS = { ...SHEET, ...Object.fromEntries(Object.entries(SPRITE_ALIAS).map(([id, from]) => [id, SHEET[from]])) };
 export const SPRITE_GLYPHS = spriteData.glyphs || {};
 
 export const MARKER_SCALES = { small: 0.62, normal: 0.85, large: 1.15 };

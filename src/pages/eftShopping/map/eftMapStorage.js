@@ -55,6 +55,10 @@ export const DEFAULT_PREFS = {
   shoppingListSize: { w: 320, h: 420 },
   // The "My Quests" layer: flipping it on shows only the listed quests' spots; nothing else changes.
   questLayerOn: false,
+  // "Pins only" (Trey, 2026-11-29): hide every unpinned marker without touching the category ticks, so the
+  // spots he searched for and pinned (plus waypoints, zones and routes) are all that is left. A search still
+  // shows its hits so he can keep pinning.
+  pinsOnly: false,
 };
 
 /**

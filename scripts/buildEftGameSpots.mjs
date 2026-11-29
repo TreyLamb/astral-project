@@ -1,0 +1,194 @@
+// npm run eft:gamespots [-- --audit]
+//
+// Places spots that only exist in GAME coordinates onto mapgenie's basemaps: BTR stops and quest zones.
+// Writes src/pages/eftShopping/data/gameSpots.json, merged into each map at load (map/eftGameSpots.js).
+//
+// Sources (2026-11-29), all public, no key:
+//   - json.tarkov.dev/regular/{tasks,tasks_en,maps}: the files tarkov.dev's own API serves from. They stay up
+//     while api.tarkov.dev answers "GraphQL server unavailable". Quest zones + BTR stops (Woods, Streets).
+//   - tarkovquestie.com/tarkov-tools/btr-tracker/<map>: BTR stops in game coordinates, including the 8
+//     Lighthouse stops added in 1.1.5 that tarkov.dev, SPT's globals and mapgenie all lack. Verified against
+//     the game files on Woods/Streets (same coordinates to within 2 m).
+// Game -> mapgenie is fitted per map from anchors present in both (locked doors joined by key id, BTR stops
+// joined by name); the leave-one-out error is printed and written into every zone's tooltip.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fitGameToMap, toLatLng, unitsPerMetre, normStop } from '../src/pages/eftShopping/map/eftGameSpots.js';
+import { questSpots } from '../src/pages/eftShopping/map/eftQuestLayer.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const EFT = path.join(ROOT, 'src/pages/eftShopping');
+const OUT = path.join(EFT, 'data/gameSpots.json');
+const AUDIT = process.argv.includes('--audit');
+const MAX_ERR_M = 20;
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+async function getJson(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!r.ok) throw new Error(`${url} -> ${r.status}`);
+  return r.json();
+}
+async function getText(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA } });
+  return r.ok ? r.text() : '';
+}
+
+// Our map key -> tarkov.dev normalizedName(s). Night Factory and Ground Zero 21+ share their map's geometry.
+const TD_NAMES = {
+  factory: ['factory', 'night-factory'], customs: ['customs'], woods: ['woods'], lighthouse: ['lighthouse'],
+  shoreline: ['shoreline'], reserve: ['reserve'], interchange: ['interchange'],
+  'streets-of-tarkov': ['streets-of-tarkov'], 'the-lab': ['the-lab'], 'ground-zero': ['ground-zero', 'ground-zero-21'],
+  'the-labyrinth': ['the-labyrinth'], icebreaker: ['icebreaker'],
+};
+
+function questieStops(html) {
+  const out = new Map();
+  const re = /\\"(p\d+)\\":\{\\"x\\":(-?[\d.]+),\\"z\\":(-?[\d.]+),\\"name\\":\\"([^\\]+)\\"/g;
+  for (const m of html.matchAll(re)) out.set(m[1], { point: m[1], x: Number(m[2]), z: Number(m[3]), name: m[4] });
+  return [...out.values()];
+}
+
+function idFor(s) {
+  let h = 2166136261;
+  for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return 2_000_000_000 + (h % 100_000_000);
+}
+
+const zoneRadius = (z) => {
+  const o = z.outline || [];
+  if (o.length < 2) return z.size ? Math.hypot(z.size.x, z.size.z) / 2 : 0;
+  const xs = o.map((p) => p.x);
+  const zs = o.map((p) => p.z);
+  return Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2;
+};
+
+const VERB = { visit: 'Go to', mark: 'Mark', plantItem: 'Plant', plantQuestItem: 'Plant', shoot: 'Kill here',
+  findQuestItem: 'Find', useItem: 'Use an item here', extract: 'Extract' };
+
+async function main() {
+  console.log('fetching json.tarkov.dev tasks, strings and maps...');
+  const [tasksRaw, en, mapsRaw] = await Promise.all([
+    getJson('https://json.tarkov.dev/regular/tasks'),
+    getJson('https://json.tarkov.dev/regular/tasks_en'),
+    getJson('https://json.tarkov.dev/regular/maps'),
+  ]);
+  const t = (k) => en.data?.[k] || null;
+  const tasks = Object.values(tasksRaw.data.tasks);
+  const tdMaps = Object.values(mapsRaw.data.maps);
+  const tdByName = new Map(tdMaps.map((m) => [m.normalizedName, m]));
+  const mapsEn = await getJson('https://json.tarkov.dev/regular/maps_en').catch(() => ({ data: {} }));
+
+  const quests = readJson(path.join(EFT, 'data/questIndex.json')).quests;
+  const lockIndex = readJson(path.join(EFT, 'data/lockIndex.json')).maps;
+  const renamesAll = readJson(path.join(EFT, 'data/markerQuests.json')).maps;
+  const byUrl = new Map(quests.map((q) => [decodeURIComponent(q.wikiUrl || '').toLowerCase(), q]));
+
+  const out = { generatedAt: new Date().toISOString(), sources: ['json.tarkov.dev', 'tarkovquestie.com'], maps: {} };
+  for (const [key, names] of Object.entries(TD_NAMES)) {
+    const file = path.join(EFT, `map/data/markers/${key}.json`);
+    if (!fs.existsSync(file)) continue;
+    const record = readJson(file);
+    const td = tdByName.get(names[0]);
+    const tdIds = new Set(names.map((n) => tdByName.get(n)?.id).filter(Boolean));
+    const report = [key.padEnd(18)];
+
+    // BTR stops from both sources, by name; tarkov.dev's coordinates win where both have one.
+    const stops = new Map();
+    const html = await getText(`https://tarkovquestie.com/tarkov-tools/btr-tracker/${key}`);
+    for (const s of questieStops(html)) stops.set(normStop(s.name), { ...s, sources: ['tarkovquestie.com'] });
+    for (const s of td?.btrStops || []) {
+      const name = mapsEn.data?.[s.name] || s.name.split('/').slice(-2, -1)[0];
+      const k = normStop(name);
+      const prev = stops.get(k);
+      stops.set(k, { name: prev?.name || name, x: s.x, z: s.z, sources: [...(prev?.sources || []), 'tarkov.dev'] });
+    }
+
+    // Anchors: locked doors whose key opens exactly one lock on both sides, and mapgenie's own BTR stops.
+    const anchors = [];
+    const ours = Object.values(lockIndex[key] || {}).filter((l) => l.itemId);
+    const count = (arr, f) => arr.reduce((m, x) => m.set(f(x), (m.get(f(x)) || 0) + 1), new Map());
+    const oc = count(ours, (l) => l.itemId);
+    const tc = count(td?.locks || [], (l) => l.key);
+    for (const l of ours) {
+      if (oc.get(l.itemId) !== 1 || tc.get(l.itemId) !== 1) continue;
+      const g = td.locks.find((x) => x.key === l.itemId);
+      anchors.push({ x: g.position.x, z: g.position.z, lat: l.lat, lng: l.lng, name: `lock ${l.itemName}` });
+    }
+    const btrCat = record.categories.find((c) => c.icon === 'btr_stop');
+    for (const m of record.markers) {
+      if (!btrCat || m.cat !== btrCat.id) continue;
+      const s = stops.get(normStop(m.title));
+      if (s) anchors.push({ x: s.x, z: s.z, lat: m.lat, lng: m.lng, name: `BTR ${s.name}` });
+    }
+    const fit = anchors.length >= 5 ? fitGameToMap(anchors) : null;
+    if (!fit) {
+      console.log(`${report[0]} SKIPPED: ${anchors.length} anchors, need 5 (no shared locked doors or BTR stops)`);
+      continue;
+    }
+    // A spot drawn 60 m from where it is in the game is worse than no spot. mapgenie's Customs, Shoreline,
+    // Reserve, Interchange and Streets art is not to scale (one fit cannot place their doors better than
+    // 35-80 m), so nothing converted is drawn there until a better warp exists.
+    if (fit.errMedian > MAX_ERR_M) {
+      out.maps[key] = { fit: { anchors: fit.anchors, kept: fit.kept, errMedian: fit.errMedian, errP90: fit.errP90 },
+        btr: [], questZones: [], skipped: `fit error ${fit.errMedian} m is over ${MAX_ERR_M} m` };
+      console.log(`${report[0]} NOT PLACED: anchors ${fit.kept}/${fit.anchors}, error median ${fit.errMedian} m p90 ${fit.errP90} m (limit ${MAX_ERR_M} m)`);
+      continue;
+    }
+    const upm = unitsPerMetre(fit);
+    const near = fit.errMedian <= 10 ? 'within a few metres' : `usually within about ${fit.errMedian} m`;
+
+    const btr = [...stops.values()].map((s) => {
+      const [lat, lng] = toLatLng(fit, s.x, s.z);
+      return {
+        id: idFor(`${key}|btr|${s.name}`), name: s.name, lat, lng, x: s.x, z: s.z, sources: s.sources,
+        desc: `**Note:** A BTR taxi stop. Placed from the game's own coordinates (${s.sources.join(', ')}), ${near}.`,
+      };
+    });
+
+    // Quest zones, only for quests mapgenie has no spot for on this map.
+    const renames = new Map(Object.entries(renamesAll[key] || {}).map(([id, r]) => [Number(id), r]));
+    const covered = questSpots(record.markers, quests, renames);
+    const questZones = [];
+    const seenQuests = new Set();
+    for (const task of tasks) {
+      const q = byUrl.get(decodeURIComponent(task.wikiLink || '').toLowerCase());
+      if (!q || covered.has(q.id)) continue;
+      task.objectives.forEach((o, oi) => {
+        const pts = [];
+        for (const z of o.zones || []) if (tdIds.has(z.map)) pts.push({ ...z.position, r: zoneRadius(z) });
+        for (const pl of o.possibleLocations || []) if (tdIds.has(pl.map)) for (const p of pl.positions) pts.push({ ...p, r: 0 });
+        const uniq = pts.filter((p, i) => pts.findIndex((o2) => Math.hypot(o2.x - p.x, o2.z - p.z) < 3) === i);
+        const text = t(o.description) || `${VERB[o.type] || o.type}`;
+        uniq.forEach((p, pi) => {
+          const [lat, lng] = toLatLng(fit, p.x, p.z);
+          const lines = [`**Quest:** ${q.name}`, `**Objective:** ${text}`];
+          if (uniq.length > 1) lines.push(`**Location:** ${o.type === 'findQuestItem' ? 'one of' : 'spot'} ${pi + 1} of ${uniq.length}`);
+          lines.push(`**Note:** From the game's own quest zone (tarkov.dev), not mapgenie; ${near}${p.r >= 8 ? `; the zone is about ${Math.round(p.r * 2)} m across` : ''}.`);
+          questZones.push({ id: idFor(`${key}|${task.id}|${oi}|${pi}`), title: q.name, desc: lines.join('\n'), lat, lng, r: Math.round(p.r * upm * 1e6) / 1e6 });
+          seenQuests.add(q.id);
+        });
+      });
+    }
+
+    out.maps[key] = {
+      fit: { anchors: fit.anchors, kept: fit.kept, dropped: fit.dropped, errMedian: fit.errMedian, errP90: fit.errP90 },
+      btr,
+      questZones,
+    };
+    report.push(`anchors ${fit.kept}/${fit.anchors}, error median ${fit.errMedian} m p90 ${fit.errP90} m`,
+      `BTR ${btr.length}`, `quest zones ${questZones.length} for ${seenQuests.size} quests without a mapgenie spot`);
+    console.log(report.join(' | '));
+    if (AUDIT) {
+      if (fit.dropped.length) console.log('   dropped anchors:', fit.dropped.join('; '));
+      for (const s of btr) console.log(`   BTR ${s.name} (${s.sources.join('+')}) game ${s.x},${s.z} -> ${s.lat.toFixed(5)},${s.lng.toFixed(5)}`);
+    }
+  }
+  const tmp = `${OUT}.tmp`;
+  fs.writeFileSync(tmp, `${JSON.stringify(out)}\n`);
+  fs.renameSync(tmp, OUT);
+  console.log(`wrote ${path.relative(ROOT, OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(0)} KB)`);
+}
+
+main().catch((err) => { console.error(err); process.exit(1); });

@@ -26,7 +26,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data', 'spaceSnapshot.json');
 
-const RAW = 'https://raw.githubusercontent.com/SP-Tushonka/server-csharp/main/Libraries/SPTushonka.Server.Assets/SPT_Data/database';
+// The repo's default branch is 4.1x-dev since late 2026; `main` now 404s every path (found 2026-11-29).
+const RAW = 'https://raw.githubusercontent.com/SP-Tushonka/server-csharp/4.1x-dev/Libraries/SPTushonka.Server.Assets/SPT_Data/database';
 const LFS = 'https://lfs.sp-tushonka.com/sp-tushonka/server-csharp/objects';
 const UA = { 'User-Agent': 'astral-project-eftsh (personal stash planner)' };
 

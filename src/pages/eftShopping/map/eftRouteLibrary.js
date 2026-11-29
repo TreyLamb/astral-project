@@ -26,8 +26,10 @@ export function routeSnapshot(route) {
     waypoints: (route.waypoints || []).map((w) => ({ y: w.y, x: w.x, bulge: w.bulge || 0 })),
     closed: !!route.closed,
     closeBulge: route.closeBulge || 0,
-    radius: route.radius ?? 40,
+    radius: route.radius ?? 100,
     rule: route.rule ? JSON.parse(JSON.stringify(route.rule)) : { mode: 'inherit', categories: [] },
+    outside: route.outside === 'show' ? 'show' : 'hide',
+    locked: route.locked === 'exclude' ? 'exclude' : 'include',
     color: route.color,
   };
 }
@@ -97,8 +99,10 @@ export function routeFromSaved(saved, makeId, { nameSuffix = '' } = {}) {
     waypoints: (saved.waypoints || []).map((w) => ({ ...w })),
     closed: !!saved.closed,
     closeBulge: saved.closeBulge || 0,
-    radius: saved.radius ?? 40,
+    radius: saved.radius ?? 100,
     rule: saved.rule ? JSON.parse(JSON.stringify(saved.rule)) : { mode: 'inherit', categories: [] },
+    outside: saved.outside === 'show' ? 'show' : 'hide',
+    locked: saved.locked === 'exclude' ? 'exclude' : 'include',
     color: saved.color,
     hidden: false,
   };

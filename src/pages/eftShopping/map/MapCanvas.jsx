@@ -366,10 +366,12 @@ export default function MapCanvas({
   // real Leaflet marker with its own lifecycle, so `draggable` actually works
   // and the position is exact to wherever it is let go — the tighter you zoom,
   // the finer the latlng you get, with no snapping of any kind.
+  // A new waypoint has no position until the first map click (lat === null).
+  const draftPlaced = draftWaypoint?.lat != null;
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return undefined;
-    if (!draftWaypoint) return undefined;
+    if (!draftPlaced) return undefined;
 
     const marker = L.marker([draftWaypoint.lat, draftWaypoint.lng], {
       draggable: true,
@@ -391,13 +393,13 @@ export default function MapCanvas({
     return () => { map.removeLayer(marker); draftRef.current = null; };
     // Only the draft appearing or disappearing rebuilds it. Position updates
     // while dragging must not, or the marker is torn out from under the cursor.
-  }, [!draftWaypoint]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [draftPlaced]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Moving the draft from outside (the "recentre" button) still has to move the
-  // marker, but never while the user is the one dragging it.
+  // Moving the draft from outside (a click elsewhere on the map) still has to move
+  // the marker, but never while the user is the one dragging it.
   useEffect(() => {
     const marker = draftRef.current;
-    if (!marker || !draftWaypoint || marker.dragging?.moving?.()) return;
+    if (!marker || !draftPlaced || marker.dragging?.moving?.()) return;
     const at = marker.getLatLng();
     if (Math.abs(at.lat - draftWaypoint.lat) < 1e-12 && Math.abs(at.lng - draftWaypoint.lng) < 1e-12) return;
     marker.setLatLng([draftWaypoint.lat, draftWaypoint.lng]);

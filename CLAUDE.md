@@ -608,8 +608,17 @@ Consequences worth knowing before touching this:
   though the BTR runs there since 1.1.5 (wiki: BTR Driver page lists Lighthouse, Streets, Woods). Eight
   stop NAMES are known (allthings.how, north to south: WTP Building 2 Parking, Northern Checkpoint, WTP
   Building 1 Parking, Construction Site, UN Checkpoint, Road to Lighthouse, Southern Road, Village Crossroads)
-  but no source checked had coordinates: mapgenie (no category), tarkov.dev (`GraphQL server unavailable`),
-  wand.com (no BTR), tarkov-market (not in page data), the wiki (an image, `Lighthouse BTR stops map.png`).
+  🔴 **This note used to end "no source checked had coordinates", and that was a failure, not a fact.**
+  2026-11-29, Trey: *"IT 10000% HAS BTR locations ... just because it's not on the 2 sources that you check
+  every time doesn't mean it doesn't exist."* One extended web search for "Lighthouse BTR stops interactive map"
+  turned up five trackers; **tarkovquestie.com/tarkov-tools/btr-tracker/lighthouse embeds all eight stops in
+  GAME coordinates** in its Next.js page data (verified against the game files on Woods/Streets, same to 2 m).
+  `npm run eft:gamespots` (`scripts/buildEftGameSpots.mjs`, `map/eftGameSpots.js`) converts them onto
+  mapgenie's basemap (fit from locked doors: 1 m median on Lighthouse) and merges them at load, together with
+  tarkov.dev's quest zones (from `json.tarkov.dev/regular/*`, which stays up while the API is down). The fit is
+  NOT good enough on Customs, Shoreline, Reserve, Interchange or Streets (24-320 m: mapgenie's art is not to
+  scale there), so nothing converted is drawn on those maps; a better warp is the open item.
+  ⚠️ Also: the SP-Tushonka mirror's default branch is now **`4.1x-dev`**; `main` 404s every path.
 
 ### Map reference sites (Trey's, 2026-08-16 — also in `EftShoppingPlan.md`)
 Use these in order when mapgenie doesn't have something. **mapgenie treats
@@ -1229,6 +1238,32 @@ Before you write, say, or build around "X is unavailable / there's no source for
 5. **Frame it as your gap until proven otherwise.** Say "I couldn't find another
    source — do you know one?" rather than "no source exists." The second is a
    claim about the world you usually haven't earned.
+
+### 🔴 The usual sources are where the search STARTS (Trey, 2026-11-29)
+
+*"IT 10000% HAS BTR locations and has for a long time. effing find them. don't half ass it like before. just
+because it's not on the 2 sources that you check every time doesn't mean it doesn't exist. Whatever is making
+you not be smart enough or look hard enough change it in the claude.md."*
+
+What went wrong: Lighthouse BTR stops were checked against mapgenie, tarkov.dev, wand.com, tarkov-market and a
+wiki image, then written down as "no source had coordinates". The game had shipped them; a community tool had
+them in game coordinates the whole time. What found them in one pass, and is now the method:
+
+1. **If the thing exists in the game, someone publishes its data.** A gap in the sources we already use is a
+   reason to look further, never an answer. When Trey says it exists, it exists: keep going until you have it
+   or have exhausted the list below, and report that list.
+2. **Run an `extended` web search for the tools players use** ("<thing> <map> interactive map", "tracker",
+   "routes", "locations"), not for the data itself. Open EVERY tool site it returns.
+3. **Read the page source, not the page.** `curl` it and grep for the names you know: Next.js sites embed their
+   whole dataset (`__NEXT_DATA__`, `self.__next_f.push`), Nuxt has `__NUXT__`, others ship a JSON or chunk.
+   TarkovQuestie's eight Lighthouse stops were in the HTML, with x/z.
+4. **Search GitHub code** (`gh search code "<a name only the data would contain>"`) and check open-source
+   trackers' data folders. Check the static mirrors behind dead APIs (json.tarkov.dev serves while
+   api.tarkov.dev is down).
+5. **Verify a new source against something already known** (the same tracker's Woods stops matched the game
+   files) before building on it, and say what you verified.
+6. **Images count as a source of last resort, not a dead end:** a map image can be aligned to our basemap on
+   shared landmarks and its points converted, with the error measured.
 
 This applies to data sources, libraries, assets, and docs alike.
 

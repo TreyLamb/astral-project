@@ -244,8 +244,10 @@ export function useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast
       waypoints: [],
       closed: false,
       closeBulge: 0,
-      radius: 40,
+      radius: 100,
       rule: { mode: 'inherit', categories: [] },
+      outside: 'hide',
+      locked: 'include',
       color: pick(ROUTE_COLOURS, prev.length),
       hidden: false,
     }]);

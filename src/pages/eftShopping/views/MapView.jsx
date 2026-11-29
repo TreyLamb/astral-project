@@ -7,9 +7,10 @@ import {
   autoFit, solveFromPairs, calibrationError, project,
   metresPerMapUnit, metresPerSourceUnit,
 } from '../map/eftMapProject';
-import { resolveMarkers, routeManifest } from '../map/eftMapFilters';
+import { resolveMarkers, routeManifest, needsKey, isExtractCategory } from '../map/eftMapFilters';
 import { markerSearchText, searchMatcher } from '../map/eftMapSearch';
 import { readQuestNames, questSpots, buildLayer } from '../map/eftQuestLayer';
+import { withGameSpots } from '../map/eftGameSpots';
 import { readScreenshotLines, imageFrom } from '../map/questScreenshot';
 import QuestLayerPanel from '../map/QuestLayerPanel';
 import { useMapDrawing, routePolyline } from '../map/useMapDrawing';
@@ -50,6 +51,18 @@ const loadLockIndex = () => {
 
 // Quest markers whose quest BSG has renamed since mapgenie drew them, joined to the current name
 // (`npm run eft:markerquests`). Same shape and loading as the lock index above.
+// BTR stops and quest zones that only exist in game coordinates, converted onto mapgenie's basemaps
+// (`npm run eft:gamespots`, map/eftGameSpots.js). A failed load just means the map shows what mapgenie has.
+let gameSpotsPromise = null;
+const loadGameSpots = () => {
+  if (!gameSpotsPromise) {
+    gameSpotsPromise = import('../data/gameSpots.json')
+      .then((mod) => mod.default || mod)
+      .catch(() => ({ maps: {} }));
+  }
+  return gameSpotsPromise;
+};
+
 let markerQuestsPromise = null;
 const loadMarkerQuests = () => {
   if (!markerQuestsPromise) {
@@ -372,9 +385,9 @@ export default function MapView() {
     });
 
     setLoading(true);
-    loader().then((mod) => {
+    Promise.all([loader(), loadGameSpots()]).then(([mod, spots]) => {
       if (cancelled) return;
-      const d = mod.default || mod;
+      const d = withGameSpots(mod.default || mod, spots.maps?.[mapKey]);
       setData(d);
 
       const storedPresets = MapStore.getPresets(mapKey);
@@ -548,32 +561,23 @@ export default function MapView() {
     setWpVersion((v) => v + 1);
   }, [mapKey]);
 
-  // A pin starts life dead centre of what you are already looking at, which is
-  // almost always within a drag of where you want it — and the further in you
-  // are zoomed, the finer that drag gets. Nothing snaps.
+  // A new pin has no position until the next click on the map puts it there
+  // (Trey, 2026-11-29: it used to start at the centre of the view, which sat under
+  // a side panel often enough to read as "some random place"). While the form is
+  // open, any further map click moves it, and it can still be dragged.
   const startWaypoint = useCallback(() => {
-    const map = mapRef.current;
-    if (!isLiveMap(map)) return;
-    const c = map.getCenter();
     setDraft({
       id: `wp-${uid()}`,
       mapKey,
       name: '',
       catId: '',
-      lat: c.lat,
-      lng: c.lng,
+      lat: null,
+      lng: null,
     });
   }, [mapKey]);
 
-  const recentreDraft = useCallback(() => {
-    const map = mapRef.current;
-    if (!isLiveMap(map) || !draft) return;
-    const c = map.getCenter();
-    setDraft((d) => (d ? { ...d, lat: c.lat, lng: c.lng } : d));
-  }, [draft]);
-
   const commitWaypoint = useCallback(() => {
-    if (!draft) return;
+    if (!draft || draft.lat == null) return;
     const cat = (data?.categories || []).find((c) => String(c.id) === String(draft.catId));
     const wp = {
       ...draft,
@@ -611,6 +615,13 @@ export default function MapView() {
   // Everything downstream works in map units, so project once here rather than
   // re-projecting inside every filter pass.
   // Search is NOT one of these filters any more: it reaches every marker (see searchHits).
+  // Locked-door marker ids, so a marker that links to one (or names a key) can be left out of a route.
+  const lockedDoorIds = useMemo(() => {
+    if (!data) return new Set();
+    const doorCats = new Set(data.categories.filter((c) => c.icon === 'locked_door').map((c) => c.id));
+    return new Set(data.markers.filter((m) => doorCats.has(m.cat)).map((m) => Number(m.id)));
+  }, [data]);
+
   const placed = useMemo(() => {
     if (!data) return [];
     const out = [];
@@ -619,10 +630,11 @@ export default function MapView() {
       const pt = toPoint(m);
       if (!pt) continue;
       const renamed = questRenames?.get(m.id);
-      out.push({ ...m, y: pt[0], x: pt[1], ...(renamed ? { questNow: renamed } : {}) });
+      const locked = !lockedDoorIds.has(Number(m.id)) && needsKey(m, lockedDoorIds);
+      out.push({ ...m, y: pt[0], x: pt[1], ...(renamed ? { questNow: renamed } : {}), ...(locked ? { locked } : {}) });
     }
     return out;
-  }, [data, toPoint, prefs.showFound, found, questRenames]);
+  }, [data, toPoint, prefs.showFound, found, questRenames, lockedDoorIds]);
 
   // What each marker can be found by, built once per map rather than on every keystroke.
   const searchIndex = useMemo(() => {
@@ -648,14 +660,21 @@ export default function MapView() {
     if (polyline.length < 2 || !activeRoute.radius) return null;
     // The slider is in metres; the geometry is in map units.
     const radius = unitsPerMetre ? activeRoute.radius * unitsPerMetre : activeRoute.radius;
-    return { polyline, radius, rule: activeRoute.rule };
+    return { polyline, radius, rule: activeRoute.rule, outside: activeRoute.outside, locked: activeRoute.locked };
   }, [activeRoute, unitsPerMetre]);
+
+  // Extracts and transits answer to the map filter ticks only, whatever a route or zone says.
+  const mapOnlyCategories = useMemo(
+    () => new Set((data?.categories || []).filter(isExtractCategory).map((c) => c.id)),
+    [data],
+  );
 
   const resolverOpts = useMemo(() => ({
     globalCategories: visibleCats,
     zones: draw.zones,
     route: routeFilter,
-  }), [visibleCats, draw.zones, routeFilter]);
+    mapOnlyCategories,
+  }), [visibleCats, draw.zones, routeFilter, mapOnlyCategories]);
 
   const { visible: filteredMarkers, hidden } = useMemo(
     () => resolveMarkers(placed, resolverOpts),
@@ -683,7 +702,7 @@ export default function MapView() {
     // The quest layer is a different picture of the same map: only the listed quests' spots, no pins. The
     // search box still narrows it.
     if (layerOn) return placed.filter((m) => questBadges.has(m.id) && (!searchHits || searchHits.has(m.id)));
-    const base = searchHits ? placed.filter((m) => searchHits.has(m.id)) : filteredMarkers;
+    const base = searchHits ? placed.filter((m) => searchHits.has(m.id)) : prefs.pinsOnly ? [] : filteredMarkers;
     if (!data || !Object.keys(pinned).length) return base;
     const shown = new Set(base.map((m) => m.id));
     const extra = [];
@@ -694,7 +713,8 @@ export default function MapView() {
       if (pt) extra.push({ ...m, y: pt[0], x: pt[1] });
     }
     return extra.length ? [...base, ...extra] : base;
-  }, [data, filteredMarkers, placed, searchHits, pinned, found, prefs.showFound, toPoint, layerOn, questBadges]);
+  }, [data, filteredMarkers, placed, searchHits, pinned, found, prefs.showFound, prefs.pinsOnly, toPoint, layerOn,
+    questBadges]);
 
   const jumpToQuest = useCallback((markers) => {
     const pts = markers.map((m) => toPoint(m)).filter(Boolean);
@@ -898,6 +918,10 @@ export default function MapView() {
   const drawing = !!draw.tool;
 
   const onMapClick = (point) => {
+    if (draft && !calMode) {
+      setDraft((d) => (d ? { ...d, lat: point[0], lng: point[1] } : d));
+      return;
+    }
     if (calMode) {
       if (!pendingMarker) return;
       setCalPairs((prev) => [...prev, {
@@ -1123,9 +1147,9 @@ export default function MapView() {
             locks={locks}
             markerSize={prefs.markerSize}
             detailZoom={prefs.detailZoom}
-            markersInteractive={!drawing && !draw.editTarget}
+            markersInteractive={!drawing && !draw.editTarget && !draft}
             overlays={overlays}
-            cursor={drawing || calMode ? 'crosshair'
+            cursor={drawing || calMode || draft ? 'crosshair'
               : draw.editTarget?.kind === 'segment' ? 'copy'
                 : draw.editTarget ? 'move' : ''}
             draftWaypoint={draft}
@@ -1192,6 +1216,17 @@ export default function MapView() {
           >
             My quests{questList.ids.length ? ` (${questList.ids.length})` : ''}
           </button>
+          <button
+            type="button"
+            className={`eft-btn eft-btn-sm eft-ql-toggle${prefs.pinsOnly ? ' eft-is-on' : ''}`}
+            onClick={() => setPrefs({ pinsOnly: !prefs.pinsOnly })}
+            aria-pressed={!!prefs.pinsOnly}
+            title={prefs.pinsOnly
+              ? 'Back to your filters'
+              : 'Show only your pinned markers, waypoints, zones and routes. Your filter ticks are kept; a search still shows its hits.'}
+          >
+            Pins only{Object.keys(pinned).length ? ` (${Object.keys(pinned).length})` : ''}
+          </button>
           {eraseBackup ? (
             <button type="button" className="eft-btn eft-btn-sm eft-is-on" onClick={undoErase}
               title="Put back what the last quick erase removed">
@@ -1250,7 +1285,7 @@ export default function MapView() {
         {prefs.toolbarOpen ? '❯' : '❮'}
       </button>
 
-      {/* Left edge: filters, waypoints, zones, routes. */}
+      {/* Left edge (Trey, 2026-11-29): filters, routes, my waypoints, my quests, zones, along route, presets. */}
       <button
         type="button"
         className={`eft-railtab eft-railtab-left${prefs.railOpen ? '' : ' eft-is-closed'}`}
@@ -1395,7 +1430,7 @@ export default function MapView() {
             sub={data ? `of ${data.markers.length}` : '—'} />
           <Stat label="Hidden" value={hidden.total}
             sub={hidden.total
-              ? `${hidden.byScope.route} route · ${hidden.byScope.zone} zone · ${hidden.byScope.global} map`
+              ? `${hidden.byScope.route} route · ${hidden.byScope.outside} outside route · ${hidden.byScope.zone} zone · ${hidden.byScope.global} map`
               : 'nothing filtered'} />
           <Stat label="Found" value={Object.keys(found).length} tone="green" />
           <Stat label="Scale" value={metresPerUnit ? `${Math.round(metresPerUnit)} m/u` : '—'}
@@ -1625,21 +1660,40 @@ export default function MapView() {
             </div>
           </Panel>
 
-          <QuestLayerPanel
-            layer={questLayer.length || !questList.ids.length ? questLayer
-              : questList.ids.map((id, i) => ({ n: i + 1, id, name: id, map: null, markers: [] }))}
-            mapName={mapConfig.name}
-            on={!!prefs.questLayerOn}
-            onToggleOn={(v) => setPrefs({ questLayerOn: v })}
-            open={panelOpen('quests')}
-            onToggleOpen={(v) => setPanel('quests', v)}
-            status={questStatus}
-            onImage={readQuestImage}
-            onRemove={(id) => writeQuestList(questList.ids.filter((x) => x !== id))}
-            onClear={() => { writeQuestList([]); setQuestStatus(null); setPrefs({ questLayerOn: false }); }}
-            onAdd={(id) => writeQuestList([...questList.ids, id])}
-            allQuests={allQuests}
-            onJump={jumpToQuest}
+          <RoutePanel
+            routes={draw.routes}
+            categories={data?.categories || []}
+            visibleCats={visibleCats}
+            activeRouteId={draw.activeRouteId}
+            tool={draw.tool}
+            metresPerUnit={metresPerUnit}
+            mergeTolerance={draw.mergeTolerance}
+            minMergePoints={draw.minMergePoints}
+            canUndo={draw.canUndo}
+            canRedo={draw.canRedo}
+            open={panelOpen('routes')}
+            onToggleOpen={(v) => setPanel('routes', v)}
+            onNew={draw.newRoute}
+            onSelect={(id) => {
+              // Clearing the tool is the fix for "clicking edit made me start a
+              // new line": `tool` is global, so it stayed on 'route' from the
+              // last route you drew and the next map click extended this one.
+              draw.setTool(null);
+              draw.setActiveRouteId(id);
+            }}
+            onUpdate={draw.updateRoute}
+            onRemove={draw.removeRoute}
+            onClear={draw.clearRoute}
+            onSetTool={draw.setTool}
+            onUndo={draw.undo}
+            onRedo={draw.redo}
+            onJoin={draw.joinTo}
+            savedRoutes={draw.savedRoutes}
+            onSaveAs={draw.saveRouteAs}
+            onUpdateSaved={draw.updateSavedFrom}
+            onRenameSaved={draw.renameSavedRoute}
+            onDeleteSaved={draw.deleteSavedRoute}
+            onLoadSaved={draw.loadSavedRoute}
           />
 
           <Panel
@@ -1650,9 +1704,9 @@ export default function MapView() {
             help={(
               <>
                 <p>
-                  Your own pins, separate from the points of a route. <b>+ Waypoint</b> drops a
-                  draggable dot — place it, name it, save it. It lands exactly where you let go,
-                  so zoom in for a finer placement.
+                  Your own pins, separate from the points of a route. Press <b>+ Waypoint</b>,
+                  then click the map where you want it. Click again (or drag the dot) to move it,
+                  name it, save it. Zoom in for a finer placement.
                 </p>
                 <p>Click a name to centre the map on it.</p>
                 <p>
@@ -1672,7 +1726,9 @@ export default function MapView() {
             {draft ? (
               <div className="eft-wp-form">
                 <div className="eft-note eft-note-tight" style={{ marginBottom: 6 }}>
-                  Drag the dot on the map, then name it.
+                  {draft.lat == null
+                    ? 'Click the map where you want this waypoint.'
+                    : 'Click the map again or drag the dot to move it, then name it.'}
                 </div>
                 <input
                   className="eft-input"
@@ -1694,13 +1750,14 @@ export default function MapView() {
                     <option key={c.id} value={c.id}>{c.group} — {c.title}</option>
                   ))}
                 </select>
-                <div className="eft-note" style={{ marginBottom: 6 }}>
-                  {draft.lat.toFixed(6)}, {draft.lng.toFixed(6)}
-                </div>
+                {draft.lat != null ? (
+                  <div className="eft-note" style={{ marginBottom: 6 }}>
+                    {draft.lat.toFixed(6)}, {draft.lng.toFixed(6)}
+                  </div>
+                ) : null}
                 <div className="eft-controls">
-                  <button type="button" className="eft-btn eft-btn-sm eft-is-primary" onClick={commitWaypoint}>Save</button>
-                  <button type="button" className="eft-btn eft-btn-sm" onClick={recentreDraft}
-                    title="Move the dot back to the middle of the current view">Recentre</button>
+                  <button type="button" className="eft-btn eft-btn-sm eft-is-primary" onClick={commitWaypoint}
+                    disabled={draft.lat == null}>Save</button>
                   <button type="button" className="eft-btn eft-btn-sm" onClick={() => setDraft(null)}>Cancel</button>
                 </div>
               </div>
@@ -1739,6 +1796,23 @@ export default function MapView() {
             ) : null}
           </Panel>
 
+          <QuestLayerPanel
+            layer={questLayer.length || !questList.ids.length ? questLayer
+              : questList.ids.map((id, i) => ({ n: i + 1, id, name: id, map: null, markers: [] }))}
+            mapName={mapConfig.name}
+            on={!!prefs.questLayerOn}
+            onToggleOn={(v) => setPrefs({ questLayerOn: v })}
+            open={panelOpen('quests')}
+            onToggleOpen={(v) => setPanel('quests', v)}
+            status={questStatus}
+            onImage={readQuestImage}
+            onRemove={(id) => writeQuestList(questList.ids.filter((x) => x !== id))}
+            onClear={() => { writeQuestList([]); setQuestStatus(null); setPrefs({ questLayerOn: false }); }}
+            onAdd={(id) => writeQuestList([...questList.ids, id])}
+            allQuests={allQuests}
+            onJump={jumpToQuest}
+          />
+
           <ZonePanel
             zones={draw.zones}
             categories={data?.categories || []}
@@ -1753,42 +1827,6 @@ export default function MapView() {
             onUpdate={draw.updateZone}
             onRemove={draw.removeZone}
             onMove={draw.moveZone}
-          />
-
-          <RoutePanel
-            routes={draw.routes}
-            categories={data?.categories || []}
-            visibleCats={visibleCats}
-            activeRouteId={draw.activeRouteId}
-            tool={draw.tool}
-            metresPerUnit={metresPerUnit}
-            mergeTolerance={draw.mergeTolerance}
-            minMergePoints={draw.minMergePoints}
-            canUndo={draw.canUndo}
-            canRedo={draw.canRedo}
-            open={panelOpen('routes')}
-            onToggleOpen={(v) => setPanel('routes', v)}
-            onNew={draw.newRoute}
-            onSelect={(id) => {
-              // Clearing the tool is the fix for "clicking edit made me start a
-              // new line": `tool` is global, so it stayed on 'route' from the
-              // last route you drew and the next map click extended this one.
-              draw.setTool(null);
-              draw.setActiveRouteId(id);
-            }}
-            onUpdate={draw.updateRoute}
-            onRemove={draw.removeRoute}
-            onClear={draw.clearRoute}
-            onSetTool={draw.setTool}
-            onUndo={draw.undo}
-            onRedo={draw.redo}
-            onJoin={draw.joinTo}
-            savedRoutes={draw.savedRoutes}
-            onSaveAs={draw.saveRouteAs}
-            onUpdateSaved={draw.updateSavedFrom}
-            onRenameSaved={draw.renameSavedRoute}
-            onDeleteSaved={draw.deleteSavedRoute}
-            onLoadSaved={draw.loadSavedRoute}
           />
 
           {routeFilter ? (
