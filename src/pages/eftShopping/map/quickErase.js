@@ -20,7 +20,7 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
  * The rows of the dialog, in order. Only rows with something to erase are returned, so an empty list
  * means there is nothing to do.
  */
-export function eraseItems({ zones = 0, routes = 0, visibleCats, defaultCats, search = '', pinned = 0 }) {
+export function eraseItems({ zones = 0, routes = 0, visibleCats, defaultCats, search = '', pinned = 0, hot = 0 }) {
   const items = [];
   if (zones) items.push({ key: 'zones', label: 'Zones', detail: plural(zones, 'zone'), checked: true });
   if (routes) items.push({ key: 'routes', label: 'Routes', detail: plural(routes, 'route'), checked: true });
@@ -38,6 +38,14 @@ export function eraseItems({ zones = 0, routes = 0, visibleCats, defaultCats, se
       key: 'pinned',
       label: 'Pinned markers',
       detail: `${plural(pinned, 'marker')} kept on screen; these carry over between sessions`,
+      checked: false,
+    });
+  }
+  if (hot) {
+    items.push({
+      key: 'hot',
+      label: 'Super-highlights',
+      detail: `${plural(hot, 'marker')} drawn red on top; these carry over between sessions`,
       checked: false,
     });
   }

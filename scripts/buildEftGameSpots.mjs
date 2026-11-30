@@ -6,6 +6,9 @@
 // Sources (2026-11-29), all public, no key:
 //   - json.tarkov.dev/regular/{tasks,tasks_en,maps}: the files tarkov.dev's own API serves from. They stay up
 //     while api.tarkov.dev answers "GraphQL server unavailable". Quest zones + BTR stops (Woods, Streets).
+//   - json.tarkov.dev/regular/maps also lists every static loot container (type id + game position); names come
+//     from SPT's locale. Only containers with no mapgenie marker of the same kind nearby are written, which on
+//     Lighthouse is most of the 1.1.5 water treatment plant (mapgenie never redrew it).
 //   - tarkovquestie.com/tarkov-tools/btr-tracker/<map>: BTR stops in game coordinates, including the 8
 //     Lighthouse stops added in 1.1.5 that tarkov.dev, SPT's globals and mapgenie all lack. Verified against
 //     the game files on Woods/Streets (same coordinates to within 2 m).
@@ -14,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fitGameToMap, toLatLng, unitsPerMetre, normStop } from '../src/pages/eftShopping/map/eftGameSpots.js';
+import { fitGameToMap, toLatLng, unitsPerMetre, normStop, CONTAINER_ICON } from '../src/pages/eftShopping/map/eftGameSpots.js';
 import { questSpots } from '../src/pages/eftShopping/map/eftQuestLayer.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,6 +82,7 @@ async function main() {
   const tdMaps = Object.values(mapsRaw.data.maps);
   const tdByName = new Map(tdMaps.map((m) => [m.normalizedName, m]));
   const mapsEn = await getJson('https://json.tarkov.dev/regular/maps_en').catch(() => ({ data: {} }));
+  const locale = await getJson('https://raw.githubusercontent.com/sp-tarkov/server/master/project/assets/database/locales/global/en.json');
 
   const quests = readJson(path.join(EFT, 'data/questIndex.json')).quests;
   const lockIndex = readJson(path.join(EFT, 'data/lockIndex.json')).maps;
@@ -172,13 +176,42 @@ async function main() {
       });
     }
 
+    // Loot containers. A game container within reach of a mapgenie marker of the same kind is that marker; the
+    // reach grows with the fit error so a loose fit cannot double every container.
+    const reach = Math.max(8, fit.errMedian * 2) * upm;
+    const catByIcon = new Map(record.categories.map((c) => [c.icon, c]));
+    const containers = [];
+    const unnamed = new Set();
+    // A desk is three or four drawers at one spot; same-kind containers within 1.5 m become one marker "x N".
+    const piles = [];
+    for (const c of td?.lootContainers || []) {
+      const name = locale[`${c.lootContainer} Name`];
+      const p = c.position;
+      const pile = piles.find((q) => q.name === name && Math.hypot(q.p.x - p.x, q.p.z - p.z) < 1.5 && Math.abs(q.p.y - p.y) < 1.5);
+      if (pile) pile.n += 1; else piles.push({ name, p, n: 1, type: c.lootContainer });
+    }
+    for (const { name, p: position, n, type } of piles) {
+      const c = { lootContainer: type, position };
+      const icon = name && CONTAINER_ICON[name];
+      if (!icon) { unnamed.add(name || c.lootContainer); continue; }
+      const [lat, lng] = toLatLng(fit, c.position.x, c.position.z);
+      const cat = catByIcon.get(icon);
+      if (cat && record.markers.some((m) => m.cat === cat.id && Math.hypot(m.lat - lat, m.lng - lng) < reach)) continue;
+      containers.push({
+        id: idFor(`${key}|box|${name}|${c.position.x.toFixed(1)}|${c.position.y.toFixed(1)}|${c.position.z.toFixed(1)}`),
+        icon, title: n > 1 ? `${name} x${n}` : name, lat, lng,
+        desc: `**Note:** From the game's own loot container list (tarkov.dev); mapgenie has no ${name.toLowerCase()} here${n > 1 ? ` (${n} at this spot)` : ''}. Placed ${near}.`,
+      });
+    }
+
     out.maps[key] = {
       fit: { anchors: fit.anchors, kept: fit.kept, dropped: fit.dropped, errMedian: fit.errMedian, errP90: fit.errP90 },
       btr,
       questZones,
+      containers,
     };
     report.push(`anchors ${fit.kept}/${fit.anchors}, error median ${fit.errMedian} m p90 ${fit.errP90} m`,
-      `BTR ${btr.length}`, `quest zones ${questZones.length} for ${seenQuests.size} quests without a mapgenie spot`);
+      `BTR ${btr.length}`, `containers added ${containers.length}${unnamed.size ? ` (no category: ${[...unnamed].join(', ')})` : ''}`, `quest zones ${questZones.length} for ${seenQuests.size} quests without a mapgenie spot`);
     console.log(report.join(' | '));
     if (AUDIT) {
       if (fit.dropped.length) console.log('   dropped anchors:', fit.dropped.join('; '));

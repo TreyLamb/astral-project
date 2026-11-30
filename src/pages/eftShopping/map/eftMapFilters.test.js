@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import { withGameSpots } from './eftGameSpots';
 import fs from 'node:fs';
 
 import {
-  makeResolver, resolveMarkers, routeManifest, routeSettings, needsKey, isExtractCategory, isMineCategory,
+  makeResolver, resolveMarkers, routeManifest, routeSettings, needsKey, isExtractCategory, isMineCategory, isBtrCategory,
 } from './eftMapFilters';
 import {
   pointInPolygon, distanceToPolyline, nearestVertex, nearestSegment,
@@ -145,6 +146,23 @@ describe('route settings, every combination', () => {
   it('only Extraction and Transit count as extracts, never stairs ("Transition")', () => {
     expect([{ icon: 'exit' }, { icon: 'transit' }, { icon: 'transition' }].map(isExtractCategory))
       .toEqual([true, true, false]);
+  });
+
+  it('a route never hides Lighthouse BTR stops; the map tick alone decides (Trey, 2026-11-29)', () => {
+    const rec = withGameSpots(
+      JSON.parse(fs.readFileSync(new URL('./data/markers/lighthouse.json', import.meta.url), 'utf8')),
+      JSON.parse(fs.readFileSync(new URL('../data/gameSpots.json', import.meta.url), 'utf8')).maps.lighthouse,
+    );
+    const btr = rec.categories.find(isBtrCategory);
+    const stops = rec.markers.filter((m) => m.cat === btr.id).map((m) => ({ ...m, y: m.lat, x: m.lng }));
+    expect(stops).toHaveLength(8);
+    // A short Custom route with nothing picked and the outside hidden, nowhere near most stops.
+    const route = { polyline: [[stops[0].y, stops[0].x], [stops[0].y + 0.001, stops[0].x]], radius: 0.0001,
+      rule: { mode: 'only', categories: [] }, outside: 'hide', locked: 'exclude' };
+    const on = resolveMarkers(stops, { globalCategories: new Set([btr.id]), zones: [], route, mapOnlyCategories: [btr.id] });
+    expect(on.visible).toHaveLength(8);
+    const off = resolveMarkers(stops, { globalCategories: new Set(), zones: [], route, mapOnlyCategories: [btr.id] });
+    expect(off.visible).toHaveLength(0);
   });
 
   it('mines are recognised on every map that has them (Trey, 2026-11-29: a route must not hide mines)', () => {

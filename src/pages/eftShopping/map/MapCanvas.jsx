@@ -47,6 +47,7 @@ export default function MapCanvas({
   activeFloor,
   found,
   pinned,
+  hot,
   highlighted,
   badges,
   locks,
@@ -265,8 +266,10 @@ export default function MapCanvas({
         colour: cat?.color ? `#${String(cat.color).replace('#', '')}` : '#cdbb96',
         dim: !!found?.[m.id],
         pinned: !!pinned?.[m.id],
+        // Super-highlighted: bright red, cyan outline, drawn over everything (Trey, 2026-11-29).
+        hot: !!hot?.[m.id],
         // A search match: same size, cyan glow (Trey, 2026-11-27).
-        glow: !!highlighted?.has(m.id),
+        glow: !!highlighted?.has(m.id) || !!hot?.[m.id],
         // The quest layer's number for this spot (its row in the My quests list).
         badge: badges?.get(m.id) ?? null,
         // The source decides pin vs place-name per category, with the one override we
@@ -283,7 +286,7 @@ export default function MapCanvas({
     layer.setScale(MARKER_SCALES[markerSize] ?? MARKER_SCALES.normal);
     layer.setDetailZoom(detailZoom);
     layer.setItems(items);
-  }, [markers, categories, found, pinned, highlighted, badges, locks, toPoint, markerSize, detailZoom]);
+  }, [markers, categories, found, pinned, hot, highlighted, badges, locks, toPoint, markerSize, detailZoom]);
 
   // --- overlays -----------------------------------------------------------
   // Every overlay is positioned in lat/lng with a fixed pixel weight or

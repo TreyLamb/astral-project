@@ -10,10 +10,10 @@ describe('quick erase', () => {
 
   it('ticks the session layer, leaves pinned markers unticked', () => {
     const items = eraseItems({
-      zones: 2, routes: 1, visibleCats: set(1), defaultCats: set(1, 2), search: 'key', pinned: 3,
+      zones: 2, routes: 1, visibleCats: set(1), defaultCats: set(1, 2), search: 'key', pinned: 3, hot: 2,
     });
     expect(items.map((i) => [i.key, i.checked])).toEqual([
-      ['zones', true], ['routes', true], ['filters', true], ['search', true], ['pinned', false],
+      ['zones', true], ['routes', true], ['filters', true], ['search', true], ['pinned', false], ['hot', false],
     ]);
   });
 

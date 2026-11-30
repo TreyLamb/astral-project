@@ -2,7 +2,7 @@ import L from 'leaflet';
 
 import sheetUrl from './data/assets/markers.png';
 import spriteData from './data/markerSprites.json';
-import { SPRITE_ALIAS } from './eftGameSpots.js';
+import { SPRITE_ALIAS, GLYPH_ALIAS } from './eftGameSpots.js';
 import {
   textSizeForZoom, DEFAULT_DETAIL_ZOOM, DOT_FILL, DOT_RING, DOT_FOUND,
 } from './eftMapLabels';
@@ -137,6 +137,45 @@ function glowOff(ctx) {
   ctx.shadowBlur = 0;
 }
 
+// Super-highlight (Trey, 2026-11-29: "i want it to turn like bright red ... so then it would be right red with
+// the cyan outline. so i can prioritize that icon over all other icons"). The icon's own art is recoloured: its
+// body goes bright red and its light glyph stays white, so it is still the same icon, just unmistakably the one
+// that matters. Drawn after every other pin, name and key callout, so nothing sits on top of it.
+const HOT_RED = [255, 32, 44];
+const HOT_DOT = '#ff202c';
+const hotCache = new Map();
+
+/** The category's sprite, recoloured red, as its own small canvas (made once per category). */
+function hotSprite(sheet, p, key) {
+  if (hotCache.has(key)) return hotCache.get(key);
+  let out = null;
+  try {
+    const c = document.createElement('canvas');
+    c.width = p.width;
+    c.height = p.height;
+    const cx = c.getContext('2d');
+    cx.drawImage(sheet, p.x, p.y, p.width, p.height, 0, 0, p.width, p.height);
+    const img = cx.getImageData(0, 0, p.width, p.height);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+      // Light pixels are the glyph: kept white. Near-black is the outline: dark red. The rest is the body: red.
+      const t = Math.min(1, Math.max(0, (lum - 0.5) / 0.3));
+      const base = lum < 0.1 ? [90, 0, 6] : HOT_RED;
+      d[i] = base[0] + (255 - base[0]) * t;
+      d[i + 1] = base[1] + (255 - base[1]) * t;
+      d[i + 2] = base[2] + (255 - base[2]) * t;
+    }
+    cx.putImageData(img, 0, 0);
+    out = c;
+  } catch {
+    out = null;   // a tainted canvas: fall back to the red dot below
+  }
+  hotCache.set(key, out);
+  return out;
+}
+
 const DOT_R = 7;
 const DOT_RING_W = 3;
 
@@ -157,7 +196,10 @@ const LABEL_FONT = "'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', 'Segoe U
 const SHEET = spriteData.positions || {};
 // Categories added from game data borrow an existing sprite (map/eftGameSpots.js).
 const POSITIONS = { ...SHEET, ...Object.fromEntries(Object.entries(SPRITE_ALIAS).map(([id, from]) => [id, SHEET[from]])) };
-export const SPRITE_GLYPHS = spriteData.glyphs || {};
+export const SPRITE_GLYPHS = {
+  ...Object.fromEntries(Object.entries(GLYPH_ALIAS).map(([icon, from]) => [icon, spriteData.glyphs?.[from]])),
+  ...(spriteData.glyphs || {}),
+};
 
 export const MARKER_SCALES = { small: 0.62, normal: 0.85, large: 1.15 };
 
@@ -285,6 +327,7 @@ export const SpriteMarkerLayer = L.Layer.extend({
     const hits = [];
     const labels = [];
     const callouts = [];
+    const hot = [];
     const zoom = map.getZoom();
     // A pin sitting just off-screen still has its point on-screen, so pad the
     // cull box by one marker rather than by nothing.
@@ -307,6 +350,7 @@ export const SpriteMarkerLayer = L.Layer.extend({
       if (item.label) labels.push({ item, pt });
       else if (detail && item.pin && item.auto) labels.push({ item, pt, auto: true });
       if (!item.pin) continue;
+      if (item.hot) { hot.push({ item, pt }); continue; }
 
       if (detail) {
         // The dot IS the coordinate — no anchor offset, no artwork.
@@ -552,6 +596,56 @@ export const SpriteMarkerLayer = L.Layer.extend({
       // the two you can see.
       hits.push({ marker: item.marker, ...box });
       hits.push({ marker: item.marker, x: pt.x - 7, y: pt.y - 7, w: 14, h: 14 });
+    }
+
+    // --- super-highlighted icons, over every pin, name and callout -----------
+    for (const { item, pt } of hot) {
+      const p = POSITIONS[item.marker.cat];
+      ctx.globalAlpha = 1;
+      if (detail || !p || !this._sheet) {
+        const r = detail ? DOT_R : 6 * scale;
+        glowOn(ctx, 4);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r + DOT_RING_W, 0, Math.PI * 2);
+        ctx.fillStyle = SEARCH_GLOW;
+        ctx.fill();
+        glowOn(ctx, 16);
+        ctx.fill();
+        glowOff(ctx);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = HOT_DOT;
+        ctx.fill();
+        const grab = r + DOT_RING_W;
+        hits.push({ marker: item.marker, x: pt.x - grab, y: pt.y - grab, w: grab * 2, h: grab * 2 });
+        continue;
+      }
+      const w = (p.width / p.pixelRatio) * scale;
+      const h = (p.height / p.pixelRatio) * scale;
+      const x = pt.x - w / 2;
+      const y = pt.y - h;
+      const art = hotSprite(this._sheet, p, item.marker.cat);
+      const paint = () => (art
+        ? ctx.drawImage(art, 0, 0, p.width, p.height, x, y, w, h)
+        : ctx.drawImage(this._sheet, p.x, p.y, p.width, p.height, x, y, w, h));
+      // The cyan outline: a hard tight edge, then a wider bloom, the same passes a search match gets.
+      glowOn(ctx, 3);
+      for (let i = 0; i < 5; i++) paint();
+      glowOn(ctx, 18 * scale);
+      for (let i = 0; i < 3; i++) paint();
+      glowOff(ctx);
+      paint();
+      if (item.dim) {
+        const tick = 5 * scale;
+        ctx.strokeStyle = '#7a9a5c';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pt.x - tick, pt.y - tick);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.lineTo(pt.x + tick * 1.6, pt.y - tick * 2);
+        ctx.stroke();
+      }
+      hits.push({ marker: item.marker, x, y, w, h });
     }
 
     // --- quest-layer numbers, over everything ----------------------------

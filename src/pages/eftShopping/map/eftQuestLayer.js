@@ -13,7 +13,12 @@ import { normQuest, markerQuestName } from '../eftMarkerQuests.js';
 // "Is This a Reference?" read as "ls This a Reference?" was dropped outright (2026-11-29), because its first
 // word never matched. The bag scanner (tools/eftscan/labels.py `fold`) needed the same fix for the same font.
 const fold = (s) => s.replace(/[il1|!]/g, 'l').replace(/0/g, 'o');
-const tokens = (s) => (String(s || '').toLowerCase().replace(/[|!]/g, 'l').match(/[a-z0-9]+/g) || []).map(fold);
+// The reader drops the space before a part number: "Broadcast- Part2" (2026-11-29). Left fused, "part2" still
+// matched "part" and the 2 was never seen, so Part 1 won the tie. A number glued to the end of a word of three or
+// more letters is split off; a short scrap like "1s" (for "Is") is left alone.
+const unglue = (t) => t.replace(/^([a-z]{3,})(\d+)$/, '$1 $2').split(' ');
+const tokens = (s) => (String(s || '').toLowerCase().replace(/[|!]/g, 'l').match(/[a-z0-9]+/g) || [])
+  .flatMap(unglue).map(fold);
 
 function editDistance(a, b, cap) {
   if (Math.abs(a.length - b.length) > cap) return cap + 1;
@@ -31,7 +36,10 @@ function editDistance(a, b, cap) {
 const slack = (len) => (len >= 7 ? 2 : len >= 5 ? 1 : 0);
 
 // "Firel" for "Fire!" (the reader turns ! into l), "CPSU" exactly, "Medicine" with one letter wrong.
-function wordFound(word, lineTokens) {
+function wordFound(word, lineTokens, numeric = false) {
+  // A part number is the quest's identity: "Part 2" is never found by "Part 3", or by "part" alone, and only
+  // counts right after "part" (the "I" of "I Am Speed" folds to the same letter as a 1).
+  if (numeric) return lineTokens.some((t, i) => t === word && i > 0 && lineTokens[i - 1] === 'part');
   return lineTokens.some((t) => t === word
     || (t.length === word.length + 1 && t.startsWith(word))
     || (t[0] === word[0] && editDistance(word, t, slack(word.length)) <= slack(word.length)));
@@ -44,9 +52,10 @@ export function nameCoverage(name, line) {
   const lineTokens = tokens(line);
   let found = 0;
   let total = 0;
-  for (const w of words) {
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
     total += w.length;
-    if (wordFound(w, lineTokens)) found += w.length;
+    if (wordFound(w, lineTokens, i > 0 && words[i - 1] === 'part')) found += w.length;
   }
   return found / total;
 }
@@ -82,12 +91,17 @@ export function readQuestNames(lines, quests) {
       if (coverage < need) continue;
       const len = normQuest(q.name).length;
       if (!best || coverage > best.coverage || (coverage === best.coverage && len > best.len)) {
-        best = { id: q.id, name: q.name, line, coverage, len };
+        best = { id: q.id, name: q.name, line, coverage, len, also: [] };
+      } else if (coverage === best.coverage && len === best.len) {
+        best.also.push(q.name);
       }
     }
     if (best && !seen.has(best.id)) {
       seen.add(best.id);
-      out.push({ id: best.id, name: best.name, line: best.line, coverage: Math.round(best.coverage * 100) / 100 });
+      const hit = { id: best.id, name: best.name, line: best.line, coverage: Math.round(best.coverage * 100) / 100 };
+      // Two quests fit equally ("Broadcast - Part" with the number unreadable): say so rather than guess quietly.
+      if (best.also.length) hit.couldBe = best.also;
+      out.push(hit);
     }
   }
   return out;

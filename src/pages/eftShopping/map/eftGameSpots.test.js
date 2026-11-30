@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { fitGameToMap, toLatLng, withGameSpots, normStop, BTR_CAT, QUEST_ZONE_CAT } from './eftGameSpots';
+import { fitGameToMap, toLatLng, withGameSpots, normStop, BTR_CAT, QUEST_ZONE_CAT, DRAWER_CAT } from './eftGameSpots';
 import { questSpots } from './eftQuestLayer';
 
 const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -61,5 +61,30 @@ describe('the committed game spots', () => {
     const joined = questSpots(lh.markers, quests, new Map());
     expect(joined.get('ask-for-directions')?.length).toBe(4);
     expect(new Set(lh.markers.map((m) => m.id)).size).toBe(lh.markers.length);
+  });
+
+  it('adds the loot containers mapgenie lacks, e.g. the two PC blocks in Lighthouse WTP building 1 (Trey, 2026-11-29)', () => {
+    const raw = read('./data/markers/lighthouse.json');
+    const lh = withGameSpots(raw, spots.maps.lighthouse);
+    const pc = lh.categories.find((c) => c.icon === 'pc_block');
+    const added = lh.markers.filter((m) => m.cat === pc.id && !raw.markers.includes(m));
+    const stop = spots.maps.lighthouse.btr.find((s) => s.name === 'WTP Building 1 Parking');
+    const nearB1 = added.filter((m) => Math.hypot(m.lat - stop.lat, m.lng - stop.lng) < 0.04); // ~100 m at Lighthouse scale
+    expect(nearB1.length).toBeGreaterThanOrEqual(2);
+    expect(lh.categories.find((c) => c.id === DRAWER_CAT)?.title).toBe('Drawer (game data)');
+    expect(new Set(lh.markers.map((m) => m.id)).size).toBe(lh.markers.length);
+  });
+
+  it('never adds a container on top of a mapgenie marker of the same kind', () => {
+    for (const key of ['lighthouse', 'woods', 'the-lab']) {
+      const raw = read(`./data/markers/${key}.json`);
+      const byIcon = new Map(raw.categories.map((c) => [c.icon, c.id]));
+      for (const c of spots.maps[key].containers) {
+        const cat = byIcon.get(c.icon);
+        if (!cat) continue;
+        const clash = raw.markers.some((m) => m.cat === cat && Math.hypot(m.lat - c.lat, m.lng - c.lng) < 1e-6);
+        expect(clash).toBe(false);
+      }
+    }
   });
 });

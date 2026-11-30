@@ -52,6 +52,34 @@ describe('reading a quest-list screenshot', () => {
     expect(spots.get('is-this-a-reference')?.length).toBe(4);
   });
 
+  it('reads the part number even when it is glued to "Part" (Broadcast - Part 2 read as Part 1, 2026-11-29)', () => {
+    // Exactly what Tesseract.js returned for Trey's screenshot of the row.
+    const names = (line) => readQuestNames([line], quests).map((q) => q.name);
+    expect(names('x (C] ® = Broadcast- Part2 RHEE activel oe')).toEqual(['Broadcast - Part 2']);
+    expect(names('Broadcast - Part 3')).toEqual(['Broadcast - Part 3']);
+    expect(names('Broadcast - Part 1')).toEqual(['Broadcast - Part 1']);
+    expect(names('Broadcast - Partl')).toEqual(['Broadcast - Part 1']);
+    expect(names('x A 1s This a Reference?')).toEqual(['Is This a Reference?']);
+  });
+
+  it('every quest reads back as itself, with the part number spaced or glued on', () => {
+    // Before the fix, 160 multi-part quests read as their Part 1 when the number was glued on.
+    const wrong = [];
+    for (const q of quests) {
+      for (const text of new Set([q.name, q.name.replace(/Part (\d+)/, 'Part$1')])) {
+        const got = readQuestNames([text], quests)[0];
+        if (got?.id !== q.id) wrong.push(`${text} -> ${got?.name}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('says so when the part number could not be read, instead of guessing quietly', () => {
+    const [hit] = readQuestNames(['Broadcast - Part'], quests);
+    expect(hit.couldBe).toEqual(expect.arrayContaining(['Broadcast - Part 2', 'Broadcast - Part 5']));
+    expect(readQuestNames(['Broadcast - Part 2'], quests)[0].couldBe).toBeUndefined();
+  });
+
   it('survives the in-game search highlight wrecking one word', () => {
     expect(readQuestNames(['x B Revision - SHflBBHE of Tarkov'], quests).map((q) => q.name))
       .toEqual(['Revision - Streets of Tarkov']);

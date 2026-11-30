@@ -20,7 +20,7 @@
 //                      door / needing a key (Trey, 2026-11-29: "another setting within the route, to include
 //                      icons behind locked doors"). Known from mapgenie's descriptions only; see needsKey().
 //
-// EXTRACTS (Extraction + Transit) and MINES are ALWAYS decided by the map filter ticks alone, route or not, zone or not
+// EXTRACTS (Extraction + Transit), BTR STOPS and MINES are ALWAYS decided by the map filter ticks alone, route or not, zone or not
 // (Trey, 2026-11-29: "Extracts should ALWAYS show regardless of route filter. that's going to be ALWAYS
 // controlled by map filter"). `isExtractCategory()` names them; MapView passes their ids as `mapOnlyCategories`.
 // Pins and search hits are shown whatever these say (MapView). No route or a hidden (OFF) route: the map
@@ -63,6 +63,13 @@ export const isExtractCategory = (category) => category?.icon === 'exit' || cate
 
 /** Mines: like extracts, never hidden by a route or zone, and always on at load (Trey, 2026-11-29). */
 export const isMineCategory = (category) => category?.icon === 'minefield';
+
+/**
+ * BTR stops: a way off the map like an extract, so a route never hides them; the map filter tick alone decides
+ * (Trey, 2026-11-29, on Lighthouse: "either BTR stops still aren't programmed in or they aren't showing up along
+ * my route even though they should"). They are ordinary categories to a route's Custom picks no longer.
+ */
+export const isBtrCategory = (category) => category?.icon === 'btr_stop';
 
 /** A stored route's settings, with the defaults and the retired 'all' mode folded in. */
 export function routeSettings(route) {

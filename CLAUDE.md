@@ -532,6 +532,16 @@ guide prose that merely mentions another quest is not evidence. A "Part 2" is ne
 every join and the ~64 old names left unmatched (still searchable as written). Re-run after `eft:markers` or
 `eft:quests`.
 
+### 📍 Your own markers = waypoints with a category (2026-11-29)
+
+Trey wanted to add icons mapgenie lacks and keep them permanently. `map/eftMyMarkers.js` (tested) turns every
+waypoint that has a `catId` into an ordinary marker of that category (`mine: true`), merged into `data` in
+`MapView` on top of `baseData` (mapgenie + game data). It draws with the category's icon, obeys that filter tick,
+routes, zones and search, and syncs through the existing `users/{uid}/eft_waypoints` collection. A waypoint
+with no category stays a plain always-on pin. Entry points: the waypoint form, "+ Add my own X" on a Filters
+row's right-click menu and on any marker's right-click menu; a marker that is his has Move/Delete there.
+Do not build a second user-marker store; extend this one.
+
 ### 🗺️ "My quests" layer: paste a quest-list screenshot, flip the map to just those spots (2026-11-27)
 
 Ctrl+V (or drop, or Choose image on a phone) on `/EFTsh/map` reads a screenshot of the in-game quest list in
@@ -618,6 +628,13 @@ Consequences worth knowing before touching this:
   tarkov.dev's quest zones (from `json.tarkov.dev/regular/*`, which stays up while the API is down). The fit is
   NOT good enough on Customs, Shoreline, Reserve, Interchange or Streets (24-320 m: mapgenie's art is not to
   scale there), so nothing converted is drawn on those maps; a better warp is the open item.
+  **Loot containers too (2026-11-29).** Trey was standing by two PC blocks in Lighthouse WTP Building 1 that the
+  map did not show: mapgenie's Lighthouse predates the 1.1.5 rework. `json.tarkov.dev/regular/maps` lists every
+  static loot container (type id + game x/y/z; names from SPT's locale), so `eft:gamespots` now also adds each
+  container with no mapgenie marker of the same kind within max(8 m, 2x fit error), into the mapgenie category
+  with the same ICON (`CONTAINER_ICON` in `eftGameSpots.js`). Stacked drawers within 1.5 m become one marker
+  ("Drawer x4"); drawers get their own off-by-default "Drawer (game data)" category. Lighthouse gained 158,
+  Woods 105, Labs 181. mapgenie markers the game has no container for are left alone (not proof it is gone).
   ⚠️ Also: the SP-Tushonka mirror's default branch is now **`4.1x-dev`**; `main` 404s every path.
 
 ### Map reference sites (Trey's, 2026-08-16 — also in `EftShoppingPlan.md`)
@@ -695,6 +712,8 @@ place we override it, so **do not "fix" it back** to match mapgenie.
   new colour. `SpriteMarkerLayer._draw` now measures every ordinary label first, then settles
   the persisting ones against that finished picture, nudging vertically. A BTR label is never
   dropped on collision, only moved; if every candidate collides it draws anyway, on top.
+- **A route or zone never hides BTR stops** (2026-11-29): like extracts and mines, `isBtrCategory()` puts them in
+  `mapOnlyCategories`, so only the BTR Stop filter tick decides.
 - **`BTR Stop` is NOT auto-on** (reversed 2026-10-13, same rule as Locked Door above). The
   09-22 preset migration had copied it into his stored "Default view" preset; migration v2 in
   `MapView.jsx` strips it, and nothing is ever folded into an existing preset again.

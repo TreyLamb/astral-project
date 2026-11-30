@@ -10,8 +10,26 @@
 
 export const BTR_CAT = 4743;
 export const QUEST_ZONE_CAT = 990955;
+export const DRAWER_CAT = 990956;
 /** Category id -> the category whose sprite it borrows. */
-export const SPRITE_ALIAS = { [QUEST_ZONE_CAT]: 955 };
+export const SPRITE_ALIAS = { [QUEST_ZONE_CAT]: 955, [DRAWER_CAT]: 1017 };
+/** Icon name -> the icon whose legend glyph it borrows. */
+export const GLYPH_ALIAS = { drawer: 'filing_cabinet' };
+
+/**
+ * The game's loot container name (SPT locale) -> the icon of the mapgenie category it is drawn in. Matched on
+ * the category ICON, never its id. Drawers have no mapgenie category, so they get their own (off by default).
+ * Trey, 2026-11-29: "i'm standing in building 1 on lighthouse and there's 2 pc blocks by me but they aren't on
+ * the map" — mapgenie's Lighthouse predates the 1.1.5 rework; the game's own container list has them.
+ */
+export const CONTAINER_ICON = {
+  'PC block': 'pc_block', Toolbox: 'toolbox', 'Weapon box': 'weapon_box', 'Duffle bag': 'duffle_bag',
+  Jacket: 'clothes', 'Dead Scav': 'dead_scav', Safe: 'safe', 'Wooden crate': 'crate',
+  'Technical supply crate': 'crate', 'Grenade box': 'grenade', 'Wooden ammo box': 'ammo_box',
+  'Medbag SMU06': 'meds', Medcase: 'meds', 'Ration supply crate': 'provisions', 'Buried barrel cache': 'cache',
+  'Ground cache': 'cache', 'Cash register': 'money', 'Plastic suitcase': 'other_loot', 'Filing cabinet': 'filing_cabinet',
+  Drawer: 'drawer', 'Medical supply crate': 'meds', 'Common fund stash': 'cache',
+};
 
 function lsq3(rows, b) {
   const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
@@ -122,6 +140,29 @@ export function withGameSpots(record, spots) {
     categories.push({ id: QUEST_ZONE_CAT, title: 'Quest Zone (game data)', group: 'Locations', groupId: 202,
       icon: 'quest_item', color: '453A49', displayType: 'marker', circle: null, premium: false, count: zones.length });
     for (const z of zones) markers.push({ id: z.id, cat: QUEST_ZONE_CAT, title: z.title, desc: z.desc, lat: z.lat, lng: z.lng });
+  }
+  // Loot containers the game has and mapgenie does not (the build script already dropped any within reach of a
+  // mapgenie marker of the same kind). Each joins the mapgenie category with its icon.
+  const containers = spots.containers || [];
+  if (containers.length) {
+    const byIcon = new Map(categories.map((c) => [c.icon, c]));
+    if (!byIcon.has('drawer') && containers.some((c) => c.icon === 'drawer')) {
+      const drawer = { id: DRAWER_CAT, title: 'Drawer (game data)', group: 'Loot', groupId: 200, icon: 'drawer',
+        color: '386150', displayType: 'marker', circle: null, premium: false, count: 0 };
+      categories.push(drawer);
+      byIcon.set('drawer', drawer);
+    }
+    const added = new Map();
+    for (const c of containers) {
+      const cat = byIcon.get(c.icon);
+      if (!cat) continue;
+      markers.push({ id: c.id, cat: cat.id, title: c.title, desc: c.desc, lat: c.lat, lng: c.lng });
+      added.set(cat.id, (added.get(cat.id) || 0) + 1);
+    }
+    for (const [id, n] of added) {
+      const i = categories.findIndex((c) => c.id === id);
+      categories[i] = { ...categories[i], count: (categories[i].count || 0) + n };
+    }
   }
   return { ...record, categories, markers };
 }

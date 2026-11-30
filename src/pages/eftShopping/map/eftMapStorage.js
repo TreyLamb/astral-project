@@ -13,6 +13,7 @@ const KEY = {
   routes: (map) => `${P}routes_${map}_v1`,
   found: (map) => `${P}found_${map}_v1`,
   pinned: (map) => `${P}pinned_${map}_v1`,
+  hot: (map) => `${P}hot_${map}_v1`,
   waypoints: (map) => `${P}waypoints_${map}_v1`,
   presets: (map) => `${P}presets_${map}_v1`,
   // One-time flag: has this map's presets already been backfilled with the
@@ -199,6 +200,11 @@ export const MapStore = {
   getPinned: (map) => read(KEY.pinned(map), {}),
   setPinned: (map, v) => write(KEY.pinned(map), v),
 
+  // { [markerId]: true } — super-highlighted markers: drawn bright red with a cyan outline, on top of every
+  // other icon, and kept on the map whatever the filters say (Trey, 2026-11-29). Per map, like pinned.
+  getHot: (map) => read(KEY.hot(map), {}),
+  setHot: (map, v) => write(KEY.hot(map), v),
+
   // null means "never seeded", which is distinct from "the user deleted them
   // all" — only the first case gets the starter preset.
   getPresets: (map) => {
@@ -253,6 +259,7 @@ export function exportMapData(mapKeys) {
       routes: MapStore.getRoutes(m),
       found: MapStore.getFound(m),
       pinned: MapStore.getPinned(m),
+      hot: MapStore.getHot(m),
       presets: MapStore.getPresets(m),
       waypoints: MapStore.getWaypoints(m),
     }])),
@@ -279,6 +286,7 @@ export function importMapData(json) {
     if (data.routes) MapStore.setRoutes(map, data.routes);
     if (data.found) MapStore.setFound(map, data.found);
     if (data.pinned) MapStore.setPinned(map, data.pinned);
+    if (data.hot) MapStore.setHot(map, data.hot);
     if (data.presets) MapStore.setPresets(map, data.presets);
     if (data.waypoints) MapStore.setWaypoints(map, data.waypoints);
     restored.push(map);

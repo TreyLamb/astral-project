@@ -7,10 +7,11 @@ import {
   autoFit, solveFromPairs, calibrationError, project,
   metresPerMapUnit, metresPerSourceUnit,
 } from '../map/eftMapProject';
-import { resolveMarkers, routeManifest, needsKey, isExtractCategory, isMineCategory } from '../map/eftMapFilters';
+import { resolveMarkers, routeManifest, needsKey, isExtractCategory, isMineCategory, isBtrCategory } from '../map/eftMapFilters';
 import { markerSearchText, searchMatcher } from '../map/eftMapSearch';
 import { readQuestNames, questSpots, buildLayer } from '../map/eftQuestLayer';
 import { withGameSpots } from '../map/eftGameSpots';
+import { withMyMarkers, myMarkerCategory } from '../map/eftMyMarkers';
 import { readScreenshotLines, imageFrom } from '../map/questScreenshot';
 import QuestLayerPanel from '../map/QuestLayerPanel';
 import { useMapDrawing, routePolyline } from '../map/useMapDrawing';
@@ -251,7 +252,8 @@ export default function MapView() {
 
   const [unlocked, setUnlocked] = useState(readUnlock);
   const [prefs, setPrefsState] = useState(() => MapStore.getPrefs());
-  const [data, setData] = useState(null);
+  // The map as published (mapgenie + game data). `data` below adds your own markers on top.
+  const [baseData, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(null);
   const [activeFloor, setActiveFloor] = useState(null);
@@ -259,6 +261,8 @@ export default function MapView() {
   const [found, setFound] = useState({});
   // { [markerId]: true } — pins held on the map whatever the category filters say.
   const [pinned, setPinned] = useState({});
+  // { [markerId]: true } — super-highlighted: red with a cyan outline, on top of every icon, never filtered away.
+  const [hot, setHot] = useState({});
   // { x, y, marker } while a marker's right-click menu is open.
   const [markerMenu, setMarkerMenu] = useState(null);
   // marker id -> lockIndex record, for the map currently open.
@@ -353,8 +357,8 @@ export default function MapView() {
   // constant; on the vector basemap it comes from tarkov.dev's transform.
   // Computed up here because the drawing hook needs it: whether two waypoints
   // are the same place is a question about ground distance.
-  const usingTilesForScale = base === 'tiles' && !!data?.tiles?.url;
-  const metresPerUnit = usingTilesForScale ? metresPerSourceUnit(data) : metresPerMapUnit(mapConfig);
+  const usingTilesForScale = base === 'tiles' && !!baseData?.tiles?.url;
+  const metresPerUnit = usingTilesForScale ? metresPerSourceUnit(baseData) : metresPerMapUnit(mapConfig);
   const unitsPerMetre = metresPerUnit ? 1 / metresPerUnit : null;
 
   const draw = useMapDrawing({ mapKey, getUnitsPerPixel, metresPerUnit, onToast: showToast });
@@ -403,6 +407,7 @@ export default function MapView() {
 
       setFound(MapStore.getFound(mapKey));
       setPinned(MapStore.getPinned(mapKey));
+      setHot(MapStore.getHot(mapKey));
       setMarkerMenu(null);
       setCalibrationState(MapStore.getCalibration(mapKey) || autoFit(d.markers, mapConfig.bounds));
       setBase(d.tiles?.url ? 'tiles' : 'svg');
@@ -430,6 +435,10 @@ export default function MapView() {
     void wpVersion;
     return MapStore.getWaypoints(mapKey);
   }, [mapKey, wpVersion]);
+
+  // A waypoint given a category is a marker of that category (map/eftMyMarkers.js): icon, filter tick, routes,
+  // zones and search all treat it like the rest. The one being moved is left out; its draggable draft stands in.
+  const data = useMemo(() => withMyMarkers(baseData, waypoints, draft?.id), [baseData, waypoints, draft?.id]);
 
   useEffect(() => {
     if (!userId) return undefined;
@@ -529,10 +538,12 @@ export default function MapView() {
       const current = MapStore.getQuestLayer().ids;
       const added = found.map((q) => q.id).filter((id) => !current.includes(id));
       writeQuestList([...current, ...added]);
+      const unsure = found.filter((q) => q.couldBe)
+        .map((q) => ` Could not read which part "${q.line.trim()}" is, so I added ${q.name}; it could be ${q.couldBe.join(' or ')}.`);
       setQuestStatus({
         message: `Read ${found.length} quest${found.length === 1 ? '' : 's'}`
           + (added.length < found.length ? `, ${added.length} new` : '')
-          + '. Remove any that are wrong with ×.',
+          + '. Remove any that are wrong with ×.' + unsure.join(''),
       });
     } catch (err) {
       setQuestStatus({ error: true, message: `Could not read that image (${err?.message || err}).` });
@@ -567,16 +578,18 @@ export default function MapView() {
   // (Trey, 2026-11-29: it used to start at the centre of the view, which sat under
   // a side panel often enough to read as "some random place"). While the form is
   // open, any further map click moves it, and it can still be dragged.
-  const startWaypoint = useCallback(() => {
+  const startWaypoint = useCallback((catId = '') => {
+    setPrefs({ railOpen: true });
+    setPanel('waypoints', true);
     setDraft({
       id: `wp-${uid()}`,
       mapKey,
       name: '',
-      catId: '',
+      catId: String(catId || ''),
       lat: null,
       lng: null,
     });
-  }, [mapKey]);
+  }, [mapKey, setPrefs, setPanel]);
 
   const commitWaypoint = useCallback(() => {
     if (!draft || draft.lat == null) return;
@@ -708,9 +721,9 @@ export default function MapView() {
     draw.updateRoute(r.id, { clickedIds: [...ids] });
   }, [governingRoute, draw]);
 
-  // Extracts, transits and mines answer to the map filter ticks only, whatever a route or zone says.
+  // Extracts, transits, BTR stops and mines answer to the map filter ticks only, whatever a route or zone says.
   const mapOnlyCategories = useMemo(
-    () => new Set((data?.categories || []).filter((c) => isExtractCategory(c) || isMineCategory(c)).map((c) => c.id)),
+    () => new Set((data?.categories || []).filter((c) => isExtractCategory(c) || isMineCategory(c) || isBtrCategory(c)).map((c) => c.id)),
     [data],
   );
 
@@ -756,20 +769,20 @@ export default function MapView() {
     // search box still narrows it.
     if (layerOn) return placed.filter((m) => questBadges.has(m.id) && (!searchHits || searchHits.has(m.id)));
     const base = searchHits ? placed.filter((m) => searchHits.has(m.id)) : prefs.pinsOnly ? [] : filteredMarkers;
-    if (!data || !Object.keys(pinned).length) return base;
+    if (!data || (!Object.keys(pinned).length && !Object.keys(hot).length)) return base;
     const shown = new Set(base.map((m) => m.id));
     // An icon right-clicked away stays away even when it is pinned; only a search brings it back to un-hide it.
     const clicked = mapRouteFilter && mapRouteFilter.hideClicked !== false
       ? new Set(mapRouteFilter.clickedIds || []) : null;
     const extra = [];
     for (const m of data.markers) {
-      if (!pinned[m.id] || shown.has(m.id) || clicked?.has(m.id)) continue;
+      if (!(pinned[m.id] || hot[m.id]) || shown.has(m.id) || clicked?.has(m.id)) continue;
       if (!prefs.showFound && found[m.id]) continue;
       const pt = toPoint(m);
       if (pt) extra.push({ ...m, y: pt[0], x: pt[1] });
     }
     return extra.length ? [...base, ...extra] : base;
-  }, [data, filteredMarkers, placed, searchHits, pinned, found, prefs.showFound, prefs.pinsOnly, toPoint, layerOn,
+  }, [data, filteredMarkers, placed, searchHits, pinned, hot, found, prefs.showFound, prefs.pinsOnly, toPoint, layerOn,
     questBadges, mapRouteFilter]);
 
   const jumpToQuest = useCallback((markers) => {
@@ -930,6 +943,21 @@ export default function MapView() {
     MapStore.setPinned(mapKey, {});
   };
 
+  const toggleHot = (marker) => {
+    setHot((prev) => {
+      const next = { ...prev };
+      if (next[marker.id]) delete next[marker.id];
+      else next[marker.id] = true;
+      MapStore.setHot(mapKey, next);
+      return next;
+    });
+  };
+
+  const clearHot = () => {
+    setHot({});
+    MapStore.setHot(mapKey, {});
+  };
+
   // --- quick erase ----------------------------------------------------------
   const eraseList = eraseOpen ? eraseItems({
     zones: draw.zones.length,
@@ -938,6 +966,7 @@ export default function MapView() {
     defaultCats: defaultVisibleFromPresets(presets, data?.categories),
     search,
     pinned: Object.keys(pinned).length,
+    hot: Object.keys(hot).length,
   }) : [];
 
   const confirmErase = (keys) => {
@@ -949,10 +978,12 @@ export default function MapView() {
       visibleCats: new Set(visibleCats),
       search,
       pinned,
+      hot,
     });
     if (has('filters')) setVisibleCats(defaultVisibleFromPresets(presets, data?.categories));
     if (has('search')) setSearch('');
     if (has('pinned')) clearPins();
+    if (has('hot')) clearHot();
     setEraseOpen(false);
     showToast(`Erased ${describeErased(keys, eraseList)}. Undo erase brings it back.`);
   };
@@ -965,6 +996,7 @@ export default function MapView() {
     if (has('filters')) setVisibleCats(b.visibleCats);
     if (has('search')) setSearch(b.search);
     if (has('pinned')) { setPinned(b.pinned); MapStore.setPinned(mapKey, b.pinned); }
+    if (has('hot')) { setHot(b.hot); MapStore.setHot(mapKey, b.hot); }
     setEraseBackup(null);
     showToast('Quick erase undone');
   };
@@ -1051,7 +1083,7 @@ export default function MapView() {
     // The pin being moved is skipped: its draggable draft IS it, and drawing the
     // saved copy too left a ghost at the old spot for the whole edit.
     for (const wp of waypoints) {
-      if (wp.id === editingPinId) continue;
+      if (wp.id === editingPinId || myMarkerCategory(data, wp)) continue;
       out.push({ kind: 'pin', point: [wp.lat, wp.lng], label: wp.name || 'Waypoint', color: wp.color || '#e0c07a' });
     }
 
@@ -1139,7 +1171,7 @@ export default function MapView() {
     return out;
   }, [draw.zones, draw.routes, draw.activeZoneId, draw.activeRouteId, draw.previewRing,
     draw.previewSegment, draw.snapTarget, draw.editTarget,
-    calMode, calPairs, pendingMarker, calibration, waypoints, editingPinId, draw.tool]);
+    calMode, calPairs, pendingMarker, calibration, waypoints, editingPinId, draw.tool, data]);
 
   if (!unlocked) {
     return (
@@ -1219,6 +1251,7 @@ export default function MapView() {
             activeFloor={activeFloor}
             found={found}
             pinned={pinned}
+            hot={hot}
             highlighted={layerOn ? questBadges : searchHits}
             badges={layerOn ? questBadges : null}
             locks={locks}
@@ -1562,6 +1595,7 @@ export default function MapView() {
         const sameCat = shownMarkers.filter((m) => m.cat === mk.cat);
         const unpinnedSame = sameCat.filter((m) => !pinned[m.id]).length;
         const pinCount = Object.keys(pinned).length;
+        const hotCount = Object.keys(hot).length;
         return (
           <div
             className="eft-ctxmenu"
@@ -1573,6 +1607,31 @@ export default function MapView() {
               {cat ? <CatIcon icon={cat.icon} color={cat.color} /> : null}
               <span className="eft-line-text">{mk.title || cat?.title}</span>
             </div>
+            {mk.mine ? (
+              <>
+                <button type="button" className="eft-ctxmenu-item"
+                  onClick={() => { const wp = waypoints.find((w) => w.id === mk.id); if (wp) renameWaypoint(wp); setMarkerMenu(null); }}>
+                  Move, rename or change my marker
+                </button>
+                <button type="button" className="eft-ctxmenu-item"
+                  onClick={() => { removeWaypoint(mk.id); setMarkerMenu(null); }}>
+                  Delete my marker
+                </button>
+              </>
+            ) : null}
+            {cat && !mk.mine ? (
+              <button type="button" className="eft-ctxmenu-item"
+                onClick={() => { startWaypoint(cat.id); setMarkerMenu(null); }}>
+                + Add my own {cat.title} (click the map to place it)
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="eft-ctxmenu-item eft-ctxmenu-hot"
+              onClick={() => { toggleHot(mk); setMarkerMenu(null); }}
+            >
+              {hot[mk.id] ? 'Remove super-highlight' : 'Super-highlight: bright red, on top of every icon'}
+            </button>
             <button
               type="button"
               className="eft-ctxmenu-item"
@@ -1605,6 +1664,15 @@ export default function MapView() {
                 Clear all {pinCount} pin{pinCount === 1 ? '' : 's'} on {mapConfig.name}
               </button>
             ) : null}
+            {hotCount ? (
+              <button
+                type="button"
+                className="eft-ctxmenu-item"
+                onClick={() => { clearHot(); setMarkerMenu(null); }}
+              >
+                Clear all {hotCount} super-highlight{hotCount === 1 ? '' : 's'} on {mapConfig.name}
+              </button>
+            ) : null}
           </div>
         );
       })() : null}
@@ -1623,6 +1691,10 @@ export default function MapView() {
             <CatIcon icon={ctxMenu.cat.icon} color={ctxMenu.cat.color} />
             <span className="eft-line-text">{ctxMenu.cat.title}</span>
           </div>
+          <button type="button" className="eft-ctxmenu-item"
+            onClick={() => { startWaypoint(ctxMenu.cat.id); setCtxMenu(null); }}>
+            + Add my own {ctxMenu.cat.title} (click the map to place it)
+          </button>
           <button type="button" className="eft-ctxmenu-item eft-is-fav"
             onClick={() => toggleFavorite(ctxMenu.cat)}>
             {isFavorite(ctxMenu.cat.id) ? '☆ Remove from Favorites' : '★ Add to Favorites'}
@@ -1811,6 +1883,11 @@ export default function MapView() {
                   then click the map where you want it. Click again (or drag the dot) to move it,
                   name it, save it. Zoom in for a finer placement.
                 </p>
+                <p>
+                  <b>Your own markers:</b> give a waypoint a category (PC Block, Toolbox...) and it becomes a marker of
+                  that kind, with its icon, shown by its filter tick, on routes and in search. Quickest way: right-click
+                  a category in Filters, or any marker of that kind, and pick <b>+ Add my own</b>.
+                </p>
                 <p>Click a name to centre the map on it.</p>
                 <p>
                   {userId
@@ -1821,7 +1898,7 @@ export default function MapView() {
             )}
             actions={(
               <button type="button" className="eft-btn eft-btn-sm eft-is-primary"
-                onClick={startWaypoint} disabled={!!draft}>
+                onClick={() => startWaypoint()} disabled={!!draft}>
                 + Waypoint
               </button>
             )}
@@ -1849,16 +1926,16 @@ export default function MapView() {
                   onChange={(e) => setDraft((d) => ({ ...d, catId: e.target.value }))}
                   style={{ width: '100%', marginBottom: 6 }}
                 >
-                  <option value="">No filter — always shown</option>
+                  <option value="">No category: a plain pin, always shown</option>
                   {(data?.categories || []).map((c) => (
                     <option key={c.id} value={c.id}>{c.group} — {c.title}</option>
                   ))}
                 </select>
-                {draft.lat != null ? (
-                  <div className="eft-note" style={{ marginBottom: 6 }}>
-                    {draft.lat.toFixed(6)}, {draft.lng.toFixed(6)}
-                  </div>
-                ) : null}
+                <div className="eft-note eft-note-tight" style={{ marginBottom: 6 }}>
+                  {myMarkerCategory(baseData, draft)
+                    ? `Saved as your own ${myMarkerCategory(baseData, draft).title} marker: its icon, its filter tick, routes and search.`
+                    : 'A plain pin that always shows. Pick a category to make it a marker of that kind instead.'}
+                </div>
                 <div className="eft-controls">
                   <button type="button" className="eft-btn eft-btn-sm eft-is-primary" onClick={commitWaypoint}
                     disabled={draft.lat == null}>Save</button>

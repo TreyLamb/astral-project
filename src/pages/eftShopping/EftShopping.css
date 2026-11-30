@@ -411,6 +411,27 @@
 }
 
 .eft-checkline:hover { color: var(--eft-text); }
+
+/* A checkbox line inside a field must not pick up `.eft-field label`'s tracked capitals. */
+.eft-checkline.eft-checkline-plain {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13.5px;
+  color: var(--eft-text-dim);
+  align-items: flex-start;
+  line-height: 1.35;
+}
+.eft-checkline-plain input { margin-top: 2px; flex: none; }
+
+.eft-handpicked {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 6px 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--eft-line);
+}
+.eft-handpicked-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .eft-checkline input { accent-color: var(--eft-tan); }
 
 /* ---------- Segmented control ---------- */

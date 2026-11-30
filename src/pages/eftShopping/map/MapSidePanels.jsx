@@ -116,6 +116,43 @@ function RuleEditor({ rule, categories, onChange, visibleCats, modes = ZONE_MODE
 }
 
 // The route's three settings, each independent (spec: the top of eftMapFilters.js).
+/**
+ * Right-click hiding for one route (Trey, 2026-11-29). It only acts while the route is filtering the map, i.e. NOT
+ * while it is being edited, so it is shown on the closed card of the route that is filtering — where it works —
+ * as well as in the edit card. The first build lived only in the edit card and told him to tick a box, press done
+ * (which hid the box) and then right-click: "You thought this was a good way to implement this?"
+ */
+function HandPicked({ route, onUpdate, editing = false }) {
+  const n = (route.clickedIds || []).length;
+  return (
+    <div className="eft-handpicked">
+      <span className="eft-label">Hand-picked icons</span>
+      <label className="eft-checkline eft-checkline-plain">
+        <input type="checkbox" checked={!!route.clickHide}
+          onChange={(e) => onUpdate({ clickHide: e.target.checked })} />
+        Right-click hides an icon
+      </label>
+      <label className="eft-checkline eft-checkline-plain">
+        <input type="checkbox" checked={route.hideClicked !== false}
+          onChange={(e) => onUpdate({ hideClicked: e.target.checked })} />
+        Keep right-clicked icons hidden
+      </label>
+      <div className="eft-handpicked-foot">
+        <span className="eft-note eft-note-tight">
+          {n ? `${n} icon${n === 1 ? '' : 's'} on the list` : 'Nothing right-clicked yet'}
+        </span>
+        <button type="button" className="eft-btn eft-btn-sm" disabled={!n}
+          onClick={() => onUpdate({ clickedIds: [] })} title="Empty the list; every icon on it comes back">Forget all</button>
+      </div>
+      {editing && route.clickHide ? (
+        <div className="eft-note eft-note-tight">
+          While you edit, the map shows everything, so right-clicks work once you press done.
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function RouteSettings({ route, categories, visibleCats, onUpdate }) {
   const s = routeSettings(route);
   const row = (label, options, value, onChange) => (
@@ -140,28 +177,7 @@ function RouteSettings({ route, categories, visibleCats, onUpdate }) {
       {row('Outside the route', ROUTE_OUTSIDE, s.outside, (v) => onUpdate({ outside: v }))}
       {row('Behind locked doors', ROUTE_LOCKED, s.locked, (v) => onUpdate({ locked: v }))}
 
-      {/* Trey, 2026-11-29: right-click icons away while this route is on, and an all-or-nothing switch for them. */}
-      <div className="eft-field" style={{ marginBottom: 6 }}>
-        <span className="eft-label">Hand-picked icons</span>
-        <label className="eft-checkline">
-          <input type="checkbox" checked={!!route.clickHide}
-            onChange={(e) => onUpdate({ clickHide: e.target.checked })} />
-          <span className="eft-line-text">Right-click hides icons</span>
-        </label>
-        <label className="eft-checkline">
-          <input type="checkbox" checked={route.hideClicked !== false}
-            onChange={(e) => onUpdate({ hideClicked: e.target.checked })} />
-          <span className="eft-line-text">Hide the icons I&apos;ve right-clicked ({(route.clickedIds || []).length})</span>
-          <button type="button" className="eft-btn eft-btn-sm" disabled={!(route.clickedIds || []).length}
-            onClick={(e) => { e.preventDefault(); onUpdate({ clickedIds: [] }); }}
-            title="Forget every icon on this list">Forget all</button>
-        </label>
-        <div className="eft-note eft-note-tight">
-          {route.clickHide
-            ? 'After done, right-click an icon on the map to hide it; search for a hidden one and right-click it to bring it back.'
-            : 'Tick the first box, press done, then right-click icons on the map to hide them for this route.'}
-        </div>
-      </div>
+      <HandPicked route={route} onUpdate={onUpdate} editing />
     </>
   );
 }
@@ -301,7 +317,7 @@ export function RoutePanel({
             <li><b>Behind locked doors</b>: <b>Leave out</b> hides markers mapgenie says are behind a
               locked door or need a key. Not every locked room&apos;s loot is tagged by mapgenie.</li>
           </ul>
-          <p>Extracts, transits and mines always follow your map filter ticks, route or not (mines are on at load). Pins and search hits
+          <p>Extracts, transits, BTR stops and mines always follow your map filter ticks, route or not (mines are on at load). Pins and search hits
             always show. No route, or every route switched OFF: your map filters decide everything.</p>
           <p><b>Hit <span className="eft-kbdish">edit</span> on a route first — that puts it in edit mode.</b> Then, on the map:</p>
           <ul className="eft-help-keys">
@@ -422,6 +438,9 @@ export function RoutePanel({
 
             {open ? (
               <>
+                <div className="eft-note eft-note-tight" style={{ marginBottom: 6 }}>
+                  Editing: the map shows everything until you press <b>done</b>.
+                </div>
                 <div className="eft-controls" style={{ marginBottom: 8 }}>
                   {/* With waypoints on screen you extend by clicking the last
                       one, so this is only here for a route that has none. */}
@@ -520,13 +539,9 @@ export function RoutePanel({
 
                 <div className="eft-field">
                   <span className="eft-label">
-                    Corridor — {r.radius} {metresPerUnit ? 'm' : 'units'}
-                    {corridorCount != null && r.id === governingRouteId ? ` · ${corridorCount} marker${corridorCount === 1 ? '' : 's'} inside` : ''}
+                    Corridor {r.radius} {metresPerUnit ? 'm' : 'units'}
+                    {corridorCount != null && r.id === governingRouteId ? ` · ${corridorCount} inside` : ''}
                   </span>
-                  <div className="eft-note eft-note-tight">
-                    Editing: the map shows everything as if there were no route. Press <b>done</b> or <b>Save</b> and
-                    these settings start filtering it.
-                  </div>
                   <input
                     type="range"
                     min="0"
@@ -536,11 +551,9 @@ export function RoutePanel({
                     onChange={(e) => onUpdate(r.id, { radius: Number(e.target.value) })}
                     style={{ width: '100%' }}
                   />
-                  <div className="eft-note eft-note-tight">
-                    {r.radius === 0
-                      ? '0 m: nothing is inside the route, so only what the settings below allow outside it shows.'
-                      : 'Markers inside the band follow the settings below.'}
-                  </div>
+                  {r.radius === 0 ? (
+                    <div className="eft-note eft-note-tight">0 m: nothing is inside the route.</div>
+                  ) : null}
                 </div>
 
                 <div style={{ marginTop: 8 }}>
@@ -569,6 +582,9 @@ export function RoutePanel({
                 {r.id === governingRouteId && !routeEditing ? ' · filtering the map' : ''}
               </div>
             )}
+            {!open && r.id === governingRouteId && !routeEditing ? (
+              <HandPicked route={r} onUpdate={(patch) => onUpdate(r.id, patch)} />
+            ) : null}
           </div>
         );
       })}
