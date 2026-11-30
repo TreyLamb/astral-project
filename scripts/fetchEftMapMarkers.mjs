@@ -1,7 +1,16 @@
 // Bakes per-map marker data into src/pages/eftShopping/map/data/markers/<key>.json
 //
-//   node scripts/fetchEftMapMarkers.mjs              # every calibrated map
+//   node scripts/fetchEftMapMarkers.mjs              # every calibrated map, into the holding folder
 //   node scripts/fetchEftMapMarkers.mjs woods customs
+//   node scripts/fetchEftMapMarkers.mjs --apply woods # replace the committed Woods with the held copy
+//   node scripts/fetchEftMapMarkers.mjs --apply assets # replace the sprite sheet + icon font too
+//
+// 🔴 A refresh never overwrites the committed maps (Trey, 2026-11-29: "we should be referencing their changes
+// first and if its worth REPLACING the map completely then yes do it, but not blindly replacing"). It writes to
+// .cache/eft-map-incoming/ and prints what would change against what is committed (eftMarkerDiff.js): basemap
+// version, markers added / removed / moved / renamed, categories. Read it, open the map if the basemap changed,
+// and only then --apply the maps that are worth taking. The 10-19 run silently put Ground Zero's broken basemap
+// back, and the 11-23 Pro-map change would have emptied five maps; both were straight overwrites.
 //
 // Same reliability model as the hideout snapshot: fetch once, commit the JSON,
 // runtime never calls anything. A wipe or a marker update means re-running this.
@@ -26,12 +35,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { diffMapRecords, describeDiff } from '../src/pages/eftShopping/map/eftMarkerDiff.js';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MAP_DIR = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'map', 'data');
 const CONFIG = path.join(MAP_DIR, 'mapConfig.json');
 const OUT_DIR = path.join(MAP_DIR, 'markers');
 const ASSET_DIR = path.join(MAP_DIR, 'assets');
 const SPRITE_JSON = path.join(MAP_DIR, 'markerSprites.json');
+const INCOMING = path.join(HERE, '..', '.cache', 'eft-map-incoming');
+const INCOMING_ASSETS = path.join(INCOMING, 'assets');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36';
 const MG_TILE_BASE = 'https://tiles.mapgenie.io';
@@ -390,8 +403,8 @@ async function fetchMap(map, sharedCategories) {
  * The font is what their own sidebar uses, so the filter list ends up showing
  * the same glyph next to "Ammo Box" that their site does.
  */
-async function writeSharedAssets(positions, spriteUrl) {
-  fs.mkdirSync(ASSET_DIR, { recursive: true });
+async function writeSharedAssets(positions, spriteUrl, assetDir = INCOMING_ASSETS) {
+  fs.mkdirSync(assetDir, { recursive: true });
   const written = [];
 
   // A run of Pro maps alone never sees a sprite URL, because that only appears
@@ -402,7 +415,7 @@ async function writeSharedAssets(positions, spriteUrl) {
   let sheetHeight = prior.sheetHeight ?? null;
   if (spriteUrl) {
     const png = await getBinary(spriteUrl);
-    fs.writeFileSync(path.join(ASSET_DIR, 'markers.png'), png);
+    fs.writeFileSync(path.join(assetDir, 'markers.png'), png);
     // IHDR is always the first chunk, so the dimensions sit at a fixed offset.
     sheetWidth = png.readUInt32BE(16);
     sheetHeight = png.readUInt32BE(20);
@@ -417,7 +430,7 @@ async function writeSharedAssets(positions, spriteUrl) {
       glyphs[m[1]] = m[2];
     }
     const woff = await getBinary(ICON_WOFF);
-    fs.writeFileSync(path.join(ASSET_DIR, 'icons.woff'), woff);
+    fs.writeFileSync(path.join(assetDir, 'icons.woff'), woff);
     written.push(`icons.woff ${(woff.length / 1024).toFixed(0)} KB, ${Object.keys(glyphs).length} glyphs`);
   } catch (err) {
     console.warn(`  icon font skipped — ${err.message}`);
@@ -425,7 +438,7 @@ async function writeSharedAssets(positions, spriteUrl) {
   }
 
   const sizes = new Set(Object.values(positions).map((p) => `${p.width}x${p.height}@${p.pixelRatio}`));
-  fs.writeFileSync(SPRITE_JSON, JSON.stringify({
+  fs.writeFileSync(path.join(assetDir, 'markerSprites.json'), JSON.stringify({
     source: 'mapgenie',
     fetchedAt: new Date().toISOString(),
     sheet: 'assets/markers.png',
@@ -441,9 +454,37 @@ async function writeSharedAssets(positions, spriteUrl) {
   console.log(`  assets: ${written.join(' · ')}`);
 }
 
+/** --apply: copy held maps (and, with `assets`, the sprite sheet + font) over the committed ones. */
+function applyIncoming(keys) {
+  if (!fs.existsSync(INCOMING)) { console.error('Nothing held. Run a refresh first.'); process.exit(1); }
+  const held = fs.readdirSync(INCOMING).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
+  const take = keys.filter((k) => k !== 'assets');
+  if (!take.length && !keys.includes('assets')) {
+    console.error(`Name the maps to apply (held: ${held.join(', ') || 'none'}), or "assets".`);
+    process.exit(1);
+  }
+  for (const key of take) {
+    const src = path.join(INCOMING, `${key}.json`);
+    if (!fs.existsSync(src)) { console.log(`${key}: nothing held`); continue; }
+    fs.copyFileSync(src, path.join(OUT_DIR, `${key}.json`));
+    fs.rmSync(src);
+    console.log(`${key}: applied`);
+  }
+  if (keys.includes('assets')) {
+    for (const f of ['markers.png', 'icons.woff']) {
+      const src = path.join(INCOMING_ASSETS, f);
+      if (fs.existsSync(src)) { fs.copyFileSync(src, path.join(ASSET_DIR, f)); console.log(`${f}: applied`); }
+    }
+    const sj = path.join(INCOMING_ASSETS, 'markerSprites.json');
+    if (fs.existsSync(sj)) { fs.copyFileSync(sj, SPRITE_JSON); console.log('markerSprites.json: applied'); }
+  }
+}
+
 async function main() {
   const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
-  const wanted = process.argv.slice(2);
+  const argv = process.argv.slice(2);
+  if (argv.includes('--apply')) { applyIncoming(argv.filter((a) => a !== '--apply')); return; }
+  const wanted = argv;
   const targets = config.maps
     // A map with no mapgenie id but an SVG still gets a basemap-only record.
     .filter((m) => (m.mapgenie.id || m.svgPath) && (wanted.length ? wanted.includes(m.key) : true))
@@ -501,12 +542,28 @@ async function main() {
       if (!data.markers.length && prevCount) {
         throw new Error(`mapgenie returned 0 markers; kept the committed ${prevCount}`);
       }
-      fs.writeFileSync(file, JSON.stringify(data));
-      const kb = (fs.statSync(file).size / 1024).toFixed(0);
+      // A basemap version pinned by hand stays pinned. Ground Zero's default-v2 answers 200 for every tile and is
+      // four broken fragments; it was pinned to v1 on 2026-09-11, and the 10-19 re-run wrote v2 straight back
+      // because the pin lived only in the record this script overwrites (Trey, 2026-11-29: "Ground zeros map is
+      // completely broken ... I thought this was an old bug?").
+      const prevTiles = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).tiles : null;
+      if (prevTiles?.pinnedVersion && data.tiles?.url) {
+        data.tiles = {
+          ...data.tiles,
+          url: data.tiles.url.replace(/default-v\d+/, prevTiles.pinnedVersion),
+          pinnedVersion: prevTiles.pinnedVersion,
+          pinnedReason: prevTiles.pinnedReason,
+        };
+      }
+      fs.mkdirSync(INCOMING, { recursive: true });
+      fs.writeFileSync(path.join(INCOMING, `${map.key}.json`), JSON.stringify(data));
+      const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+      const changes = prev ? describeDiff(diffMapRecords(prev, data)) : ['new map, nothing committed yet'];
       console.log(
-        `${data.markers.length} markers, ${data.categories.length} categories (${kb} KB)`
+        `${data.markers.length} markers, ${data.categories.length} categories, held for review`
         + (data.orphanCategories.length ? `  ! orphan categories: ${data.orphanCategories.join(', ')}` : ''),
       );
+      for (const line of changes.length ? changes : ['no changes']) console.log(`    ${line}`);
     } catch (err) {
       failures += 1;
       console.log(`FAILED — ${err.message}`);
@@ -522,7 +579,8 @@ async function main() {
     }
   }
 
-  console.log(failures ? `\n${failures} map(s) failed.` : '\nAll requested maps written.');
+  console.log(failures ? `\n${failures} map(s) failed.` : '\nHeld in .cache/eft-map-incoming/. Nothing committed was changed.');
+  console.log('Read the changes above, then: npm run eft:markers -- --apply <map> [<map>...] [assets]');
   process.exitCode = failures ? 1 : 0;
 }
 

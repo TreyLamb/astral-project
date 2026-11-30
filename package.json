@@ -50,7 +50,8 @@
     "canvas:login": "node scripts/canvasAutoCapture.mjs --login",
     "canvas:auto": "node scripts/canvasAutoCapture.mjs",
     "afrotc:pubs": "node scripts/afrotcPubs.mjs",
-    "eft:gamespots": "node scripts/buildEftGameSpots.mjs"
+    "eft:gamespots": "node scripts/buildEftGameSpots.mjs",
+    "eft:questmaps": "node scripts/buildEftQuestMaps.mjs"
   },
   "dependencies": {
     "@mintplex-labs/piper-tts-web": "^1.0.5",

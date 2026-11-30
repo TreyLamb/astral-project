@@ -139,7 +139,9 @@ export function withGameSpots(record, spots) {
   if (zones.length) {
     categories.push({ id: QUEST_ZONE_CAT, title: 'Quest Zone (game data)', group: 'Locations', groupId: 202,
       icon: 'quest_item', color: '453A49', displayType: 'marker', circle: null, premium: false, count: zones.length });
-    for (const z of zones) markers.push({ id: z.id, cat: QUEST_ZONE_CAT, title: z.title, desc: z.desc, lat: z.lat, lng: z.lng });
+    for (const z of zones) {
+      markers.push({ id: z.id, cat: QUEST_ZONE_CAT, title: z.title, desc: z.desc, lat: z.lat, lng: z.lng, ...(z.ring ? { ring: z.ring } : {}) });
+    }
   }
   // Loot containers the game has and mapgenie does not (the build script already dropped any within reach of a
   // mapgenie marker of the same kind). Each joins the mapgenie category with its icon.

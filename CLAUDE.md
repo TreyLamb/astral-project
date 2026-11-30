@@ -532,6 +532,37 @@ guide prose that merely mentions another quest is not evidence. A "Part 2" is ne
 every join and the ~64 old names left unmatched (still searchable as written). Re-run after `eft:markers` or
 `eft:quests`.
 
+### 🗺️ Ground Zero's basemap is PINNED to default-v1, and the fetch script keeps it (2026-11-29)
+
+mapgenie's Ground Zero default-v2 answers 200 for every tile and is four broken fragments. It was pinned to v1 on
+09-11, but only inside `ground-zero.json`, so the 10-19 `eft:markers` re-run wrote v2 straight back and Trey found the
+map broken again. `fetchEftMapMarkers.mjs` now carries any `tiles.pinnedVersion` from the committed file into the new
+one, and `eftMapSource.test.js` fails if Ground Zero leaves v1.
+
+🔴 **A refresh never overwrites a committed map (Trey, 2026-11-29: "we should be referencing their changes first and
+if its worth REPLACING the map completely then yes do it, but not blindly replacing").** `npm run eft:markers` now
+writes to `.cache/eft-map-incoming/` (gitignored) and prints, per map, what would change (`map/eftMarkerDiff.js`,
+tested): basemap version, markers added / removed / moved / renamed, categories, and a loud line when a map would be
+emptied. Read it, open the map if the basemap changed, then `npm run eft:markers -- --apply <map>... [assets]`.
+⚠️ **Open: the basemap images themselves are still hot-linked from mapgenie's CDN.** If they block, delete or change
+them, our maps go blank. A full copy is ~70-220 MB per map (~1.5-2 GB for all 13, measured 2026-11-29 at z12 and
+extrapolated); where to keep it is Trey's decision (asked 2026-11-29).
+
+### 🧭 Quests on more than one map (2026-11-29)
+
+`questIndex.json` has one map per quest (the wiki infobox's). `npm run eft:questmaps` reads every quest's objectives
+(`map/eftQuestMaps.js`, tested) into `data/questMaps.json`: 456 quests name a map, 120 of them one the index does not
+(The Tarkov Butcher: Ground Zero, then the stash on Streets). The My quests list uses it to name every map and, where
+the current map has no marker, show the objective for this map.
+🔴 **A quest row accounts for EVERY spot of the quest, on every map** (Trey, 2026-11-29: *"needle in a haystack is like 6-7
+locations and the script only put ONE waypoint down ... This is similar to the 'part' fail. this is bad"*). It has 6 spots
+on 4 maps and the row showed the 1 on screen and nothing else. `questMaps.json` now also carries `spots: { [map key]: n }`,
+built by joining every committed map exactly as the layer does, and each row lists the other maps as buttons that switch
+to them. A mapgenie spot on a map the quest's current objectives never name is shown as "not in current objectives"
+(The Tarkov Butcher still has mapgenie's old Shoreline stash). `eftQuestMaps.test.js` checks every multi-map quest
+from every one of its maps. Re-run `eft:questmaps` after `eft:quests`, `eft:markers`, `eft:markerquests` or
+`eft:gamespots`.
+
 ### 📍 Your own markers = waypoints with a category (2026-11-29)
 
 Trey wanted to add icons mapgenie lacks and keep them permanently. `map/eftMyMarkers.js` (tested) turns every
@@ -557,7 +588,8 @@ order with cyan badges; filters, zones, routes and pins are untouched. Stored in
   became the quest "Tracker".
 - **Spots come only from the map data**: a marker's `**Quest:**` name, or its `markerQuests.json` rename join.
   Trey said he does not want hand-placed extras. A quest with none says "no spot on this map" or "on Customs".
-  Glory to CPSU has none on Streets because mapgenie only has "Part 2" and the join refuses to guess.
+  Glory to CPSU has no mapgenie spot on Streets (mapgenie only has "Part 2", and the join refuses to guess), but
+  since 2026-11-29 the game's own quest zones place it: three journal spawns 2-6 m from mapgenie's "Museum" label.
 
 ---
 
@@ -625,9 +657,14 @@ Consequences worth knowing before touching this:
   GAME coordinates** in its Next.js page data (verified against the game files on Woods/Streets, same to 2 m).
   `npm run eft:gamespots` (`scripts/buildEftGameSpots.mjs`, `map/eftGameSpots.js`) converts them onto
   mapgenie's basemap (fit from locked doors: 1 m median on Lighthouse) and merges them at load, together with
-  tarkov.dev's quest zones (from `json.tarkov.dev/regular/*`, which stays up while the API is down). The fit is
-  NOT good enough on Customs, Shoreline, Reserve, Interchange or Streets (24-320 m: mapgenie's art is not to
-  scale there), so nothing converted is drawn on those maps; a better warp is the open item.
+  tarkov.dev's quest zones (from `json.tarkov.dev/regular/*`, which stays up while the API is down). 🔴 **CORRECTED 2026-11-29: the art was never the problem, the locked doors were.** This used to say Customs,
+  Reserve and Streets could not be placed because "mapgenie's art is not to scale". Fitted on extracts, transits and
+  BTR stops (joined by name) instead of locked doors, Streets is 4 m, Customs 8 m, Reserve 5 m, Ground Zero 4 m. The
+  build fits both anchor sets per map and keeps the better (`fit.source` in gameSpots.json). Still unplaced:
+  Shoreline (24 m), Factory, Interchange and The Lab (indoor / multi-floor; 169-500 m), Labyrinth and Icebreaker (no
+  shared anchors). Trey, same day: *"our map is similar to their map 99% of the time"*; he was right.
+  A quest zone that is an area draws its own outline (`ring`), e.g. The Tarkov Butcher's 70 m stash in front of the
+  MVD Academy.
   **Loot containers too (2026-11-29).** Trey was standing by two PC blocks in Lighthouse WTP Building 1 that the
   map did not show: mapgenie's Lighthouse predates the 1.1.5 rework. `json.tarkov.dev/regular/maps` lists every
   static loot container (type id + game x/y/z; names from SPT's locale), so `eft:gamespots` now also adds each

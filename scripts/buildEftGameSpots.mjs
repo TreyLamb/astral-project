@@ -53,6 +53,10 @@ function questieStops(html) {
   return [...out.values()];
 }
 
+// "Klimov Street [PMC]" (mapgenie) and "Klimov Street (Flare)" (tarkov.dev) are the same exit.
+const normPlace = (s) => String(s || '').toLowerCase().replace(/\(.*?\)|\[.*?\]/g, ' ')
+  .replace(/\b(?:extract|exfil)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+
 function idFor(s) {
   let h = 2166136261;
   for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
@@ -126,7 +130,35 @@ async function main() {
       const s = stops.get(normStop(m.title));
       if (s) anchors.push({ x: s.x, z: s.z, lat: m.lat, lng: m.lng, name: `BTR ${s.name}` });
     }
-    const fit = anchors.length >= 5 ? fitGameToMap(anchors) : null;
+    // Second anchor set: extracts, transits and BTR stops, joined by name. On Streets the locked doors put the fit
+    // 82 m off while these put it 4 m off (2026-11-29): the doors were never the art's fault, mapgenie's lock
+    // markers there sit loosely or join to the wrong lock. Customs 41 -> 8 m, Reserve 68 -> 5 m, Ground Zero 4 m.
+    // Whichever set fits better wins, per map.
+    const landmarks = [];
+    const cats = new Map(record.categories.map((c) => [c.id, c]));
+    const exits = record.markers.filter((m) => cats.get(m.cat)?.icon === 'exit');
+    for (const e of td?.extracts || []) {
+      const name = mapsEn.data?.[e.name] || e.name;
+      if (!e.position || landmarks.some((a) => a.name === `extract ${name}`)) continue;
+      const m = exits.find((x) => normPlace(x.title) === normPlace(name));
+      if (m) landmarks.push({ x: e.position.x, z: e.position.z, lat: m.lat, lng: m.lng, name: `extract ${name}` });
+    }
+    for (const m of record.markers) {
+      if (!btrCat || m.cat !== btrCat.id) continue;
+      const s = stops.get(normStop(m.title));
+      if (s) landmarks.push({ x: s.x, z: s.z, lat: m.lat, lng: m.lng, name: `BTR ${s.name}` });
+    }
+    for (const t of td?.transits || []) {
+      const name = String(mapsEn.data?.[t.description] || t.description || '');
+      const dest = normPlace(name.replace(/^transit to /i, ''));
+      const hits = record.markers.filter((x) => cats.get(x.cat)?.icon === 'transit' && dest && normPlace(x.title).includes(dest));
+      if (hits.length === 1 && t.position) landmarks.push({ x: t.position.x, z: t.position.z, lat: hits[0].lat, lng: hits[0].lng, name: `transit ${name}` });
+    }
+    const byDoors = anchors.length >= 5 ? fitGameToMap(anchors) : null;
+    const byLandmarks = landmarks.length >= 5 ? fitGameToMap(landmarks) : null;
+    const fit = [byDoors, byLandmarks].filter((f) => f && f.kept >= 5)
+      .sort((x, y) => x.errMedian - y.errMedian)[0] || byDoors || byLandmarks;
+    if (fit) fit.source = fit === byLandmarks ? 'extracts, transits and BTR stops' : 'locked doors and BTR stops';
     if (!fit) {
       console.log(`${report[0]} SKIPPED: ${anchors.length} anchors, need 5 (no shared locked doors or BTR stops)`);
       continue;
@@ -137,7 +169,7 @@ async function main() {
     if (fit.errMedian > MAX_ERR_M) {
       out.maps[key] = { fit: { anchors: fit.anchors, kept: fit.kept, errMedian: fit.errMedian, errP90: fit.errP90 },
         btr: [], questZones: [], skipped: `fit error ${fit.errMedian} m is over ${MAX_ERR_M} m` };
-      console.log(`${report[0]} NOT PLACED: anchors ${fit.kept}/${fit.anchors}, error median ${fit.errMedian} m p90 ${fit.errP90} m (limit ${MAX_ERR_M} m)`);
+      console.log(`${report[0]} NOT PLACED (${fit.source}): anchors ${fit.kept}/${fit.anchors}, error median ${fit.errMedian} m p90 ${fit.errP90} m (limit ${MAX_ERR_M} m)`);
       continue;
     }
     const upm = unitsPerMetre(fit);
@@ -161,7 +193,7 @@ async function main() {
       if (!q || covered.has(q.id)) continue;
       task.objectives.forEach((o, oi) => {
         const pts = [];
-        for (const z of o.zones || []) if (tdIds.has(z.map)) pts.push({ ...z.position, r: zoneRadius(z) });
+        for (const z of o.zones || []) if (tdIds.has(z.map)) pts.push({ ...z.position, r: zoneRadius(z), outline: z.outline });
         for (const pl of o.possibleLocations || []) if (tdIds.has(pl.map)) for (const p of pl.positions) pts.push({ ...p, r: 0 });
         const uniq = pts.filter((p, i) => pts.findIndex((o2) => Math.hypot(o2.x - p.x, o2.z - p.z) < 3) === i);
         const text = t(o.description) || `${VERB[o.type] || o.type}`;
@@ -170,7 +202,10 @@ async function main() {
           const lines = [`**Quest:** ${q.name}`, `**Objective:** ${text}`];
           if (uniq.length > 1) lines.push(`**Location:** ${o.type === 'findQuestItem' ? 'one of' : 'spot'} ${pi + 1} of ${uniq.length}`);
           lines.push(`**Note:** From the game's own quest zone (tarkov.dev), not mapgenie; ${near}${p.r >= 8 ? `; the zone is about ${Math.round(p.r * 2)} m across` : ''}.`);
-          questZones.push({ id: idFor(`${key}|${task.id}|${oi}|${pi}`), title: q.name, desc: lines.join('\n'), lat, lng, r: Math.round(p.r * upm * 1e6) / 1e6 });
+          // The zone's own outline, so a 70 m stash area reads as an area, not one pin (The Tarkov Butcher).
+          const ring = p.outline?.length >= 3 && p.r >= 8
+            ? p.outline.map((v) => toLatLng(fit, v.x, v.z).map((n) => Math.round(n * 1e6) / 1e6)) : undefined;
+          questZones.push({ id: idFor(`${key}|${task.id}|${oi}|${pi}`), title: q.name, desc: lines.join('\n'), lat, lng, r: Math.round(p.r * upm * 1e6) / 1e6, ring });
           seenQuests.add(q.id);
         });
       });
@@ -205,12 +240,12 @@ async function main() {
     }
 
     out.maps[key] = {
-      fit: { anchors: fit.anchors, kept: fit.kept, dropped: fit.dropped, errMedian: fit.errMedian, errP90: fit.errP90 },
+      fit: { source: fit.source, anchors: fit.anchors, kept: fit.kept, dropped: fit.dropped, errMedian: fit.errMedian, errP90: fit.errP90 },
       btr,
       questZones,
       containers,
     };
-    report.push(`anchors ${fit.kept}/${fit.anchors}, error median ${fit.errMedian} m p90 ${fit.errP90} m`,
+    report.push(`${fit.source}: anchors ${fit.kept}/${fit.anchors}, error median ${fit.errMedian} m p90 ${fit.errP90} m`,
       `BTR ${btr.length}`, `containers added ${containers.length}${unnamed.size ? ` (no category: ${[...unnamed].join(', ')})` : ''}`, `quest zones ${questZones.length} for ${seenQuests.size} quests without a mapgenie spot`);
     console.log(report.join(' | '));
     if (AUDIT) {

@@ -87,6 +87,17 @@ const loadQuestIndex = () => {
   return questIndexPromise;
 };
 
+// Which maps each quest's objectives name (~90 KB), so a two-map quest says what it needs on this one.
+let questMapsPromise = null;
+const loadQuestMaps = () => {
+  if (!questMapsPromise) {
+    questMapsPromise = import('../data/questMaps.json')
+      .then((mod) => (mod.default || mod).quests || {})
+      .catch(() => ({}));
+  }
+  return questMapsPromise;
+};
+
 // Opening a map with all ~40 categories on is an unreadable wall of pins. Extraction and
 // Location are the orientation layer and seed the starter preset. BTR Stop and Locked Door
 // were added to this list in September and Trey did not want them auto-on — see NEVER_SEEDED.
@@ -483,6 +494,8 @@ export default function MapView() {
   // those quests' spots on the map, numbered; every other setting is left exactly as it was.
   const [questList, setQuestList] = useState(() => MapStore.getQuestLayer());
   const [allQuests, setAllQuests] = useState(null);
+  // quest id -> { [map]: [objective text] }, from questMaps.json.
+  const [questMaps, setQuestMaps] = useState(null);
   const [questStatus, setQuestStatus] = useState(null);
 
   const writeQuestList = useCallback((ids) => {
@@ -516,6 +529,12 @@ export default function MapView() {
     loadQuestIndex().then((list) => { if (!cancelled) setAllQuests(list); });
     return () => { cancelled = true; };
   }, [questsWanted, allQuests]);
+  useEffect(() => {
+    if (!questsWanted || questMaps) return undefined;
+    let cancelled = false;
+    loadQuestMaps().then((m) => { if (!cancelled) setQuestMaps(m); });
+    return () => { cancelled = true; };
+  }, [questsWanted, questMaps]);
 
   const readQuestImage = useCallback(async (file) => {
     setPanel('quests', true);
@@ -1087,6 +1106,12 @@ export default function MapView() {
       out.push({ kind: 'pin', point: [wp.lat, wp.lng], label: wp.name || 'Waypoint', color: wp.color || '#e0c07a' });
     }
 
+    // A game quest zone that is an area (the Butcher's stash is ~70 m across) draws its outline while its marker
+    // is on the map.
+    for (const m of shownMarkers) {
+      if (m.ring?.length >= 3) out.push({ kind: 'polygon', ring: m.ring, color: '#22e6ff', dashed: true, active: true, fillOpacity: 0.16 });
+    }
+
     for (const z of draw.zones) {
       if (z.hidden || !z.ring?.length) continue;
       out.push({
@@ -1171,7 +1196,7 @@ export default function MapView() {
     return out;
   }, [draw.zones, draw.routes, draw.activeZoneId, draw.activeRouteId, draw.previewRing,
     draw.previewSegment, draw.snapTarget, draw.editTarget,
-    calMode, calPairs, pendingMarker, calibration, waypoints, editingPinId, draw.tool, data]);
+    calMode, calPairs, pendingMarker, calibration, waypoints, editingPinId, draw.tool, data, shownMarkers]);
 
   if (!unlocked) {
     return (
@@ -1992,6 +2017,10 @@ export default function MapView() {
             onClear={() => { writeQuestList([]); setQuestStatus(null); setPrefs({ questLayerOn: false }); }}
             onAdd={(id) => writeQuestList([...questList.ids, id])}
             allQuests={allQuests}
+            questMaps={questMaps}
+            mapKey={mapKey}
+            maps={MAPS}
+            onSwitchMap={(key) => setPrefs({ lastMap: key })}
             onJump={jumpToQuest}
           />
 

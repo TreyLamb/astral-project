@@ -4909,6 +4909,21 @@
 .eft-ql-name:disabled { cursor: default; }
 .eft-ql-name:not(:disabled):hover { color: #22e6ff; }
 .eft-ql-where { flex: 0 0 auto; font-size: 11px; color: var(--eft-text-dim, #a8a493); }
+.eft-ql-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.eft-ql-also { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 1px 0 4px; font-size: 11px; color: var(--eft-text-dim, #a8a493); }
+.eft-ql-map {
+  padding: 1px 6px;
+  border: 1px solid rgba(34, 230, 255, 0.45);
+  border-radius: 3px;
+  background: rgba(34, 230, 255, 0.08);
+  color: #bdf6ff;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.eft-ql-map:hover { background: rgba(34, 230, 255, 0.2); }
+.eft-ql-map.eft-is-old { border-style: dashed; border-color: rgba(168, 164, 147, 0.6); background: none; color: var(--eft-text-dim, #a8a493); }
+.eft-ql-here { font-size: 12px; line-height: 1.3; color: #ffc046; overflow-wrap: anywhere; }
 .eft-ql-add { position: relative; margin-top: 8px; }
 .eft-ql-add .eft-input { width: 100%; box-sizing: border-box; }
 .eft-ql-suggest {

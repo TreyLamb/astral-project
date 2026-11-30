@@ -82,3 +82,6 @@ public/schedule.json
 
 # Tesseract.js language model written by a local OCR test run (the browser downloads its own)
 eng.traineddata
+
+# EFT map refresh holding folder (scripts/fetchEftMapMarkers.mjs): reviewed, then --apply
+.cache/eft-map-incoming/

@@ -76,7 +76,7 @@ describe('the committed game spots', () => {
   });
 
   it('never adds a container on top of a mapgenie marker of the same kind', () => {
-    for (const key of ['lighthouse', 'woods', 'the-lab']) {
+    for (const key of ['lighthouse', 'woods', 'the-lab', 'streets-of-tarkov', 'customs', 'reserve', 'ground-zero']) {
       const raw = read(`./data/markers/${key}.json`);
       const byIcon = new Map(raw.categories.map((c) => [c.icon, c.id]));
       for (const c of spots.maps[key].containers) {
@@ -86,5 +86,28 @@ describe('the committed game spots', () => {
         expect(clash).toBe(false);
       }
     }
+  });
+
+  it('places Streets, Customs, Reserve and Ground Zero from exits, transits and BTR stops (locked doors put Streets 82 m off)', () => {
+    for (const key of ['streets-of-tarkov', 'customs', 'reserve', 'ground-zero']) {
+      const fit = spots.maps[key].fit;
+      expect(fit.source).toBe('extracts, transits and BTR stops');
+      expect(fit.errMedian).toBeLessThanOrEqual(10);
+    }
+  });
+
+  it('The Tarkov Butcher\'s Streets stash is drawn as its zone, in front of the MVD Academy (Trey, 2026-11-29)', () => {
+    const raw = read('./data/markers/streets-of-tarkov.json');
+    const streets = withGameSpots(raw, spots.maps['streets-of-tarkov']);
+    const zone = streets.markers.find((m) => m.title === 'The Tarkov Butcher');
+    expect(zone.ring).toHaveLength(4);
+    const mvd = raw.markers.find((m) => m.title === 'MVD Academy');
+    const lats = zone.ring.map((p) => p[0]);
+    const lngs = zone.ring.map((p) => p[1]);
+    // The academy's label sits just east of the courtyard zone: within one zone-width of it.
+    expect(mvd.lat).toBeGreaterThan(Math.min(...lats));
+    expect(mvd.lat).toBeLessThan(Math.max(...lats));
+    expect(Math.abs(mvd.lng - zone.lng)).toBeLessThan(Math.max(...lngs) - Math.min(...lngs) + 0.01);
+    expect(questSpots(streets.markers, quests, new Map()).get('the-tarkov-butcher')).toHaveLength(1);
   });
 });

@@ -365,3 +365,11 @@ describe('label styling, ported from mapgenie map.js', () => {
     expect(autoLabel({ title: 'Cache' }, cat(948, 'marker')).text).toBe('Cache');
   });
 });
+
+describe('pinned basemaps', () => {
+  it('Ground Zero stays on default-v1 (v2 is four broken fragments; a re-fetch put it back once)', async () => {
+    const { default: gz } = await import('./data/markers/ground-zero.json');
+    expect(gz.tiles.pinnedVersion).toBe('default-v1');
+    expect(gz.tiles.url).toContain('/default-v1/');
+  });
+});
