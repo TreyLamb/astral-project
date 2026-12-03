@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import trackerData from '../data/qaSkillsTracker.json';
+import { checkPassword, readUnlock, writeUnlock } from '../components/SiteGate';
 import './QATracker.css';
 
 const LS_KEY = 'qa-tracker-comfort-levels';
@@ -47,7 +48,7 @@ function PasswordGate({ onUnlock }) {
   const [error, setError] = useState(false);
 
   const attempt = () => {
-    if (input.trim().toLowerCase() === 'trogdor') {
+    if (checkPassword(input)) {
       onUnlock();
     } else {
       setError(true);
@@ -225,9 +226,7 @@ function TrackerContent() {
 }
 
 export default function QATracker() {
-  const [verified, setVerified] = useState(() =>
-    sessionStorage.getItem('qa-unlocked') === '1'
-  );
+  const [verified, setVerified] = useState(readUnlock);
 
   useEffect(() => {
     document.body.classList.add('qa-tracker-mode');
@@ -235,7 +234,7 @@ export default function QATracker() {
   }, []);
 
   const unlock = () => {
-    sessionStorage.setItem('qa-unlocked', '1');
+    writeUnlock();
     setVerified(true);
   };
 

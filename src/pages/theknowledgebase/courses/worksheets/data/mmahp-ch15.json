@@ -1,0 +1,2509 @@
+{
+ "id": "mmahp-ch15",
+ "title": "MMAHP Ch 15 + OpenStax Ch 23 and 25: practice questions for OLQ 15 (none starred by the professor; every answer derived from his text)",
+ "courseCode": "MICR 2060",
+ "sourceFile": "15. Infections of the Circulatory, Urinary & Reproductive Systems.pdf; OpenStax Micro Ch 23 Urinogenital Diseaes.pdf; OpenStax Micro Ch 25 Circulatory Diseases.pdf",
+ "chapters": [
+  {
+   "number": 15,
+   "title": "Infections of the Circulatory, Urinary and Reproductive Systems",
+   "sections": [
+    {
+     "heading": "The circulatory system",
+     "questions": [
+      {
+       "id": "ch15-q1",
+       "number": 1,
+       "stem": "Of the three tissue layers of the heart, __________ is made of endothelial cells and ___________ is made of epithelial cells, one a raft of connective tissue.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "epicardium/myocardium"
+        },
+        {
+         "letter": "B",
+         "text": "myocardium/endocardium"
+        },
+        {
+         "letter": "C",
+         "text": "endocardium/ epicardium"
+        },
+        {
+         "letter": "D",
+         "text": "Endocardium/pericardium"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 1): the wall of the heart has three layers. \"The epicardium and endocardium are made of a single layer of cells on top of a raft of connective tissue. The endocardium is made of endothelial cells (ECs).\" So the endocardium is the endothelial layer and the epicardium is the epithelial layer. The pericardium (D) is the thin membrane that covers the heart, not one of the three layers of its wall."
+      },
+      {
+       "id": "ch15-q2",
+       "number": 2,
+       "stem": "Of the large veins, the ______________ bring oxygenated blood to the heart, and the ___________does not bring blood to the heart.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "superior vena cava/ inferior vena cava"
+        },
+        {
+         "letter": "B",
+         "text": "inferior vena cava/ pulmonary vein"
+        },
+        {
+         "letter": "C",
+         "text": "pulmonary vein/hepatic portal vein"
+        },
+        {
+         "letter": "D",
+         "text": "hepatic portal vein/ femoral vein"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 2): the lungs return oxygenated blood to the heart through the pulmonary veins. Veins from the stomach, intestine, pancreas and spleen carry blood to the liver through the hepatic portal veins, so the hepatic portal vein does not bring blood to the heart. The venae cavae (A) bring blood from the body to the right atrium."
+      },
+      {
+       "id": "ch15-q3",
+       "number": 3,
+       "stem": "Of the small blood vessels, ____________ may leak blood plasma; the plasma turns to tissue fluid which returns via lymphatic ducts to ____________, and ultimately to the heart.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "arterioles/ venules"
+        },
+        {
+         "letter": "B",
+         "text": "small arteries/small veins"
+        },
+        {
+         "letter": "C",
+         "text": "capillaries/ subclavian veins"
+        },
+        {
+         "letter": "D",
+         "text": "venous sinuses/ pulmonary veins"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 2): capillaries are not joined by tight junctions, so plasma leaks out and becomes tissue (interstitial) fluid; the lymphatic vessels collect it and feed it to the subclavian veins. Venous sinuses \"do not leak plasma.\""
+      },
+      {
+       "id": "ch15-q4",
+       "number": 4,
+       "stem": "An adult has about 6 liters of blood, and 60,000 miles of capillaries (area of about 1 sq kilometer). (a) How does the body supply blood to this vast network, and (b) what happens if the body's capillaries dilate?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "(a) Capillaries in a small section receive blood at any given time; (b) it would drastically drop blood pressure."
+        },
+        {
+         "letter": "B",
+         "text": "(a) Capillaries are small, so they need a very small amount of blood; (b) it would drastically elevate blood pressure."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 2-3): only a small fraction of the capillaries receive blood at any one time because 5-6 liters of blood cannot fill them all. If infection (sepsis) or anaphylaxis dilates them all, the result is \"catastrophically low blood pressure.\""
+      },
+      {
+       "id": "ch15-q5",
+       "number": 5,
+       "stem": "How does Corynebacterium diphtheriae cause heart failure and death?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The bacterium causes endocarditis."
+        },
+        {
+         "letter": "B",
+         "text": "The bacterium causes septicemia and sepsis."
+        },
+        {
+         "letter": "C",
+         "text": "The bacterial antigens cause autoimmune heart disease."
+        },
+        {
+         "letter": "D",
+         "text": "A bacterial toxin prevents protein synthesis in the heart cells."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 3, bacterial infections): Corynebacterium diphtheriae causes \"heart failure due to inhibition of protein synthesis by diphtheria toxin.\" Slide 6 says the same (\"diphtheria-related heart failure\")."
+      },
+      {
+       "id": "ch15-q6",
+       "number": 6,
+       "stem": "Of the viruses, ________________ preferentially infect blood lymphocytes, whereas ________________ preferentially infect endothelial cells of the blood vessels.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "HIV-1/ Kaposi’s sarcoma-associated herpes virus."
+        },
+        {
+         "letter": "B",
+         "text": "Dengue and Ebola viruses/Epstein-Barr virus."
+        },
+        {
+         "letter": "C",
+         "text": "Influenza virus/ human parvovirus B19."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text: HIV-1 infects CD4 T helper cells, which are lymphocytes (page 6). Kaposi's sarcoma-associated herpesvirus transforms endothelial cells (page 3). Dengue and Ebola damage endothelial cells (page 3), so option B has the two groups reversed; Epstein-Barr virus infects lymphocytes (page 7)."
+      },
+      {
+       "id": "ch15-q7",
+       "number": 7,
+       "stem": "Which of these diseases of the vascular system is caused by the largest numbers of pathogenic bacterial species?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Bacteremia, endocarditis, and sepsis."
+        },
+        {
+         "letter": "B",
+         "text": "Rheumatic heart disease."
+        },
+        {
+         "letter": "C",
+         "text": "Atherosclerosis."
+        },
+        {
+         "letter": "D",
+         "text": "Hemorrhages."
+        },
+        {
+         "letter": "E",
+         "text": "Myocarditis."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 3): a list of more than thirty named bacteria (from Acinetobacter to Yersinia pestis, plus \"many other bacterial species\") is given for \"bacteremia and in some cases endocarditis, heart valve diseases, and sepsis.\" Every other disease in the options has only a few named bacteria (rheumatic heart disease: Streptococcus pyogenes; atherosclerosis: Chlamydia pneumoniae; myocarditis: Borrelia, Staphylococcus aureus). Slide 6."
+      },
+      {
+       "id": "ch15-q8",
+       "number": 8,
+       "stem": "Of the parasites that affect the blood vascular system, _____________ infect blood cells; and ________ causes anemia without been in the blood vascular system?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Plasmodium falciparum/ Diphyllobothrium latum"
+        },
+        {
+         "letter": "B",
+         "text": "Ancylostoma duodenale/ Nacator americana"
+        },
+        {
+         "letter": "C",
+         "text": "Trypanosoma brucei/ Trypanosoma cruzi"
+        },
+        {
+         "letter": "D",
+         "text": "Wuchereria bancrofti/ Brugia malayi"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 3-4): Plasmodium and Babesia infect red blood cells. The fish tapeworm Diphyllobothrium latum causes anemia \"by depleting dietary vitamin B12 from the intestine,\" so it never enters the blood vessels. Slide 8."
+      },
+      {
+       "id": "ch15-q9",
+       "number": 9,
+       "stem": "All these pathogens contribute to anemia. Which of them causes blood cells to rupture without infecting the blood cells?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Bacteria such as genera Bartonella and Ehrlichia."
+        },
+        {
+         "letter": "B",
+         "text": "Parasites such as genera Plasmodium and Babesia."
+        },
+        {
+         "letter": "C",
+         "text": "Worms such as the genera Diphyllobothrium and Necator."
+        },
+        {
+         "letter": "D",
+         "text": "Bacteria such as Streptococcus pyogenes and Clostridium perfringens."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 4): \"Exotoxins from Staphylococcus aureus and Clostridium perfringens damage the erythrocyte plasma membrane, causing hemolysis.\" The other options infect the red cells (Bartonella, Plasmodium, Babesia) or are worms that cause anemia by bleeding or vitamin loss. Not certain. How sure I am: fairly sure. His text names Staphylococcus aureus and Clostridium perfringens for toxin hemolysis; option D names Clostridium perfringens plus Streptococcus pyogenes (his text does not mention Streptococcus pyogenes for hemolysis). D is still the only option in which cells burst without being infected. Page 4.",
+       "confidence": "unsure",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch15-q10",
+       "number": 10,
+       "stem": "Which of these describes sepsis? Note: Only the best answer will be scored.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Microbes replicating in the blood."
+        },
+        {
+         "letter": "B",
+         "text": "Presence of microbes in the blood."
+        },
+        {
+         "letter": "C",
+         "text": "Presence of microbial toxins in the blood."
+        },
+        {
+         "letter": "D",
+         "text": "Microbial molecules binding receptors of cells of the blood vascular system."
+        },
+        {
+         "letter": "E",
+         "text": "Cells of the blood vascular system secrete excess cytokines such as IL-6, TNF-alpha, and IFN-gamma."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 4): septicemia is when the pathogen \"remains in the blood and replicates there\" (option A is septicemia; B is bacteremia; C is toxemia). Sepsis comes after: \"Sepsis is initiated when microbial molecules bind to receptors on blood and tissue leukocytes. The resulting signaling causes the cells to secrete powerful cytokines such as IL-1, IL-6, IFN-gamma, and TNF-alpha,\" which leads to the \"cytokine storm.\" Not certain. How sure I am: medium (about 60/40). Runner-up D. His text says sepsis is \"initiated\" by the binding in option D, but the condition itself is the excess cytokine response in option E. The note \"Only the best answer will be scored\" tells us two options are partly true. Page 4, slide 9.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "D"
+       ]
+      },
+      {
+       "id": "ch15-q11",
+       "number": 11,
+       "stem": "Which of these signs is not expected to be found in a patient having septic shock?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Low heart rate and slow breathing."
+        },
+        {
+         "letter": "B",
+         "text": "Multiple organ failure, coma, and death."
+        },
+        {
+         "letter": "C",
+         "text": "Excess lactic acid in the blood and blood clotting."
+        },
+        {
+         "letter": "D",
+         "text": "Pale, mottled skin with petechial rashes, and high fever"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 4): signs of septic shock include a \"rapid heart rate\" and \"fast breathing.\" A low heart rate and slow breathing are the opposite of what he lists. B, C and D are all on his list."
+      },
+      {
+       "id": "ch15-q12",
+       "number": 12,
+       "stem": "Which of these is a necessary condition for microbes (such as bacteria or fungi) to cause endocarditis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Presence of the microbe in the blood."
+        },
+        {
+         "letter": "B",
+         "text": "Presence of the microbe in the heart."
+        },
+        {
+         "letter": "C",
+         "text": "Microbes growing on the heart’s inner surfaces."
+        },
+        {
+         "letter": "D",
+         "text": "Presence of microbial molecules or toxins in the heart chambers."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 5): \"The microbes must replicate and cause local inflammation to cause endocarditis.\" Option C (microbes growing on the heart's inner surfaces, the endocardium) is the replication he calls necessary. Not certain. How sure I am: medium. Runner-up A (microbes in the blood), because bacteremia from wounds and inflamed gums is \"a leading cause,\" but his word \"must\" is attached to replication and local inflammation. Page 5.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "A"
+       ]
+      },
+      {
+       "id": "ch15-q13",
+       "number": 13,
+       "stem": "All these are signs of various heart diseases. Which of them is palpitations?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "A racing heart with skipped heartbeats."
+        },
+        {
+         "letter": "B",
+         "text": "Unusual sounds associated with heartbeat."
+        },
+        {
+         "letter": "C",
+         "text": "Death of heart muscle cells due to antibody deposition."
+        },
+        {
+         "letter": "D",
+         "text": "Chest pain associated with heartbeat and shortness of breath."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 5, endocarditis signs): \"palpitations (increased heart rate with skipped heartbeats).\" Option B is a heart murmur and D is chest pain with shortness of breath."
+      },
+      {
+       "id": "ch15-q14",
+       "number": 14,
+       "stem": "An earler sign of hemorrhage is _____________; and _____________ is a necessary condition for widespread hemorrhage associated to infections.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "blood in urine and stool/viruses or bacteria infect the endothelial cells"
+        },
+        {
+         "letter": "B",
+         "text": "nose and gum bleeding/microbes kill the infected endothelial cells"
+        },
+        {
+         "letter": "C",
+         "text": "skin rashes and bruising tendency/ depletion of clotting factors"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 5, hemorrhage): \"Signs include a tendency to bruise and develop petechial rashes (earliest signs), nosebleeds, gum bleeding...\" and widespread bleeding \"soon depletes the clotting factors, which leads to more massive bleeding in multiple organs.\""
+      },
+      {
+       "id": "ch15-q15",
+       "number": 15,
+       "stem": "Which of these statements is INCORRECT about lymphatic filariasis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The disease can be caused by Brugia timori."
+        },
+        {
+         "letter": "B",
+         "text": "Adult filarial worms can be 0.3 mm x 120 mm."
+        },
+        {
+         "letter": "C",
+         "text": "Over 90% of the subjects infected by the worm develop signs of elephantiasis."
+        },
+        {
+         "letter": "D",
+         "text": "Anopheles mosquito (that transmits malaria) may transmit the larvae of the filarial worms."
+        },
+        {
+         "letter": "E",
+         "text": "Blockage of the lymphatic vessels and inflammatory responses contribute to elephantiasis."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 5): lymphatic filariasis causes elephantiasis in only 30% of infected people; the other 70% \"develop immune tolerance and do not develop elephantiasis,\" but still serve as the reservoir. B. timori is named as a cause, adult worms are 0.3 x 40-120 mm, and Anopheles is one of the four mosquito genera (Aedes, Anopheles, Culex, Mansonia) that carry the larvae."
+      },
+      {
+       "id": "ch15-q16",
+       "number": 16,
+       "stem": "(a) When did a person infected with HIV-1 develop signs of AIDS, and (b) which of these diseases among HIV- 1-infected patients are caused by zoonotic microbes?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "(a) Within 2-4 weeks of viral infection; (b) B-cell lymphoma and PML"
+        },
+        {
+         "letter": "B",
+         "text": "(a) When CD+ T cell count is about 1,200 per microliter of blood, (b) Kaposi’s sarcoma and shingles."
+        },
+        {
+         "letter": "C",
+         "text": "(a) When the patient is treated with a cocktail of antiretroviral drugs (drug toxicity ensues); (b) herpetic keratitis."
+        },
+        {
+         "letter": "D",
+         "text": "(a) When CD+ T cell count is below 200/microliter of blood/ pneumocystis pneumonia and tuberculosis caused by Mycobacterium avium."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 6): AIDS starts when the CD4 T cell count falls \"from the normal range of 1,200-1,500/microliter to <200/microliter.\" Table 15.1 lists Pneumocystis jirovecii (marked zoonotic) with Pneumocystis pneumonia, and Mycobacterium tuberculosis and Mycobacterium avium complex with tuberculosis. Slide 12."
+      },
+      {
+       "id": "ch15-q17",
+       "number": 17,
+       "stem": "Which of these is the main trigger for splenomegaly after an infection?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Persistent infection."
+        },
+        {
+         "letter": "B",
+         "text": "Excess cell division of lymphocytes in the organ."
+        },
+        {
+         "letter": "C",
+         "text": "Immune activation without eradication of the infecting agents."
+        },
+        {
+         "letter": "D",
+         "text": "Random and unregulated repairs of damaged tissues in the organ."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 5, hepatosplenomegaly): \"Immune activation from persistent infection of the liver and spleen triggers excess lymphocyte accumulation, and random repair of damaged tissue causes the disease.\" The subject of \"triggers\" is immune activation, which is option C. Not certain. How sure I am: medium. Runner-up A (persistent infection), which is the reason the immune activation never stops. Page 5, slide 10.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "A"
+       ]
+      },
+      {
+       "id": "ch15-q18",
+       "number": 18,
+       "stem": "Over 90% of the human population is latently infected by Epstein-Barr virus (EBV). EBV has powerful oncogenes. Why do fewer than 100,000 latently infected subjects develop lymphoma (cancer of lymphocytes in the lymph nodes)?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Because the majority of these people have the virus infecting blood lymphocytes, not the lymph node lymphocytes."
+        },
+        {
+         "letter": "B",
+         "text": "Because only a small fraction of the EBV-infected subjects suffer from immunosuppression."
+        },
+        {
+         "letter": "C",
+         "text": "Because most subjects are infected by mutant EBVs, not oncogene-containing EBVs."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 7): about 90% of people carry EBV latently, and \"Immunocompetent EBV-infected individuals may never develop the disease. However, children and the elderly with a stressed immune system or acquired immunodeficiency (due to HIV-1 infection, etc.) may develop the disease.\" So only a small fraction suffer immunosuppression."
+      },
+      {
+       "id": "ch15-q19",
+       "number": 19,
+       "stem": "Which of these subjects (all have a functional immune system) may develop myocarditis 10-30 years after initial infection?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "A person bitten by an infected tick."
+        },
+        {
+         "letter": "B",
+         "text": "A person who has a staphylococcal blood infection."
+        },
+        {
+         "letter": "C",
+         "text": "A person bitten by an infected kissing (reduviid) bug."
+        },
+        {
+         "letter": "D",
+         "text": "A healthy person who ate undercooked animal meat or accidentally ingested cat fecal material,"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 8): \"T. cruzi is transmitted by kissing bugs; the disease develops 10-20 years after initial blood infection, as the parasite lodges in the heart muscles.\" Lyme disease myocarditis appears in 1-7 months and Staphylococcus aureus in a few weeks; Toxoplasma myocarditis occurs in immunocompromised patients."
+      },
+      {
+       "id": "ch15-q20",
+       "number": 20,
+       "stem": "Which of these statements is CORRECT about Rheumatic heart disease (RHD)?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The incidence rate of the disease in the USA is negligible (about 1.23/100,000 population)."
+        },
+        {
+         "letter": "B",
+         "text": "The disease develops because of antibodies to Streptococcus pyogenes antigens."
+        },
+        {
+         "letter": "C",
+         "text": "The disease mostly affects older adults aged 40-60 years."
+        },
+        {
+         "letter": "D",
+         "text": "The disease usually heals without treatment."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 8-9): \"Some streptococcal antigens induce an antibody response, but some antibodies bind self-antigens in the heart valves (and joints, see Chapter 14), causing autoimmune destruction of valve tissues.\" The US incidence is 123/100,000 (not negligible), it affects children aged 4-16, and untreated disease can cause heart failure and death. The urinary system"
+      }
+     ]
+    },
+    {
+     "heading": "The urinary system",
+     "questions": [
+      {
+       "id": "ch15-q21",
+       "number": 21,
+       "stem": "Which of these describes the differences between the urinary systems of males and females?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Location of the adrenal glands."
+        },
+        {
+         "letter": "B",
+         "text": "Separation of the urinary and genital systems."
+        },
+        {
+         "letter": "C",
+         "text": "Location of the glomeruli and renal papillae in the kidneys."
+        },
+        {
+         "letter": "D",
+         "text": "The mechanisms that prevent backflow of urine from the bladder to the kidney."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 13 and Figure 15.7 caption): the urinary systems of males and females are identical except at the lower end of the urethra. In males the urethra is also part of the reproductive system (\"urethra (the latter is also part of the urinary system)\"); in females the urethra opens by itself, above the vaginal vestibule (page 15), so the urinary and genital openings are separate. Adrenal gland location, glomeruli location and the backflow mechanism are the same in both sexes."
+      },
+      {
+       "id": "ch15-q22",
+       "number": 22,
+       "stem": "Which of these is NOT a function of the kidneys?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Maintaining blood pressure."
+        },
+        {
+         "letter": "B",
+         "text": "Removal of nitrogenous wastes."
+        },
+        {
+         "letter": "C",
+         "text": "Producing hormones such as adrenaline."
+        },
+        {
+         "letter": "D",
+         "text": "Maintaining water, pH, and electrolyte levels."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 9): the kidneys secrete renin and erythropoietin (blood pressure and red blood cell production). Adrenaline comes from the adrenal glands \"above the kidneys\" (page 25)."
+      },
+      {
+       "id": "ch15-q23",
+       "number": 23,
+       "stem": "The fenestrae (for filtration) are in which of these parts of a nephron?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The capillaries in the glomerulus."
+        },
+        {
+         "letter": "B",
+         "text": "The proximal and distal tubules."
+        },
+        {
+         "letter": "C",
+         "text": "The Glomerular capsules."
+        },
+        {
+         "letter": "D",
+         "text": "The collecting ducts."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 9): \"The capillaries in the glomerulus are fenestrated (contain large holes) through which water, dissolved nitrogenous waste molecules (urea), electrolytes, and some small proteins can pass.\""
+      },
+      {
+       "id": "ch15-q24",
+       "number": 24,
+       "stem": "Challenge question: The entire 5.0-liter blood of a healthy person passes through the nephrons of the kidney once every ____________, about _________ liter of fluid (i.e., plasma) passes out through the glomerular capsules but only _________ liter of it ended up as urine in the urinary bladder.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "10 minutes/ 1.0 / 0.01"
+        },
+        {
+         "letter": "B",
+         "text": "5 minutes/ 0.5 / 0.005"
+        },
+        {
+         "letter": "C",
+         "text": "1 minute/ 0.1/ 0.001"
+        },
+        {
+         "letter": "D",
+         "text": "1 hour/ 1.0/ 0.01"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 9): \"The body's entire blood passes through the glomeruli once every five minutes. During each passage, about 10% of the blood's fluid leaks through the glomerulus to the capsule.\" 10% of 5.0 liters is 0.5 liter. About 99% of the filtrate is reabsorbed, so 1% of 0.5 liter is 0.005 liter. (His file labels two options \"B\"; the option 5 minutes / 0.5 / 0.005 is the answer. Options are relabeled A to D here.)"
+      },
+      {
+       "id": "ch15-q25",
+       "number": 25,
+       "stem": "Of the viruses that cause kidney damage, _____________ latently infect kidney cells and causes hematuria upon reactivation, whereas __________ cause kidney damage through hemorrhage.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Hepatitis C virus/ cytomegalovirus"
+        },
+        {
+         "letter": "B",
+         "text": "Hantavirus/ Sin Nombre virus"
+        },
+        {
+         "letter": "C",
+         "text": "Bk virus/ Dengue fever virus"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 10): BK virus causes \"hematuria and latency in the kidney cells.\" Dengue virus (and Lassa, Junin, hantaviruses and others) cause \"hemorrhage-related kidney failure.\" Slide 17."
+      },
+      {
+       "id": "ch15-q26",
+       "number": 26,
+       "stem": "Many bacteria cause cystitis and pyelonephritis. Which of these describes the most prevalent group of bacteria that cause the disease?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "They are mostly resident microbes of feces and the skin."
+        },
+        {
+         "letter": "B",
+         "text": "They are mostly environmental (soil and water) bacteria."
+        },
+        {
+         "letter": "C",
+         "text": "They are mostly sexually transmitted bacteria."
+        },
+        {
+         "letter": "D",
+         "text": "They are mostly primary pathogens."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 10 and 13): \"Fecal and skin microbes, as well as some sexually transmitted microbes, may enter the urethra.\" E. coli causes 75-90% of cystitis; Staphylococcus saprophyticus and Enterococcus faecalis are also named (skin and gut residents)."
+      },
+      {
+       "id": "ch15-q27",
+       "number": 27,
+       "stem": "Schistosoma haematobium is one of the microbes involved in bladder cancer. How does the worm cause cancer in the bladder?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The worm infects the bladder; the oncogenes of the worm transform bladder cells."
+        },
+        {
+         "letter": "B",
+         "text": "The worm eats up bladder tissue; the inflammation causes genetic mutation and cancer."
+        },
+        {
+         "letter": "C",
+         "text": "Worm eggs induce inflammation in the bladder, causing genetic mutations and cancer."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 10-11): the Schistosoma eggs trigger inflammation that injures the bladder wall; \"continued inflammation and injuries to the bladder wall can cause metaplasia of the squamous epithelium of the bladder, which later may turn to bladder cancer.\" The worm itself carries no oncogene in his text. Slide 19."
+      },
+      {
+       "id": "ch15-q28",
+       "number": 28,
+       "stem": "Hepatitis C virus (HCV) chronically infects liver cells. What is the principal mechanism by which HCV causes glomerulonephritis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The virus also infects the glomerulus and damages the blood vessels."
+        },
+        {
+         "letter": "B",
+         "text": "The virus particles get trapped in the glomerulus and induce inflammation."
+        },
+        {
+         "letter": "C",
+         "text": "Antibodies to the virus form immune complexes that get trapped in the glomerulus and activate the complement pathways."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 11): for viruses other than cytomegalovirus and HIV-1, glomerulonephritis \"results mostly from complement activation and inflammation... deposition of immune complexes (i.e., microbial antigens bound to antibodies) in the glomeruli.\" Hepatitis C virus infects the liver, not the glomerulus."
+      },
+      {
+       "id": "ch15-q29",
+       "number": 29,
+       "stem": "(a) Which of these may NOT cause hematuria, and (b) which of these is NOT an indication that urine has blood?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "(b) bacteremia/ albumin (proteins) in the urine."
+        },
+        {
+         "letter": "B",
+         "text": "(a) Glomerulonephritis, (b) discolored (brown) urine."
+        },
+        {
+         "letter": "C",
+         "text": "(a) Kidney stone, (b) erythrocytes in urine of abnormal coloration."
+        },
+        {
+         "letter": "D",
+         "text": "(a) Kidney cancer, prostatitis, or UTI/ erythrocytes in urine of normal coloration."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 11): causes of hematuria he lists are post-infection glomerulonephritis, kidney stones, renal cancer, prostate or urinary tract infection, trauma and certain chemicals or medications; bacteremia is not one of them. Gross hematuria is brown or red urine and microscopic hematuria shows red cells in normal-looking urine, so protein (albumin, which causes foamy urine) is not a sign of blood in the urine."
+      },
+      {
+       "id": "ch15-q30",
+       "number": 30,
+       "stem": "How does bleeding in the kidney cause ischemic injuries and kidney damage?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Bleeding activates inflammation, causing dilation of the kidney tubules and blood vessels."
+        },
+        {
+         "letter": "B",
+         "text": "Bleeding causes blood clotting; the clots may clog fine blood vessels, leading to tissue necrosis."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 11-12): bleeding \"activates the clotting cascade. As a result, small blood clots form, which may block small blood vessels and prevent oxygenated blood from reaching tissues beyond the blockage. This causes ischemic injuries (necrosis...).\""
+      },
+      {
+       "id": "ch15-q31",
+       "number": 31,
+       "stem": "(a) Which of these strains of E. coli or Shigella sp. may cause hemolytic uremic syndrome, and (b) which of these age groups is most vulnerable to the disease?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Bacteria that produce cholera toxin/ sexually active women"
+        },
+        {
+         "letter": "B",
+         "text": "Bacteria that produce Shiga toxin/ children under 5."
+        },
+        {
+         "letter": "C",
+         "text": "Bacteria that release endotoxins/ elderly women."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 12): HUS follows infection \"with certain strains of E. coli and Shigella sp. that produce Shiga toxin,\" and \"children under 5 years old are the principal vulnerable group.\""
+      },
+      {
+       "id": "ch15-q32",
+       "number": 32,
+       "stem": "Which of these is not a contribution of Shiga toxin toward developing hemolytic uremic syndrome?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Destroying the mucous membrane of the alimentary tract."
+        },
+        {
+         "letter": "B",
+         "text": "Allowing the bacterium to enter the bloodstream of the infected patients."
+        },
+        {
+         "letter": "C",
+         "text": "Damaging endothelial cells, triggering bleeding and blood clotting and hemolysis."
+        },
+        {
+         "letter": "D",
+         "text": "Destroying platelets in the blood (which causes bleeding due to lack of clot formation)."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 12): Shiga toxin \"damages the intestinal lining, allowing the bacterium to enter blood vessels,\" then \"damages endothelial cells, triggering blood clots and hemolysis.\" Low platelets are listed as a diagnostic finding, but he does not say the toxin destroys platelets."
+      },
+      {
+       "id": "ch15-q33",
+       "number": 33,
+       "stem": "Which of these is a urinary tract infection (UTI)?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Infection/inflammation of the urethra."
+        },
+        {
+         "letter": "B",
+         "text": "Infection/inflammation of the urinary bladder."
+        },
+        {
+         "letter": "C",
+         "text": "Infections/inflammation of the Kidneys and ureters."
+        },
+        {
+         "letter": "D",
+         "text": "Infection/inflammation of the urethra, bladder, and kidneys."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 12): \"UTI is inflammation due to infection of the entire urinary tract, including the kidneys, bladder, and urethra.\" Slide 21 repeats \"Inflammation of the entire urinary system.\" Not certain. How sure I am: medium. Runner-up: A, B or C each on its own. His page 12 also says \"Each component can be infected without affecting the others\" and calls an infection limited to the urethra and bladder a lower UTI and one of the kidneys and ureters an upper UTI. I chose D because it is his definition of a UTI (the whole tract).",
+       "confidence": "unsure",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch15-q34",
+       "number": 34,
+       "stem": "A 25-year-old female presented with a burning sensation while urinating. The patient was given doxycycline for five days. The symptoms were not resolved. Which of these agents most likely infected the urethra of the subject?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Chlamydia trachomatis."
+        },
+        {
+         "letter": "B",
+         "text": "Mycoplasma genitalium."
+        },
+        {
+         "letter": "C",
+         "text": "Neisseria gonorrhoeae."
+        },
+        {
+         "letter": "D",
+         "text": "Trichomonas vaginalis."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 12): infectious urethritis is caused by viruses, bacteria (including E. coli, Chlamydia trachomatis, Neisseria gonorrhoeae), fungi and parasites (Trichomonas vaginalis). Doxycycline is an antibiotic, which acts on bacteria and not on a protozoan such as Trichomonas vaginalis. Not certain. How sure I am: low, about 55/45. Runner-up C (Neisseria gonorrhoeae). The case report at the end of his own Chapter 15 file says the gonorrhea isolate was \"resistant to tetracycline\" (doxycycline is a tetracycline), and OpenStax Chapter 23 treats gonorrhea with ceftriaxone plus azithromycin, so C is defensible too. Doxycycline treats Chlamydia trachomatis and, per OpenStax, Mycoplasma genitalium, so those two are the least likely. Check this one on your first attempt.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "C"
+       ]
+      },
+      {
+       "id": "ch15-q35",
+       "number": 35,
+       "stem": "Which of these are not major causative agents of cystitis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Agents that cause sexually transmitted infections."
+        },
+        {
+         "letter": "B",
+         "text": "Environmental bacteria such as Pseudomonas aeruginosa."
+        },
+        {
+         "letter": "C",
+         "text": "Resident gut bacteria such as E. coli and Enterococcus faecalis."
+        },
+        {
+         "letter": "D",
+         "text": "Resident skin bacteria species such as Staphylococcus saprolyticus."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 13): cystitis is caused mostly by E. coli (75-90%) and also by Pseudomonas aeruginosa, Klebsiella pneumoniae, Proteus mirabilis, Staphylococcus saprophyticus and Enterococcus faecalis. Sexually transmitted agents are the causes of urethritis, not the main causes of cystitis."
+      },
+      {
+       "id": "ch15-q36",
+       "number": 36,
+       "stem": "Which of these infectious diseases of the urinary system should be treated as an emergency?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Cystitis."
+        },
+        {
+         "letter": "B",
+         "text": "Urethritis."
+        },
+        {
+         "letter": "C",
+         "text": "Pyelonephritis."
+        },
+        {
+         "letter": "D",
+         "text": "Inflammation of the ureters."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 13): pyelonephritis \"can be life-threatening, especially for pregnant women, and progress to sepsis; therefore, urgent diagnosis and treatment are required.\""
+      },
+      {
+       "id": "ch15-q37",
+       "number": 37,
+       "stem": "Which of these is a sign of bacterial or fungal pyelonephritis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Pain in the flank with signs of cystitis and/or urethritis."
+        },
+        {
+         "letter": "B",
+         "text": "Unusual urinary discharges, strong-smelling cloudy urine."
+        },
+        {
+         "letter": "C",
+         "text": "Pain in the lower abdomen with signs of cystitis and/or urethritis."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 13): pyelonephritis signs are \"high fever, flank pain (Fig. 15.9), and other signs of cystitis and urethritis.\" Lower belly pain with cystitis signs is cystitis (C); cloudy, strong-smelling urine is cystitis (B). The reproductive system, the fetus and the newborn"
+      }
+     ]
+    },
+    {
+     "heading": "The reproductive system, fetus, and newborn",
+     "questions": [
+      {
+       "id": "ch15-q38",
+       "number": 38,
+       "stem": "The resident microbiota of the uterus is expected to occupy the ____________; if lactobacilli dominate the resident vaginal biota, the pH of the organ would be _________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "peritoneal envelope/ above 7.0"
+        },
+        {
+         "letter": "B",
+         "text": "myometrium/ 5.5-6.5"
+        },
+        {
+         "letter": "C",
+         "text": "endometrium/3.8-4.6"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 15): \"recent data suggest that the uterus (i.e., endometrium) has a resident biota, with lactobacilli as the major residents. Lactobacilli also dominate the biota of the healthy vagina and maintain the pH at an acidic level (between 3.8-4.5).\" Option C gives 3.8-4.6, the closest range."
+      },
+      {
+       "id": "ch15-q39",
+       "number": 39,
+       "stem": "Tampon use increases the possibility of which of these menstruation-related life-threatening diseases?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Bacterial cystitis."
+        },
+        {
+         "letter": "B",
+         "text": "Bacterial vaginosis."
+        },
+        {
+         "letter": "C",
+         "text": "Vulvovaginal candidiasis."
+        },
+        {
+         "letter": "D",
+         "text": "Staphylococcal or streptococcal toxemia and sepsis."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 14): \"Women who use tampons during menstruation can get streptococcal or staphylococcal blood infections, which may lead to toxic shock.\" He adds that the rate is rare (about 0.5/100,000)."
+      },
+      {
+       "id": "ch15-q40",
+       "number": 40,
+       "stem": "Which of the following should use a backward motion of bath tissues to prevent urethritis, and which of them should clean smegma to prevent irritation in the genitalia?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Males/females."
+        },
+        {
+         "letter": "B",
+         "text": "Females/males."
+        },
+        {
+         "letter": "C",
+         "text": "Young people/ elderly people."
+        },
+        {
+         "letter": "D",
+         "text": "Sexually active adults/ sexually inactive individuals."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 12): female urethritis \"can be significantly reduced by appropriate use of bath tissues (front-to-rear motion only).\" Smegma, the waxy secretion under the prepuce that bacteria and fungi grow in, is male (page 18)."
+      },
+      {
+       "id": "ch15-q41",
+       "number": 41,
+       "stem": "(a) Wounded tissue of which of the female organs serves as a temporary endocrine gland, and (b) can a pathogenic bacterium enter the body cavity of a female without penetrating the wall of the genital tract?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "(a) Cervix, (b) no."
+        },
+        {
+         "letter": "B",
+         "text": "(a) Ovaries, (b) yes."
+        },
+        {
+         "letter": "C",
+         "text": "(b) Uterus, (b) no."
+        },
+        {
+         "letter": "D",
+         "text": "(a) Fallopian tubes, (b) yes."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 13-14): the site of egg release in the ovary becomes the corpus luteum, \"a temporary endocrine organ\" that makes estrogen and progesterone. The oocyte is released into the peritoneal cavity and the oviduct (Fallopian tube) opens around the ovary, so \"the female reproductive system exposes the abdominal cavity to the external environment through the oviducts, uterus, and vagina\" (Figure 15.10 caption). Option C contains a typo; \"(b) Uterus\" has no part (a)."
+      },
+      {
+       "id": "ch15-q42",
+       "number": 42,
+       "stem": "Which of these stages of human development is considered an embryo?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "A ball of embryonic cells within the zona pellucida, before implantation."
+        },
+        {
+         "letter": "B",
+         "text": "A ball of cells out of the zona pellucida, implanted in the uterine endometrium."
+        },
+        {
+         "letter": "C",
+         "text": "The implanted structure about 9 weeks after fertilization, with all organs found in the adult."
+        },
+        {
+         "letter": "D",
+         "text": "All developmental stages prior to the initiation of parturition (i.e., the normal delivery process)."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 15): \"The cell mass, now called a pre-embryo, digests the zona pellucida... The implanted pre-embryo is an embryo.\" The embryo becomes a fetus about 9 weeks after fertilization, when it has all the organs of an adult. Slide 27."
+      },
+      {
+       "id": "ch15-q43",
+       "number": 43,
+       "stem": "Which of these is the allantois of a fetus?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The large fluid-filled sac enclosing the fetus."
+        },
+        {
+         "letter": "B",
+         "text": "The outermost sac that covers the amnion, allantois, and yolk sac."
+        },
+        {
+         "letter": "C",
+         "text": "It temporarily creates blood cells and germ cells and then completely disappears."
+        },
+        {
+         "letter": "D",
+         "text": "It fuses with the chorion to create the placenta and forms the blood vessels of the umbilical cord."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 15): \"The allantois fuses with the chorion and extends across the uterus to form part of the placenta\"; its blood vessels \"become the arteries and veins of the umbilical cord.\" A is the amnion, B is the chorion, C is the yolk sac."
+      },
+      {
+       "id": "ch15-q44",
+       "number": 44,
+       "stem": "Oxygen and nutrients from maternal blood enter the placental blood vessels and then the ___________ of the umbilical cord to the fetal __________; the oxygen- and nutrient-depleted fetal blood comes from the fetal body to the ________ of the umbilical cord to the placental villi to get oxygenated and to dump wastes.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "artery/ aorta/ vein"
+        },
+        {
+         "letter": "B",
+         "text": "vein/ liver/ artery"
+        },
+        {
+         "letter": "C",
+         "text": "vein/ vena cava/ artery"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 15): nutrients and oxygen \"enter the embryonic circulation... into the umbilical vein. The umbilical vein transports the blood to the fetal liver.\" Oxygen- and nutrient-depleted fetal blood travels through the umbilical arteries to the placental villi. Slide 28."
+      },
+      {
+       "id": "ch15-q45",
+       "number": 45,
+       "stem": "Which of these microbes usually DO NOT pass from mother’s blood to the fetus via the placenta?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Viruses such as rubella virus, cytomegalovirus, human herpesvirus-1 and 2, HIV-1 and 2, and Zika virus."
+        },
+        {
+         "letter": "B",
+         "text": "Bacteria such as Brucella melitensis, Listeria monocytogenes, and Treponema pallidum."
+        },
+        {
+         "letter": "C",
+         "text": "Parasites such as Toxoplasma gondii, Trypanosoma cruzi, and Plasmodium sp."
+        },
+        {
+         "letter": "D",
+         "text": "Fungi such as Candida albicans and Trichophyton sp."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 18-19): the viruses, bacteria (Brucella, Listeria, Treponema pallidum) and parasites (Toxoplasma, Trypanosoma cruzi, Plasmodium) in A, B and C are all named as crossing the placenta. His transplacental lists contain no fungi."
+      },
+      {
+       "id": "ch15-q46",
+       "number": 46,
+       "stem": "A highly motile bacterial pathogen has colonized the urethra of a male. Which of the following organs may the pathogen NOT be able to readily spread into?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The vas deferens and the seminal vesicles."
+        },
+        {
+         "letter": "B",
+         "text": "The prostate and the ejaculatory dict."
+        },
+        {
+         "letter": "C",
+         "text": "The bladder, ureters, and the kidney."
+        },
+        {
+         "letter": "D",
+         "text": "The testes and epididymis."
+        },
+        {
+         "letter": "E",
+         "text": "The pelvic cavity."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 14-15): in a woman \"the female reproductive system exposes the abdominal cavity to the external environment through the oviducts, uterus, and vagina\" (Figure 15.10 caption), and microbes carried up the tract can reach the pelvic cavity (page 15). In a man the urethra connects only to the bladder, ureters and kidneys, the prostate and ejaculatory duct, the vas deferens and seminal vesicles, and the testes and epididymis, and none of these opens into the pelvic cavity."
+      },
+      {
+       "id": "ch15-q47",
+       "number": 47,
+       "stem": "Which of these components of the reproductive system of a sexually active adult male is most vulnerable to the direct infection risk of sexually transmitted microbes such as human papillomavirus? Note: Assume that the subject takes part in unprotected sexual activities.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The shaft of the penis."
+        },
+        {
+         "letter": "B",
+         "text": "The scrotal sac and testes."
+        },
+        {
+         "letter": "C",
+         "text": "The prepuce and the glans penis."
+        },
+        {
+         "letter": "D",
+         "text": "The prostate gland and the seminal vesicles."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 18): \"Aside from the uncircumcised glans penis, the male reproductive system is generally resistant to easy microbial colonization. The prepuce provides an accessible surface for bacteria and viruses to adhere.\" HPV, HSV-2 and HIV-1 infect uncircumcised men more readily."
+      },
+      {
+       "id": "ch15-q48",
+       "number": 48,
+       "stem": "Mumps virus can cause ___________ only in males and human papillomavirus can cause ___________only in the females.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "latent infection/ sterility"
+        },
+        {
+         "letter": "B",
+         "text": "orchitis/ cervical cancer"
+        },
+        {
+         "letter": "C",
+         "text": "cystitis/ salpingitis"
+        },
+        {
+         "letter": "D",
+         "text": "urethritis/ cystitis"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 18): mumps virus causes \"orchitis and male sterility\"; human papillomavirus causes \"genital warts and cervical cancer.\" Slide 31."
+      },
+      {
+       "id": "ch15-q49",
+       "number": 49,
+       "stem": "Of the viruses that causes sexually transmitted infections (STI), ____________ may cause latent infection followed by episodical active infections, and ______________ can cause cancer in the genitalia.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "human papillomavirus/ human immunodeficiency virus-1 and 2"
+        },
+        {
+         "letter": "B",
+         "text": "human immunodeficiency virus-1 and 2/hepatitis B virus"
+        },
+        {
+         "letter": "C",
+         "text": "human herpesvirus-1 and 2/ human papillomavirus"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 20): human herpesviruses 1 and 2 establish latent infection in ganglia and are reactivated in episodic bouts; human papillomavirus strains 16 and 18 cause cervical cancer (page 20)."
+      },
+      {
+       "id": "ch15-q50",
+       "number": 50,
+       "stem": "Which of these is INCORRECT about spermatozoa?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Pathogenic microbes may bind spermatozoa, agglutinate, and prevent them from swimming freely."
+        },
+        {
+         "letter": "B",
+         "text": "Ejaculated spermatozoa usually stay alive in the female genital tract for up to 5 hours."
+        },
+        {
+         "letter": "C",
+         "text": "Spermatozoa swim in the female genital tract at a speed of about 1 mm/minute."
+        },
+        {
+         "letter": "D",
+         "text": "Spermatozoa constitute less than 5% of the volume of the ejaculate."
+        },
+        {
+         "letter": "E",
+         "text": "Semen of a healthy male has a normal microbiota."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 17-18): \"Ejaculated spermatozoa can stay alive for up to five DAYS in the female genital tract,\" not five hours. The other statements match his text: bacteria bind and agglutinate sperm, swimming speed is about 1 mm/min, sperm and deferential duct fluid are about 5% of the volume, and semen has a small normal microbiota."
+      },
+      {
+       "id": "ch15-q51",
+       "number": 51,
+       "stem": "All these viruses EXCEPT _____________, and these bacteria EXCEPT ____________, may cause transplacental fetal infections. Note: transplacental infections by the other four microbes are very rare or are not reported.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "cytomegalovirus and human immunodeficiency virus -1 and 2/ E. coli and Staphylococcus aureus"
+        },
+        {
+         "letter": "B",
+         "text": "hepatitis C virus and rubella virus/ Mycobacterium tuberculosis and Treponema pallidum"
+        },
+        {
+         "letter": "C",
+         "text": "influenza virus and adenovirus/ Neisseria gonorrhea and Chlamydia trachomatis"
+        },
+        {
+         "letter": "D",
+         "text": "human herpesvirus- 1 and 3/ Borrelia burgdorferi and Listeria monocytogenes"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 19): the transplacental viruses he names include cytomegalovirus, HIV-1, human herpesviruses 1 and 3, hepatitis B and C, parvovirus B19, rubella and Zika; the bacteria include Borrelia, Listeria, M. tuberculosis, E. coli, Staphylococcus aureus and Treponema pallidum. Influenza virus, adenovirus, Neisseria gonorrhoeae and Chlamydia trachomatis are not on the transplacental lists (the last two infect the newborn at delivery, page 20), so C is the set of four that do not cross."
+      },
+      {
+       "id": "ch15-q52",
+       "number": 52,
+       "stem": "(a) Which of these is amniocentesis, and (b) does it bear infection risks?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "(a) Examining the fetus using ultrasound or MRI, (b) no."
+        },
+        {
+         "letter": "B",
+         "text": "(a) Collecting fluid from the amniotic cavity of the fetus, (b) yes."
+        },
+        {
+         "letter": "C",
+         "text": "(a) Collecting fetal tissue (chorionic villi) from the placenta, (b) no."
+        },
+        {
+         "letter": "D",
+         "text": "(a) Collecting a blood sample from the umbilical blood vessels, (b) yes."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 19): \"Fetal infections can occur due to invasive medical procedures, such as amniocentesis (collecting fluid samples from the amniotic cavity).\""
+      },
+      {
+       "id": "ch15-q53",
+       "number": 53,
+       "stem": "Any infection of a newborn within __________ days of birth is a neonatal infection, and infections from_________ is NOT a vertical infection.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "28/ medical equipment or caregivers other than the mother"
+        },
+        {
+         "letter": "B",
+         "text": "14/ resident biota or pathogens in mother’s birth canal"
+        },
+        {
+         "letter": "C",
+         "text": "7/ breast milk or mother’s skin"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 19): \"Neonatal infections are infections of the newborn detected within 28 days of birth.\" He lists the mother's birth canal biota and breast milk as maternal sources, and caregivers' body surfaces, the environment and \"contaminated medical equipment\" as other sources (pages 19-20). A vertical infection is one passed from the mother to her child, so the non-maternal sources in option A are not vertical."
+      },
+      {
+       "id": "ch15-q54",
+       "number": 54,
+       "stem": "Which of these is a potential sign of neonatal sepsis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Excessive sleepiness and inability to suckle (lethargy)."
+        },
+        {
+         "letter": "B",
+         "text": "Skin color changes (skin rashes and discoloration)."
+        },
+        {
+         "letter": "C",
+         "text": "Breathing difficulties (low blood oxygen)."
+        },
+        {
+         "letter": "D",
+         "text": "High body temperature."
+        },
+        {
+         "letter": "E",
+         "text": "All of these."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 20): \"Signs of neonatal infection include high body temperature, excessive sleepiness, inability to suckle, skin color changes (including jaundice), diarrhea, vomiting, breathing difficulties, and pneumonia (all of these could be signs of sepsis).\""
+      },
+      {
+       "id": "ch15-q55",
+       "number": 55,
+       "stem": "Human herpesvirus- 2 causes initial genital herpes blisters within _________ of contract; as the blisters heal, the virus may migrate to the __________ and latently infect it.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "6-24 hours/ sympathetic ganglia"
+        },
+        {
+         "letter": "B",
+         "text": "1-4 days/ lumbar dorsal root ganglia or sympathetic ganglia"
+        },
+        {
+         "letter": "C",
+         "text": "2-12 days/ sacral or lumbar dorsal root ganglia or sympathetic ganglia"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 20): \"painful dewdrop eruptions... within 2-12 days of contact\"; the virus \"may infect the neurons that innervate the area, migrate to the sacral or lumbar dorsal root ganglia, or to autonomic/sympathetic ganglia, and cause a latent infection there.\" Slide 35."
+      },
+      {
+       "id": "ch15-q56",
+       "number": 56,
+       "stem": "What is the main reason physicians urge people with genital herpetic ulcers, hard chancre, soft chancre (chancroid), or open wounds due to lymphogranuloma venereum to refrain from sexual activity?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Such activities may transmit the infection to partners and introduce additional pathogens to the infected subject."
+        },
+        {
+         "letter": "B",
+         "text": "Such activities would complicate therapeutic options and delay healing."
+        },
+        {
+         "letter": "C",
+         "text": "Such activities may cause the infections to turn chronic."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text: a herpetic ulcer \"increases the chances of contracting other sexually transmitted infections\" (page 20, where \"Hepatic ulcer\" is a typing slip for herpetic). A hard chancre is infectious (\"allowing infected individuals to transmit it to their sexual partners,\" page 21), and for a soft chancre \"prompt treatment prevents its spread and reduces the risk of contracting other STIs\" (page 24). Option A covers both directions."
+      },
+      {
+       "id": "ch15-q57",
+       "number": 57,
+       "stem": "Which of these suggests that pregnant women consider cesarean childbirth?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Women who have bacterial venereal disease such as gonorrhea, syphilis, chlamydiosis, or chancroid."
+        },
+        {
+         "letter": "B",
+         "text": "Women who have genital wart or cervical dysplasia due to HPV infection."
+        },
+        {
+         "letter": "C",
+         "text": "Women who have active genital herpes or untreated HIV-1 infection."
+        },
+        {
+         "letter": "D",
+         "text": "Women chronically infected with hepatitis B or C viruses."
+        },
+        {
+         "letter": "E",
+         "text": "All these pregnant women."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 20): \"Pregnant women with active genital herpes may seek cesarean delivery... Women infected with HIV- 1 are also advised to seek cesarean childbirth. However, women with latent genital herpes, genital papilloma, cervical dysplasia due to HPV infection, hepatitis B or C infection, or bacterial venereal diseases may not need to have a cesarean childbirth.\""
+      },
+      {
+       "id": "ch15-q58",
+       "number": 58,
+       "stem": "About 20% of the adult population of the USA has genital herpes and/or genital warts (i.e., they are infected by human herpesvirus-2 or human papillomavirus). Thus, an uninfected subject has a 0.2 chance of getting the viruses from one sex partner (the chance of not getting infected is 0.8). What is the chance of a person who had 10 sex partners of contracting the infection? Note: The cumulative risk from n sex partners is 1-(0.8) to the power n",
+       "options": [
+        {
+         "letter": "A",
+         "text": "About 100%."
+        },
+        {
+         "letter": "B",
+         "text": "About 90%."
+        },
+        {
+         "letter": "C",
+         "text": "About 75%."
+        },
+        {
+         "letter": "D",
+         "text": "About 33%."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His formula (page 21, slide 37): cumulative risk = 1 - 0.8 to the power n. For 10 partners, 0.8^10 = 0.107, so the risk is 1 - 0.107 = 0.893, about 90%. (His solved problem uses 7 partners: 1 - 0.8^7 = 79%.) His slide 37 gives \"about 90%\" for exactly this question."
+      },
+      {
+       "id": "ch15-q59",
+       "number": 59,
+       "stem": "Which of these statements is CORRECT about genital warts and cervical cancer?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The same strains of HPV cause genital warts and cervical cancer."
+        },
+        {
+         "letter": "B",
+         "text": "Untreated genital warts may not transmit to sex partners, but they generally cause genital cancers."
+        },
+        {
+         "letter": "C",
+         "text": "Gardasil 9 protects against genital warts and cervical cancer caused by about 99% of HPV strains."
+        },
+        {
+         "letter": "D",
+         "text": "Annual Pap smear for sexually active women may detect HPV and a few other microbial infections."
+        },
+        {
+         "letter": "E",
+         "text": "About 90% of women with dysplasia due to HPV 16 or 18 infection would develop cervical cancer in 10 years."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 20-21): \"A Pap-smear may uncover indications of viral (HPV, HSV-1 and 2), bacterial, fungal (especially Candida sp.), and parasitic (Trichomonas sp.) infections.\" The others contradict him: warts are strains 6 and 11 and cervical cancer is strains 16 and 18 (A); untreated warts \"are infectious\" and usually do not become cancer (B); Gardasil 9 covers 9 strains and prevents about 90% of genital warts (C); only 1-12% of dysplasia cases progress to cancer, over 5-20 years (E). His text does not use the word \"annual\" for the Pap smear, but D is the only statement not contradicted."
+      },
+      {
+       "id": "ch15-q60",
+       "number": 60,
+       "stem": "Which of these is a sign of secondary syphilis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Painless ulcer on genitalia, or anal or oral areas."
+        },
+        {
+         "letter": "B",
+         "text": "Skin rashes, skin growths, hair loss, and lymph node swelling."
+        },
+        {
+         "letter": "C",
+         "text": "Gumma on the skin and solid organs, neurological symptoms (blindness, paralysis, etc.)"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 21): \"Secondary signs (reddish skin rashes, wart-like growths on the skin, hair loss, and lymphadenopathy) develop 2-12 weeks after infection.\" A is the primary hard chancre; C is tertiary syphilis. Slide 38."
+      },
+      {
+       "id": "ch15-q61",
+       "number": 61,
+       "stem": "Which of these is a specific/confirming sign of congenital syphilis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Teeth and bone deformities."
+        },
+        {
+         "letter": "B",
+         "text": "Blindness, hearing loss, etc."
+        },
+        {
+         "letter": "C",
+         "text": "Persistent runny nose"
+        },
+        {
+         "letter": "D",
+         "text": "Severe skin rashes"
+        },
+        {
+         "letter": "E",
+         "text": "None of these."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 21): congenital syphilis signs are \"skin rashes, persistent runny nose, jaundice (yellowing of the skin), bone and teeth abnormalities, hearing loss, and eye inflammation.\" Each of these can occur in other diseases, and he says \"All forms of syphilis can be detected by immunological tests.\" The question asks for a specific (confirming) sign. Not certain. How sure I am: medium (about 65/35). Runner-up A (teeth and bone deformities). Every option is a sign on his list, so none confirms the disease on its own; the confirming step is the blood test. If his key treats \"bone and teeth abnormalities\" as the distinctive sign, A is the answer. Page 21, slide 38.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "A"
+       ]
+      },
+      {
+       "id": "ch15-q62",
+       "number": 62,
+       "stem": "The earliest signs of lymphogranuloma venereum is ____________; if the disease is left untreated, the infected subjects may develop ___________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Painless skin ulcers/ genital elephantiasis."
+        },
+        {
+         "letter": "B",
+         "text": "Swelling of the lymph nodes/ anal fistula."
+        },
+        {
+         "letter": "C",
+         "text": "Ruptured lymph nodes/ systemic inflammation (fever, etc.)."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 22): \"Initially, painless blisters develop at the site of bacterial entry, usually on the genitalia, anus, or mouth, 3-30 days after infection. The lesion heals spontaneously, but within a few weeks severe lymphadenopathy develops... If left untreated, patients may develop severe disease, such as genital elephantiasis (swelling) and anal fistula.\" Slide 40."
+      },
+      {
+       "id": "ch15-q63",
+       "number": 63,
+       "stem": "Infection (of Neisseria gonorrhoeae, Chlamydia trachomatis, etc.)-related damage to the male genital tract accounts for about _______ of male infertility, and damage to the fallopian tube accounts for about ________ of female infertility in the United States.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "1/ 10"
+        },
+        {
+         "letter": "B",
+         "text": "3/ 15"
+        },
+        {
+         "letter": "C",
+         "text": "7/30"
+        },
+        {
+         "letter": "D",
+         "text": "30/90"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 22): \"Infection-related tubal damage accounts for approximately 25% to 35% of all female infertility cases; male genital tract infections account for about 7% of overall male duct obstructions.\" Slide 40 says \"7% of male and 30% of female sterility.\""
+      },
+      {
+       "id": "ch15-q64",
+       "number": 64,
+       "stem": "How do sexually transmitted infections contribute to tubal pregnancy?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "By disrupting the harmony of the ovarian and uterine cycles."
+        },
+        {
+         "letter": "B",
+         "text": "By causing pelvic inflammation and scarring/blocking the fallopian tubes."
+        },
+        {
+         "letter": "C",
+         "text": "By inducing excess hormones, causing implantation of the fetus in the fallopian tube."
+        },
+        {
+         "letter": "D",
+         "text": "By destroying the endometrium, leaving the tubes as the alternative site for implantation."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 22-23): gonorrhea and chlamydia cause \"inflammation and scarring\" of the oviducts; about 90% of ectopic pregnancies occur in the Fallopian tubes, and half of those are attributed to tubal damage from Neisseria gonorrhoeae or Chlamydia trachomatis."
+      },
+      {
+       "id": "ch15-q65",
+       "number": 65,
+       "stem": "Which of these is prostatitis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Inflammation of the prostate due to infection or other reasons."
+        },
+        {
+         "letter": "B",
+         "text": "The condition that follows untreated urinary tract infections."
+        },
+        {
+         "letter": "C",
+         "text": "Uncontrolled growth of noncancerous cells of the prostate."
+        },
+        {
+         "letter": "D",
+         "text": "Uncontrolled growth of cancerous cells of the prostate."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 24): \"Prostatitis is the inflammation of the prostate due to infection or other reasons.\" Prostate cancer and benign prostatic hyperplasia are unrelated to it (C and D)."
+      },
+      {
+       "id": "ch15-q66",
+       "number": 66,
+       "stem": "Off the bacterial STIs, the one that initially causes ___________ may heal spontaneously without any residual chances of chronic infections, although the infection exposes the subject to _____________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "urinary tract inflammation/obstruction of urethra"
+        },
+        {
+         "letter": "B",
+         "text": "lymphogranuloma venereum/ develop open ulcer"
+        },
+        {
+         "letter": "C",
+         "text": "hard chancre, skin rash and hair loss/ genital atrophy"
+        },
+        {
+         "letter": "D",
+         "text": "soft chancre (chancroid)/contract STI caused by other microbes"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 24): \"the soft chancre may heal without treatment and without risk of chronic conditions, [but] prompt treatment prevents its spread and reduces the risk of contracting other STIs.\" Slide 42: \"No chronic phase, but increases transmission of other STIs.\""
+      },
+      {
+       "id": "ch15-q67",
+       "number": 67,
+       "stem": "Which of these clearly distinguishes vaginosis from vaginitis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The way the conditions are treated."
+        },
+        {
+         "letter": "B",
+         "text": "The predominant signs of the diseases."
+        },
+        {
+         "letter": "C",
+         "text": "The conditions that trigger the disease."
+        },
+        {
+         "letter": "D",
+         "text": "Pathogens involved and inflammation."
+        },
+        {
+         "letter": "E",
+         "text": "The way clinicians diagnose the diseases."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 24-25): vaginitis is inflammation of the vagina, caused by chemicals or by infection (pathogenic and/or resident bacteria, Candida, Trichomonas). Vaginosis is \"caused by a change in the composition of the normal biota of the vagina\" (overgrowth of Gardnerella, pH above 4.5) with no or mild signs. So the distinction is pathogens plus inflammation versus a shift in the resident biota. Treatment is the same antimicrobial (metronidazole) for both, and both share some triggers and signs. Slide 43."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 23,
+   "title": "OpenStax Microbiology Ch 23: Urogenital System Infections (also on OLQ 15)",
+   "sections": [
+    {
+     "heading": "OpenStax review questions (multiple choice)",
+     "questions": [
+      {
+       "id": "os23-q1",
+       "number": 1,
+       "stem": "When it first leaves the kidney, urine flows through",
+       "options": [
+        {
+         "letter": "A",
+         "text": "the urinary bladder."
+        },
+        {
+         "letter": "B",
+         "text": "the urethra."
+        },
+        {
+         "letter": "C",
+         "text": "the ureter."
+        },
+        {
+         "letter": "D",
+         "text": "the glomeruli."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.1: \"Urine that collects in each kidney empties through a ureter and drains to the urinary bladder.\""
+      },
+      {
+       "id": "os23-q2",
+       "number": 2,
+       "stem": "What part of the male urogenital tract is shared by the urinary and reproductive systems?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "the prostate gland"
+        },
+        {
+         "letter": "B",
+         "text": "the seminal vesicles"
+        },
+        {
+         "letter": "C",
+         "text": "the vas deferens"
+        },
+        {
+         "letter": "D",
+         "text": "the urethra"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.1, Figure 23.4: \"In males, the urethra is shared by the reproductive and urinary systems.\""
+      },
+      {
+       "id": "os23-q3",
+       "number": 3,
+       "stem": "Which species is not associated with NGU?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Neisseria gonorrhoeae"
+        },
+        {
+         "letter": "B",
+         "text": "Mycoplasma hominis"
+        },
+        {
+         "letter": "C",
+         "text": "Chlamydia trachomatis"
+        },
+        {
+         "letter": "D",
+         "text": "Mycoplasma genitalium"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.2: NGU (nongonococcal urethritis) is \"inflammation of the urethra that is unrelated to N. gonorrhoeae.\" Chlamydia trachomatis, Mycoplasma genitalium, Ureaplasma urealyticum and Mycoplasma hominis are the NGU bacteria."
+      },
+      {
+       "id": "os23-q4",
+       "number": 4,
+       "stem": "A strain of bacteria associated with a bladder infection shows gram-negative rods. What species is most likely to be the causative agent?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Mycoplasma hominis"
+        },
+        {
+         "letter": "B",
+         "text": "Escherichia coli"
+        },
+        {
+         "letter": "C",
+         "text": "Neisseria gonorrhoeae"
+        },
+        {
+         "letter": "D",
+         "text": "Chlamydia trachomatis"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.2: urinary tract infections are caused by gram-negative bacteria \"such as Escherichia coli (most commonly), Proteus vulgaris, Pseudomonas aeruginosa...\" Neisseria gonorrhoeae shows gram-negative diplococci (paired cells), Chlamydia trachomatis is an ovoid, difficult-to-stain gram-negative bacterium, and Mycoplasma has no cell wall."
+      },
+      {
+       "id": "os23-q5",
+       "number": 5,
+       "stem": "Treponemal and non-treponemal serological testing can be used to test for",
+       "options": [
+        {
+         "letter": "A",
+         "text": "vaginosis."
+        },
+        {
+         "letter": "B",
+         "text": "chlamydia."
+        },
+        {
+         "letter": "C",
+         "text": "syphilis."
+        },
+        {
+         "letter": "D",
+         "text": "gonorrhea."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.3: \"two types of serologic tests (treponemal and nontreponemal) can be used for a presumptive diagnosis\" of syphilis; the nontreponemal tests are the VDRL (Venereal Disease Research Laboratory) and RPR (rapid plasma reagin) tests."
+      },
+      {
+       "id": "os23-q6",
+       "number": 6,
+       "stem": "Lymphogranuloma venereum is caused by serovars of",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Neisseria gonorrhoeae."
+        },
+        {
+         "letter": "B",
+         "text": "Chlamydia trachomatis."
+        },
+        {
+         "letter": "C",
+         "text": "Treponema pallidum."
+        },
+        {
+         "letter": "D",
+         "text": "Haemophilis ducreyi."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.3: \"Certain serovars of C. trachomatis can cause an infection of the lymphatic system in the groin known as lymphogranuloma venereum.\" His MMAHP Chapter 15 (page 22) agrees: it is \"one of the many manifestations of Chlamydia trachomatis infection.\""
+      },
+      {
+       "id": "os23-q7",
+       "number": 7,
+       "stem": "The latent stage of syphilis, which may last for years, can occur between",
+       "options": [
+        {
+         "letter": "A",
+         "text": "the secondary and tertiary stages."
+        },
+        {
+         "letter": "B",
+         "text": "the primary and secondary stages."
+        },
+        {
+         "letter": "C",
+         "text": "initial infection and the primary stage."
+        },
+        {
+         "letter": "D",
+         "text": "any of the three stages."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.3: \"After the secondary phase, syphilis can enter a latent phase, in which there are no symptoms... The latent phase can persist for years. Tertiary syphilis, which may occur 10 to 20 years after infection...\""
+      },
+      {
+       "id": "os23-q8",
+       "number": 8,
+       "stem": "Based on its shape, which microbe is this? for Disease Control and Prevention)",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Neisseria gonorrhoeae"
+        },
+        {
+         "letter": "B",
+         "text": "Chlamydia trachomatis"
+        },
+        {
+         "letter": "C",
+         "text": "Treponema pallidum"
+        },
+        {
+         "letter": "D",
+         "text": "Haemophilis ducreyi"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.3: Treponema pallidum is the syphilis spirochete (a spiral, corkscrew-shaped bacterium). The figure shows coiled cells. The others do not look like that: Neisseria gonorrhoeae is a diplococcus (paired cells), Chlamydia trachomatis is ovoid, and Haemophilus ducreyi is a gram-negative rod.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "C"
+       ]
+      },
+      {
+       "id": "os23-q9",
+       "number": 9,
+       "stem": "Genital herpes is most commonly caused by",
+       "options": [
+        {
+         "letter": "A",
+         "text": "herpes simplex virus 1."
+        },
+        {
+         "letter": "B",
+         "text": "varicella-zoster virus."
+        },
+        {
+         "letter": "C",
+         "text": "herpes simplex virus 2."
+        },
+        {
+         "letter": "D",
+         "text": "cytomegalovirus."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.4 summary: \"Genital herpes is usually caused by HSV-2 (although HSV-1 can also be responsible).\" His MMAHP Chapter 15 (page 20) says the same."
+      },
+      {
+       "id": "os23-q10",
+       "number": 10,
+       "stem": "Koilocytes are characteristic of",
+       "options": [
+        {
+         "letter": "A",
+         "text": "cells infected with human papillomavirus"
+        },
+        {
+         "letter": "B",
+         "text": "cells infected with herpes simplex virus 2"
+        },
+        {
+         "letter": "C",
+         "text": "cells infected with all forms of herpesviruses"
+        },
+        {
+         "letter": "D",
+         "text": "cervical cancer cells"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.4: the Pap smear shows \"the presence of cells called koilocytes (called koilocytosis or koilocytotic atypia),\" the HPV-infected cells with a hyperchromatic (darkly stained) nucleus."
+      },
+      {
+       "id": "os23-q11",
+       "number": 11,
+       "stem": "Which oral medication is recommended as an initial topical treatment for genital yeast infections?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "penicillin"
+        },
+        {
+         "letter": "B",
+         "text": "acyclovir"
+        },
+        {
+         "letter": "C",
+         "text": "fluconazole"
+        },
+        {
+         "letter": "D",
+         "text": "miconazole"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.5: \"Topical antifungal medications for vaginal candidiasis include butoconazole, miconazole, clotrimazole, tioconazole, and nystatin. Oral treatment with fluconazole can be used.\" Penicillin is an antibacterial and acyclovir is an antiviral. Not certain. How sure I am: medium. The question contradicts itself: it asks for an \"oral\" medication that is \"topical.\" Miconazole is the topical (first-line) drug in the text; fluconazole (C) is the only oral antifungal. I chose D because the stem ends with \"initial topical treatment.\" If the quiz marks it wrong, the answer is C.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "C"
+       ]
+      },
+      {
+       "id": "os23-q12",
+       "number": 12,
+       "stem": "What is the only common infection of the reproductive tract caused by a protozoan?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "gonorrhea"
+        },
+        {
+         "letter": "B",
+         "text": "chlamydia"
+        },
+        {
+         "letter": "C",
+         "text": "trichomoniasis"
+        },
+        {
+         "letter": "D",
+         "text": "candidiasis"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.6: \"Only one major protozoan species causes infections in the urogenital system. Trichomoniasis...\" caused by Trichomonas vaginalis. Gonorrhea and chlamydia are bacterial; candidiasis is fungal."
+      },
+      {
+       "id": "os23-q13",
+       "number": 13,
+       "stem": "Which test is preferred for detecting T. vaginalis because of its high sensitivity?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "NAAT"
+        },
+        {
+         "letter": "B",
+         "text": "wet mounts"
+        },
+        {
+         "letter": "C",
+         "text": "Pap tests"
+        },
+        {
+         "letter": "D",
+         "text": "all of the above are equally good Fill in the Blank"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 23.6: wet mounts are cheap but have low sensitivity; \"Nucleic acid amplification testing (NAAT) is preferred due to its high sensitivity.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "title": "OpenStax Microbiology Ch 25: Circulatory and Lymphatic System Infections (also on OLQ 15)",
+   "sections": [
+    {
+     "heading": "OpenStax review questions (multiple choice)",
+     "questions": [
+      {
+       "id": "os25-q1",
+       "number": 1,
+       "stem": "Which term refers to an inflammation of the blood vessels?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "lymphangitis"
+        },
+        {
+         "letter": "B",
+         "text": "endocarditis"
+        },
+        {
+         "letter": "C",
+         "text": "pericarditis"
+        },
+        {
+         "letter": "D",
+         "text": "vasculitis"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.1: \"Inflammation of blood vessels is called vasculitis.\""
+      },
+      {
+       "id": "os25-q2",
+       "number": 2,
+       "stem": "Which of the following is located in the interstitial spaces within tissues and releases nutrients, immune factors, and oxygen to those tissues?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "lymphatics"
+        },
+        {
+         "letter": "B",
+         "text": "arterioles"
+        },
+        {
+         "letter": "C",
+         "text": "capillaries"
+        },
+        {
+         "letter": "D",
+         "text": "veins"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.1: \"The capillary beds are located in the interstitial spaces within tissues and release nutrients, immune factors, and oxygen to those tissues.\""
+      },
+      {
+       "id": "os25-q3",
+       "number": 3,
+       "stem": "Which of these conditions results in the formation of a bubo?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "lymphangitis"
+        },
+        {
+         "letter": "B",
+         "text": "lymphadenitis"
+        },
+        {
+         "letter": "C",
+         "text": "ischemia"
+        },
+        {
+         "letter": "D",
+         "text": "vasculitis"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.1: \"A swollen lymph node is referred to as a bubo, and the condition is referred to as lymphadenitis.\""
+      },
+      {
+       "id": "os25-q4",
+       "number": 4,
+       "stem": "Which of the following is where are most microbes filtered out of the fluids that accumulate in the body tissues?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "spleen"
+        },
+        {
+         "letter": "B",
+         "text": "lymph nodes"
+        },
+        {
+         "letter": "C",
+         "text": "pericardium"
+        },
+        {
+         "letter": "D",
+         "text": "blood capillaries"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.1: \"The lymphatic system filters fluids that have accumulated in tissues before they are returned to the blood.\" Lymph from nearby tissues passes through the lymph nodes, whose lymphocytes \"kill and remove pathogens from lymphatic fluid.\" The spleen filters the blood, not the tissue fluid."
+      },
+      {
+       "id": "os25-q5",
+       "number": 5,
+       "stem": "Which of the following diseases is caused by a spirochete?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "tularemia"
+        },
+        {
+         "letter": "B",
+         "text": "relapsing fever"
+        },
+        {
+         "letter": "C",
+         "text": "rheumatic fever"
+        },
+        {
+         "letter": "D",
+         "text": "Rocky Mountain spotted fever"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.2: \"Borrelia spp. also can cause relapsing fever\" and Borrelia burgdorferi is called a spirochete. Tularemia is caused by the gram-negative bacterium Francisella tularensis, rheumatic fever follows streptococcal infection, and Rocky Mountain spotted fever is caused by Rickettsia rickettsii."
+      },
+      {
+       "id": "os25-q6",
+       "number": 6,
+       "stem": "Which of the following diseases is transmitted by body lice?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "tularemia"
+        },
+        {
+         "letter": "B",
+         "text": "bubonic plague"
+        },
+        {
+         "letter": "C",
+         "text": "murine typhus"
+        },
+        {
+         "letter": "D",
+         "text": "epidemic typhus"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.2: \"The disease epidemic typhus is caused by Rickettsia prowazekii and is transmitted by body lice, Pediculus humanus.\" Murine typhus is caused by Rickettsia typhi and carried by the rat flea; plague is carried by fleas."
+      },
+      {
+       "id": "os25-q7",
+       "number": 7,
+       "stem": "What disease is most associated with Clostridium perfringens?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "endocarditis"
+        },
+        {
+         "letter": "B",
+         "text": "osteomyelitis"
+        },
+        {
+         "letter": "C",
+         "text": "gas gangrene"
+        },
+        {
+         "letter": "D",
+         "text": "rat bite fever"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.2 (Gas Gangrene): \"the anaerobic bacterium Clostridium perfringens (along with a number of other Clostridium spp. from the gut) can readily germinate in ischemic tissues\" in a wound and cause gas gangrene."
+      },
+      {
+       "id": "os25-q8",
+       "number": 8,
+       "stem": "Which bacterial pathogen causes plague?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Yersinia pestis"
+        },
+        {
+         "letter": "B",
+         "text": "Bacillus moniliformis"
+        },
+        {
+         "letter": "C",
+         "text": "Bartonella quintana"
+        },
+        {
+         "letter": "D",
+         "text": "Rickettsia rickettsii"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.2: plague is caused by Yersinia pestis (bubonic, pneumonic and septicemic forms)."
+      },
+      {
+       "id": "os25-q9",
+       "number": 9,
+       "stem": "Which of the following viruses is most widespread in the human population?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "human immunodeficiency virus"
+        },
+        {
+         "letter": "B",
+         "text": "Ebola virus"
+        },
+        {
+         "letter": "C",
+         "text": "Epstein-Barr virus"
+        },
+        {
+         "letter": "D",
+         "text": "hantavirus"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.3: \"Exposure to the human herpesvirus 4 (HHV-4) [Epstein-Barr virus] is widespread and nearly all people have been exposed at some time in their childhood.\" His MMAHP Chapter 15 (page 7) says about 90% of the population is infected."
+      },
+      {
+       "id": "os25-q10",
+       "number": 10,
+       "stem": "Which of these viruses is spread through mouse urine or feces?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Epstein-Barr"
+        },
+        {
+         "letter": "B",
+         "text": "hantavirus"
+        },
+        {
+         "letter": "C",
+         "text": "human immunodeficiency virus"
+        },
+        {
+         "letter": "D",
+         "text": "cytomegalovirus"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.3: hantaviruses \"are found throughout the world in wild rodents that shed the virus in their urine and feces,\" and are transmitted by inhaling aerosols; the deer mouse and white-footed mouse carry them in the US."
+      },
+      {
+       "id": "os25-q11",
+       "number": 11,
+       "stem": "A patient at a clinic has tested positive for HIV. Her blood contained 700/μL CD4 T cells and she does not have any apparent illness. Her infection is in which stage?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "1"
+        },
+        {
+         "letter": "B",
+         "text": "2"
+        },
+        {
+         "letter": "C",
+         "text": "3"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.3: Stage 1 (acute HIV infection) has \"more than 500 cells/μL CD4 T cells\"; Stage 2 (clinical latency) has 200- 499; Stage 3 (AIDS) is below 200."
+      },
+      {
+       "id": "os25-q12",
+       "number": 12,
+       "stem": "Which of the following diseases is caused by a helminth?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "leishmaniasis"
+        },
+        {
+         "letter": "B",
+         "text": "malaria"
+        },
+        {
+         "letter": "C",
+         "text": "Chagas disease"
+        },
+        {
+         "letter": "D",
+         "text": "schistosomiasis"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.4: schistosomiasis is caused by blood flukes (flatworms, helminths) of the genus Schistosoma. Leishmaniasis, malaria and Chagas disease are caused by protozoa."
+      },
+      {
+       "id": "os25-q13",
+       "number": 13,
+       "stem": "Which of these is the most common form of leishmaniasis?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "cutaneous"
+        },
+        {
+         "letter": "B",
+         "text": "mucosal"
+        },
+        {
+         "letter": "C",
+         "text": "visceral"
+        },
+        {
+         "letter": "D",
+         "text": "intestinal"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.4: \"The most common form of disease is cutaneous leishmaniasis.\""
+      },
+      {
+       "id": "os25-q14",
+       "number": 14,
+       "stem": "Which of the following is a causative agent of malaria?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Trypanosoma cruzi"
+        },
+        {
+         "letter": "B",
+         "text": "Toxoplasma gondii"
+        },
+        {
+         "letter": "C",
+         "text": "Plasmodium falciparum"
+        },
+        {
+         "letter": "D",
+         "text": "Schistosoma mansoni"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.4: malaria is caused by Plasmodium species; \"P. falciparum is the most common and most lethal cause of malaria.\" Trypanosoma cruzi causes Chagas disease, Toxoplasma gondii causes toxoplasmosis, and Schistosoma mansoni is a blood fluke."
+      },
+      {
+       "id": "os25-q15",
+       "number": 15,
+       "stem": "Which of the following diseases does not involve an arthropod vector?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "schistosomiasis"
+        },
+        {
+         "letter": "B",
+         "text": "malaria"
+        },
+        {
+         "letter": "C",
+         "text": "Chagas disease"
+        },
+        {
+         "letter": "D",
+         "text": "babesiosis"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "Section 25.4: schistosomiasis is spread through freshwater snails (the Schistosoma larvae then invade through human skin), and snails are not arthropods. Malaria is transmitted by Anopheles mosquitoes, Chagas disease by triatomine (kissing) bugs, and babesiosis by black-legged Ixodes ticks."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

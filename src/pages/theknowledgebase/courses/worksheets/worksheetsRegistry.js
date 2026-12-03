@@ -13,9 +13,10 @@ import mmahpCh9 from './data/mmahp-ch9.json';
 import mmahpCh1012 from './data/mmahp-ch10-12.json';
 import mmahpCh13 from './data/mmahp-ch13.json';
 import mmahpCh14b from './data/mmahp-ch14.json';
+import mmahpCh15 from './data/mmahp-ch15.json';
 import { countQuestions } from './worksheetEngine';
 
-const REGISTRY = [mmahpCh14, mmahpCh58, mmahpCh9, mmahpCh1012, mmahpCh13, mmahpCh14b].map((data) => ({
+const REGISTRY = [mmahpCh14, mmahpCh58, mmahpCh9, mmahpCh1012, mmahpCh13, mmahpCh14b, mmahpCh15].map((data) => ({
   id: data.id,
   title: data.title,
   courseCode: data.courseCode ?? null,

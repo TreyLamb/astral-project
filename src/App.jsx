@@ -25,6 +25,7 @@ import BashmonApp from './pages/bashmon/BashmonApp';
 import SignalLostApp from './pages/signalLost/SignalLostApp';
 import PokeredApp from './pages/pokeredPage/PokeredApp';
 import TkbApp from './pages/theknowledgebase/TkbApp';
+import SiteGate from './components/SiteGate';
 import DlabApp from './pages/dlab/DlabApp';
 import PythonGameApp from './pages/pythonGame/PythonGameApp';
 import PgoTracker from './pages/pgotracker/PgoTracker';
@@ -97,7 +98,7 @@ function App() {
                 to RouteFallback instead redirects to the canonical /MFT. */}
             <Route path="/MFT/*" caseSensitive element={<FitnessTrackerApp />} />
             <Route path="/VV/*" caseSensitive element={<VocabVaultApp />} />
-            <Route path="/TKB/*" caseSensitive element={<TkbApp />} />
+            <Route path="/TKB/*" caseSensitive element={<SiteGate><TkbApp /></SiteGate>} />
             <Route path="/DLAB/*" caseSensitive element={<DlabApp />} />
             <Route path="/QA" caseSensitive element={<QATracker />} />
             <Route path="/RS" caseSensitive element={<RSMarket />} />

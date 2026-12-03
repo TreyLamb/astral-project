@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 
+import { checkPassword, readUnlock, writeUnlock } from '../../../components/SiteGate';
 import MapCanvas from '../map/MapCanvas';
 import mapConfigFile from '../map/data/mapConfig.json';
 import { MapStore } from '../map/eftMapStorage';
@@ -192,46 +193,16 @@ const migrateDefaultPreset = (stored, categories) => {
 
 const uid = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-// Same soft, client-side gate as QATracker: it keeps the page from being
-// stumbled into, nothing more, and is not pretending to be security.
-//
-// localStorage, not session: it is a speed bump, not a secret, and re-typing it
-// every time the tab was reopened on the same machine was pure friction.
-const PASSWORD = 'trogdor';
-
 // The pseudo-group the filter list draws first. Its rows are the same categories
 // that still appear in their own group below, so ticking one ticks both.
 const FAVORITES_GROUP = '★ Favorites';
-const UNLOCK_KEY = 'eftmap-unlocked';
-
-// Belt and braces, because the failure mode is silent: if localStorage.setItem
-// throws — private mode, quota, a strict privacy setting, a partitioned
-// context — the old code caught it and did nothing, so you stayed unlocked for
-// that session and were asked again on every future one, with no clue why.
-// A plain cookie is written alongside; between them, anything that keeps ANY
-// client-side state keeps this.
-const readUnlock = () => {
-  try { if (localStorage.getItem(UNLOCK_KEY) === '1') return true; } catch { /* blocked */ }
-  try { if (sessionStorage.getItem(UNLOCK_KEY) === '1') return true; } catch { /* blocked */ }
-  return document.cookie.split('; ').some((c) => c === `${UNLOCK_KEY}=1`);
-};
-
-const writeUnlock = () => {
-  let stored = false;
-  try { localStorage.setItem(UNLOCK_KEY, '1'); stored = localStorage.getItem(UNLOCK_KEY) === '1'; } catch { /* blocked */ }
-  try {
-    // One year, root path, so it is the same answer on every page of the site.
-    document.cookie = `${UNLOCK_KEY}=1; path=/; max-age=31536000; SameSite=Lax`;
-  } catch { /* blocked */ }
-  return stored || document.cookie.includes(`${UNLOCK_KEY}=1`);
-};
 
 function PasswordGate({ onUnlock }) {
   const [input, setInput] = useState('');
   const [error, setError] = useState(false);
 
   const attempt = () => {
-    if (input.trim().toLowerCase() === PASSWORD) onUnlock();
+    if (checkPassword(input)) onUnlock();
     else { setError(true); setInput(''); }
   };
 

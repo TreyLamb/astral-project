@@ -101,6 +101,7 @@ ch8 q48, q57, q63. What his explanations say about them:
   hand. Not applied yet.
 - Worksheet fields kept as a trail: `priorAnswer`, `priorSource`, `priorRationale` on every question whose answer
   changed or was flagged (16 questions), and `knownWrong` (red X) from graded attempts.
+- `mmahp-ch15` (OLQ 15, added 2026-12-02): 67 MMAHP Ch 15 questions parsed from his chapter file plus the 28 OpenStax Ch 23 and 25 questions copied from the Ch 13 and Ch 14 worksheets. None starred, all derived; 9 flagged unsure (ch15 q9, q10, q12, q17, q33, q34, q61; os23 q8, q11). os23 q11 is keyed D (miconazole) here but C (fluconazole) in `mmahp-ch13`: the stem says "oral" and "topical" at once. Settle both from the graded OLQ attempts, and from the official key when it opens Dec 6.
 - `mmahp-ch10-12` Chapter 12: graded OLQ 12 (16.5/20, 11-3) applied 2026-11-07. 33 of its 40 questions are on the worksheet's Ch 12
   list; 30 scored and are now `graded`. All 7 misses were derived keys he followed: q14 -> C, q51 -> C (his own solved problem calls
   prevalence 'a chance'), q43 -> E are `corrected`; q46 -> C, q23 -> A, q44 -> D, q54 -> B stay `unsure` (q44 and q54 are M2OS

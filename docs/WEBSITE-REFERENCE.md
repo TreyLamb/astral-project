@@ -197,6 +197,7 @@ lists again; they drifted before.
 | `src/data/toolsToAdd.txt` | Scratch pad for skills to add to QA tracker later. Not used by app. |
 | `src/pages/mymdb/mymdbStorage.js` | Reference for localStorage data layer pattern |
 | `src/pages/shared/FlipDeck.jsx` | **Every flashcard deck uses this** (Trey, 2026-10-30: the Gemini Notebook card, dark card on a glowing background that flips, back / ✗ / ✓ / next). AFROTC Knowledge cards, Knowledge list cards, Rank drill flashcards use it outright; AFOQT word cards and the original TKB review only take its look (`FlipDeck.css` + a turn animation) because their controls were specified separately. A new deck uses FlipDeck, never its own card. |
+| `src/components/SiteGate.jsx` | **The one password wall** (2026-12-02, Trey: TKB behind the same password as the EFT map and QA, one login for all). Wrap a route element in `<SiteGate>` (TKB is wrapped in `App.jsx`). `readUnlock` / `writeUnlock` / `checkPassword` are shared with `QATracker.jsx` and the EFT `MapView.jsx`, so unlocking any one unlocks all. Saved in localStorage plus a one-year cookie; it also honours the old `eftmap-unlocked` and `qa-unlocked` keys. A soft barrier, not security: the password is in the client bundle. A new walled page uses this, never a fourth copy. |
 | `public/lexicon/words.json` | Word list for Lexicon page |
 | `vercel.json` | SPA rewrite rule — don't remove or all deep links break on Vercel |
 
