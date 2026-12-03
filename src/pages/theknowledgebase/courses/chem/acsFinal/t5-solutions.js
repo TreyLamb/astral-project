@@ -1,0 +1,750 @@
+// ACS guide, Chapter 5 Solutions and Aqueous Reactions Part 1, pages 57-68: SQ-1..SQ-11, PQ-1..PQ-30.
+// Key (p. 68): SQ 1C 2D 3B 4C 5B 6A 7A 8C 9C 10A 11A. PQ 1A 2C 3C 4B 5B 6A 7C 8C 9A 10B 11C 12A 13D 14D 15A
+// 16B 17C 18D 19A 20C 21D 22C 23B 24D 25D 26D 27B 28B 29A 30B.
+// SQ-2 (2.79 vs 2.78 g) and SQ-3 (0.87 vs 0.86 g) were keyed after rounding mid-calculation; they carry written
+// explanations. Particle drawings (SQ-5, SQ-8, PQ-2) are given as counts.
+
+import { acsMolar, acsMass, parseFormula, sub, sf, sci, fx, pickN, shuffled, cap, CATIONS, ANIONS, ionicFormula, cationName, soluble, chg, el } from './common.js';
+
+const M = (f) => acsMolar(f);
+
+// ------------------------------------------------------------------------------------------------
+// Electrolytes and acids
+
+const STRONG_ACIDS = ['HCl', 'HBr', 'HI', 'HNO3', 'H2SO4', 'HClO4', 'HClO3'];
+const WEAK_ACIDS = ['HF', 'HCN', 'HNO2', 'HC2H3O2', 'H2CO3', 'HClO', 'H2S', 'H3PO4', 'HCOOH', 'HClO2', 'H2SO3', 'HBrO'];
+const STRONG_BASES = ['NaOH', 'KOH', 'LiOH', 'Ba(OH)2', 'Sr(OH)2', 'RbOH'];
+const WEAK_BASES = ['NH3', 'CH3NH2'];
+const SALTS = ['NaNO3', 'KCl', 'NaCl', 'CaCl2', 'K2SO4', 'MgBr2', 'NH4Cl', 'LiNO3', 'Na2CO3', 'KBr'];
+const NONELEC = ['C6H12O6', 'C12H22O11', 'CH3OH', 'C2H5OH', 'CO(NH2)2', 'C3H8O3'];
+const NAMES = { C6H12O6: 'glucose', C12H22O11: 'sucrose', CH3OH: 'methanol', C2H5OH: 'ethanol', 'CO(NH2)2': 'urea', C3H8O3: 'glycerol', HCOOH: 'formic acid', HC2H3O2: 'acetic acid', CH3NH2: 'methylamine' };
+const show = (f) => (f === 'HCOOH' ? 'HCOOH' : f === 'CH3NH2' ? 'CH₃NH₂' : sub(f));
+const classOf = (f) => (STRONG_ACIDS.includes(f) || STRONG_BASES.includes(f) || SALTS.includes(f) ? 'strong' : WEAK_ACIDS.includes(f) || WEAK_BASES.includes(f) ? 'weak' : 'non');
+const why = (f) => (STRONG_ACIDS.includes(f) ? 'a strong acid (ionizes completely)' : STRONG_BASES.includes(f) ? 'a strong base (dissociates completely)' : SALTS.includes(f) ? 'a soluble ionic compound (dissociates completely)'
+  : WEAK_ACIDS.includes(f) ? 'a weak acid (only partly ionized)' : WEAK_BASES.includes(f) ? 'a weak base (only partly ionized)' : 'a molecular compound that dissolves without forming ions');
+
+const styleElectrolyte = {
+  id: 'electrolyte', title: 'Strong, weak and nonelectrolytes',
+  ladder: [
+    'You need the meaning of strong, weak and nonelectrolyte, and the short list of strong acids and strong bases.',
+    'Strong electrolytes break up completely into ions: soluble ionic compounds, the strong acids (HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄, HClO₃) and the strong bases (group 1 hydroxides, Ba(OH)₂, Sr(OH)₂).',
+    'Weak electrolytes ionize only partly: weak acids (HF, HCN, HNO₂, acetic acid ...) and weak bases (NH₃).',
+    'Nonelectrolytes are molecular compounds that are not acids or bases (sugars, alcohols, urea).',
+  ],
+  gen(h, p) {
+    const want = p?.want ?? h.pick(['weak', 'weak', 'strong', 'non', 'strongest']);
+    const pools = { strong: [...STRONG_ACIDS, ...STRONG_BASES, ...SALTS], weak: [...WEAK_ACIDS, ...WEAK_BASES], non: NONELEC };
+    if (want === 'strongest') {
+      const r = h.pick(STRONG_ACIDS.concat(SALTS.slice(0, 4)));
+      const w = pickN(h, [...WEAK_ACIDS, ...WEAK_BASES, ...NONELEC], 3);
+      return {
+        stem: 'What is the strongest electrolyte in dilute aqueous solution?', right: show(r), wrong: w.map(show),
+        explanation: `${show(r)} is ${why(r)}, so it gives the most ions. ${w.map((f) => `${show(f)} is ${why(f)}`).join('; ')}.`,
+      };
+    }
+    const r = h.pick(pools[want]);
+    const others = shuffled(h, Object.entries(pools).filter(([k]) => k !== want).flatMap(([, v]) => v)).slice(0, 3);
+    const word = { weak: 'a weak electrolyte', strong: 'a strong electrolyte', non: 'a nonelectrolyte' }[want];
+    return {
+      stem: `Which compound is ${word} when dissolved in water?`, right: show(r), wrong: others.map(show),
+      explanation: `${show(r)}${NAMES[r] ? ` (${NAMES[r]})` : ''} is ${why(r)}.\n${others.map((f) => `${show(f)} is ${why(f)}`).join('; ')}.`,
+    };
+  },
+};
+
+const styleWeakAcid = {
+  id: 'weak-acid', title: 'Weak acids and bases in water: which ones, and what particles are present',
+  ladder: [
+    'You need the list of strong acids (HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄, HClO₃); every other acid is weak.',
+    'A weak acid or base ionizes only a little: the solution is MOSTLY un-ionized molecules.',
+    'So a picture of a weak acid shows mostly intact HA molecules with a few H⁺ (H₃O⁺) and A⁻ ions; a strong acid shows only ions.',
+    'NH₃ is a weak base: mostly NH₃ molecules with a small number of NH₄⁺ and OH⁻ ions.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['which', 'which', 'particles', 'picture']);
+    if (mode === 'which') {
+      if (h.rng() < 0.3) {
+        const wb = h.pick(['NH3', 'CH3NH2']), others = pickN(h, STRONG_BASES, 3);
+        return { stem: 'Which is a weak base in water?', right: show(wb), wrong: others.map(show), explanation: `${show(wb)} accepts H⁺ from water only partly, so it is a weak base. Group 1 hydroxides, Ba(OH)₂ and Sr(OH)₂ are strong bases (they dissociate completely).` };
+      }
+      const strong = h.rng() < 0.3;
+      const r = strong ? h.pick(STRONG_ACIDS) : h.pick(WEAK_ACIDS);
+      const others = pickN(h, strong ? WEAK_ACIDS : STRONG_ACIDS, 3);
+      return { stem: `What is a ${strong ? 'strong' : 'weak'} acid in water?`, right: show(r), wrong: others.map(show), explanation: `${show(r)} is ${strong ? 'one of the strong acids' : 'not on the strong-acid list, so it is weak'}. The strong acids are HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄ and HClO₃.${r === 'HF' ? ' HF is weak even though HCl, HBr and HI are strong.' : ''}` };
+    }
+    if (mode === 'particles') {
+      const [f, ion1, ion2, kind] = h.pick([['NH3', 'NH₄⁺', 'OH⁻', 'base'], ['HF', 'H₃O⁺', 'F⁻', 'acid'], ['HC2H3O2', 'H₃O⁺', 'C₂H₃O₂⁻', 'acid'], ['HCN', 'H₃O⁺', 'CN⁻', 'acid'], ['HNO2', 'H₃O⁺', 'NO₂⁻', 'acid']]);
+      return {
+        stem: `What particles would be present in ${show(f)}(aq)?`,
+        right: `water molecules and ${show(f)} molecules and a small number of ${ion1} ions and ${ion2} ions`,
+        wrong: [`water molecules, ${ion1} ions and ${ion2} ions`, `water molecules and ${show(f)} molecules`, kind === 'base' ? 'water molecules, H₃O⁺ ions and NH₂⁻ ions' : `water molecules, ${ion1} ions, ${ion2} ions and H₂ molecules`],
+        explanation: `${show(f)} is a weak ${kind}: only a small fraction reacts with water to give ${ion1} and ${ion2}. So the solution holds mostly ${show(f)} molecules plus a few ions. "Only ions" would be a strong ${kind}; "no ions" would be a nonelectrolyte.`,
+      };
+    }
+    const [a, an] = h.pick([['HF', 'F⁻'], ['HCN', 'CN⁻'], ['HNO₂', 'NO₂⁻'], ['HClO', 'ClO⁻']]);
+    return {
+      stem: `Which description best illustrates how the weak acid ${a} exists in aqueous solution (water molecules not shown)?`,
+      right: `mostly intact ${a} molecules with a few H⁺ and ${an} ions`,
+      wrong: [`only H⁺ and ${an} ions, no ${a} molecules`, `only intact ${a} molecules, no ions`, `H₂ molecules and ${an.replace('⁻', '₂')} molecules`, `equal numbers of intact ${a} molecules and of ions`],
+      explanation: `A weak acid ionizes only partly, so most of it stays as ${a} molecules and only a few H⁺ (H₃O⁺) and ${an} ions form. Complete ionization would be a strong acid; no ions at all would be a nonelectrolyte.`,
+    };
+  },
+};
+
+// ------------------------------------------------------------------------------------------------
+// Molarity, ion concentration and dilution
+
+const SOLUTES = [['Mg(NO3)2', 'magnesium nitrate'], ['Li3PO4', 'lithium phosphate'], ['MgSO4', 'magnesium sulfate'], ['NaC2H3O2', 'sodium acetate'], ['KCl', 'potassium chloride'],
+  ['CuSO4', 'copper(II) sulfate'], ['Na2CO3', 'sodium carbonate'], ['CaCl2', 'calcium chloride'], ['KMnO4', 'potassium permanganate'], ['NaOH', 'sodium hydroxide'], ['C6H12O6', 'glucose'], ['K2Cr2O7', 'potassium dichromate'], ['AgNO3', 'silver nitrate'], ['NH4Cl', 'ammonium chloride']];
+const styleMolarity = {
+  id: 'molarity', title: 'Molarity: mass, volume or concentration of a solution',
+  ladder: [
+    'You need the definition M = moles of solute ÷ liters of SOLUTION, and molar mass.',
+    'Convert mL to L (÷ 1000) before using M.',
+    'Moles = M × L; mass = moles × molar mass. Rearrange for whichever quantity is missing.',
+    'A solution is made by dissolving the solute and adding water UP TO the final volume, not by adding that volume of water.',
+  ],
+  gen(h, p) {
+    const [f, name] = p ? SOLUTES.find((x) => x[0] === p.f) : h.pick(SOLUTES);
+    const mode = p?.mode ?? h.pick(['mass', 'mass', 'volume', 'conc', 'procedure']);
+    const V = p?.V ?? h.pick([250.0, 500.0, 100.0, 750.0, 50.00, 200.0]);
+    const Mv = p?.Mc ?? h.pick([0.0750, 0.200, 0.110, 0.150, 0.500, 0.0250, 1.25]);
+    const mol = (V / 1000) * Mv;
+    const g = mol * M(f);
+    if (mode === 'mass') {
+      const fmt = (v) => `${sf(v, 3)} g`;
+      return {
+        stem: `What mass (in g) of ${name}, ${sub(f)}, is required to produce ${fx(V, V < 100 ? 2 : 1)} mL of a ${sf(Mv, 3)} M solution?`,
+        right: fmt(g), wrong: [fmt(mol), fmt(V * Mv / M(f)), fmt(g * 1000), fmt(mol * (M(f) - (f.includes('(') ? M(f) / 3 : 10))), fmt(Mv * M(f))],
+        explanation: `Moles = ${sf(Mv, 3)} mol/L × ${fx(V / 1000, 4)} L = ${sf(mol, 3)} mol. Mass = ${sf(mol, 3)} mol × ${fx(M(f), 2)} g·mol⁻¹ = ${fmt(g)}.\n\nStopping at moles, or forgetting mL → L, gives the wrong choices.`,
+      };
+    }
+    if (mode === 'volume') {
+      const gg = Number(sf(g, 3));
+      const L = gg / M(f) / Mv;
+      const fmt = (v) => (v < 0.01 ? `${sci(v, 3)} L` : `${sf(v, 3)} L`);
+      return {
+        stem: `What solution volume is needed to prepare a ${sf(Mv, 3)} M solution of ${sub(f)} using ${gg} g of the compound? The molar mass of ${sub(f)} is ${fx(M(f), 2)} g·mol⁻¹.`,
+        right: fmt(L), wrong: [fmt(gg / M(f) * Mv), fmt(1 / L), fmt(gg / Mv / 1000 * 10), fmt(L * 1000 / 100)].filter((x) => x !== fmt(L)),
+        explanation: `Moles = ${gg} ÷ ${fx(M(f), 2)} = ${sf(gg / M(f), 3)} mol. V = mol ÷ M = ${sf(gg / M(f), 3)} ÷ ${sf(Mv, 3)} = ${fmt(L)}.`,
+      };
+    }
+    if (mode === 'conc') {
+      const gg = Number(sf(g, 3));
+      const c = gg / M(f) / (V / 1000);
+      const fmt = (v) => `${sf(v, 3)} M`;
+      return {
+        stem: `What is the molar concentration of a solution made by dissolving ${gg} g of ${name} in water and diluting to ${fx(V, 1)} mL? The molar mass of ${sub(f)} is ${fx(M(f), 2)} g·mol⁻¹.`,
+        right: fmt(c), wrong: [fmt(c * 1000 / V * (V / 1000) * (1000 / V) * V / 1000 * 0 + gg / V), fmt(gg / M(f)), fmt(c * (V / 1000) * (V / 1000)), fmt(M(f) / gg / (V / 1000) / 100)].filter((x) => x !== fmt(c)),
+        explanation: `Moles = ${gg} ÷ ${fx(M(f), 2)} = ${sf(gg / M(f), 3)} mol; volume = ${fx(V / 1000, 4)} L. M = ${sf(gg / M(f), 3)} ÷ ${fx(V / 1000, 4)} = ${fmt(c)}.`,
+      };
+    }
+    const fmtg = sf(g, 3), dbl = sf(g * 2, 3);
+    const Lt = fx(V / 1000, 3);
+    return {
+      stem: `What is the best procedure to prepare ${Lt} L of a ${sf(Mv, 3)} M solution of ${sub(f)}? The molar mass of ${sub(f)} is ${fx(M(f), 1)} g·mol⁻¹.`,
+      right: `Weigh ${fmtg} g of solute and add sufficient water to obtain a final volume of ${Lt} L.`,
+      wrong: [`Weigh ${fmtg} g of solute and add ${Lt} L of water.`, `Weigh ${dbl} g of solute and add ${Lt} L of water.`, `Weigh ${dbl} g of solute and add sufficient water to obtain a final volume of ${Lt} L.`],
+      explanation: `Moles = ${sf(Mv, 3)} × ${Lt} = ${sf(mol, 3)} mol × ${fx(M(f), 1)} = ${fmtg} g.\nMolarity is per liter of SOLUTION, so you dissolve the solute and add water up to ${Lt} L total; adding ${Lt} L of water would give a larger final volume.`,
+    };
+  },
+};
+
+const ION_SALTS = [['CaCl2', 'Cl', 'chloride', 2], ['AlBr3', 'Br', 'bromide', 3], ['Na2SO3', 'Na', 'sodium', 2], ['Na2SO4', 'Na', 'sodium', 2], ['K3PO4', 'K', 'potassium', 3], ['MgCl2', 'Cl', 'chloride', 2],
+  ['Fe(NO3)3', 'NO3', 'nitrate', 3], ['Al2(SO4)3', 'SO4', 'sulfate', 3], ['Ca(NO3)2', 'NO3', 'nitrate', 2], ['Li2CO3', 'Li', 'lithium', 2], ['BaCl2', 'Cl', 'chloride', 2], ['NaCl', 'Cl', 'chloride', 1]];
+const styleIonConc = {
+  id: 'ion-conc', title: 'Concentration or mass of one ion in a solution',
+  ladder: [
+    'You need the formula of the compound to count ions per formula unit, and M = mol/L.',
+    'A soluble ionic compound dissociates completely: [ion] = [compound] × (number of that ion in the formula).',
+    'For a mass of an ion, find moles of the compound (M × L), multiply by the ion count, then by the ion\'s molar mass.',
+    'When two solutions are mixed, add the MOLES of the ion from each, then divide by the TOTAL volume.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['conc', 'conc', 'mass', 'mix']);
+    const [f, ion, ionName, k] = p ? ION_SALTS.find((x) => x[0] === p.f) : h.pick(ION_SALTS.filter(([, , , kk]) => kk > 1 || mode === 'mix'));
+    const c = p?.c ?? h.pick([3.0, 0.50, 0.25, 1.2, 0.75, 0.150]);
+    if (mode === 'conc') {
+      const fmt = (v) => `${sf(v, 2)} M`;
+      return {
+        stem: `What is the molar concentration of the ${ionName} ion in a ${sf(c, 2)} M ${sub(f)} solution?`, right: fmt(c * k),
+        wrong: [fmt(c), fmt(c / k), fmt(c * k * 2), fmt(c * (k + 1))].filter((w) => w !== fmt(c * k)),
+        explanation: `${sub(f)} gives ${k} ${ionName} ion${k > 1 ? 's' : ''} per formula unit, so [${ionName}] = ${k} × ${sf(c, 2)} M = ${fmt(c * k)}.`,
+      };
+    }
+    if (mode === 'mass') {
+      const V = p?.V ?? h.pick([25, 50, 100, 10.0, 250]);
+      const g = (V / 1000) * c * k * (ion === 'NO3' || ion === 'SO4' ? M(ion) : acsMass(ion));
+      const fmt = (v) => (v < 0.1 ? `${sf(v, 2)} g` : `${sf(v, 2)} g`);
+      return {
+        stem: `What mass (in g) of ${ionName} ions are there in ${V} mL of ${sf(c, 2)} M ${sub(f)}? (Molar mass / g·mol⁻¹: ${sub(f)} ${fx(M(f), 1)})`,
+        right: fmt(g), wrong: [fmt(g / k), fmt((V / 1000) * c * M(f)), fmt(g * 1000 / V / 10), fmt(g * 2), fmt((V / 1000) * c)].filter((w) => w !== fmt(g)),
+        explanation: `Moles of ${sub(f)} = ${fx(V / 1000, 3)} L × ${sf(c, 2)} M = ${sf((V / 1000) * c, 3)} mol; × ${k} = ${sf((V / 1000) * c * k, 3)} mol ${ionName} × its molar mass = ${fmt(g)}.`,
+      };
+    }
+    const partners = { Cl: ['NaCl', 1], Br: ['NaBr', 1], NO3: ['KNO3', 1], Na: ['NaCl', 1], SO4: ['K2SO4', 1], K: ['KCl', 1], Li: ['LiCl', 1] };
+    const [f2, k2] = partners[ion] ?? ['NaCl', 1];
+    const [v1, v2] = p ? [p.v1, p.v2] : [h.pick([25.0, 50.0, 20.0, 30.0]), h.pick([40.0, 25.0, 75.0, 50.0])];
+    const c2 = p?.c2 ?? h.pick([0.35, 0.20, 0.10, 0.60]);
+    const mol = (v1 / 1000) * c * k + (v2 / 1000) * c2 * k2;
+    const ans = mol / ((v1 + v2) / 1000);
+    const fmt = (v) => (v < 0.01 ? `${sci(v, 2)} mol·L⁻¹` : `${sf(v, 2)} mol·L⁻¹`);
+    return {
+      stem: `What is the concentration of the ${ionName} ion if ${fx(v1, 1)} mL of a ${sf(c, 2)} M ${sub(f)} solution combines with ${fx(v2, 1)} mL of a ${sf(c2, 2)} M ${sub(f2)} solution? Assume volumes are additive.`,
+      right: fmt(ans), wrong: [fmt(((v1 / 1000) * c + (v2 / 1000) * c2) / ((v1 + v2) / 1000)), fmt(mol), fmt(c * k + c2 * k2), fmt(mol / ((v1 + v2)))].filter((w) => w !== fmt(ans)),
+      explanation: `Moles of ${ionName}: ${fx(v1 / 1000, 4)} L × ${sf(c, 2)} M × ${k} + ${fx(v2 / 1000, 4)} L × ${sf(c2, 2)} M × ${k2} = ${sf(mol, 3)} mol.\nTotal volume ${fx((v1 + v2) / 1000, 4)} L → ${fmt(ans)}.\n\nForgetting the ${k} ${ionName} per ${sub(f)}, or adding concentrations directly, gives the wrong choices.`,
+    };
+  },
+};
+
+const styleDilution = {
+  id: 'dilution', title: 'Dilution: what changes, and new concentration or volume',
+  ladder: [
+    'You need M₁V₁ = M₂V₂: diluting adds water, not solute.',
+    'The MOLES of solute stay the same; the volume increases, so the molarity decreases.',
+    'Rearrange for the unknown, keeping both volumes in the same unit.',
+    'The answer for a diluted solution must be LESS concentrated than the stock.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? (p ? 'calc' : h.pick(['calc', 'calc', 'concept', 'make']));
+    if (mode === 'concept') {
+      const [what, dir] = h.pick([['water is being added to a concentrated NaOH solution', 'add'], ['water is being added to a concentrated HCl solution', 'add'], ['water slowly evaporates from an open beaker of NaCl solution', 'evap'], ['a KNO₃ solution is diluted with distilled water', 'add']]);
+      const opts = ['the moles of solute are decreasing, and the molarity is decreasing.', 'the moles of solute are decreasing, and the volume is increasing.', 'the volume of the solution is increasing, and the molarity is decreasing.', 'the volume of the solution is increasing and the molarity is increasing.', 'the volume of the solution is decreasing, and the molarity is increasing.', 'the moles of solute are increasing, and the molarity is increasing.'];
+      const right = dir === 'add' ? opts[2] : opts[4];
+      return { stem: `As ${what},`, right, wrong: opts.filter((o) => o !== right).slice(0, 4), explanation: `${dir === 'add' ? 'Adding water increases the volume' : 'Losing water decreases the volume'} while the moles of solute stay the same, so the molarity (mol ÷ L) ${dir === 'add' ? 'decreases' : 'increases'}.` };
+    }
+    if (mode === 'make') {
+      const stockG = h.pick([60, 40, 20, 80]), stockV = h.pick([300, 200, 500]);
+      const stockM = stockG / 40 / (stockV / 1000);
+      const target = h.pick([1, 0.5, 2].filter((x) => x < stockM));
+      const totals = [100, 50, 200];
+      const tot = h.pick(totals);
+      const vs = (tot * target) / stockM;
+      if (Math.abs(vs - Math.round(vs)) > 1e-9) return null;
+      const row = (a, b) => `${a} mL stock solution and ${b} mL distilled water`;
+      return {
+        stem: `A solution is made by dissolving ${stockG} g of NaOH (molar mass = 40 g·mol⁻¹) in enough distilled water to make ${stockV} mL of a stock solution. What volumes of this solution and distilled water, when mixed, will result in a solution that is approximately ${target} M NaOH?`,
+        right: row(vs, tot - vs), wrong: [row(vs, tot), row(tot - vs, vs), row(vs * 3, tot - vs), row(vs, (tot - vs) * 2), row(vs / 2, tot - vs / 2), row(vs * 2, tot - vs * 2)].filter((w) => w !== row(vs, tot - vs) && !/-|NaN/.test(w)),
+        explanation: `Stock: ${stockG} ÷ 40 = ${stockG / 40} mol in ${stockV / 1000} L = ${sf(stockM, 2)} M. To reach ${target} M you dilute ${sf(stockM / target, 2)}-fold: ${vs} mL of stock made up to ${tot} mL total, i.e. ${tot - vs} mL of water.`,
+      };
+    }
+    const ask = p?.ask ?? h.pick(['M2', 'M2', 'V1', 'V2']);
+    const M1 = p?.M1 ?? h.pick([11.8, 3.25, 6.00, 12.0, 18.0, 2.50, 0.850]);
+    const V1 = p?.V1 ?? h.pick([28.2, 7.00, 10.0, 25.0, 15.0, 50.0]);
+    const V2 = p?.V2 ?? h.pick([100.0, 25.00, 250.0, 500.0, 75.0]);
+    if (V2 <= V1) return null;
+    const M2 = (M1 * V1) / V2;
+    if (ask === 'M2') {
+      const fmt = (v) => `${sf(v, 3)} M`;
+      return {
+        stem: `What is the final concentration when ${sf(V1, 3)} mL of a ${sf(M1, 3)} M solution is diluted to ${fx(V2, 1)} mL?`, right: fmt(M2),
+        wrong: [fmt((M1 * V2) / V1), fmt((V1 * V2) / M1 / 1000), fmt(M2 * 10), fmt(M1 * V1 / (V1 + V2) * 0.5), fmt((M1 * V1) / (V2 + V1))].filter((w) => w !== fmt(M2)),
+        explanation: `M₂ = M₁V₁ ÷ V₂ = ${M1} M × ${V1} mL ÷ ${fx(V2, 1)} mL = ${fmt(M2)}. It must be smaller than ${M1} M.`,
+      };
+    }
+    const fmt = (v) => `${sf(v, 3)} mL`;
+    if (ask === 'V1') {
+      return {
+        stem: `What volume of ${sf(M1, 3)} M stock solution is needed to make ${fx(V2, 1)} mL of ${sf(M2, 3)} M solution?`, right: fmt(V1),
+        wrong: [fmt((M1 * V2) / Number(sf(M2, 3))), fmt(V2 - V1), fmt((Number(sf(M2, 3)) * M1) / V2 * 1000), fmt(V1 * 10)].filter((w) => w !== fmt(V1)),
+        explanation: `V₁ = M₂V₂ ÷ M₁ = ${sf(M2, 3)} × ${fx(V2, 1)} ÷ ${M1} = ${fmt(V1)} of stock, diluted to ${fx(V2, 1)} mL.`,
+      };
+    }
+    return {
+      stem: `To what final volume must ${sf(V1, 3)} mL of ${sf(M1, 3)} M solution be diluted to give a ${sf(M2, 3)} M solution?`, right: fmt(V2),
+      wrong: [fmt(V2 - V1), fmt((V1 * Number(sf(M2, 3))) / M1), fmt(V2 + V1), fmt(V2 / 10)].filter((w) => w !== fmt(V2)),
+      explanation: `V₂ = M₁V₁ ÷ M₂ = ${M1} × ${V1} ÷ ${sf(M2, 3)} = ${fmt(V2)} total (that is ${fmt(V2 - V1)} of added water).`,
+    };
+  },
+};
+
+// ------------------------------------------------------------------------------------------------
+// Solution stoichiometry and titrations
+
+const ACIDS = [['HCl', 1], ['HNO3', 1], ['H2SO4', 2], ['HBr', 1], ['HClO4', 1], ['H3PO4', 3]];
+const BASES = [['NaOH', 1], ['KOH', 1], ['Ba(OH)2', 2], ['Sr(OH)2', 2], ['Ca(OH)2', 2], ['LiOH', 1]];
+const styleTitration = {
+  id: 'titration', title: 'Solution stoichiometry: volume to neutralize or react completely',
+  ladder: [
+    'You need M = mol/L and the balanced equation (for acid-base: moles of H⁺ = moles of OH⁻).',
+    'Find the moles of the substance you know: M × V(in L).',
+    'Use the mole ratio (count the H⁺ per acid and OH⁻ per base, or the coefficients).',
+    'Volume of the other solution = moles needed ÷ its molarity; convert to mL.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['acid-base', 'acid-base', 'rxn']);
+    if (mode === 'rxn') {
+      const RX = [['Fe(NO3)3', 2, 'K2C2O4', 3, '2Fe(NO₃)₃ + 3K₂C₂O₄ → Fe₂(C₂O₄)₃ + 6KNO₃'], ['AgNO3', 2, 'K2CrO4', 1, '2AgNO₃ + K₂CrO₄ → Ag₂CrO₄ + 2KNO₃'], ['Pb(NO3)2', 1, 'KI', 2, 'Pb(NO₃)₂ + 2KI → PbI₂ + 2KNO₃'], ['BaCl2', 1, 'Na2SO4', 1, 'BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl'], ['AlCl3', 1, 'NaOH', 3, 'AlCl₃ + 3NaOH → Al(OH)₃ + 3NaCl']];
+      const [a, ca, b, cb, eq] = h.pick(RX);
+      const Va = h.pick([30.0, 25.0, 20.0, 50.0]), Ma = h.pick([0.100, 0.200, 0.150]), Mb = h.pick([0.200, 0.100, 0.300]);
+      const Vb = (Va * Ma * cb) / ca / Mb;
+      const fmt = (v) => `${sf(v, 3)} mL`;
+      return {
+        stem: `What volume of ${sf(Mb, 3)} M ${sub(b)} is required to react completely with ${fx(Va, 1)} mL of ${sf(Ma, 3)} M ${sub(a)}?\n${eq}`,
+        right: fmt(Vb), wrong: [fmt((Va * Ma) / Mb), fmt((Va * Ma * ca) / cb / Mb), fmt(Vb * 2), fmt(Va), fmt(Vb / 2), fmt(Vb * 3), fmt(Va + Vb)].filter((w) => w !== fmt(Vb)),
+        explanation: `${sub(a)}: ${fx(Va, 1)} mL × ${sf(Ma, 3)} M = ${sf(Va * Ma, 3)} mmol. × ${cb}/${ca} = ${sf((Va * Ma * cb) / ca, 3)} mmol ${sub(b)} ÷ ${sf(Mb, 3)} M = ${fmt(Vb)}.`,
+      };
+    }
+    const [a, nh] = p ? ACIDS.find((x) => x[0] === p.a) : h.pick(ACIDS);
+    const [b, noh] = p ? BASES.find((x) => x[0] === p.b) : h.pick(BASES);
+    const solveFor = p?.solveFor ?? h.pick(['acid', 'base']);
+    const Vk = p?.Vk ?? h.pick([25.0, 36.4, 20.0, 15.0, 40.0]);
+    const Mk = p?.Mk ?? h.pick([0.100, 0.0750, 0.150, 0.200]);
+    const Mu = p?.Mu ?? h.pick([0.100, 0.0557, 0.125, 0.250]);
+    const known = solveFor === 'acid' ? [b, noh] : [a, nh];
+    const unknown = solveFor === 'acid' ? [a, nh] : [b, noh];
+    const molK = Vk * Mk * known[1];
+    const V = molK / unknown[1] / Mu;
+    const fmt = (v) => `${sf(v, 3)} mL`;
+    return {
+      stem: `What volume (in mL) of ${sf(Mu, 3)} M ${sub(unknown[0])} is needed to neutralize ${fx(Vk, 1)} mL of ${sf(Mk, 3)} M ${sub(known[0])}?`,
+      right: fmt(V), wrong: [fmt((Vk * Mk) / Mu), fmt((Vk * Mk * unknown[1]) / known[1] / Mu), fmt(V * 2), fmt(V / 2), fmt(Vk / 100)].filter((w) => w !== fmt(V)),
+      explanation: `${solveFor === 'acid' ? 'OH⁻' : 'H⁺'} from ${sub(known[0])}: ${fx(Vk, 1)} mL × ${sf(Mk, 3)} M × ${known[1]} = ${sf(molK, 3)} mmol.\nEach ${sub(unknown[0])} supplies ${unknown[1]} ${solveFor === 'acid' ? 'H⁺' : 'OH⁻'}: ${sf(molK / unknown[1], 3)} mmol ÷ ${sf(Mu, 3)} M = ${fmt(V)}.\n\nIgnoring the 2 OH⁻ in a hydroxide like Ba(OH)₂ (or the 2 H⁺ in H₂SO₄) is the usual slip.`,
+    };
+  },
+};
+
+// ------------------------------------------------------------------------------------------------
+// Precipitation and net ionic equations
+
+const PCAT = CATIONS.filter((c) => ['Na', 'K', 'NH4', 'Ag', 'Pb', 'Ba', 'Ca', 'Mg', 'Cu', 'Fe', 'Zn', 'Sr', 'Ni', 'Al', 'Li', 'Co', 'Mn'].includes(c.f) && !(c.f === 'Pb' && c.q === 4) && !(c.f === 'Cu' && c.q === 1) && !(c.f === 'Mn' && c.q === 4) && !(c.f === 'Co' && c.q === 3));
+const PAN = ANIONS.filter((a) => ['Cl', 'Br', 'I', 'NO3', 'SO4', 'CO3', 'PO4', 'OH', 'S', 'C2H3O2', 'CrO4'].includes(a.f));
+const redoxPair = (c, a) => a.f === 'I' && ((c.f === 'Cu' && c.q === 2) || (c.f === 'Fe' && c.q === 3));
+const sol = (c, a) => (redoxPair(c, a) ? null : soluble(c, a));
+const ionStr = (ion) => `${ion.poly && ion.f.length > 2 ? sub(ion.f) : sub(ion.f)}${chg(ion.q)}`;
+const cnt = (c, a) => { const g = (x, y) => (y ? g(y, x % y) : x); const k = g(c.q, -a.q); return [-a.q / k, c.q / k]; };
+function balanceSwap(c1, a1, c2, a2) {
+  const [n11c, n11a] = cnt(c1, a1), [n22c, n22a] = cnt(c2, a2), [n12c, n12a] = cnt(c1, a2), [n21c, n21a] = cnt(c2, a1);
+  for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) for (let u = 1; u <= 6; u++) for (let v = 1; v <= 6; v++) {
+    if (x * n11c === u * n12c && y * n22a === u * n12a && y * n22c === v * n21c && x * n11a === v * n21a) return [x, y, u, v];
+  }
+  return null;
+}
+function swapPair(h) {
+  for (let t = 0; t < 200; t++) {
+    const [c1, c2] = pickN(h, PCAT, 2), [a1, a2] = pickN(h, PAN, 2);
+    if (c1.f === c2.f) continue;
+    if (!sol(c1, a1) || !sol(c2, a2)) continue;
+    const p1 = sol(c1, a2), p2 = sol(c2, a1);
+    if (p1 === null || p2 === null) continue;
+    if (p1 === false && p2 === true) return { c1, a1, c2, a2 };
+    if (p1 === true && p2 === false) return { c1: c2, a1: a2, c2: c1, a2: a1 };
+  }
+  return null;
+}
+const salt = (c, a) => sub(ionicFormula(c, a));
+const coefT = (n, s) => `${n > 1 ? n : ''}${s}`;
+const styleNetIonic = {
+  id: 'net-ionic', title: 'Net ionic equations and spectator ions',
+  ladder: [
+    'You need the solubility rules and the steps: molecular equation → complete ionic equation → cancel spectators.',
+    'Swap partners to find the products, and use the solubility rules to see which product is the solid.',
+    'Write every soluble strong electrolyte as separate ions; keep solids, liquids (H₂O), gases and weak electrolytes together.',
+    'Cancel ions that appear unchanged on both sides (spectator ions). What is left is the net ionic equation.',
+    'For an acid-base reaction of a strong acid and strong base the net ionic equation is H⁺ + OH⁻ → H₂O; a weak acid stays as molecules.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['net', 'net', 'spectator', 'acid-base']);
+    if (mode === 'acid-base') {
+      const opts = [
+        ['2HClO₄(aq) + Ba(OH)₂(aq) → 2H₂O(l) + Ba(ClO₄)₂(aq)', true], ['HNO₃(aq) + KOH(aq) → H₂O(l) + KNO₃(aq)', true], ['2HBr(aq) + Sr(OH)₂(aq) → 2H₂O(l) + SrBr₂(aq)', true], ['HCl(aq) + LiOH(aq) → H₂O(l) + LiCl(aq)', true],
+        ['H₂SO₄(aq) + 2NH₃(aq) → (NH₄)₂SO₄(aq)', false], ['HCN(aq) + KOH(aq) → H₂O(l) + KCN(aq)', false], ['3HBr(aq) + Fe(OH)₃(s) → 3H₂O(l) + FeBr₃(aq)', false], ['HF(aq) + NaOH(aq) → H₂O(l) + NaF(aq)', false], ['HC₂H₃O₂(aq) + NaOH(aq) → H₂O(l) + NaC₂H₃O₂(aq)', false],
+      ];
+      const r = h.pick(opts.filter((o) => o[1])), w = pickN(h, opts.filter((o) => !o[1]), 3);
+      return {
+        stem: 'Which molecular equation would give this net ionic equation?\nH⁺(aq) + OH⁻(aq) → H₂O(l)', right: r[0], wrong: w.map((x) => x[0]),
+        explanation: `${r[0]}: a strong acid and a soluble strong base, so both break into ions and the salt ions are spectators, leaving H⁺ + OH⁻ → H₂O.\nWith a weak acid (HCN, HF, acetic acid), a weak base (NH₃) or an insoluble hydroxide (Fe(OH)₃), that species stays as a molecule or solid in the net ionic equation.`,
+      };
+    }
+    if (mode === 'spectator') {
+      const cases = [
+        ['HC₂H₃O₂(aq) + NaOH(aq) → NaC₂H₃O₂(aq) + H₂O(l)', 'Na⁺ only', ['C₂H₃O₂⁻ only', 'H⁺ and OH⁻', 'Na⁺ and C₂H₃O₂⁻'], 'Acetic acid is weak, so it is written as HC₂H₃O₂ molecules; the acetate ion appears only on the product side. Only Na⁺ is unchanged on both sides.'],
+        ['HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)', 'Na⁺ and Cl⁻', ['Na⁺ only', 'H⁺ and OH⁻', 'Cl⁻ only'], 'HCl and NaOH are strong, so Na⁺ and Cl⁻ appear as ions on both sides: both are spectators.'],
+        ['HF(aq) + KOH(aq) → KF(aq) + H₂O(l)', 'K⁺ only', ['F⁻ only', 'K⁺ and F⁻', 'H⁺ and OH⁻'], 'HF is a weak acid (molecules), so F⁻ is not on the reactant side as an ion. Only K⁺ is a spectator.'],
+        ['NH₃(aq) + HNO₃(aq) → NH₄NO₃(aq)', 'NO₃⁻ only', ['NH₄⁺ only', 'NH₄⁺ and NO₃⁻', 'H⁺ and NO₃⁻'], 'NH₃ is a weak base written as molecules; it becomes NH₄⁺. Only NO₃⁻ is unchanged.'],
+      ];
+      const sw = swapPair(h);
+      if (sw && h.rng() < 0.5) {
+        const { c1, a1, c2, a2 } = sw;
+        const right = `${ionStr(c2)} and ${ionStr(a1)}`;
+        return {
+          stem: `What is/are the spectator ion(s) when aqueous ${salt(c1, a1)} and aqueous ${salt(c2, a2)} are mixed?`,
+          right, wrong: [`${ionStr(c1)} and ${ionStr(a2)}`, `${ionStr(c2)} only`, `${ionStr(a1)} only`, `${ionStr(c1)} and ${ionStr(a1)}`].filter((w) => w !== right),
+          explanation: `The solid is ${salt(c1, a2)} (${cationName(c1)} with ${a2.name}). ${ionStr(c2)} and ${ionStr(a1)} stay dissolved on both sides: they are the spectators.`,
+        };
+      }
+      const [eq, right, wrong, ex] = h.pick(cases);
+      return { stem: `What is/are the spectator ion(s) in this reaction?\n${eq}`, right, wrong, explanation: ex };
+    }
+    const sw = p ? { c1: CATIONS.find((c) => c.f === 'Pb' && c.q === 2), a1: ANIONS.find((a) => a.f === 'NO3'), c2: CATIONS.find((c) => c.f === 'Na'), a2: ANIONS.find((a) => a.f === 'S') } : swapPair(h);
+    if (!sw) return null;
+    const { c1, a1, c2, a2 } = sw;
+    const bal = balanceSwap(c1, a1, c2, a2);
+    if (!bal) return null;
+    const [x, y, u, v] = bal;
+    const [nc, na] = cnt(c1, a2);
+    const g = (aa, bb) => (bb ? g(bb, aa % bb) : aa);
+    const k = g(g(u * nc, u * na), u);
+    const pc = (u * nc) / k, pa = (u * na) / k, pu = u / k;
+    const solid = `${coefT(pu, salt(c1, a2))}(s)`;
+    const net = `${coefT(pc, ionStr(c1))}(aq) + ${coefT(pa, ionStr(a2))}(aq) → ${solid}`;
+    const mol = `${coefT(x, salt(c1, a1))}(aq) + ${coefT(y, salt(c2, a2))}(aq) → ${coefT(u, salt(c1, a2))}(s) + ${coefT(v, salt(c2, a1))}(aq)`;
+    const [n1c, n1a] = cnt(c1, a1), [n2c, n2a] = cnt(c2, a2);
+    const specA1 = x * n1a, specC2 = y * n2c;
+    const total = `${coefT(x * n1c, ionStr(c1))}(aq) + ${coefT(specA1, ionStr(a1))}(aq) + ${coefT(specC2, ionStr(c2))}(aq) + ${coefT(y * n2a, ionStr(a2))}(aq) → ${coefT(u, salt(c1, a2))}(s) + ${coefT(v * cnt(c2, a1)[0], ionStr(c2))}(aq) + ${coefT(v * cnt(c2, a1)[1], ionStr(a1))}(aq)`;
+    const half = `${coefT(pc, ionStr(c1))}(aq) + ${coefT(pa, ionStr(a2))}(aq) + ${coefT(specA1, ionStr(a1))}(aq) → ${coefT(specA1, ionStr(a1))}(aq) + ${solid}`;
+    return {
+      stem: `What is the net ionic equation for the reaction between ${salt(c2, a2)}(aq) and ${salt(c1, a1)}(aq)?`,
+      right: net, wrong: [mol, half, total, `${coefT(pc, ionStr(c2))}(aq) + ${coefT(pa, ionStr(a1))}(aq) → ${coefT(pu, salt(c2, a1))}(s)`],
+      explanation: `Molecular: ${mol}. ${salt(c1, a2)} is insoluble; ${salt(c2, a1)} is soluble.\nCancel the spectators (${ionStr(c2)} and ${ionStr(a1)}): ${net}.\n\nThe molecular and complete ionic equations still contain the spectators; cancelling only one of them is not finished.`,
+    };
+  },
+};
+
+const stylePrecip = {
+  id: 'precipitate', title: 'Will a precipitate form, and which one',
+  ladder: [
+    'You need the solubility rules (the ACS exam may not give a table: know them).',
+    'Always soluble: group 1 and NH₄⁺ compounds, nitrates, acetates. Chlorides, bromides and iodides are soluble except with Ag⁺, Pb²⁺, Hg₂²⁺. Sulfates are soluble except Ba²⁺, Sr²⁺, Pb²⁺, Ca²⁺.',
+    'Usually insoluble: carbonates, phosphates, sulfides, hydroxides and chromates, except with group 1 and NH₄⁺.',
+    'Swap the partners of the two reactants and test each new combination.',
+    'A reaction with no insoluble product, gas or water simply leaves a mixture of ions.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['which-rxn', 'which-rxn', 'which-solid', 'order']);
+    if (mode === 'order') {
+      return {
+        stem: 'An aqueous solution contains Mg²⁺, Ag⁺, and Fe³⁺ cations. Aqueous solutions of K₂S, NaOH, and HCl are available. In what order should the reagents be added to precipitate each cation one at a time? (All sulfides are insoluble except those of group 1, NH₄⁺, Mg²⁺, Ca²⁺, Sr²⁺ and Ba²⁺; hydroxides are insoluble except group 1, with Ca²⁺ and Ba²⁺ slightly soluble.)',
+        right: 'HCl, then K₂S, then NaOH', wrong: ['HCl, then NaOH, then K₂S', 'K₂S, then HCl, then NaOH', 'NaOH, then K₂S, then HCl'],
+        explanation: 'HCl first: only Ag⁺ forms an insoluble chloride (AgCl). Then K₂S: Fe³⁺ forms an insoluble sulfide but Mg²⁺ does not. Last NaOH precipitates Mg(OH)₂. Adding NaOH or K₂S early would bring down more than one cation at once.',
+      };
+    }
+    const pairOf = () => {
+      for (let t = 0; t < 200; t++) {
+        const [c1, c2] = pickN(h, PCAT, 2), [a1, a2] = pickN(h, PAN, 2);
+        if (c1.f === c2.f || !sol(c1, a1) || !sol(c2, a2)) continue;
+        const s1 = sol(c1, a2), s2 = sol(c2, a1);
+        if (s1 === null || s2 === null) continue;
+        return { c1, a1, c2, a2, ppt: s1 === false ? salt(c1, a2) : s2 === false ? salt(c2, a1) : null };
+      }
+      return null;
+    };
+    if (mode === 'which-solid') {
+      let pr;
+      for (let t = 0; t < 50; t++) { pr = pairOf(); if (pr?.ppt) break; }
+      if (!pr?.ppt) return null;
+      const { c1, a1, c2, a2, ppt } = pr;
+      const third = h.pick(['NaNO₃', 'KNO₃', 'NaC₂H₃O₂']);
+      const wrong = [salt(c1, a1), salt(c2, a2), ppt === salt(c1, a2) ? salt(c2, a1) : salt(c1, a2)].filter((w) => w !== ppt);
+      return {
+        stem: `When 1.0 M aqueous solutions of ${salt(c1, a1)} and ${salt(c2, a2)} are mixed together, what precipitate forms?`,
+        right: ppt, wrong: [...wrong, third],
+        explanation: `Swap partners: ${salt(c1, a2)} and ${salt(c2, a1)}. By the solubility rules ${ppt} is insoluble, so it precipitates; the other product stays dissolved.`,
+      };
+    }
+    const yes = [];
+    const no = [];
+    for (let t = 0; t < 300 && (yes.length < 1 || no.length < 3); t++) {
+      const pr = pairOf();
+      if (!pr) continue;
+      const line = `${salt(pr.c1, pr.a1)}(aq) + ${salt(pr.c2, pr.a2)}(aq) →`;
+      if (pr.ppt && !yes.length) yes.push([line, pr]);
+      else if (!pr.ppt && no.length < 3 && !no.some((x) => x[0] === line)) no.push([line, pr]);
+    }
+    const acidBase = h.pick(['H₂SO₄(aq) + NaOH(aq) →', 'HNO₃(aq) + KOH(aq) →', 'HCl(aq) + NaOH(aq) →']);
+    if (!yes.length || no.length < 2) return null;
+    return {
+      stem: 'Which reaction will result in a precipitate?', right: yes[0][0], wrong: [...no.map((x) => x[0]).slice(0, 2), acidBase],
+      explanation: `${yes[0][0]} gives ${yes[0][1].ppt}, which is insoluble.\n${no.map(([l, pr]) => `${l} ${salt(pr.c1, pr.a2)} + ${salt(pr.c2, pr.a1)}: both soluble`).join('\n')}\nAn acid + base gives water and a soluble salt, not a precipitate.`,
+    };
+  },
+};
+
+const styleExcessIons = {
+  id: 'excess-ions', title: 'Which ions are left over after a precipitation reaction',
+  ladder: [
+    'You need the balanced equation and which product is the solid.',
+    'Count each ion you start with; the precipitate removes cation and anion in its formula ratio.',
+    'The spectator ions are still in solution, but they are not "excess reactant": they belong to the soluble product.',
+    'Whatever is left of the limiting reactant\'s partner, beyond the soluble product, is the excess.',
+  ],
+  gen(h) {
+    const cases = [
+      ['CaCl₂(aq) + 2AgNO₃(aq) → Ca(NO₃)₂(aq) + 2AgCl(s)', 3, 4, 'CaCl₂', 'AgNO₃', 'Ca²⁺', 'Cl⁻', 'Ag⁺', 'NO₃⁻', 1, 2, 1, 1],
+      ['BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2NaCl(aq)', 4, 3, 'BaCl₂', 'Na₂SO₄', 'Ba²⁺', 'Cl⁻', 'Na⁺', 'SO₄²⁻', 1, 2, 2, 1],
+      ['Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)', 3, 4, 'Pb(NO₃)₂', 'KI', 'Pb²⁺', 'NO₃⁻', 'K⁺', 'I⁻', 1, 2, 1, 1],
+      ['MgCl₂(aq) + 2NaOH(aq) → Mg(OH)₂(s) + 2NaCl(aq)', 2, 6, 'MgCl₂', 'NaOH', 'Mg²⁺', 'Cl⁻', 'Na⁺', 'OH⁻', 1, 2, 1, 1],
+    ];
+    const [eq, , , A, B, ca, aa, cb, ab, kca, kaa] = h.pick(cases);
+    const coefB = Number((eq.match(/\+ (\d)/) ?? [0, 1])[1]);
+    const nA = h.int(2, 6);
+    let nB = h.int(2, 10);
+    if (nA * coefB === nB) nB += 1;
+    const ext = Math.min(nA, Math.floor(nB / coefB));
+    const leftA = nA - ext, leftB = nB - ext * coefB;
+    const ex = leftA > 0 ? `${ca} and ${aa}` : leftB > 0 ? `${cb} and ${ab}` : 'none';
+    const right = ex;
+    return {
+      stem: `${nA} formula units of ${A} and ${nB} formula units of ${B} are mixed in water.\n${eq}\nWhich species is/are present in excess?`,
+      right, wrong: [leftA > 0 ? `${aa} only` : `${ab} only`, `${cb} and ${ab}` === right ? `${ca} and ${aa}` : `${cb} and ${ab}`, `${ca}, ${aa} and ${ab}`, 'none'].filter((w) => w !== right),
+      explanation: `${ext} reaction units can run (limited by ${leftA > 0 ? B : A}). Left over: ${leftA} ${A} as ${kca * leftA} ${ca} and ${kaa * leftA} ${aa}${leftB ? `; ${leftB} ${B} as ions` : ''}.\nThe other ions in solution belong to the soluble product (spectators), not to an excess reactant.`,
+    };
+  },
+};
+
+// ------------------------------------------------------------------------------------------------
+// Oxidation numbers and redox
+
+// [species shown, element asked, its oxidation number]. Values are standard and hand-checked.
+const OXN = [
+  ['MoO₄²⁻', 'Mo', 6], ['NaClO₂', 'Cl', 3], ['Na₂Cr₂O₇', 'Cr', 6], ['KMnO₄', 'Mn', 7], ['VO', 'V', 2], ['V₂O₅', 'V', 5], ['V₂O₃', 'V', 3], ['VO₂', 'V', 4],
+  ['SO₃²⁻', 'S', 4], ['H₂SO₄', 'S', 6], ['S₂O₃²⁻', 'S', 2], ['NO₃⁻', 'N', 5], ['NO₂', 'N', 4], ['N₂O', 'N', 1], ['NH₄⁺', 'N', -3], ['HNO₂', 'N', 3],
+  ['PO₄³⁻', 'P', 5], ['ClO₄⁻', 'Cl', 7], ['ClO⁻', 'Cl', 1], ['IO₃⁻', 'I', 5], ['CrO₄²⁻', 'Cr', 6], ['H₂O₂', 'O', -1], ['Fe₂O₃', 'Fe', 3], ['MnO₂', 'Mn', 4],
+  ['K₂Cr₂O₇', 'Cr', 6], ['NaH', 'H', -1], ['CH₄', 'C', -4], ['CO₂', 'C', 4], ['C₂O₄²⁻', 'C', 3], ['HCOOH', 'C', 2], ['SF₆', 'S', 6], ['PCl₅', 'P', 5], ['Cu₂O', 'Cu', 1], ['N₂H₄', 'N', -2],
+];
+const fmtOx = (n) => (n > 0 ? `+${n}` : String(n).replace('-', '−'));
+const styleOxNumber = {
+  id: 'ox-number', title: 'Oxidation numbers',
+  ladder: [
+    'You need the rules for oxidation numbers.',
+    'Elements alone are 0; a monatomic ion equals its charge; F is −1; O is usually −2 (−1 in peroxides); H is +1 with nonmetals (−1 in metal hydrides).',
+    'Group 1 metals are +1 and group 2 metals are +2 in compounds.',
+    'The oxidation numbers must add up to the overall charge (0 for a compound).',
+    'Solve for the one unknown: (charge) − (sum of the known ones), divided by how many atoms of it there are.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['value', 'value', 'value', 'lowest']);
+    if (mode === 'lowest') {
+      const fam = h.pick([['V', ['VO', 'V₂O₃', 'VO₂', 'V₂O₅']], ['Mn', ['MnO', 'Mn₂O₃', 'MnO₂', 'KMnO₄']], ['N', ['NH₃', 'N₂O', 'NO₂', 'HNO₃']], ['S', ['H₂S', 'SO₂', 'SO₃', 'Na₂S₂O₃']], ['Cl', ['HCl', 'HClO', 'HClO₂', 'HClO₄']], ['Cr', ['CrO', 'Cr₂O₃', 'CrO₃', 'K₂Cr₂O₇']]]);
+      const vals = { VO: 2, 'V₂O₃': 3, 'VO₂': 4, 'V₂O₅': 5, MnO: 2, 'Mn₂O₃': 3, 'MnO₂': 4, 'KMnO₄': 7, 'NH₃': -3, 'N₂O': 1, 'NO₂': 4, 'HNO₃': 5, 'H₂S': -2, 'SO₂': 4, 'SO₃': 6, 'Na₂S₂O₃': 2, HCl: -1, HClO: 1, 'HClO₂': 3, 'HClO₄': 7, CrO: 2, 'Cr₂O₃': 3, 'CrO₃': 6, 'K₂Cr₂O₇': 6 };
+      const low = h.rng() < 0.6;
+      const pick = fam[1].reduce((a, b) => ((vals[b] < vals[a]) === low ? b : a));
+      return {
+        stem: `In which compound does ${el(fam[0]).name} have the ${low ? 'lowest' : 'highest'} oxidation state?`, right: pick, wrong: fam[1].filter((x) => x !== pick),
+        explanation: `${fam[1].map((x) => `${x}: ${fam[0]} ${fmtOx(vals[x])}`).join('; ')}. The ${low ? 'lowest' : 'highest'} is ${pick}.`,
+      };
+    }
+    const [sp, x, n] = p ? OXN.find((o) => o[0] === p.sp) : h.pick(OXN);
+    const pool = [...new Set([n - 2, n + 2, -n, n * 2, n + 1, n - 1, n + 3])].filter((v) => v !== n && v >= -4 && v <= 8);
+    return {
+      stem: `What is the oxidation number of ${x === 'O' ? 'oxygen' : x === 'H' ? 'hydrogen' : x === 'C' ? 'carbon' : el(x).name} in ${sp}?`.replace(/of (\w+) in/, (m, w) => (p?.sym ? `of ${x} in` : m)),
+      right: fmtOx(n), wrong: pickN(h, pool, 4).map(fmtOx),
+      explanation: `Set the sum of oxidation numbers equal to the charge on ${sp}, using the fixed values for the other elements, and solve: ${x} is ${fmtOx(n)}.`,
+    };
+  },
+};
+
+// [equation, species oxidized, species reduced, element oxidized change, element reduced change]
+const REDOX = [
+  ['Cu(s) + Zn²⁺(aq) → Zn(s) + Cu²⁺(aq)', 'Cu', 'Zn²⁺', 'Cu 0 → +2', 'Zn +2 → 0'],
+  ['Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)', 'Zn', 'Cu²⁺', 'Zn 0 → +2', 'Cu +2 → 0'],
+  ['Mg(s) + 2H⁺(aq) → Mg²⁺(aq) + H₂(g)', 'Mg', 'H⁺', 'Mg 0 → +2', 'H +1 → 0'],
+  ['Fe(s) + 2Ag⁺(aq) → Fe²⁺(aq) + 2Ag(s)', 'Fe', 'Ag⁺', 'Fe 0 → +2', 'Ag +1 → 0'],
+  ['2Al(s) + 3Ni²⁺(aq) → 2Al³⁺(aq) + 3Ni(s)', 'Al', 'Ni²⁺', 'Al 0 → +3', 'Ni +2 → 0'],
+  ['Cl₂(g) + 2Br⁻(aq) → 2Cl⁻(aq) + Br₂(l)', 'Br⁻', 'Cl₂', 'Br −1 → 0', 'Cl 0 → −1'],
+  ['Sn²⁺(aq) + 2Fe³⁺(aq) → Sn⁴⁺(aq) + 2Fe²⁺(aq)', 'Sn²⁺', 'Fe³⁺', 'Sn +2 → +4', 'Fe +3 → +2'],
+  ['Pb(s) + Cu²⁺(aq) → Pb²⁺(aq) + Cu(s)', 'Pb', 'Cu²⁺', 'Pb 0 → +2', 'Cu +2 → 0'],
+  ['2Na(s) + Cl₂(g) → 2NaCl(s)', 'Na', 'Cl₂', 'Na 0 → +1', 'Cl 0 → −1'],
+  ['Ni(s) + 2Ag⁺(aq) → Ni²⁺(aq) + 2Ag(s)', 'Ni', 'Ag⁺', 'Ni 0 → +2', 'Ag +1 → 0'],
+  ['Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)', 'Cu', 'Ag⁺', 'Cu 0 → +2', 'Ag +1 → 0'], ['Zn(s) + 2H⁺(aq) → Zn²⁺(aq) + H₂(g)', 'Zn', 'H⁺', 'Zn 0 → +2', 'H +1 → 0'],
+  ['2Fe³⁺(aq) + 2I⁻(aq) → 2Fe²⁺(aq) + I₂(s)', 'I⁻', 'Fe³⁺', 'I −1 → 0', 'Fe +3 → +2'], ['Fe(s) + Cu²⁺(aq) → Fe²⁺(aq) + Cu(s)', 'Fe', 'Cu²⁺', 'Fe 0 → +2', 'Cu +2 → 0'],
+  ['Br₂(l) + 2I⁻(aq) → 2Br⁻(aq) + I₂(s)', 'I⁻', 'Br₂', 'I −1 → 0', 'Br 0 → −1'], ['Ca(s) + 2H₂O(l) → Ca²⁺(aq) + 2OH⁻(aq) + H₂(g)', 'Ca', 'H₂O', 'Ca 0 → +2', 'H +1 → 0'],
+  ['Sn(s) + 2Ag⁺(aq) → Sn²⁺(aq) + 2Ag(s)', 'Sn', 'Ag⁺', 'Sn 0 → +2', 'Ag +1 → 0'], ['Mg(s) + Zn²⁺(aq) → Mg²⁺(aq) + Zn(s)', 'Mg', 'Zn²⁺', 'Mg 0 → +2', 'Zn +2 → 0'],
+];
+const AGENTS = [
+  ['2AuCl₃(aq) + 3H₂(g) → 2Au(s) + 6HCl(aq)', 'AuCl₃', 'H₂', 'Au +3 → 0 (reduced)', 'H 0 → +1 (oxidized)', ['Au', 'HCl']],
+  ['Cu(NO₃)₂(aq) + 2V(NO₃)₂(aq) → Cu(s) + 2V(NO₃)₃(aq)', 'Cu(NO₃)₂', 'V(NO₃)₂', 'Cu +2 → 0 (reduced)', 'V +2 → +3 (oxidized)', ['Cu', 'V(NO₃)₃']],
+  ['Pt²⁺(aq) + CH₃CH₂OH(aq) → CH₃CHO(aq) + Pt(s) + 2H⁺(aq)', 'Pt²⁺(aq)', 'CH₃CH₂OH(aq)', 'Pt +2 → 0 (reduced)', 'C in ethanol is oxidized', ['Pt(s)', 'H⁺(aq)']],
+  ['Fe₂O₃(s) + 3CO(g) → 2Fe(s) + 3CO₂(g)', 'Fe₂O₃', 'CO', 'Fe +3 → 0 (reduced)', 'C +2 → +4 (oxidized)', ['Fe', 'CO₂']],
+  ['2Al(s) + 3CuSO₄(aq) → Al₂(SO₄)₃(aq) + 3Cu(s)', 'CuSO₄', 'Al', 'Cu +2 → 0 (reduced)', 'Al 0 → +3 (oxidized)', ['Cu', 'Al₂(SO₄)₃']],
+  ['2MnO₄⁻(aq) + 5H₂O₂(aq) + 6H⁺(aq) → 2Mn²⁺(aq) + 5O₂(g) + 8H₂O(l)', 'MnO₄⁻', 'H₂O₂', 'Mn +7 → +2 (reduced)', 'O −1 → 0 (oxidized)', ['O₂', 'Mn²⁺']],
+  ['Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g)', 'HCl', 'Zn', 'H +1 → 0 (reduced)', 'Zn 0 → +2 (oxidized)', ['H₂', 'ZnCl₂']],
+  ['CuO(s) + H₂(g) → Cu(s) + H₂O(g)', 'CuO', 'H₂', 'Cu +2 → 0 (reduced)', 'H 0 → +1 (oxidized)', ['Cu', 'H₂O']],
+  ['Cl₂(g) + 2KI(aq) → 2KCl(aq) + I₂(s)', 'Cl₂', 'KI', 'Cl 0 → −1 (reduced)', 'I −1 → 0 (oxidized)', ['KCl', 'I₂']],
+];
+const NOT_REDOX = ['HCl(aq) + RbOH(aq) → H₂O(l) + RbCl(aq)', '(NH₄)₂CO₃(s) → 2NH₃(g) + CO₂(g) + H₂O(g)', 'Pb(NO₃)₂(aq) + Na₂SO₄(aq) → PbSO₄(s) + 2NaNO₃(aq)', 'CaCO₃(s) → CaO(s) + CO₂(g)',
+  'NaHCO₃(s) + HCl(aq) → NaCl(aq) + CO₂(g) + H₂O(l)', '2Pb²⁺(aq) + Cr₂O₇²⁻(aq) + H₂O(l) → 2PbCrO₄(s) + 2H⁺(aq)', 'CO₂(g) + H₂O(l) → H₂CO₃(aq)', 'AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)', 'BaO(s) + H₂O(l) → Ba(OH)₂(aq)'];
+const IS_REDOX = ['Pb(s) + PbO₂(s) + 2H₂SO₄(aq) → 2PbSO₄(s) + 2H₂O(l)', '2H₂O₂(aq) → O₂(g) + 2H₂O(l)', 'CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)', 'Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g)', '2Mg(s) + O₂(g) → 2MgO(s)', '2KClO₃(s) → 2KCl(s) + 3O₂(g)', 'Cl₂(g) + 2NaBr(aq) → 2NaCl(aq) + Br₂(l)', 'N₂(g) + 3H₂(g) → 2NH₃(g)'];
+const styleRedoxId = {
+  id: 'redox-id', title: 'What is oxidized and what is reduced; recognizing redox reactions',
+  ladder: [
+    'You need the definitions: oxidation is LOSS of electrons (oxidation number goes up); reduction is GAIN (oxidation number goes down).',
+    'Assign oxidation numbers to every element on both sides.',
+    'The species whose oxidation number rises is oxidized; the one whose number falls is reduced.',
+    'A reaction is redox only if some oxidation number changes. Acid-base, precipitation and many decompositions change none.',
+    'An element appearing alone (O₂, H₂, a metal) on one side is a quick sign of redox.',
+  ],
+  gen(h, p) {
+    const mode = p?.mode ?? (p ? 'which' : h.pick(['which', 'which', 'is-redox', 'carbon']));
+    if (mode === 'is-redox') {
+      const r = h.pick(IS_REDOX), w = pickN(h, NOT_REDOX, 3);
+      return { stem: 'Which is an example of an oxidation-reduction reaction?', right: r, wrong: w, explanation: `${r}: an oxidation number changes (look for an element alone on one side, or a metal changing charge).\nThe others swap ions, transfer H⁺, or break a compound into oxides with every oxidation number unchanged.` };
+    }
+    if (mode === 'carbon') {
+      const reduced = h.rng() < 0.5;
+      const red = ['C₂H₂(g) + H₂(g) → C₂H₄(g)', 'CO₂(g) + 4H₂(g) → CH₄(g) + 2H₂O(g)', 'CO(g) + 2H₂(g) → CH₃OH(l)'];
+      const ox = ['CO(g) + O₂(g) → CO₂(g)', 'CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)', 'C(s) + O₂(g) → CO₂(g)'];
+      const none = ['CO₂(g) + H₂O(l) → H₂CO₃(aq)', 'CaCO₃(s) → CaO(s) + CO₂(g)', 'Na₂CO₃(aq) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g)'];
+      const r = h.pick(reduced ? red : ox);
+      return {
+        stem: `In which reaction is carbon ${reduced ? 'reduced' : 'oxidized'}?`, right: r, wrong: [...pickN(h, reduced ? ox : red, 2), h.pick(none)],
+        explanation: `${r}: carbon's oxidation number ${reduced ? 'falls (it gains hydrogen or loses oxygen)' : 'rises (it gains oxygen)'}. Adding O to carbon oxidizes it; adding H reduces it; CO₂ + H₂O → H₂CO₃ changes nothing (C stays +4).`,
+      };
+    }
+    const [eq, ox, red, oc, rc] = p ? REDOX[0] : h.pick(REDOX);
+    const pair = (a, b) => `oxidized: ${a}; reduced: ${b}`;
+    const prodOx = eq.split('→')[1].trim().split(' + ').map((s) => s.replace(/^\d/, '').replace(/\(.*?\)$/, ''));
+    const wrong = [pair(red, ox), pair(prodOx[0], prodOx[1] ?? ox), pair(prodOx[1] ?? red, prodOx[0])].filter((w) => w !== pair(ox, red));
+    return {
+      stem: `Which combination is correct for the reaction represented by this equation?\n${eq}`,
+      right: pair(ox, red), wrong,
+      explanation: `${oc}: oxidation number rises, so ${ox} is oxidized. ${rc}: it falls, so ${red} is reduced.\nOnly reactants are "oxidized" or "reduced"; the products are what they become.`,
+    };
+  },
+};
+
+const styleAgents = {
+  id: 'agents', title: 'Oxidizing and reducing agents',
+  ladder: [
+    'You need the definitions: the oxidizing agent is the reactant that is REDUCED; the reducing agent is the reactant that is OXIDIZED.',
+    'Assign oxidation numbers to each element in the reactants and products.',
+    'Find the reactant containing the element whose number falls: that whole reactant is the oxidizing agent.',
+    'Agents are always reactants, never products.',
+  ],
+  gen(h, p) {
+    const [eq, oa, ra, rc, oc, prods] = p ? AGENTS[p.k] : h.pick(AGENTS);
+    const mode = p?.mode ?? h.pick(['both', 'both', 'oxidizing', 'reducing', 'statement']);
+    if (mode === 'statement') {
+      const right = h.pick([`${oa} acts as an oxidizing agent.`, `${ra} acts as a reducing agent.`]);
+      return {
+        stem: `Which statement about this redox reaction is correct?\n${eq}`, right,
+        wrong: [`${ra} acts as an oxidizing agent.`, `${oa} acts as a reducing agent.`, `${prods[0]} acts as the oxidant in this reaction.`, 'Only oxidation has taken place.'].filter((w) => w !== right),
+        explanation: `${rc}: so ${oa} is reduced, which makes it the oxidizing agent. ${oc}: ${ra} is oxidized, so it is the reducing agent. Oxidation and reduction always happen together.`,
+      };
+    }
+    if (mode !== 'both') {
+      const want = mode === 'oxidizing' ? oa : ra;
+      return {
+        stem: `What is the ${mode} agent in this reaction?\n${eq}`, right: want, wrong: [mode === 'oxidizing' ? ra : oa, ...prods],
+        explanation: `${rc}; ${oc}. The oxidizing agent is the reactant that is reduced (${oa}); the reducing agent is the reactant that is oxidized (${ra}).`,
+      };
+    }
+    const pr = (a, b) => `oxidizing agent: ${a}; reducing agent: ${b}`;
+    return {
+      stem: `For this reaction, what are the oxidizing and reducing agents?\n${eq}`, right: pr(oa, ra), wrong: [pr(ra, oa), pr(prods[0], prods[1]), pr(prods[1], prods[0])],
+      explanation: `${rc}, so ${oa} is the oxidizing agent. ${oc}, so ${ra} is the reducing agent.\nProducts are never the agents.`,
+    };
+  },
+};
+
+// ------------------------------------------------------------------------------------------------
+
+export const TOPICS_T5 = [
+  {
+    id: 't5-electrolytes', acs: 5, sq: 'SQ-1', title: 'Electrolytes (strong, weak, non)', sections: ['4-3'],
+    styles: [styleElectrolyte],
+    items: [
+      { ref: 'SQ-1', stem: 'Which compound is a weak electrolyte when dissolved in water?', choices: ['HNO₃', 'KOH', 'NH₃', 'NaNO₃'], answer: 'C', style: 'electrolyte', explanation: 'NH₃ is a weak base: it ionizes only partly, so it is a weak electrolyte.\nHNO₃ is a strong acid, KOH a strong base and NaNO₃ a soluble ionic compound: all strong electrolytes.' },
+      { ref: 'PQ-1', stem: 'What is the strongest electrolyte in dilute aqueous solution?', choices: ['HClO₄', 'HCN', 'HF', 'HNO₂'], answer: 'A', style: 'electrolyte', explanation: 'HClO₄ is a strong acid (ionizes completely). HCN, HF and HNO₂ are weak acids that ionize only partly.' },
+    ],
+  },
+  {
+    id: 't5-molarity', acs: 5, sq: 'SQ-2', title: 'Molarity: making solutions and finding mass, volume or concentration', sections: ['3-4'],
+    styles: [styleMolarity],
+    items: [
+      { ref: 'SQ-2', stem: 'What mass (in g) of magnesium nitrate, Mg(NO₃)₂, are required to produce 250.0 mL of a 0.0750 M solution?', choices: ['0.0188 g', '0.0445 g', '1.61 g', '2.79 g'], answer: 'D', style: 'molarity', explanation: '0.0750 mol/L × 0.2500 L = 0.0188 mol Mg(NO₃)₂. × 148.33 g·mol⁻¹ = 2.78 g (the guide rounds the moles first and gets 2.79 g).\n0.0188 g stops at moles; 1.61 g uses the molar mass of "MgNO₃".' },
+      { ref: 'PQ-2', stem: 'Which solution is the most concentrated? (The guide shows four circles; here are their counts of solute particles and water molecules.)', choices: ['4 solute particles among 5 water molecules', '0 solute particles among 6 water molecules', '4 solute particles among 2 water molecules', '1 solute particle among 3 water molecules'], answer: 'C', style: 'molarity', explanation: 'Concentration is the amount of solute per amount of solution. 4 solute particles among only 2 water molecules is the highest ratio.' },
+      { ref: 'PQ-3', stem: 'What is the best procedure to prepare 0.500 L of a 0.200 M solution of Li₃PO₄? The molar mass of Li₃PO₄ is 115.8 g·mol⁻¹.', choices: ['Weigh 11.6 g of solute and add 0.500 L of water.', 'Weigh 23.2 g of solute and add 0.500 L of water.', 'Weigh 11.6 g of solute and add sufficient water to obtain a final volume of 0.500 L.', 'Weigh 23.2 g of solute and add sufficient water to obtain a final volume of 0.500 L.'], answer: 'C', style: 'molarity', explanation: '0.200 M × 0.500 L = 0.100 mol × 115.8 g·mol⁻¹ = 11.6 g. Molarity is per liter of SOLUTION, so you add water up to a final volume of 0.500 L, not 0.500 L of water.' },
+      { ref: 'PQ-4', stem: 'What solution volume is needed to prepare a 0.110 M solution of MgSO₄ using 10.3 g of the compound? The molar mass of MgSO₄ is 120.366 g·mol⁻¹.', choices: ['9.41×10⁻³ L', '0.778 L', '1.11 L', '93.6 L'], answer: 'B', style: 'molarity', explanation: '10.3 g ÷ 120.366 = 0.0856 mol. V = 0.0856 mol ÷ 0.110 mol/L = 0.778 L.' },
+      { ref: 'PQ-5', stem: 'What is the molar concentration of a solution made by dissolving 8.56 g of sodium acetate in water and diluting to 750.0 mL? The molar mass of NaC₂H₃O₂ is 82.03 g·mol⁻¹.', choices: ['5.30 M', '0.139 M', '0.104 M', '0.0783 M'], answer: 'B', style: 'molarity', explanation: '8.56 ÷ 82.03 = 0.1044 mol; ÷ 0.7500 L = 0.139 M. 0.104 M forgets to divide by the volume.' },
+    ],
+  },
+  {
+    id: 't5-ion-conc', acs: 5, sq: 'SQ-3', title: 'Concentration or mass of an ion in solution', sections: ['3-4'],
+    styles: [styleIonConc],
+    items: [
+      { ref: 'SQ-3', stem: 'What mass (in g) of sodium ions, Na⁺, are there in 25 mL of 0.75 M Na₂SO₃?\nMolar mass / g·mol⁻¹: Na⁺ 22.99 · Na₂SO₃ 126.1', choices: ['0.019 g', '0.87 g', '2.4 g', '4.8 g'], answer: 'B', style: 'ion-conc', explanation: '0.025 L × 0.75 M = 0.019 mol Na₂SO₃; × 2 Na⁺ = 0.0375 mol Na⁺ × 22.99 = 0.86 g (keyed 0.87 g).\n0.019 g stops at moles; 2.4 g uses the molar mass of Na₂SO₃.' },
+      { ref: 'PQ-6', stem: 'What is the molar concentration of the chloride ion in a 3.0 M CaCl₂ solution?', choices: ['6.0 M', '3.0 M', '1.5 M', '1.0 M'], answer: 'A', style: 'ion-conc', p: { mode: 'conc', f: 'CaCl2', c: 3.0 } },
+      { ref: 'PQ-7', stem: 'What is the concentration of the bromide ion if 25.0 mL of a 0.50 M AlBr₃ solution combines with 40.0 mL of a 0.35 M NaBr solution? Assume volumes are additive.', choices: ['7.9×10⁻⁴ mol·L⁻¹', '0.41 mol·L⁻¹', '0.79 mol·L⁻¹', '2.1 mol·L⁻¹'], answer: 'C', style: 'ion-conc', p: { mode: 'mix', f: 'AlBr3', c: 0.50, v1: 25.0, v2: 40.0, c2: 0.35 } },
+    ],
+  },
+  {
+    id: 't5-dilution', acs: 5, sq: 'SQ-4', title: 'Dilution', sections: ['3-4'],
+    styles: [styleDilution],
+    items: [
+      { ref: 'SQ-4', stem: 'As water is being added to a concentrated NaOH solution', choices: ['the moles of solute are decreasing, and the molarity is decreasing.', 'the moles of solute are decreasing, and the volume is increasing.', 'the volume of the solution is increasing, and the molarity is decreasing.', 'the volume of the solution is increasing and the molarity is increasing.'], answer: 'C', style: 'dilution', explanation: 'Adding water increases the volume; the moles of NaOH stay the same, so molarity (mol ÷ L) decreases.' },
+      { ref: 'PQ-8', stem: 'What is the final concentration when 28.2 mL of an 11.8 M solution is diluted to 100.0 mL?', choices: ['0.333 M', '2.82 M', '3.33 M', '4.18 M'], answer: 'C', style: 'dilution', p: { ask: 'M2', M1: 11.8, V1: 28.2, V2: 100.0 } },
+      { ref: 'PQ-9', stem: 'A solution is made by dissolving 60 g of NaOH (molar mass = 40 g·mol⁻¹) in enough distilled water to make 300 mL of a stock solution. What volumes of this solution and distilled water, when mixed, will result in a solution that is approximately 1 M NaOH?', choices: ['20 mL stock solution and 80 mL distilled water', '20 mL stock solution and 100 mL distilled water', '60 mL stock solution and 30 mL distilled water', '60 mL stock solution and 90 mL distilled water'], answer: 'A', style: 'dilution', explanation: 'Stock: 60 ÷ 40 = 1.5 mol in 0.300 L = 5 M. A 5-fold dilution gives 1 M: 20 mL of stock made up to 100 mL total, so 20 mL stock + 80 mL water.' },
+      { ref: 'PQ-10', stem: 'What is the molar concentration of a solution when 7.00 mL of a 3.25 M aqueous solution is diluted to 25.00 mL?', choices: ['0.280 M', '0.910 M', '1.10 M', '2.15 M'], answer: 'B', style: 'dilution', p: { ask: 'M2', M1: 3.25, V1: 7.00, V2: 25.00 } },
+    ],
+  },
+  {
+    id: 't5-solution-stoich', acs: 5, sq: 'SQ-5', title: 'Solution stoichiometry, titrations and excess ions', sections: ['4-6', '4-3'],
+    styles: [styleTitration, styleExcessIons],
+    items: [
+      { ref: 'SQ-5', stem: 'Aqueous calcium chloride and aqueous silver nitrate react. After the reaction, the guide\'s particle drawing shows a solid of 4 AgCl units and, in solution, 2 Cl⁻, 3 Ca²⁺ and 4 NO₃⁻ ions.\nCaCl₂(aq) + 2AgNO₃(aq) → Ca(NO₃)₂(aq) + 2AgCl(s)\nWhich species is/are present in excess?', choices: ['Cl⁻ only', 'Ca²⁺ and Cl⁻', 'Ag⁺ and NO₃⁻', 'Ca²⁺, Cl⁻ and NO₃⁻'], answer: 'B', style: 'excess-ions', explanation: 'The product Ca(NO₃)₂ accounts for 2 Ca²⁺ and 4 NO₃⁻. What is left beyond the products, 1 Ca²⁺ and 2 Cl⁻, is unreacted CaCl₂: Ca²⁺ and Cl⁻ are in excess.' },
+      { ref: 'PQ-11', stem: 'What volume of 0.200 M K₂C₂O₄ is required to react completely with 30.0 mL of 0.100 M Fe(NO₃)₃?\n2Fe(NO₃)₃ + 3K₂C₂O₄ → Fe₂(C₂O₄)₃ + 6KNO₃', choices: ['10.0 mL', '15.0 mL', '22.5 mL', '30.0 mL'], answer: 'C', style: 'titration', explanation: '30.0 mL × 0.100 M = 3.00 mmol Fe(NO₃)₃ × 3/2 = 4.50 mmol K₂C₂O₄ ÷ 0.200 M = 22.5 mL.' },
+      { ref: 'PQ-12', stem: 'What volume (in mL) of a 0.0557 M Sr(OH)₂ solution is needed to neutralize 36.4 mL of a 0.0750 M HNO₃ solution?', choices: ['24.5 mL', '36.4 mL', '49.0 mL', '98.0 mL'], answer: 'A', style: 'titration', p: { a: 'HNO3', b: 'Sr(OH)2', solveFor: 'base', Vk: 36.4, Mk: 0.0750, Mu: 0.0557 } },
+      { ref: 'PQ-13', stem: 'What volume of 0.100 M HCl is needed to neutralize 25.0 mL of 0.100 M Ba(OH)₂?\n2HCl + Ba(OH)₂ → BaCl₂ + 2H₂O', choices: ['0.250 mL', '12.5 mL', '25.0 mL', '50.0 mL'], answer: 'D', style: 'titration', p: { a: 'HCl', b: 'Ba(OH)2', solveFor: 'acid', Vk: 25.0, Mk: 0.100, Mu: 0.100 } },
+    ],
+  },
+  {
+    id: 't5-precipitation', acs: 5, sq: 'SQ-6', title: 'Precipitation reactions and solubility rules', sections: ['4-3'],
+    styles: [stylePrecip],
+    items: [
+      { ref: 'SQ-6', stem: 'Which reaction will result in a precipitate?', choices: ['FeCl₂(aq) + Na₂S(aq) →', 'H₂SO₄(aq) + NaOH(aq) →', 'KCl(aq) + CaBr₂(aq) →', 'Zn(NO₃)₂(aq) + HI(aq) →'], answer: 'A', style: 'precipitate', explanation: 'FeCl₂ + Na₂S gives FeS (insoluble sulfide) and NaCl. The acid-base reaction gives water and soluble Na₂SO₄; KCl + CaBr₂ swaps to KBr + CaCl₂ (both soluble); Zn(NO₃)₂ + HI gives HNO₃ + ZnI₂ (both soluble).' },
+      { ref: 'PQ-14', stem: 'When 1.0 M aqueous solutions of KI, NaC₂H₃O₂, and Pb(NO₃)₂ are mixed together, what precipitate forms?', choices: ['KC₂H₃O₂', 'NaNO₃', 'Pb(C₂H₃O₂)₂', 'PbI₂'], answer: 'D', style: 'precipitate', explanation: 'Pb²⁺ with I⁻ forms insoluble PbI₂. Group 1 compounds, nitrates and acetates are all soluble.' },
+      { ref: 'PQ-15', stem: 'An aqueous solution contains Mg²⁺, Ag⁺, and Fe³⁺ cations. Aqueous solutions of K₂S, NaOH, and HCl are available. In what order should the reagents be added to precipitate each cation one at a time? (All sulfides are insoluble except those of group 1, NH₄⁺, Mg²⁺, Ca²⁺, Sr²⁺ and Ba²⁺; hydroxides are insoluble except group 1, with Ca²⁺ and Ba²⁺ slightly soluble. The ACS exam may not give you this table.)', choices: ['HCl, then K₂S, then NaOH', 'HCl, then NaOH, then K₂S', 'K₂S, then HCl, then NaOH', 'NaOH, then K₂S, then HCl'], answer: 'A', style: 'precipitate', p: { mode: 'order' } },
+      { ref: 'PQ-16', stem: 'Which combination will result in a precipitate forming?', choices: ['NaOH(aq) and HCl(aq)', 'NaOH(aq) and FeCl₃(aq)', 'NaNO₃(aq) and FeCl₃(aq)', 'Zn(s) and HCl(aq)'], answer: 'B', style: 'precipitate', explanation: 'NaOH + FeCl₃ gives Fe(OH)₃, an insoluble hydroxide. NaOH + HCl gives water; NaNO₃ + FeCl₃ makes no insoluble product; Zn + HCl gives H₂ gas, not a solid.' },
+    ],
+  },
+  {
+    id: 't5-net-ionic', acs: 5, sq: 'SQ-7', title: 'Net ionic equations and spectator ions', sections: ['4-3'],
+    styles: [styleNetIonic],
+    items: [
+      { ref: 'SQ-7', stem: 'What is the net ionic equation for the reaction between Na₂S(aq) and Pb(NO₃)₂(aq)?', choices: ['S²⁻(aq) + Pb²⁺(aq) → PbS(s)', 'Na₂S(aq) + Pb(NO₃)₂(aq) → 2NaNO₃(aq) + PbS(s)', 'S²⁻(aq) + Pb²⁺(aq) + 2NO₃⁻(aq) → 2NO₃⁻(aq) + PbS(s)', '2Na⁺(aq) + S²⁻(aq) + Pb²⁺(aq) + 2NO₃⁻(aq) → 2Na⁺(aq) + 2NO₃⁻(aq) + PbS(s)'], answer: 'A', style: 'net-ionic', explanation: 'PbS is insoluble; NaNO₃ is soluble. Write the soluble compounds as ions and cancel the spectators (Na⁺ and NO₃⁻): S²⁻ + Pb²⁺ → PbS(s).\nB is the molecular equation, D the complete ionic equation, and C cancels only Na⁺.' },
+      { ref: 'PQ-17', stem: 'What is/are the spectator ion(s) in this reaction?\nHC₂H₃O₂(aq) + NaOH(aq) → NaC₂H₃O₂(aq) + H₂O(l)', choices: ['C₂H₃O₂⁻ only', 'H⁺ and OH⁻', 'Na⁺ only', 'Na⁺ and C₂H₃O₂⁻'], answer: 'C', style: 'net-ionic', explanation: 'Acetic acid is weak, so it is written as HC₂H₃O₂ molecules; acetate appears as an ion only among the products. Only Na⁺ is unchanged on both sides.' },
+      { ref: 'PQ-18', stem: 'Which molecular equation would give this net ionic equation?\nH⁺(aq) + OH⁻(aq) → H₂O(l)', choices: ['H₂SO₄(aq) + 2NH₃(aq) → (NH₄)₂SO₄(aq)', 'HCN(aq) + KOH(aq) → H₂O(l) + KCN(aq)', '3HBr(aq) + Fe(OH)₃(s) → 3H₂O(l) + FeBr₃(aq)', '2HClO₄(aq) + Ba(OH)₂(aq) → 2H₂O(l) + Ba(ClO₄)₂(aq)'], answer: 'D', style: 'net-ionic', explanation: 'HClO₄ is a strong acid and Ba(OH)₂ a soluble strong base: everything else is a spectator, leaving H⁺ + OH⁻ → H₂O. NH₃ and HCN are weak, and Fe(OH)₃ is a solid, so those net ionic equations keep them.' },
+      { ref: 'PQ-19', stem: 'What is the balanced net ionic equation for the reaction of CuCl₂(aq) and H₂(g)?', choices: ['Cu²⁺(aq) + H₂(g) → Cu(s) + 2H⁺(aq)', 'CuCl₂(aq) + H₂(g) → Cu(s) + 2HCl(aq)', 'Cu²⁺(aq) + Cl₂(aq) + H₂(g) → Cu(s) + 2H⁺(aq) + 2Cl⁻(aq)', 'Cu²⁺(aq) + 2Cl⁻(aq) + H₂(g) → Cu(s) + 2H⁺(aq) + 2Cl⁻(aq)'], answer: 'A', style: 'net-ionic', explanation: 'CuCl₂ and HCl are strong electrolytes, so Cl⁻ is a spectator. Removing it: Cu²⁺ + H₂ → Cu + 2H⁺ (balanced in atoms and charge).' },
+    ],
+  },
+  {
+    id: 't5-weak-acids', acs: 5, sq: 'SQ-8', title: 'Weak acids and bases in solution', sections: ['4-3'],
+    styles: [styleWeakAcid],
+    items: [
+      { ref: 'SQ-8', stem: 'Which best illustrates how the weak acid, HF, exists in aqueous solution (water molecules not shown)? (The guide shows four particle drawings; they are described in words here.)', choices: ['only intact HF molecules, no ions', 'intact HF molecules and some H and F atoms, all neutral', 'mostly intact HF molecules with a few H⁺ and F⁻ ions', 'only H⁺ and F⁻ ions, no HF molecules'], answer: 'C', style: 'weak-acid', explanation: 'HF is weak: it ionizes only partly, so the solution is mostly HF molecules with a few H⁺ (H₃O⁺) and F⁻ ions. Only ions would be a strong acid; no ions would be a nonelectrolyte.' },
+      { ref: 'PQ-20', stem: 'What is a weak acid in water?', choices: ['HBr', 'HCl', 'HF', 'HI'], answer: 'C', style: 'weak-acid', explanation: 'HCl, HBr and HI are strong acids. HF is not on the strong-acid list: it is weak.' },
+      { ref: 'PQ-21', stem: 'What particles would be present in NH₃(aq)?', choices: ['water molecules, NH₄⁺ ions and OH⁻ ions', 'water molecules, H₃O⁺ ions and NH₂⁻ ions', 'water molecules and NH₃ molecules', 'water molecules and NH₃ molecules and a small number of NH₄⁺ ions and OH⁻ ions'], answer: 'D', style: 'weak-acid', explanation: 'NH₃ is a weak base: a small fraction reacts with water to give NH₄⁺ and OH⁻, and most stays as NH₃ molecules.' },
+    ],
+  },
+  {
+    id: 't5-ox-number', acs: 5, sq: 'SQ-9', title: 'Oxidation numbers', sections: ['5-2'],
+    styles: [styleOxNumber],
+    items: [
+      { ref: 'SQ-9', stem: 'What is the oxidation number of Mo in MoO₄²⁻?', choices: ['+2', '+4', '+6', '+8'], answer: 'C', style: 'ox-number', p: { sp: 'MoO₄²⁻', sym: true } },
+      { ref: 'PQ-22', stem: 'What is the oxidation number of chlorine in NaClO₂?', choices: ['−1', '+1', '+3', '+5'], answer: 'C', style: 'ox-number', p: { sp: 'NaClO₂' } },
+      { ref: 'PQ-23', stem: 'What is the oxidation number of chromium in Na₂Cr₂O₇?', choices: ['+12', '+6', '+3', '−2'], answer: 'B', style: 'ox-number', p: { sp: 'Na₂Cr₂O₇' } },
+      { ref: 'PQ-24', stem: 'In which compound does vanadium have the lowest oxidation state?', choices: ['V₂O₅', 'V₂O₃', 'VO₂', 'VO'], answer: 'D', style: 'ox-number', explanation: 'O is −2. V₂O₅: V +5; V₂O₃: +3; VO₂: +4; VO: +2. The lowest is VO.' },
+    ],
+  },
+  {
+    id: 't5-redox', acs: 5, sq: 'SQ-10', title: 'Oxidized and reduced species; recognizing redox reactions', sections: ['5-2'],
+    styles: [styleRedoxId],
+    items: [
+      { ref: 'SQ-10', stem: 'Which combination is correct for the reaction represented by this equation?\nCu(s) + Zn²⁺(aq) → Zn(s) + Cu²⁺(aq)', choices: ['oxidized: Cu; reduced: Zn²⁺', 'oxidized: Cu²⁺; reduced: Zn', 'oxidized: Zn; reduced: Cu²⁺', 'oxidized: Zn²⁺; reduced: Cu'], answer: 'A', style: 'redox-id', p: {} },
+      { ref: 'PQ-25', stem: 'Which is an example of an oxidation-reduction reaction?', choices: ['HCl(aq) + RbOH(aq) → H₂O(l) + RbCl(aq)', '(NH₄)₂CO₃(s) → 2NH₃(g) + CO₂(g) + H₂O(g)', 'Pb(NO₃)₂(aq) + Na₂SO₄(aq) → PbSO₄(s) + 2NaNO₃(aq)', 'Pb(s) + PbO₂(s) + 2H₂SO₄(aq) → 2PbSO₄(s) + 2H₂O(l)'], answer: 'D', style: 'redox-id', explanation: 'In D, Pb goes from 0 to +2 (oxidized) and Pb in PbO₂ from +4 to +2 (reduced). A is acid-base, B a decomposition with no changes, C a precipitation.' },
+      { ref: 'PQ-26', stem: 'In which reaction is carbon reduced?', choices: ['CO(g) + O₂(g) → CO₂(g)', 'CO₂(g) + H₂O(l) → H₂CO₃(aq)', 'CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)', 'C₂H₂(g) + H₂(g) → C₂H₄(g)'], answer: 'D', style: 'redox-id', explanation: 'In C₂H₂ carbon is −1; in C₂H₄ it is −2: its oxidation number falls, so it is reduced. A and C oxidize carbon; B leaves it at +4.' },
+      { ref: 'PQ-27', stem: 'Which is an example of an oxidation-reduction reaction?', choices: ['CaCO₃(s) → CaO(s) + CO₂(g)', '2H₂O₂(aq) → O₂(g) + 2H₂O(l)', 'NaHCO₃(s) + HCl(aq) → NaCl(aq) + CO₂(g) + H₂O(l)', '2Pb²⁺(aq) + Cr₂O₇²⁻(aq) + H₂O(l) → 2PbCrO₄(s) + 2H⁺(aq)'], answer: 'B', style: 'redox-id', explanation: 'In H₂O₂, oxygen is −1; it goes to 0 in O₂ (oxidized) and to −2 in H₂O (reduced). The others change no oxidation numbers (Cr stays +6 in D).' },
+    ],
+  },
+  {
+    id: 't5-agents', acs: 5, sq: 'SQ-11', title: 'Oxidizing and reducing agents', sections: ['5-2'],
+    styles: [styleAgents],
+    items: [
+      { ref: 'SQ-11', stem: 'For this reaction, what are the oxidizing and reducing agents?\n2AuCl₃(aq) + 3H₂(g) → 2Au(s) + 6HCl(aq)', choices: ['oxidizing agent: AuCl₃; reducing agent: H₂', 'oxidizing agent: H₂; reducing agent: AuCl₃', 'oxidizing agent: Au; reducing agent: HCl', 'oxidizing agent: HCl; reducing agent: Au'], answer: 'A', style: 'agents', p: { k: 0, mode: 'both' } },
+      { ref: 'PQ-28', stem: 'What are the oxidizing agent and the reducing agent in this reaction?\nCu(NO₃)₂(aq) + 2V(NO₃)₂(aq) → Cu(s) + 2V(NO₃)₃(aq)', choices: ['oxidizing agent: V(NO₃)₂; reducing agent: Cu(NO₃)₂', 'oxidizing agent: Cu(NO₃)₂; reducing agent: V(NO₃)₂', 'oxidizing agent: Cu; reducing agent: V(NO₃)₂', 'oxidizing agent: V(NO₃)₂; reducing agent: Cu'], answer: 'B', style: 'agents', p: { k: 1, mode: 'both' } },
+      { ref: 'PQ-29', stem: 'What is the oxidizing agent in this reaction?\nPt²⁺(aq) + CH₃CH₂OH(aq) → CH₃CHO(aq) + Pt(s) + 2H⁺(aq)', choices: ['Pt²⁺(aq)', 'Pt(s)', 'H⁺(aq)', 'CH₃CH₂OH(aq)'], answer: 'A', style: 'agents', p: { k: 2, mode: 'oxidizing' } },
+      { ref: 'PQ-30', stem: 'Which statement about this redox reaction is correct?\n2MnO₄⁻(aq) + 5H₂O₂(aq) + 6H⁺(aq) → 2Mn²⁺(aq) + 5O₂(g) + 8H₂O(l)', choices: ['O₂ acts as the oxidant in this reaction.', 'H₂O₂ acts as a reducing agent.', 'H₂O₂ acts as an oxidizing agent.', 'Only oxidation has taken place.'], answer: 'B', style: 'agents', explanation: 'Mn goes from +7 to +2 (reduced), so MnO₄⁻ is the oxidizing agent. O in H₂O₂ goes from −1 to 0 in O₂ (oxidized), so H₂O₂ is the reducing agent. O₂ is a product, and oxidation always comes with reduction.' },
+    ],
+  },
+];

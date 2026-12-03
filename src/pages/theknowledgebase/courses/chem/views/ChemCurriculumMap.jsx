@@ -30,6 +30,9 @@ export default function ChemCurriculumMap() {
       </header>
 
       <div className="chq-track-meta">
+        <button className="chq-btn chq-primary" onClick={() => navigate('/TKB/courses/chem/final')}>
+          🧪 ACS final prep: pick a topic, pick how many questions, or take a 70-question practice final
+        </button>
         <button className="chq-btn chq-primary" onClick={() => navigate('/TKB/courses/chem/exam')}>
           🎯 Exam prep — {exam.name} = {span}, scoped to YOUR chapters
         </button>

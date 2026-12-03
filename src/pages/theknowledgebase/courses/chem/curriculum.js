@@ -211,7 +211,7 @@ export const CHEM_CHAPTERS = [
     id: 'chem1-08-states-of-matter',
     order: 8,
     title: 'States of Matter',
-    summary: 'Ideal and combined gas laws, gas stoichiometry, partial pressure, kinetic molecular theory, intermolecular forces, phase diagrams.',
+    summary: 'Gas pressure and manometers, the gas laws, the ideal gas law, density and molar mass, partial pressure, gas stoichiometry, kinetic molecular theory, Graham’s law, real gases, intermolecular forces, heating curves, vapor pressure, phase diagrams.',
     minutes: 11,
     prereqs: ['chem1-07-structure-bonding'],
     testOutPass: 4,
@@ -228,6 +228,21 @@ export const CHEM_CHAPTERS = [
       'vapor-pressure',
       'unit-cell-density',
       'phase-diagrams',
+      // Added 2026-11-30 for the ACS final (course chapters 9-10), walked section by section from
+      // AcademiQ ch09-gases.md and ch10-intermolecular-forces.md, then the syllabus's own Ch 9 lecture
+      // objectives (rms speed, van der Waals), then the ACS guide's States of Matter chapter.
+      // Chapter 9 (Gases):
+      'pressure-units-manometer',        // 9-2: P = F/A, unit conversion, open/closed manometers, barometers
+      'gas-law-relationships',           // 9-3: Boyle, Charles, Gay-Lussac (Amontons), Avogadro, absolute zero
+      'gas-density-molar-mass',          // 9-4: d = MP/RT, M = mRT/PV, empirical -> molecular formula
+      'effusion-diffusion-grahams-law',  // 9-5: effusion vs diffusion, rate and time ratios, molar mass of an unknown
+      'real-gas-van-der-waals',          // 9-5 (syllabus lecture objective): deviations from ideality, a and b
+      // Chapter 10 (Intermolecular Forces):
+      'intermolecular-force-types',      // 10-2: which forces a substance has (dispersion, dipole-dipole, hydrogen bonding)
+      'dispersion-forces-polarizability',// 10-2: size, polarizability, surface area
+      'intermolecular-vs-intramolecular',// 10-2: what a phase change breaks, KE vs IMF
+      'heating-curve-calculations',      // 10-3: q = mcΔT per phase, q = nΔH per transition
+      'heating-curve-concepts',          // 10-3: plateaus, slopes, endothermic/exothermic transitions
     ],
   },
 ];

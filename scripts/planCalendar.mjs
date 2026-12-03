@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PLAN, IMPORTANT_DATES } from '../src/pages/fitnesstracker/studyPlan.js';
+import { PLAN, IMPORTANT_DATES, FINALS, FINALS_NO_EXAM } from '../src/pages/fitnesstracker/studyPlan.js';
 import { chipDotColor, COLOR_LEGEND, COLOR_ROTC, COLOR_DUE } from '../src/pages/fitnesstracker/calendarText.js';
 import { courseColor } from '../src/pages/theknowledgebase/courses/coursework/courseworkModel.js';
 
@@ -39,7 +39,7 @@ const legend = COLOR_LEGEND.map(([k, label]) => [k === 'rotc' ? COLOR_ROTC : k =
 // ── HTML ──
 const tpl = fs.readFileSync(path.join(here, 'planCalendar.template.html'), 'utf8');
 const json = JSON.stringify(rows).split('<').join('\\u003c');
-fs.writeFileSync(path.join(outDir, 'Week_Plan.html'), tpl.replace('__DATA__', json).replace('__LEGEND__', JSON.stringify(legend)).replace('__BUILT__', new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
+fs.writeFileSync(path.join(outDir, 'Week_Plan.html'), tpl.replace('__DATA__', json).replace('__FINALS__', () => JSON.stringify({ list: FINALS.map((f) => ({ ...f, color: chipDotColor({ course: f.course, kind: 'work', title: f.title, calId: 'plan' }, courseColor, {}) || '#94a3b8' })), none: FINALS_NO_EXAM }).split('<').join('\u003c')).replace('__LEGEND__', JSON.stringify(legend)).replace('__BUILT__', new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })));
 
 // ── ICS ──
 const esc = (s) => String(s).split('\\').join('\\\\').split(';').join('\\;').split(',').join('\\,').split('\n').join('\\n');

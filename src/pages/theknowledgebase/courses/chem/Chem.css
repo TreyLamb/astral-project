@@ -460,3 +460,34 @@
 .chq-eq-term { white-space: nowrap; }
 .chq-card, .chq-main, .chq-stem { min-width: 0; overflow-wrap: anywhere; }
 .chq-side .chq-res-note { font-size: .85em; line-height: 1.45; }
+
+/* --- ACS final prep (views/ChemAcsFinal.jsx) ----------------------------------
+   Topics are the ACS study guide's own (one per worked Study Question), grouped by
+   ACS chapter. A topic row is one big tap target so it works at phone width. */
+.chq-acs-ch { border: 1px solid var(--tkb-border); border-radius: 8px; margin-bottom: .5rem; background: var(--tkb-surface); }
+.chq-acs-ch-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .75rem;
+  width: 100%; padding: .7rem .85rem; background: none; border: 0; color: var(--tkb-ink); font: inherit; font-weight: 600;
+  text-align: left; cursor: pointer;
+}
+.chq-acs-ch-head small { font-weight: 400; color: var(--tkb-ink-soft); font-size: .78rem; }
+.chq-acs-topics { list-style: none; margin: 0; padding: 0 .5rem .5rem; display: flex; flex-direction: column; gap: .35rem; }
+.chq-acs-topic {
+  display: grid; grid-template-columns: 1.6rem 1fr; gap: .1rem .5rem; width: 100%; min-height: 44px;
+  padding: .55rem .6rem; border: 1px solid var(--tkb-border); border-radius: 6px; background: var(--tkb-canvas);
+  color: var(--tkb-ink); font: inherit; text-align: left; cursor: pointer;
+}
+.chq-acs-topic small { grid-column: 2; color: var(--tkb-ink-soft); font-size: .75rem; }
+.chq-acs-topic.chq-acs-on { border-color: var(--tkb-accent); box-shadow: inset 3px 0 0 var(--tkb-accent); }
+.chq-acs-check {
+  grid-row: 1 / span 2; align-self: center; width: 1.3rem; height: 1.3rem; border-radius: 4px; border: 1px solid var(--tkb-border);
+  display: grid; place-items: center; font-size: .85rem; color: var(--tkb-accent); font-weight: 700;
+}
+.chq-acs-title { font-size: .92rem; }
+.chq-acs-flag { color: var(--tkb-ink-soft); font-size: .78rem; }
+.chq-acs-custom { display: inline-flex; align-items: center; gap: .4rem; color: var(--tkb-ink-soft); font-size: .85rem; }
+.chq-acs-custom input {
+  width: 4.5rem; padding: .45em .5em; border: 1px solid var(--tkb-border); border-radius: 6px;
+  background: var(--tkb-surface); color: var(--tkb-ink); font: inherit;
+}
+.chq-linkish { background: none; border: 0; padding: 0; color: var(--tkb-accent); font: inherit; text-decoration: underline; cursor: pointer; }

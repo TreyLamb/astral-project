@@ -51,7 +51,8 @@
     "canvas:auto": "node scripts/canvasAutoCapture.mjs",
     "afrotc:pubs": "node scripts/afrotcPubs.mjs",
     "eft:gamespots": "node scripts/buildEftGameSpots.mjs",
-    "eft:questmaps": "node scripts/buildEftQuestMaps.mjs"
+    "eft:questmaps": "node scripts/buildEftQuestMaps.mjs",
+    "eft:tiles": "node --no-warnings scripts/backupEftTiles.mjs"
   },
   "dependencies": {
     "@mintplex-labs/piper-tts-web": "^1.0.5",

@@ -158,7 +158,7 @@ registerChemTemplate({
 registerChemTemplate({
   id: 'chem1-08-combined-gas-law',
   chapterId: CH,
-  section: '9-2',
+  section: '9-3',
   band: 2,
   name: 'Combined gas law, P1V1/T1 = P2V2/T2',
   concepts: ['combined-gas-law'],
@@ -459,7 +459,7 @@ registerChemTemplate({
   id: 'chem1-08-vapor-pressure-compare',
   mental: true,
   chapterId: CH,
-  section: '10-3',
+  section: '10-4',
   band: 2,
   name: 'Comparing vapor pressure via intermolecular forces',
   concepts: ['vapor-pressure'],

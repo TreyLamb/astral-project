@@ -85,3 +85,4 @@ eng.traineddata
 
 # EFT map refresh holding folder (scripts/fetchEftMapMarkers.mjs): reviewed, then --apply
 .cache/eft-map-incoming/
+.cache/eft-tiles/

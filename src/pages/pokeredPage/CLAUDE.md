@@ -6,6 +6,9 @@ only read from it for porting accuracy).
 
 ---
 
+## 🧭 Trey's background sets the pitch, never the limit (2026-11-30)
+Trey has an automation background, so pitch technical explanations at that level, but never let it narrow what a project could become. He has no background in engineering, physics, space science, art, hair styling or most other fields, and that must never limit which options get considered: research the field like a professional and bring him the full range.
+
 ## ⚡ How this loads + companion skills (relocated 2026-07-21)
 This file now lives at `src/pages/pokeredPage/CLAUDE.md` so it **auto-loads** whenever the
 working directory is the game folder. (It is deliberately NOT inside `.claude/` — a

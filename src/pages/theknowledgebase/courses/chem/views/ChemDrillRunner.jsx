@@ -14,6 +14,7 @@ import ChemStem, { inline } from './ChemStem';
 import { allChemTemplates } from '../engine/generator';
 import { buildPracticeSet } from '../engine/practice';
 import { buildPracticeExam } from '../practiceExam/index.js';
+import { buildTopicSet, buildAcsFinal } from '../acsFinal/index.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -65,6 +66,13 @@ export default function ChemDrillRunner({ practice = null }) {
     if (resume?.questions?.length) return resume.questions;
     if (sheet === 'practice-exam') {
       return buildPracticeExam({ seed: Date.now() >>> 0, only: peOnly, chapters: peChapters ? peChapters.split(',').map(Number) : null });
+    }
+    // ACS final prep (acsFinal/, views/ChemAcsFinal.jsx): &topics=a,b &n=10 &real=1, or the whole practice final.
+    if (sheet === 'acs-topic') {
+      return buildTopicSet({ topicIds: (params.get('topics') ?? '').split(',').filter(Boolean), n: Number(params.get('n')) || 10, real: params.get('real') !== '0', seed: Date.now() >>> 0 });
+    }
+    if (sheet === 'acs-final') {
+      return buildAcsFinal({ n: Number(params.get('n')) || 70, real: params.get('real') === '1', seed: Date.now() >>> 0 });
     }
     const rng = mulberry32(Date.now());
     if (sheet === 'exam2-review') {

@@ -191,3 +191,27 @@ stoichiometry, enthalpy of formation, energy per mole). Re-run with:
 **Worklist (in order):** for each thin skill, map the family of question kinds a real exam asks (forward, inverse,
 compare, classify, find-the-error, multi-step), then write generators to the question-engine-quality bar until every
 Exam 3 skill has at least 5 sibling generators of genuinely different kinds. Never pad with reworded copies.
+
+## Course chapters 9 (Gases) and 10 (Intermolecular Forces): built 2026-11-30
+
+**Correction to the brief that started this:** the bank was NOT empty for these chapters. The ACS guide's "States of
+Matter" chapter (`chem1-08-states-of-matter`) is course chapters 9 and 10, and `ch08-states-of-matter.js` already held
+15 thin templates for it. Course chapters 9-10 are sections 9-2 to 10-4 in `syllabusMap.js`; those sections were just
+under-filled (17 of 45 course gates fillable before, 24 after; ACS gates 1 before, 3 after).
+
+Added 73 templates in `engine/templates/ch09-a-pressure.js` ... `ch09-f-kmt-effusion-real.js` (9-2 to 9-5, 45 templates)
+and `ch10-a-imf.js`, `ch10-b-heating-curves.js`, `ch10-c-phases.js` (10-2 to 10-4, 28 templates), on three data modules
+(`_gases.js` gas table and unit sets, `_reactions.js` balance-checked equations, `_imf.js` substances with real boiling
+points and a rule predictor that is filtered by `agrees()`). Ten new concepts in `curriculum.js`, registered against the
+sections in `syllabusMap.js`. Hints: `engine/hints.js` has new constants, relations and ladders for every new concept.
+Lesson: `lessons/ch08-states-of-matter.md` gained a section for each. Pinned by `engine/templates/ch09-ch10-variety.test.js`
+(tables balanced, distinct stems per generator, no NaN/Infinity, answer position moves).
+
+**Method:** textbook first (AcademiQ ch09/ch10 section walk), the instructor's quizzes second, the ACS guide last and only for
+operations the book teaches. Book answer keys that were wrong were flagged, not copied. The book's own phase-diagram
+temperature readings disagree with real data, so phase questions are built only from the vapor-pressure data printed in the stem.
+
+**Known gaps:** solids and unit cells (the book has no section on them; `chem1-08-bcc-density` stays the only one, 0 siblings),
+gas collected over water (not in the book), the ACS gate for 9-2 (the ACS guide has no manometer item), ACS-band depth in
+9-4, 10-2, 10-3 and 10-4 (5, 4, 5, 5 of the 6 needed), and the Maxwell-Boltzmann and vapor-pressure legacy templates still
+have only 4 practice siblings. `STUDIED_THROUGH_CHAPTER` is untouched at 6; it needs to be raised as the class reaches the chapters.

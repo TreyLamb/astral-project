@@ -212,15 +212,35 @@ tell you"* and *"We are not doing a time trial"* (no tests or check-ins; the ret
 |---|---|
 | Thu 11/26 | 8 x 400 m at 1:57 (race pace), 90 s between |
 | Fri 11/27 | Easy 2.5 miles |
-| Sat 11/28 | 4 x 800 m at 3:54, 2 min between (longest race-pace reps, 5 days out) |
+| Sat 11/28 | ~~4 x 800 m at 3:54, 2 min between~~ **missed** (Trey, 11/30) |
 | Sun 11/29 | Rest |
-| Mon 11/30 | Sharpener: 6 x 200 m at 52 s + 2 x 400 m at 1:57 (3 days out) |
+| Mon 11/30 | 2 x 800 m at 3:54 (2 min) + 4 x 200 m at 52 s, 3 days out. Two of Saturday's missed 800s replace the 400s; the other two are dropped, because a full race-pace session this close adds fatigue, not fitness |
 | Tue 12/1 | Height, weight, waist 6 AM; easy 2 miles + 4 strides |
 | Wed 12/2 | Rest |
-| Thu 12/3 | **PFRA retest:** 1:57 every lap, 7:50 at the mile, last 2 laps everything left |
+| Thu 12/3 | **PFRA retest.** Goals (Trey, 12/1): **15:46** if feeling really good, **16:08** bare minimum. Lap plan in his own race shape below |
 
 **Run so far (Trey's reported splits):**
 - Thu 11/26: 9 x 400 m (plan was 8): 1:46, 1:57, 2:00, 1:58, 1:57, 1:57, 1:58, 1:56, 1:46. Reps 2-8 averaged 1:57.6, right on
   race pace. Rep 1 was 11 s fast (the race-day risk: a fast first lap), and the last rep at 1:46 shows plenty in reserve.
+- Sat 11/28: 4 x 800 m **not run** (Trey, 11/30). Fri 11/27 easy and Sun 11/29 rest: no miss reported.
+
+**How he races (Trey, 12/1; plan with this, never against it):** he slows a couple of seconds every lap, and his last lap is
+his fastest or tied with lap 1. He does not set a number for the last lap. The plan gives laps 1-7 and the clock he needs at
+the start of the last lap (goal minus his lap 1 time). His 11/26 400s show the same shape: 1:46 first, 1:46 last.
+The 10/22 lap splits are not on record anywhere (only the 16:42 total); add them here if he sends them.
+
+| Lap (outdoors) | 15:46 lap | Clock | 16:08 lap | Clock |
+|---|---|---|---|---|
+| 1 | 1:55 | 1:55 | 1:58 | 1:58 |
+| 2 | 1:55 | 3:50 | 1:58 | 3:56 |
+| 3 | 1:57 | 5:47 | 2:00 | 5:56 |
+| 4 (mile) | 2:00 | 7:47 | 2:02 | 7:58 |
+| 5 | 2:00 | 9:47 | 2:03 | 10:01 |
+| 6 | 2:01 | 11:48 | 2:04 | 12:05 |
+| 7 | 2:03 | **13:51** | 2:05 | **14:10** |
+| 8 | his kick | 15:46 if it matches lap 1 | his kick | 16:08 if it matches lap 1 |
+
+Indoors (10 laps): 15:46 = 1:32, 1:32, 1:33, 1:34, 1:35, 1:36, 1:36, 1:37, 1:39, kick (clock 14:14 at the bell);
+16:08 = 1:34, 1:35, 1:36, 1:37, 1:37, 1:38, 1:39, 1:39, 1:39, kick (clock 14:34 at the bell).
 
 After 12/3: record the time here and in `pfra-full-calendar.md`, then build the next block from it.

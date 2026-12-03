@@ -196,7 +196,7 @@ export default function MapCanvas({
       baseRef.current = L.tileLayer(tiles.url, {
         minZoom: tiles.minZoom ?? 8,
         maxZoom: tiles.maxZoom ?? 16,
-        maxNativeZoom: tiles.maxZoom ?? 16,
+        maxNativeZoom: tiles.nativeMaxZoom ?? tiles.maxZoom ?? 16,
         noWrap: true,
       }).addTo(map);
       // Fit the playable area to the window rather than using the source's

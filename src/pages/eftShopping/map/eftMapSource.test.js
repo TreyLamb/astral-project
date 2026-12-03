@@ -372,4 +372,18 @@ describe('pinned basemaps', () => {
     expect(gz.tiles.pinnedVersion).toBe('default-v1');
     expect(gz.tiles.url).toContain('/default-v1/');
   });
+
+  it('a map never asks for a zoom level the tile server does not have (Shoreline and the Lab declare z16; all of it is 403)', async () => {
+    // Measured by npm run eft:tiles on 2026-11-30: 0 of 41,968 (Shoreline) and 0 of 43,008 (the Lab) z16 tiles exist.
+    for (const key of ['shoreline', 'the-lab']) {
+      const { default: rec } = await import(`./data/markers/${key}.json`);
+      expect(rec.tiles.maxZoom, key).toBe(16);
+      expect(rec.tiles.nativeMaxZoom, key).toBe(15);
+    }
+    const files = import.meta.glob('./data/markers/*.json', { eager: true });
+    for (const [name, mod] of Object.entries(files)) {
+      const t = (mod.default || mod).tiles;
+      if (t?.nativeMaxZoom != null) expect(t.nativeMaxZoom, name).toBeLessThan(t.maxZoom);
+    }
+  });
 });

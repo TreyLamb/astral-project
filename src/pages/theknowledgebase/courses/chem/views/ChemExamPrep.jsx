@@ -93,6 +93,17 @@ export default function ChemExamPrep() {
       </p>
 
       <section className="chq-sheet-callout">
+        <h3>ACS final (Mon Dec 7)</h3>
+        <p className="chq-note">
+          The final is the ACS standardized exam. Pick any ACS topic and how many questions you want, or take a full
+          70-question practice final. Every question is a real ACS study-guide question or one built in the same frame.
+        </p>
+        <button className="chq-btn chq-primary" onClick={() => navigate('/TKB/courses/chem/final')}>
+          Open ACS final prep
+        </button>
+      </section>
+
+      <section className="chq-sheet-callout">
         <h3>Study-guide practice exam</h3>
         <p className="chq-note">
           Every kind of question from your review sheets (Chapter 1-2 Review, Exam 1 Review, Exam 2 review

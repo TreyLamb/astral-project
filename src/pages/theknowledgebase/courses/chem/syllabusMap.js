@@ -118,14 +118,21 @@ export const SECTIONS = [
   { section: '8-4', title: 'Hybrid Orbitals', acs: 'chem1-07-structure-bonding', concepts: ['valence-bond-theory-orbital-overlap'] },
   { section: '8-5', title: 'Multiple Bonds', acs: 'chem1-07-structure-bonding', concepts: ['molecular-orbital-diagrams-bond-order', 'bond-enthalpy-reaction-enthalpy'] },
 
-  { section: '9-2', title: 'Gas Pressure', acs: 'chem1-08-states-of-matter', concepts: ['ideal-gas-properties', 'combined-gas-law'] },
-  { section: '9-3', title: 'Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law', acs: 'chem1-08-states-of-matter', concepts: ['ideal-gas-law'] },
-  { section: '9-4', title: 'Stoichiometry of Gaseous Substances, Mixtures, and Reactions', acs: 'chem1-08-states-of-matter', concepts: ['gas-stoichiometry', 'partial-pressure-dalton'] },
-  { section: '9-5', title: 'Effusion and Diffusion of Gases', acs: 'chem1-08-states-of-matter', concepts: ['kinetic-molecular-theory', 'maxwell-boltzmann-distribution'] },
+  // Re-checked against AcademiQ ch09/ch10 on 2026-11-30. Two earlier filings were wrong and are fixed:
+  //  - combined-gas-law sat under 9-2 (Gas Pressure); the book teaches it in 9-3 (Quiz 26 spans 9-1..9-3 either way).
+  //  - vapor-pressure sat under 10-3 (Heating Curves), which never mentions it. It belongs with the
+  //    liquid-gas line of 10-4's phase diagrams (and the IMF reasoning of 10-2), so it moved to 10-4.
+  // Not in the book at all, kept because the ACS final asks them: real gases / van der Waals (the course
+  // syllabus lists them as a Ch 9 lecture objective; the book only promises them at the end of 9-3, so they
+  // sit with KMT in 9-5) and unit-cell-density (10-4 here, but the book has no unit cells).
+  { section: '9-2', title: 'Gas Pressure', acs: 'chem1-08-states-of-matter', concepts: ['ideal-gas-properties', 'pressure-units-manometer'] },
+  { section: '9-3', title: 'Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law', acs: 'chem1-08-states-of-matter', concepts: ['ideal-gas-law', 'combined-gas-law', 'gas-law-relationships'] },
+  { section: '9-4', title: 'Stoichiometry of Gaseous Substances, Mixtures, and Reactions', acs: 'chem1-08-states-of-matter', concepts: ['gas-stoichiometry', 'partial-pressure-dalton', 'gas-density-molar-mass', 'ideal-gas-law', 'ideal-gas-properties'] },
+  { section: '9-5', title: 'Effusion and Diffusion of Gases', acs: 'chem1-08-states-of-matter', concepts: ['kinetic-molecular-theory', 'maxwell-boltzmann-distribution', 'effusion-diffusion-grahams-law', 'real-gas-van-der-waals', 'ideal-gas-properties', 'ideal-gas-law'] },
 
-  { section: '10-2', title: 'Intermolecular Forces', acs: 'chem1-08-states-of-matter', concepts: ['hydrogen-bonding', 'intermolecular-forces-boiling-point'] },
-  { section: '10-3', title: 'Heating Curves', acs: 'chem1-08-states-of-matter', concepts: ['vapor-pressure'] },
-  { section: '10-4', title: 'Phase Diagrams', acs: 'chem1-08-states-of-matter', concepts: ['phase-diagrams', 'unit-cell-density'] },
+  { section: '10-2', title: 'Intermolecular Forces', acs: 'chem1-08-states-of-matter', concepts: ['hydrogen-bonding', 'intermolecular-forces-boiling-point', 'intermolecular-force-types', 'dispersion-forces-polarizability', 'intermolecular-vs-intramolecular'] },
+  { section: '10-3', title: 'Heating Curves', acs: 'chem1-08-states-of-matter', concepts: ['heating-curve-calculations', 'heating-curve-concepts', 'intermolecular-forces-boiling-point', 'intermolecular-vs-intramolecular'] },
+  { section: '10-4', title: 'Phase Diagrams', acs: 'chem1-08-states-of-matter', concepts: ['phase-diagrams', 'vapor-pressure', 'unit-cell-density', 'intermolecular-forces-boiling-point'] },
 ];
 
 /**

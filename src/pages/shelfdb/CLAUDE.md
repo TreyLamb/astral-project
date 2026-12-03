@@ -3,6 +3,9 @@
 Local store price history ("SteamDB for groceries and auto parts") for Trey's stores around Orem, UT. The root
 `CLAUDE.md` still applies on top of this.
 
+## 🧭 Trey's background sets the pitch, never the limit (2026-11-30)
+Trey has an automation background, so pitch technical explanations at that level, but never let it narrow what a project could become. He has no background in engineering, physics, space science, art, hair styling or most other fields, and that must never limit which options get considered: research the field like a professional and bring him the full range.
+
 1. **Read `PROJECT.md` first, every time.** It is the plan, the requirement checklist (R1-R30), the decisions waiting on
    Trey (D1-D10) and the binding rules (its section 10). Update its section 0 and change log when you stop.
 2. `RESEARCH.md` has what already exists and every candidate data source. Don't re-research what it settles. Extend it.

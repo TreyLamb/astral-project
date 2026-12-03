@@ -15,6 +15,9 @@ const CONSTANTS = [
   { name: 'the calorie-joule conversion', test: /1 cal = 4\.184|cal\b.*4\.184|4\.184 J.*cal/ },
   { name: 'the gas constant (R)', test: /0\.0821|0\.08206|8\.314|PV = nRT/ },
   { name: 'the molar volume of a gas at STP', test: /22\.4 L/ },
+  { name: 'the pressure-unit equalities (how many torr, kPa or psi make one atmosphere)', test: /760 torr|760 mm Hg|101\.325 kPa|14\.7 psi|1\.01325 bar/ },
+  { name: 'the numerical value of the gas constant in the units the question uses', test: /8\.314 J|62\.36/ },
+  { name: 'the van der Waals constants given for the gas', test: /van der Waals/ },
   { name: 'the density of water', test: /1\.00 g\/mL|density of water|mL of water/ },
   { name: 'molar masses from the periodic table', test: /g\/mol/ },
 ];
@@ -29,10 +32,19 @@ const RELATIONS = [
   { name: 'ΔH°rxn = Σ ΔH°f(products) − Σ ΔH°f(reactants)', test: /ΔH°f|ΔHf°|ΔH_f/, how: ['Multiply each ΔH°f by that substance’s coefficient in the balanced equation.', 'An element in its standard state (O₂, H₂, Cl₂, C graphite) has ΔH°f = 0.', 'Products MINUS reactants, in that order. Watch double negatives.'] },
   { name: "Hess's law (flip and scale the given equations, then add)", test: /Hess/, how: ['Find each target compound in ONE given equation. Is it on the same side as in the target? If not, flip that equation and flip the sign of its ΔH.', 'Multiply an equation to match the target coefficient, and multiply its ΔH by the same number.', 'Add the adjusted equations; everything not in the target must cancel. Then add the adjusted ΔH values.'] },
   { name: 'PV = nRT', test: /PV = nRT/ },
+  { name: "the single gas law that fits (Boyle's, Charles's, Gay-Lussac's or Avogadro's)", test: /Boyle|Charles|Gay-Lussac|Avogadro's law|P₁V₁ = P₂V₂|V₁\/T₁ = V₂\/T₂|P₁\/T₁ = P₂\/T₂|V₁\/n₁ = V₂\/n₂/, how: ['Temperature must be in KELVIN in every one of these laws (K = °C + 273.15). A Celsius value is never used in a ratio; convert back at the end if the answer is asked in °C.', 'Pressure units only have to match between the two states, and so do volume units; they cancel in the ratio.'] },
+  { name: 'the combined gas law, P₁V₁/T₁ = P₂V₂/T₂ (with n in the denominators if the amount changes)', test: /P₁V₁\/T₁ = P₂V₂\/T₂|combined gas law|P₁V₁\/\(n₁T₁\)|P₁\/\(n₁T₁\)/, how: ['Write the equation for BOTH states, then solve for the one unknown before putting numbers in.', 'Put every temperature in kelvin; keep each pressure in a single unit and each volume in a single unit.', 'If gas is added or removed, the moles belong in the denominator of each side, next to T.'] },
+  { name: 'd = ℳP/RT and ℳ = mRT/PV', test: /d = ℳP|ℳP\/\(?RT|ℳ = dRT|ℳ = mRT|mRT\/\(?PV/, how: ['Density and molar mass are tied together by PV = nRT with n = m/ℳ. Decide which one you are solving for.', 'Convert the pressure to atm and the temperature to kelvin before using R = 0.08206 L·atm/(mol·K).'] },
+  { name: "Dalton's law: P_total = ΣPᵢ and Pᵢ = Xᵢ × P_total", test: /Dalton|P_total|partial pressure of/i, how: ['Each gas fills the whole container and acts as if it were alone, so Pᵢ = nᵢRT/V.', 'The mole fraction counts MOLES. If masses are given, divide each by its own molar mass first.'] },
+  { name: 'the balanced equation as a recipe: given → moles → mole ratio → wanted quantity', test: /mole ratio from the equation|volumes follow the coefficients|coefficients are volume ratios|Mole ratio:/, how: ['At the same temperature and pressure, gas volumes follow the coefficients directly, with no PV = nRT needed.', 'Use PV = nRT only where a gas volume has to become moles, or moles have to become a volume at the stated T and P.', 'With two reactants given, find the limiting one first: the one that would need more of the other than is there.'] },
+  { name: "Graham's law, rate₁/rate₂ = √(ℳ₂/ℳ₁)", test: /Graham|rate₁\/rate₂|effuse|effusion/, how: ['The lighter gas is the faster one, so the heavier molar mass goes on top inside the square root. Check the direction of your answer.', 'Rate and time are inverses for the same amount of gas: the faster gas takes LESS time.', 'If the molar mass is the unknown, square both sides to remove the root before you solve.'] },
+  { name: 'u_rms = √(3RT/ℳ) with R in J/(mol·K) and ℳ in kg/mol', test: /u_rms|root-mean-square/, how: ['Convert the molar mass to kg/mol (divide g/mol by 1000) so the units come out as m²/s².', 'The temperature is in kelvin, and the square root comes last.'] },
+  { name: 'the van der Waals equation, P = nRT/(V − nb) − an²/V²', test: /van der Waals equation|an²\/V²/, how: ['Attractions LOWER the pressure (the −an²/V² term); molecular size shrinks the free volume (the V − nb term).', 'Work out V − nb and an²/V² separately first, then combine.'] },
+  { name: 'q = m·c·ΔT inside a phase and q = n·ΔH at a change of state', test: /q = n × ΔH|change of state|Split the path|heating curve/i, how: ['Split the path into steps. Inside a phase use grams with a specific heat (J/(g·°C)); at a change of state use MOLES with ΔH in kJ/mol.', 'The temperature does not change during a change of state, so that step has no ΔT.', 'Keep J and kJ straight, add every step, and remember that cooling releases the same heat the heating absorbed.'] },
   { name: 'M₁V₁ = M₂V₂', test: /M₁V₁|M1V1|dilution/i },
   { name: 'd = m/V', test: /d = m\/V|density =/ },
   { name: 'orbitals per subshell = 2l + 1', test: /2l \+ 1/, how: ['Letters to l: s = 0, p = 1, d = 2, f = 3. mₗ runs from −l to +l, one orbital per value.'] },
-  { name: 'orbitals per shell = n², electrons per shell = 2n²', test: /n²|2n²/, how: ['Each orbital holds 2 electrons. Decide first whether the question asks for ORBITALS or ELECTRONS.'] },
+  { name: 'orbitals per shell = n², electrons per shell = 2n²', test: /(?<![A-Za-z])n²|2n²/, how: ['Each orbital holds 2 electrons. Decide first whether the question asks for ORBITALS or ELECTRONS.'] },
   { name: 'electrons = Z − charge', test: /Z − charge|Electrons = Z/, how: ['A positive charge means electrons were LOST (fewer electrons); a negative charge means GAINED.', 'Count electrons for the given species first, then for each option. Isoelectronic means the same electron count, nothing else.'] },
 ];
 
@@ -64,7 +76,7 @@ function steps(explanation, answer) {
     .filter((s) => s.length > 3);
   const leaks = answerTests(answer);
   // A step that prints a constant's value is dropped too: the hint names it, he supplies it.
-  const constValue = /6\.626|3\.00 ?× ?10⁸|2\.998|1\.097|6\.022|2\.18 ?× ?10⁻¹⁸|4\.18/;
+  const constValue = /6\.626|3\.00 ?× ?10⁸|2\.998|1\.097|6\.022|2\.18 ?× ?10⁻¹⁸|4\.18|0\.08206|0\.08314|8\.314|62\.36/;
   return parts.slice(0, -1).filter((s) => !leaks.some((t) => t(s)) && !constValue.test(s));
 }
 
@@ -176,6 +188,123 @@ const CONCEPT_HINTS = {
   'first-law-thermodynamics': [
     'ΔE = q + w. Decide the sign of each from the system’s point of view.',
     'Heat absorbed by the system: q is positive. Work done ON the system: w is positive. Work done BY the system: w is negative.',
+  ],
+  // Course chapters 9 and 10 (2026-11-30). General rules only: where to look, then the principle, then why it works.
+  'pressure-units-manometer': [
+    'First decide what is being measured: the force on an area (P = F/A), a column of liquid, or a unit conversion.',
+    'Pressure is force per area, so the same force on a smaller area gives a larger pressure.',
+    'A column of liquid presses with a pressure set by its height (and its density), not by how wide the tube is.',
+    'For a conversion, use the equalities you know for one atmosphere and set up each factor so the unit you do not want cancels.',
+    'For a manometer, look at WHICH arm is higher: the liquid is pushed down in the arm with the greater pressure.',
+    'Open end: the gas pressure is the atmospheric pressure plus or minus the height difference. Closed end: the height difference alone is the gas pressure.',
+    'Put the height and the atmospheric pressure in the same unit before adding or subtracting (1 mm Hg = 1 torr).',
+  ],
+  'gas-law-relationships': [
+    'Name what is held constant, and what is allowed to change.',
+    'Pressure and volume move in OPPOSITE directions at constant temperature; volume and temperature (in kelvin) move together at constant pressure; pressure and temperature (in kelvin) move together at constant volume; volume and moles move together.',
+    'Before you calculate, say which way the answer should move. A result that moves the wrong way means the ratio is upside down.',
+    'A straight-line graph of volume (or pressure) against temperature, extended backward until the gas has no volume (or pressure), reaches the lowest temperature possible. That is why gas laws use the kelvin scale.',
+  ],
+  'gas-density-molar-mass': [
+    'Start from PV = nRT with n = mass ÷ molar mass; density is mass ÷ volume.',
+    'Density of a gas rises with pressure and with molar mass, and falls as the temperature rises.',
+    'To identify a gas, compute its molar mass and compare it with the molar masses of the candidates; for a formula, divide by the empirical formula mass.',
+  ],
+  'effusion-diffusion-grahams-law': [
+    'Work out which gas is the lighter one before you calculate anything: that gas moves faster, effuses faster and takes less time.',
+    'At the same temperature every gas has the same average kinetic energy, so the LIGHTER gas moves faster.',
+    'Rates go as 1/√ℳ. Times for the same amount go the other way.',
+  ],
+  'real-gas-van-der-waals': [
+    'An ideal gas has no molecular volume and no attractions. A real gas strays from that at high pressure and low temperature.',
+    'Attractions (the constant a) pull molecules back from the walls and lower the pressure. Molecular size (the constant b) removes volume the molecules can move in.',
+    'Stronger attractions and bigger molecules mean a larger a and a larger b, and a bigger departure from PV = nRT.',
+  ],
+  'kinetic-molecular-theory': [
+    'Think about the molecules: how fast they move, how often they hit the walls, how hard.',
+    'The average kinetic energy depends only on the Kelvin temperature, never on the mass.',
+    'Speed goes as the square root of T/ℳ, so a lighter gas is faster at the same temperature.',
+  ],
+  'maxwell-boltzmann-distribution': [
+    'The curve shows how many molecules have each speed. The area under it is the whole sample, and does not change.',
+    'Raising the temperature shifts the peak to a higher speed and flattens and widens the curve.',
+    'At one temperature a lighter gas has its peak at a higher speed than a heavier one.',
+  ],
+  'partial-pressure-dalton': [
+    'Each gas fills the whole container and acts as if the others were not there.',
+    'Partial pressure = mole fraction × total pressure, and the mole fraction is moles of the gas ÷ total moles.',
+    'Volumes of gases that are moved to a new container follow Boyle’s law for each gas on its own.',
+  ],
+  'gas-stoichiometry': [
+    'Plan the route first: given quantity → moles → mole ratio from the balanced equation → wanted quantity.',
+    'Gas volumes at the SAME temperature and pressure follow the coefficients directly.',
+    'To go between a gas volume and moles at other conditions, use PV = nRT with R in the matching units.',
+    'If two reactant amounts are given, divide each by its coefficient: the smaller quotient is the limiting reactant.',
+    'Account for everything left at the end: the excess reactant that was not used, plus each product that was made.',
+    'Check that the balanced equation really is balanced before using its coefficients as a ratio.',
+  ],
+  'intermolecular-force-types': [
+    'Every substance has dispersion forces. Ask whether it is also polar (dipole-dipole) and whether it has H bonded directly to N, O or F (hydrogen bonding).',
+    'The order of strength is dispersion < dipole-dipole < hydrogen bonding, for molecules of similar size.',
+    'These forces act BETWEEN molecules. Covalent bonds are inside them and are a different thing.',
+  ],
+  'hydrogen-bonding': [
+    'Look for H bonded DIRECTLY to N, O or F. Having an N, O or F somewhere in the molecule is not enough.',
+    'A hydrogen bond is an attraction between that δ+ H on one molecule and a lone pair on N, O or F of another.',
+  ],
+  'intermolecular-forces-boiling-point': [
+    'List the forces each substance has, then compare the TYPE of force first and the molar mass second.',
+    'Between substances of similar size the stronger kind of force wins. Between substances with the same kind of force, the larger one wins.',
+    'Ionic compounds boil far higher than molecular ones; hydrogen-bonded ones boil far above their size-matched neighbors.',
+  ],
+  'dispersion-forces-polarizability': [
+    'Dispersion forces come from temporary dipoles, so they exist between all particles.',
+    'A larger electron cloud is more polarizable, so more electrons and a bigger molar mass mean stronger dispersion forces.',
+    'For isomers (the same molar mass) the more elongated molecule has more surface contact and boils higher.',
+  ],
+  'intermolecular-vs-intramolecular': [
+    'Ask whether the interaction is inside a molecule or between molecules.',
+    'Melting, boiling and sublimation separate whole molecules, so they overcome intermolecular forces and leave the covalent bonds intact.',
+    'Covalent bonds are typically ten times stronger than even a strong intermolecular force.',
+  ],
+  'heating-curve-calculations': [
+    'Split the path at every change of state and add up the steps.',
+    'In a single phase use q = m·c·ΔT. At a change of state use q = n·ΔH with moles, not grams.',
+    'Keep J and kJ straight, and use the specific heat that belongs to the phase you are warming.',
+    'When a question asks where the sample ends up, work through the steps in order and subtract the heat each one takes. If the heat runs out partway through a step, the sample stops inside that step.',
+  ],
+  'heating-curve-concepts': [
+    'Sloping parts of the curve are one phase warming; flat parts are a change of state at constant temperature.',
+    'During a flat part the heat goes into the attractions between particles, not into their average kinetic energy.',
+    'A change that pulls the particles apart absorbs heat; the reverse change, where they come together, releases it.',
+  ],
+  'vapor-pressure': [
+    'Weaker attractions let more molecules escape, so the vapor pressure is higher and the boiling point lower.',
+    'A liquid boils when its vapor pressure equals the pressure above it; the normal boiling point is at 1 atm.',
+    'Vapor pressure rises with temperature and does not depend on the amount of liquid.',
+  ],
+  'phase-diagrams': [
+    'List what you are given: the triple point, the critical point and the vapor-pressure data. Those fix the layout of the diagram.',
+    'Find the point (T, P) on the diagram, then decide which region it falls in.',
+    'The liquid-gas line is the vapor-pressure curve: at a given temperature, a pressure above it means the condensed phase, and a pressure below it means gas.',
+    'Below the triple-point pressure there is no liquid; above the critical temperature and pressure the substance is a supercritical fluid.',
+    'Lines are boundaries where two phases coexist. The slope of the solid-liquid line tells you which of the two phases is denser.',
+  ],
+  'ideal-gas-law': [
+    'Rearrange PV = nRT for the unknown BEFORE putting numbers in: n = PV/RT, V = nRT/P, P = nRT/V, T = PV/nR.',
+    'Choose the gas constant whose units match the pressure and volume you were given (L·atm, L·kPa or L·bar per mol·K), and put the temperature in kelvin.',
+    'If you are given a mass, the moles are the mass divided by the molar mass. If a mass is asked for, find the moles first and convert last.',
+    'Check that every unit cancels and that the size of the answer is sensible for a gas.',
+  ],
+  'combined-gas-law': [
+    'Write P₁V₁/(n₁T₁) = P₂V₂/(n₂T₂), then cross out whatever stays constant in this question. What is left is the law you need.',
+    'Use kelvin for every temperature, one pressure unit throughout, and one volume unit throughout.',
+    'Isolate the unknown first, then substitute, and check which way the answer should move before you trust the number.',
+  ],
+  'ideal-gas-properties': [
+    'The ideal gas model assumes the molecules take up no space and attract nothing. Ask what has to be true of the molecules for those two assumptions to be nearly right.',
+    'Squeezing a gas together, or cooling it until the molecules slow down, makes both assumptions worse.',
+    'Gases with weak attractions and small molecules stay closest to ideal.',
   ],
 };
 

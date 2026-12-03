@@ -2,6 +2,9 @@
 
 Read this before touching `src/pages/pogofilters/` or `PogoFilters/`.
 
+## 🧭 Trey's background sets the pitch, never the limit (2026-11-30)
+Trey has an automation background, so pitch technical explanations at that level, but never let it narrow what a project could become. He has no background in engineering, physics, space science, art, hair styling or most other fields, and that must never limit which options get considered: research the field like a professional and bring him the full range.
+
 ## What it is
 
 Trey has ~24 saved Pokémon GO search-filter strings and ~18 labels. They are 95% identical to each

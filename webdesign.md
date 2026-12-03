@@ -183,3 +183,34 @@ If a tool returns early for a signed-out or loading state, **that branch needs
 the link too**. MyMDB's sign-in screen was exactly this trap: it returns before
 its top bar renders, so suppressing the site nav made it a dead end. Any early
 `return` in a tool's render is a place a user can land.
+
+---
+
+## Preferences moved here from PREFERENCES.md (2026-12-02)
+
+- **Every input must look like an input**: bordered, themed, with a visible placeholder. An unstyled box reads as a blank bar and he
+  concludes the feature is missing (song looper B time, 2026-11-04). Screenshot new controls at phone width before saying done.
+
+- **A button must do something in every view it appears in.** If it cannot, hide it or change its meaning for that view.
+  Song page: every song tab (Air Force Song, Space Force Song, Airman's Creed) opens a player with a recording, never an empty one;
+  give each a `videos` list in `SongMemorizer.jsx`. React keys must be unique across SIBLINGS (player vs editor shared `key="af"` and left a stale player behind). (2026-11-04)
+
+- **Optional side panels (rails, stats columns) default OFF**; he turns them on. (2026-11-03)
+
+- (2026-11-24) **Any page where he builds up temporary state gets a Quick erase:** one button, a dialog that lists exactly what
+  will be erased with counts (ticked by default) and what is never erased, Yes or No, then an Undo.
+
+- (2026-11-23) **A long filter or category list gets a Favorites group at the top**, filled by right-clicking an item.
+  Favourites stay in their home group too (marked ★), so a tick in either place is the same filter.
+
+- 2026-11-30 (Trey: "the gray text you're using on this white background is impossible to read", then: "it was just the ONE section i menteioned was bad you didnt need to remake the whole damn thing"): **Change ONLY what he points at.** When he names one section, element or line, fix that and leave the rest of the page exactly as it was; do not restyle, recolour or rebuild the whole file. He liked the overall look. Text on white cards (the finals cards) is near-black, never pale gray. Before a global change (a shared colour variable, a theme), say so and ask.
+
+- 2026-11-30 (Trey: "WHY DID YOU JUST RE-OPEN THE WHITE VERSION"): **Open a page in his browser only the FIRST time it is built, or when he asks.** After an edit or rebuild, say it is updated and where; do not reopen it (I reopened the finals brief on every edit). A page he asked to be dark or light stays that way; ask which file he means before changing a theme.
+
+- 2026-11-30 (Trey, on the finals brief: "This is white. i dont have any dark modes on my computer"): **His plan and brief pages are DARK by default** (dark background, light text), set in the page itself, not through a system dark-mode switch (his computer has none). `trey-ops/briefs/finalsBrief.mjs` is dark now; make new brief pages dark the same way.
+
+- 2026-11-30 (Trey, on the dark finals brief: "this general vibe is the general css i want for briefs moving forward. make a note somewhere"): **The brief theme is `trey-ops/briefs/briefTheme.css`** (dark page, light text, cards, course-colour stripes, red deadlines, red-outlined today, Sun-Sat calendar grid that turns into an agenda on a phone, one card per exam). Every new brief inlines THIS file (see `briefs/finalsBrief.mjs`: `<style>${THEME}</style>`); never write fresh CSS per brief, and change the look in that one file. Same rule for the week-by-week pages: dark, readable, calendar first.
+
+- (2026-11-30) Pale highlights (light blue, light yellow) blend into a white page for him. Mark suggestions with a strong fill and force the text colour (dark purple pill with white text worked). When a piece has a length limit, every wording suggestion must shorten it or keep it the same length; anything that adds characters is flagged as a required fix or left out. He writes briefly on purpose.
+
+- (2026-11-30) His browser is in DARK MODE. Design every HTML page for dark first (set data-theme=dark or force the brief theme colours), never rely on prefers-color-scheme light. On dark: no bright or pale fills behind text; mark things with underlines and coloured bold text (light blue #8fd0e6 suggestions, green #7ee2a8 accepted, red #ff9a90 problems). Screenshot the page with Playwright in dark mode and look at it before telling him it is fixed.

@@ -5,6 +5,9 @@ Folder-local rules. Read before touching anything under
 
 ---
 
+## 🧭 Trey's background sets the pitch, never the limit (2026-11-30)
+Trey has an automation background, so pitch technical explanations at that level, but never let it narrow what a project could become. He has no background in engineering, physics, space science, art, hair styling or most other fields, and that must never limit which options get considered: research the field like a professional and bring him the full range.
+
 ## 🔴🔴 YOU ARE THE TEST CREATOR. A THIN SUBTEST IS YOUR FAILURE, NOT A FACT YOU REPORT.
 
 Added 2026-09-18, Trey verbatim: *"YOU the agent are my test creator and in charge of making sure
@@ -780,3 +783,73 @@ Existing engine code worth reusing rather than rewriting: `engine/rng.js`
 
 ⚠ `engine/*.selftest.mjs` are plain `node:assert` scripts **not run by `npm test`**. Wire
 them into vitest.
+
+
+## ⏸️ PARKED (Trey, 2026-12-01): the four "Add under..." blocks below are NOT in force
+Ignore them: do not follow them and do not move them anywhere. They appeared here uncommitted and Trey has not
+decided what to do with them. Remind him about them about once a week (see the memory note
+`project_parked_tkb_claude_blocks`). Delete this header only when he decides.
+
+Add near the top of CLAUDE.md under a new ## Output formats section, so it applies before any HTML or document generation.\n\n## Output formats
+- Schedules, study plans and finals plans: ALWAYS use a calendar grid (weeks as rows, days as columns). Never use a day-by-day table or list unless I ask for one.
+- Build exactly what I ask for. If I ask for names, give names only, with no extra columns, PDFs or files. Offer extras in one line at the end instead of building them.
+Add under a ## Memory & personal data section, next to any existing STATE.md conventions.\n\n## Persist personal data immediately
+- Whenever I give fitness results (run times, PFRA scores, 2-mile times, paces), log them right away to fitness/LOG.md with the date. Read that log before giving any training or pace advice.
+- Sanity-check numbers that look implausible against my logged history, such as a 2-mile time far off my trend. Ask about the number instead of computing from it.
+- Only write rules or notes to memory/STATE.md when I ask for it.
+Add under a ## Accuracy section near the top of CLAUDE.md.\n\n## Accuracy over guessing
+- For military writing (signature blocks, memos, OPORDs), check the Tongue and Quill / AFH 33-337 or the relevant AFI before answering. Cite the section you used.
+- For science and coursework facts (micro tests, lab procedures), verify the fact before stating it. Say so if you're unsure.
+- When I tell you to assume something (e.g., 'assume 7:50 pace is achievable'), take it as given. Don't build tests or time trials to check it.
+- For login/sign-in steps (Teams, Canvas, Learning Suite), use my BYU account flow and don't guess at other schools' flows.
+Add under a ## Environment / Tooling section.\n\n## Shell & editing on this machine (Windows)
+- Use the Edit/Write tools for file changes. Never use heredocs or sed for edits.
+- For git commits, write the message to a temp file and run `git commit -F msgfile`, because PowerShell mangles inline messages.
+- Don't echo bash/PowerShell commands into chat. Just report results.
+- Before overwriting scraped or extracted data (e.g., mapgenie extracts), check that the new result is non-empty. If it's empty, abort instead of writing it.
+
+---
+
+## Quiz and test rules (moved here from the old root CLAUDE.md, 2026-12-02)
+
+<!-- Moved word for word from the old root CLAUDE.md on 2026-12-02. Rules first; history in LESSONS.md. -->
+
+**Every quiz / test / drill, without being asked**
+6. Back / Next between questions (buttons and arrow keys), and answers can be changed until it is finished.
+7. A hint ladder per question (5-7 steps). The first hints name what you need to know (constants, equations) WITHOUT values;
+   no hint ever states the answer.
+8. **No letter hotkeys for answering.** Tap or click only. No hotkey ever fires on a Ctrl/Cmd/Alt chord (Ctrl+C was answering
+   questions).
+9. Hotkeys are ignored while typing in an input or the Notes panel.
+10. A results screen that shows every question, his answer, the right answer and the explanation.
+11. The course reference sheet opens mid-run where the course has one.
+12. A direct, obvious way to START a test from the place he will look for it. A study page that lists templates with no start
+   button is a dead end.
+13. Works on his iPhone in Safari at phone width: tap targets, no hover-only controls.
+
+## 🧪 Question engines (AFOQT, course engines, every future test): read the skill FIRST
+
+Trey, 2026-10-25: *"The engine and the templates being bad: this is reoccurring. I've brought it up a dozen times now. I'm tired of
+agents building shallow flimsy templates. I should be able to say 'I want a 100 question test on ONLY this one thing' and get 100
+questions that never repeat and vary as much as possible, questions that would be seen on a real test, not garbage worded weird to
+make '1 more' unique question … a general comment for every single section of my AFOQT and future tests we build with engines."*
+
+**Before you create, extend, audit or report on ANY question generator, template, bank or drill, read
+`.claude/skills/question-engine-quality/SKILL.md`.** It is the standard: a generator is a data model with many variants and many
+kinds of question, never one sentence with new numbers; the acceptance test is `npm run afoqt:concept-audit -- --concept=<id> --n=100`
+(read the output); `npm run afoqt:audit-all` ranks every topic in every subtest. Live scoreboard:
+`src/pages/theknowledgebase/docs/afoqt/ENGINE-AUDIT.md`. This applies to AR, MK, AI, WK, VA, RC, PS, SJ, IC, BC, TR and the CHEM and other course engines alike.
+
+---
+
+## Preferences moved here from PREFERENCES.md (2026-12-02)
+
+Back/Next + change answers, 5-7 step hint ladder (no values, no answer), NO letter hotkeys, never fire on Ctrl/Cmd/Alt,
+
+results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` pattern. (Root CLAUDE.md rules 6-13.)
+
+- (2026-11-17) **A test built from his study guides is organised by QUESTION STYLE, not by guide.** His exams are cumulative, so
+  the same kind of question shows up on several guides. Each distinct style gets exactly 3 questions (his real one + 2 of the
+  identical frame with new numbers/substances), no matter how many guides asked it. Trey: *"if 2 exams cover the same topic, just
+  give me 3 questions for that, so 3 questions instead of 6."* Implemented in `courses/chem/practiceExam/` (one style = one
+  generator; its test pins every style to 3 questions and the real question's answer).

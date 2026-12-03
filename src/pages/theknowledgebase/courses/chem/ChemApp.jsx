@@ -11,6 +11,7 @@ import ChemExamPrep from './views/ChemExamPrep';
 import ChemResources from './views/ChemResources';
 import ChemConceptView from './views/ChemConceptView';
 import ChemQuizCenter from './views/ChemQuizCenter';
+import ChemAcsFinal from './views/ChemAcsFinal';
 import './Chem.css';
 
 // Templates self-register on import; this pulls the whole registry in once, mirroring
@@ -96,6 +97,7 @@ export default function ChemApp() {
           <Route path="practice" element={<ChemPractice />} />
           <Route path="quick" element={<ChemQuickReview />} />
           <Route path="exam" element={<ChemExamPrep />} />
+          <Route path="final" element={<ChemAcsFinal />} />
           <Route path="resources" element={<ChemResources />} />
           <Route path="concept/:section" element={<ChemConceptView />} />
           <Route path="quizzes" element={<ChemQuizCenter />} />

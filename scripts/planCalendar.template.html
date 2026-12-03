@@ -183,6 +183,7 @@ h1 { font-size: 1.55rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; 
 .adhead { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 @media (max-width: 760px) { .monthwrap { display: none; } }
 @media (min-width: 761px) { .agendawrap { display: none; } }
+.finals { margin: 14px 0 6px; } .finals h2 { font-size: 1.05rem; margin: 0 0 8px; } .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; } .fcard { background: var(--card, #fff); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 10px; padding: 8px 10px; font-size: 0.85rem; } .fcard .fd { font-size: 1.1rem; font-weight: 700; } .fcard .ft { font-weight: 700; color: #111827; } .fcard p { margin: 3px 0; } .fcard, .fcard p { color: #111827; } .fcard .fw { color: #1f2937; }
 </style>
 
 <div class="wrap">
@@ -204,6 +205,7 @@ h1 { font-size: 1.55rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; 
       <button type="button" id="next" aria-label="Next">›</button>
     </div>
   </div>
+  <section class="finals" id="finals" aria-label="Finals schedule"></section>
   <div class="legend" id="legend"></div>
 
   <section aria-label="Work hours per day" id="loadwrap"><div class="load" id="load"></div></section>
@@ -216,6 +218,7 @@ h1 { font-size: 1.55rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; 
 
 <script>
 const DATA = __DATA__;
+const FINALS = __FINALS__;
 const LEGEND = __LEGEND__;
 const KIND = { work: 'Must do', fixed: 'Fixed', class: 'Class', travel: 'Travel', rest: 'Meal / rest / day off', due: 'Deadline', extra: 'Extra if you have time', important: 'Key date' };
 const START = 5 * 60, END = 23 * 60 + 59, STEP = 30;
@@ -231,6 +234,7 @@ DATA.forEach(function (e) { seen[e.date] = 1; });
 const FIRST = Object.keys(seen).sort()[0], LAST = Object.keys(seen).sort().slice(-1)[0];
 const days = [];
 for (let d = FIRST; d <= LAST; d = shift(d, 1)) days.push(d);
+(function () { const el = document.getElementById('finals'); const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const DW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); el.innerHTML = '<h2>Finals schedule</h2><div class="fgrid">' + FINALS.list.map((f) => { const d = new Date(f.date + 'T12:00:00Z'); return '<div class="fcard" style="--c:' + f.color + '"><div class="fd">' + DW[d.getUTCDay()] + ' ' + MO[d.getUTCMonth()] + ' ' + d.getUTCDate() + '</div><div class="ft">' + esc(f.time) + '</div><p><b>' + esc(f.title) + '</b></p><p>' + esc(f.where) + '</p><p class="fw">' + esc(f.weight) + '</p><p>' + esc(f.plan) + '</p></div>'; }).join('') + '</div><p class="note">' + esc(FINALS.none) + '</p>'; })();
 (function () { const a = dayInfo(FIRST), b = dayInfo(LAST); document.getElementById('range').textContent = a.dow + ' ' + a.mon + ' ' + a.num + ' to ' + b.dow + ' ' + b.mon + ' ' + b.num + ' · built __BUILT__'; })();
 function mins(s) { const p = s.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
 function clock(s) { const p = s.split(':'); const h = Number(p[0]); return (h % 12 || 12) + (p[1] === '00' ? '' : ':' + p[1]) + (h < 12 ? ' AM' : ' PM'); }

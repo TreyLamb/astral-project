@@ -268,6 +268,23 @@ async function probeTiles(slug, lat, lng, zoom) {
   };
 }
 
+// The deepest zoom the tile server REALLY has. A free map's range is mapgenie's declared one, and Shoreline declares
+// z16 while every z16 tile answers 403 (found 2026-11-30 by the eft:tiles backup: 0 of 41,968). With maxNativeZoom
+// at 16, zooming all the way in drew blank tiles. Checked at up to 8 markers spread across the map, from the top
+// down; the map still zooms to maxZoom, enlarging the last real level.
+async function nativeMaxZoom(tiles, markers) {
+  const pts = (markers || []).filter((m) => Number.isFinite(m.lat) && Number.isFinite(m.lng));
+  const sample = Array.from({ length: Math.min(8, pts.length) }, (_, i) => pts[Math.floor((i * pts.length) / Math.min(8, pts.length))]);
+  for (let z = tiles.maxZoom; z >= tiles.minZoom; z--) {
+    for (const m of sample) {
+      const [x, y] = tileXY(m.lat, m.lng, z);
+      if (await tileExists(tiles.url.replace('{z}', z).replace('{x}', x).replace('{y}', y))) return z;
+      await sleep(120);
+    }
+  }
+  return null;
+}
+
 async function fetchProTaxonomy(slug, id, locations, sharedCategories) {
   const meta = JSON.parse(await getText(`https://mapgenie.io/api/v1/maps/${id}`));
   const lat = Number(meta.initial_latitude);
@@ -554,6 +571,10 @@ async function main() {
           pinnedVersion: prevTiles.pinnedVersion,
           pinnedReason: prevTiles.pinnedReason,
         };
+      }
+      if (data.tiles?.url) {
+        const native = await nativeMaxZoom(data.tiles, data.markers);
+        if (native != null && native < data.tiles.maxZoom) data.tiles = { ...data.tiles, nativeMaxZoom: native };
       }
       fs.mkdirSync(INCOMING, { recursive: true });
       fs.writeFileSync(path.join(INCOMING, `${map.key}.json`), JSON.stringify(data));

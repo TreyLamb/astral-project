@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { PLAN, IMPORTANT_DATES, workHoursByDay, planOverlayByDate, clock, minutesOf } from './studyPlan.js';
+import { PLAN, IMPORTANT_DATES, FINALS, workHoursByDay, planOverlayByDate, clock, minutesOf } from './studyPlan.js';
 import { COURSEWORK_EXTRA } from '../theknowledgebase/courses/data/manualCoursework.js';
 
 describe('study plan', () => {
@@ -20,16 +20,20 @@ describe('study plan', () => {
   describe('stays 2-3 days ahead from 11-26 on (Trey, 11-26)', () => {
     const FROM = '2026-11-26';
     const days = (a, b) => (Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5;
-    it('plans every deadline at least 2 days early', () => {
+    // Trey, 2026-11-30, back from Thanksgiving with nothing submitted since 11-26: "I'm behind on everything. This is not a
+    // routine schedule ... we can't miss assignments." Mon 11-30 to Sat 12-5 is a CATCH-UP window: an item due in it may land
+    // on its due date or earlier, never after. From Sun 12-6 the 2-days-early rule applies again.
+    const catchUp = (d) => d >= '2026-11-30' && d <= '2026-12-05';
+    it('plans every deadline at least 2 days early (on time in the 11-30 catch-up week)', () => {
       for (const e of PLAN.filter((x) => x.date >= FROM && x.kind === 'work' && x.due)) {
         const lead = days(e.date, e.due);
-        const ok = lead >= 2 || (lead < 0 && /overdue/i.test(e.title));
+        const ok = lead >= 2 || (catchUp(e.due) && lead >= 0) || (lead < 0 && /overdue/i.test(e.title));
         expect({ d: e.date, due: e.due, t: e.title, ok }).toEqual({ d: e.date, due: e.due, t: e.title, ok: true });
       }
     });
     it('puts planned work behind every DUE line', () => {
       for (const line of PLAN.filter((x) => x.kind === 'due' && x.date > FROM && x.date <= '2026-12-15')) {
-        const ok = PLAN.some((e) => (e.kind === 'work' || e.kind === 'extra') && e.due === line.date && e.date < line.date);
+        const ok = PLAN.some((e) => (e.kind === 'work' || e.kind === 'extra') && e.due === line.date && (e.date < line.date || (catchUp(line.date) && e.date === line.date)));
         expect({ d: line.date, t: line.title, ok }).toEqual({ d: line.date, t: line.title, ok: true });
       }
     });
@@ -37,6 +41,17 @@ describe('study plan', () => {
       const study = PLAN.filter((e) => e.date >= FROM && /CHEM 1210 (final prep|real study)|ACS-style/.test(e.title));
       expect(study.map((e) => `${e.date} ${e.title}`)).toEqual([]);
     });
+  });
+
+  // Trey, 2026-11-30: a separate finals section on the schedule page. Every final is dated in finals week or its deadline,
+  // sorted, and the plan has him take it before its deadline.
+  it('lists every final in order, each with a date, time, weight and a plan', () => {
+    expect(FINALS.length).toBeGreaterThanOrEqual(5);
+    expect(FINALS.map((f) => f.date)).toEqual([...FINALS.map((f) => f.date)].sort());
+    for (const f of FINALS) {
+      expect(f.date).toMatch(/^2026-12-\d\d$/);
+      for (const k of ['time', 'course', 'title', 'weight', 'plan']) expect({ t: f.title, k, ok: Boolean(f[k]) }).toEqual({ t: f.title, k, ok: true });
+    }
   });
 
   it('every timed entry has a valid, ordered time range on a real day', () => {

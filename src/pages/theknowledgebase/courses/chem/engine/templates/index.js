@@ -46,3 +46,17 @@ import './acs-exam3-stoich.js';
 // Exam 3, 2026-11-02: generators modelled on his graded Quiz 19 (6-3/6-4) and Quiz 20 (6-5),
 // new elements/numbers/wording every draw, never the quiz items themselves.
 import './quiz-ch06-observed.js';
+
+// Course chapters 9 (Gases) and 10 (Intermolecular Forces), 2026-11-30, for the ACS final. Walked section by
+// section from AcademiQ ch09/ch10, then the syllabus's Ch 9 lecture objectives, then the ACS States of Matter
+// chapter. Each file's header lists the textbook operations it covers. All register under
+// chem1-08-states-of-matter (the ACS chapter that holds both course chapters).
+import './ch09-a-pressure.js';
+import './ch09-b-gas-laws.js';
+import './ch09-c-ideal-gas.js';
+import './ch09-d-density.js';
+import './ch09-e-mixtures-stoich.js';
+import './ch09-f-kmt-effusion-real.js';
+import './ch10-a-imf.js';
+import './ch10-b-heating-curves.js';
+import './ch10-c-phases.js';
