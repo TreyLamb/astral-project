@@ -197,9 +197,13 @@ function allocate(n, weights) {
 export function buildTopicSet({ topicIds, n = 10, real = true, seed = Date.now() } = {}) {
   const topics = topicIds.map(topicById).filter(Boolean);
   if (!topics.length) return [];
-  const counts = allocate(n, topics.map(() => 1));
+  // Every chosen topic gets at least one question (Trey, 2026-12-07: 5 questions on 9 topics must not leave 4 topics out).
+  const counts = allocate(Math.max(n, topics.length), topics.map(() => 1));
   return shuffle(topics.flatMap((t, i) => topicQuestions(t, counts[i], { real, seed: (seed + i * 7777) >>> 0 })), mulberry32((seed * 11 + 5) >>> 0));
 }
+
+/** The real ACS first-term final is 70 questions. */
+export const ACS_FINAL_N = 70;
 
 /**
  * A practice ACS final: `n` questions (the real exam is 70 in 110 minutes), split evenly across
@@ -207,6 +211,24 @@ export function buildTopicSet({ topicIds, n = 10, real = true, seed = Date.now()
  * `inClassOnly` leaves out the few ACS topics his course never taught (each is flagged on its topic).
  */
 export function buildAcsFinal({ n = 70, seed = Date.now(), real = false, inClassOnly = true } = {}) {
+  return shuffle(acsFinalInOrder({ n, seed, real, inClassOnly }), mulberry32((seed * 7 + 3) >>> 0));
+}
+
+/**
+ * The paired practice final (Trey, 2026-12-07): the same `n` questions as buildAcsFinal, but each
+ * one is followed by a fresh version of the same question type, so questions 1-2, 3-4, ... share a
+ * topic and a kind. The pairs keep their order; the pairs themselves are shuffled.
+ */
+export function buildAcsFinalPaired({ n = ACS_FINAL_N, seed = Date.now(), real = false, inClassOnly = true } = {}) {
+  const base = acsFinalInOrder({ n, seed, real, inClassOnly });
+  const pairs = base.map((q, i) => {
+    const second = acsVariants(q, 1, (seed * 13 + i * 2654435) >>> 0)[0];
+    return second ? [q, second] : [q];
+  });
+  return shuffle(pairs, mulberry32((seed * 17 + 9) >>> 0)).flat();
+}
+
+function acsFinalInOrder({ n, seed, real, inClassOnly }) {
   const pool = TOPICS.filter((t) => !inClassOnly || t.inClass !== false);
   const chapters = [...new Set(pool.map((t) => t.acs))].sort((a, b) => a - b);
   const perCh = allocate(n, chapters.map(() => 1));
@@ -220,7 +242,7 @@ export function buildAcsFinal({ n = 70, seed = Date.now(), real = false, inClass
       out.push(...topicQuestions(t, per[ti], { real, seed: (seed + ci * 1009 + ti * 97) >>> 0 }));
     });
   });
-  return shuffle(out, mulberry32((seed * 7 + 3) >>> 0));
+  return out;
 }
 
 /** Counts for the topic page, in real units. */

@@ -36,12 +36,14 @@ export default function ChemAcsFinal() {
   const toggle = (id) => setPicked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const toggleOpen = (acs) => setOpen((s) => { const n = new Set(s); if (n.has(acs)) n.delete(acs); else n.add(acs); return n; });
   const chosen = TOPICS.filter((t) => picked.has(t.id));
+  // Every chosen topic gets at least one question, so the run is never shorter than the topic list.
+  const total = Math.max(count, chosen.length);
 
   const go = (params) => navigate(`/TKB/courses/chem/drill/run?${new URLSearchParams(params)}`);
   const startTopics = () => {
     savePrefs({ picked: [...picked], count, real });
     go({
-      sheet: 'acs-topic', topics: chosen.map((t) => t.id).join(','), n: String(count), real: real ? '1' : '0',
+      sheet: 'acs-topic', topics: chosen.map((t) => t.id).join(','), n: String(total), real: real ? '1' : '0',
       label: chosen.length === 1 ? `ACS: ${chosen[0].title}` : `ACS: ${chosen.length} topics`,
     });
   };
@@ -83,12 +85,23 @@ export default function ChemAcsFinal() {
         <p className="chq-note">Tap one or more topics, choose how many questions, then start.</p>
         {byChapter.map((c) => {
           const isOpen = open.has(c.acs) || c.topics.some((t) => picked.has(t.id));
+          const allOn = c.topics.every((t) => picked.has(t.id));
+          const toggleChapter = () => setPicked((s) => {
+            const n = new Set(s);
+            for (const t of c.topics) { if (allOn) n.delete(t.id); else n.add(t.id); }
+            return n;
+          });
           return (
             <div key={c.acs} className="chq-acs-ch">
-              <button className="chq-acs-ch-head" onClick={() => toggleOpen(c.acs)} aria-expanded={isOpen}>
-                <span>{isOpen ? '▾' : '▸'} ACS {c.acs === 0 ? 'Toolbox' : `Ch ${c.acs}`}: {c.title}</span>
-                <small>{c.course} · {c.topics.length} topics</small>
-              </button>
+              <div className="chq-acs-ch-row">
+                <button className="chq-acs-ch-head" onClick={() => toggleOpen(c.acs)} aria-expanded={isOpen}>
+                  <span>{isOpen ? '▾' : '▸'} ACS {c.acs === 0 ? 'Toolbox' : `Ch ${c.acs}`}: {c.title}</span>
+                  <small>{c.course} · {c.topics.length} topics</small>
+                </button>
+                <button className="chq-btn chq-ghost chq-acs-all" onClick={toggleChapter}>
+                  {allOn ? 'Clear all' : 'Select all'}
+                </button>
+              </div>
               {isOpen && (
                 <ul className="chq-acs-topics">
                   {c.topics.map((t) => (
@@ -137,9 +150,14 @@ export default function ChemAcsFinal() {
 
       <button className="chq-btn chq-primary chq-start" onClick={startTopics} disabled={!chosen.length}>
         {chosen.length
-          ? `Start ${count} question${count === 1 ? '' : 's'} on ${chosen.length === 1 ? chosen[0].title : `${chosen.length} topics`}`
+          ? `Start ${total} question${total === 1 ? '' : 's'} on ${chosen.length === 1 ? chosen[0].title : `${chosen.length} topics`}`
           : 'Pick a topic to start'}
       </button>
+      {total > count && (
+        <p className="chq-note">
+          You asked for {count} questions on {chosen.length} topics. Every topic gets at least one, so this run is {total}.
+        </p>
+      )}
       {chosen.length > 0 && (
         <p className="chq-note">
           Course chapters: {[...new Set(chosen.map(courseChapterOf))].sort((a, b) => a - b).join(', ')}.{' '}

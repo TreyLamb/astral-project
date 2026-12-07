@@ -4,6 +4,7 @@ import { currentExamId, EXAMS, COURSE_CHAPTERS, sectionsForExam, examChapterWeig
 import { allChemTemplates } from '../engine/generator';
 import { allocateByChapter } from '../engine/drill';
 import { STYLES, chapterOf } from '../practiceExam/index.js';
+import { ACS_FINAL_N } from '../acsFinal/index.js';
 
 // The study-guide practice exam (practiceExam/): every question style on any of his review
 // sheets, 3 questions each. Counted here so the buttons always state the real size.
@@ -101,6 +102,23 @@ export default function ChemExamPrep() {
         <button className="chq-btn chq-primary" onClick={() => navigate('/TKB/courses/chem/final')}>
           Open ACS final prep
         </button>
+      </section>
+
+      <section className="chq-sheet-callout">
+        <h3>ACS practice final, paired</h3>
+        <p className="chq-note">
+          The same {ACS_FINAL_N} questions as the full ACS practice final, but every question is followed by a fresh version
+          of the same kind, so the test is {ACS_FINAL_N * 2} questions. Questions 1 and 2 are the same topic and kind, 3 and 4
+          are the next, and so on. Use it to practise the same skill twice in a row.
+        </p>
+        <div className="chq-row chq-wrap-row">
+          <button
+            className="chq-btn chq-primary"
+            onClick={() => navigate(`/TKB/courses/chem/drill/run?${new URLSearchParams({ sheet: 'acs-paired', n: String(ACS_FINAL_N), label: `ACS practice final, paired (${ACS_FINAL_N * 2})` })}`)}
+          >
+            Start paired practice final — {ACS_FINAL_N * 2} questions
+          </button>
+        </div>
       </section>
 
       <section className="chq-sheet-callout">

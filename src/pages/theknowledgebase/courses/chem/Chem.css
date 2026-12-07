@@ -450,7 +450,13 @@
 .chq-data td:last-child { text-align: right; padding-right: 0; }
 .chq-dh sup { font-size: .8em; vertical-align: .35em; margin-left: .02em; line-height: 0; }
 .chq-dh sub { font-size: .65em; vertical-align: -.3em; }
-.chq-practice { align-items: center; gap: .5em; margin-top: .4em; flex-wrap: wrap; }
+/* Stuck? Practice this (Trey, 2026-12-07: the bare text-style buttons looked terrible). A labelled block
+   with two real buttons side by side, each a full tap target. */
+.chq-practice { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; margin-top: .75em; padding-top: .75em; border-top: 1px solid var(--tkb-border); }
+.chq-practice > .chq-data-label, .chq-practice > .chq-note { grid-column: 1 / -1; margin: 0; }
+.chq-practice > .chq-data-label { color: var(--tkb-ink); font-weight: 600; }
+.chq-practice .chq-btn.chq-ghost { background: var(--tkb-canvas); border: 1px solid var(--tkb-border); color: var(--tkb-ink); min-height: 44px; }
+.chq-practice .chq-btn.chq-ghost:hover { border-color: var(--tkb-accent); }
 
 /* Test layout: full window on a PC (webdesign.md: tool pages use the whole width). Question on the left,
    hints + practice in a side panel on the right; one column on a phone. */
@@ -479,6 +485,9 @@
   text-align: left; cursor: pointer;
 }
 .chq-acs-ch-head small { font-weight: 400; color: var(--tkb-ink-soft); font-size: .78rem; }
+.chq-acs-ch-row { display: flex; align-items: center; gap: .4rem; padding-right: .6rem; }
+.chq-acs-ch-row .chq-acs-ch-head { flex: 1; min-width: 0; }
+.chq-acs-all { flex-shrink: 0; min-height: 36px; }
 .chq-acs-topics { list-style: none; margin: 0; padding: 0 .5rem .5rem; display: flex; flex-direction: column; gap: .35rem; }
 .chq-acs-topic {
   display: grid; grid-template-columns: 1.6rem 1fr; gap: .1rem .5rem; width: 100%; min-height: 44px;

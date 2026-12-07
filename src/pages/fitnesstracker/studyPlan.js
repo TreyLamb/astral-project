@@ -756,7 +756,6 @@ export const PLAN = [
   ALL('2026-12-09', 'extra', 'Extra if you have time: AEROS 110 final, read the course material once', { course: 'AFROTC', mins: 45 }),
 
   E('2026-12-10', '06:00', '07:00', 'fixed', 'AFROTC PT (last of the term)', { course: 'AFROTC' }),
-  E('2026-12-10', '08:00', '09:00', 'class', 'AEROS 110 class (last day)', { course: 'AFROTC' }),
   E('2026-12-10', '09:00', '10:00', 'class', 'AEROS 210 class (last day)', { course: 'AFROTC' }),
   ALL('2026-12-10', 'work', 'AEROS 210 Final Exam, one sitting', { course: 'AFROTC', prio: 'must', due: '2026-12-12', mins: 90, note: 'Due Sat 12-12 6 PM: 2 days early. 24.75 percent of the AEROS 210 grade. Study guide: AEROS 210 (BYU Learning Suite)/AEROS 210 - Full Verbatim Study Guide.pdf' }),
   ALL('2026-12-10', 'work', 'AEROS 110 final review 1 (course material PDF)', { course: 'AFROTC', prio: 'must', due: '2026-12-15', mins: 60, note: 'About 1 hour. AEROS 110 (BYU Learning Suite)/AEROS 110 - Full Verbatim Study Guide.pdf. The final is 35 percent in the syllabus but is not posted in Learning Suite yet (11-30).' }),

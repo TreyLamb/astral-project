@@ -5,7 +5,7 @@ import { mulberry32 } from '../../../engine/rng.js';
 import { makeHelpers } from '../engine/generator.js';
 import { norm } from '../practiceExam/index.js';
 import { chemHints } from '../engine/hints.js';
-import { TOPICS, realQuestion, topicQuestions, buildAcsFinal, buildTopicSet } from './index.js';
+import { TOPICS, realQuestion, topicQuestions, buildAcsFinal, buildAcsFinalPaired, buildTopicSet, acsStyleOf } from './index.js';
 
 // NaN only as a bare token: NaNO₃ and NaN₃ are real formulas.
 const BAD = /NaN(?![A-Za-z₀-₉])|undefined|Infinity|\[object|\$\{/;
@@ -87,5 +87,24 @@ describe('ACS final bank', () => {
   it('a mixed topic set splits the count across topics', () => {
     const ids = TOPICS.slice(0, 3).map((t) => t.id);
     expect(buildTopicSet({ topicIds: ids, n: 10, seed: 3 })).toHaveLength(10);
+  });
+
+  it('paired practice final: 140 questions, each pair is one topic and one kind, with a fresh second version', () => {
+    const qs = buildAcsFinalPaired({ n: 70, seed: 5 });
+    expect(qs).toHaveLength(140);
+    for (let i = 0; i < qs.length; i += 2) {
+      const a = qs[i], b = qs[i + 1];
+      expect(b.acs.topic, `pair ${i / 2 + 1} topic`).toBe(a.acs.topic);
+      expect(acsStyleOf(b).style.id, `pair ${i / 2 + 1} kind`).toBe(acsStyleOf(a).style.id);
+      // Some kinds keep the same stem and vary the choices, so compare the whole question, not the stem alone.
+      expect([b.stem, ...b.choices].join('|'), `pair ${i / 2 + 1} is a fresh version`).not.toBe([a.stem, ...a.choices].join('|'));
+    }
+  });
+
+  it('asking for fewer questions than topics still gives every topic one question', () => {
+    const ids = TOPICS.slice(0, 9).map((t) => t.id);
+    const qs = buildTopicSet({ topicIds: ids, n: 5, seed: 3 });
+    expect(qs).toHaveLength(9);
+    expect(new Set(qs.map((q) => q.acs.topic))).toEqual(new Set(ids));
   });
 });

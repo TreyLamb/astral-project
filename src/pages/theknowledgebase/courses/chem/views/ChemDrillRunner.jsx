@@ -14,7 +14,7 @@ import ChemStem, { inline } from './ChemStem';
 import { allChemTemplates } from '../engine/generator';
 import { buildPracticeSet, practiceSource, FIXED_SHEET_NOTE } from '../engine/practice';
 import { buildPracticeExam, styleVariants, styleOfQuestion } from '../practiceExam/index.js';
-import { buildTopicSet, buildAcsFinal, acsVariants, acsStyleOf } from '../acsFinal/index.js';
+import { buildTopicSet, buildAcsFinal, buildAcsFinalPaired, ACS_FINAL_N, acsVariants, acsStyleOf } from '../acsFinal/index.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -95,6 +95,10 @@ export default function ChemDrillRunner({ practice = null }) {
     }
     if (sheet === 'acs-final') {
       return buildAcsFinal({ n: Number(params.get('n')) || 70, real: params.get('real') === '1', seed: Date.now() >>> 0 });
+    }
+    // Paired practice final (Trey, 2026-12-07): every question followed by a fresh version of its own kind.
+    if (sheet === 'acs-paired') {
+      return buildAcsFinalPaired({ n: Number(params.get('n')) || ACS_FINAL_N, real: false, seed: Date.now() >>> 0 });
     }
     const rng = mulberry32(Date.now());
     if (sheet === 'exam2-review') {
