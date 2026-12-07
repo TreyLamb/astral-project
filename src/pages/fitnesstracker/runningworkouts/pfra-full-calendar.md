@@ -103,6 +103,7 @@ Cycle 4 Day 1 lands **Mon 8/31**, and carries **Checkpoint Test 1** (2-mile time
 |---|---|---|---|---|
 | Tue 9/29 | 2-mile (told to agent 2026-11-09) | **18:11** | 9:06 | 32.2 |
 | Thu 10/22 | **USAF PFRA** (told to agent 2026-11-09) | **16:42** | 8:21 | 35.6 |
+| Thu 12/3 | **PFRA retest, day 2** (Trey, 2026-12-03, full 0.2-mile splits in `training.md`) | **16:27** | 8:14 | ~36.3 |
 
 Near-term target (Trey, 2026-11-09): **7:30 per mile = 15:00**. Official target stays 13:56. Checkpoint Test 1 (planned 8/31, target
 ~17:15) has no recorded result; these two are the real data. Derived paces: `training.md`.

@@ -96,7 +96,16 @@ export function realQuestion(topic, item) {
 }
 
 /** One generated sibling of a style; null when the style cannot make one that is new to `avoid`. */
+// Styles whose generated versions ask a different kind of question from the guide item they came from
+// (read against their items, 2026-12-06). Their real guide items stay; they just get no generated versions,
+// so every question a run shows is a real ACS question or a version of one.
+export const OFF_FRAME = new Set([
+  't1-isotopes/isotope-concept', 't2-photons/rydberg', 't2-quantum-numbers/consistent-n',
+  't3-percent/percent-compare', 't3-empirical-percent/molecular', 't4-limiting/limiting-concept',
+]);
+
 export function siblingQuestion(topic, style, seed, avoid) {
+  if (OFF_FRAME.has(`${topic.id}/${style.id}`)) return null;
   for (let t = 0; t < 60; t++) {
     const rng = mulberry32((seed + t * 7919) >>> 0);
     const h = makeHelpers(rng, seed);
@@ -116,6 +125,32 @@ export function siblingQuestion(topic, style, seed, avoid) {
     }), style.ladder);
   }
   return null;
+}
+
+/** The topic and generator behind an ACS runner question (real item or sibling), or null. */
+export function acsStyleOf(q) {
+  const topic = q?.acs && topicById(q.acs.topic);
+  if (!topic) return null;
+  if (!q.acs.real) return { topic, style: styleOf(topic, q.acs.style) };
+  const item = topic.items.find((it) => it.ref === q.acs.ref);
+  if (!item) return null;
+  return { topic, style: item.style ? styleOf(topic, item.style) : topic.styles[0] };
+}
+
+/**
+ * Up to `count` fresh versions of an ACS question from the generator behind it, for the runner's
+ * "Stuck? Practice this" row. Fewer come back when the generator runs out of distinct ones.
+ */
+export function acsVariants(q, count, seed = Date.now()) {
+  const found = acsStyleOf(q);
+  if (!found) return [];
+  const avoid = new Set([`${norm(q.stem)}|${norm(q.choices[q.correctIndex])}`]);
+  const out = [];
+  for (let k = 0; out.length < count && k < count * 4; k++) {
+    const s = siblingQuestion(found.topic, found.style, (seed * 31 + k * 104729) >>> 0, avoid);
+    if (s) out.push({ ...s, practiceKind: 'same' });
+  }
+  return out;
 }
 
 /**
@@ -163,7 +198,7 @@ export function buildTopicSet({ topicIds, n = 10, real = true, seed = Date.now()
   const topics = topicIds.map(topicById).filter(Boolean);
   if (!topics.length) return [];
   const counts = allocate(n, topics.map(() => 1));
-  return topics.flatMap((t, i) => topicQuestions(t, counts[i], { real, seed: (seed + i * 7777) >>> 0 }));
+  return shuffle(topics.flatMap((t, i) => topicQuestions(t, counts[i], { real, seed: (seed + i * 7777) >>> 0 })), mulberry32((seed * 11 + 5) >>> 0));
 }
 
 /**
@@ -185,7 +220,7 @@ export function buildAcsFinal({ n = 70, seed = Date.now(), real = false, inClass
       out.push(...topicQuestions(t, per[ti], { real, seed: (seed + ci * 1009 + ti * 97) >>> 0 }));
     });
   });
-  return out;
+  return shuffle(out, mulberry32((seed * 7 + 3) >>> 0));
 }
 
 /** Counts for the topic page, in real units. */

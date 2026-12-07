@@ -69,6 +69,17 @@ export function buildPracticeSet(q, x, rng) {
   return { questions: out, sameCount: same, siblingsUsed: used.size, shortBy };
 }
 
+// Sheet questions (ACS final, study-guide practice exam) come from a style generator, not the
+// template registry, so their versions come from that generator (Trey, 2026-12-06). Exam 2 review
+// items ("fixed") are real questions with no generator behind them, and the runner says so.
+export const FIXED_SHEET_NOTE = 'Practice versions are not built for this question yet.';
+export function practiceSource(templateId) {
+  const id = String(templateId ?? '');
+  if (id.startsWith('sheet-pe-')) return 'pe';
+  if (id.startsWith('sheet-acs-')) return 'acs';
+  return id.startsWith('sheet-') ? 'fixed' : 'template';
+}
+
 /** For every generator in `sections`: how many sibling generators its skill has. */
 export function practiceDepth(sections) {
   const want = new Set(sections);

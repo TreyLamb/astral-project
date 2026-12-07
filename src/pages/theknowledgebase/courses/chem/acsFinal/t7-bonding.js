@@ -199,7 +199,7 @@ const styleLewis = {
 // Resonance, bond order, bond enthalpy, bond strength
 
 const RES = [['the nitrate ion, NO₃⁻', 'N–O', '4/3', 1.333, ['N–O', 222], ['N=O', 590]], ['the carbonate ion, CO₃²⁻', 'C–O', '4/3', 1.333, ['C–O', 358], ['C=O', 799]], ['the nitrite ion, NO₂⁻', 'N–O', '1.5', 1.5, ['N–O', 222], ['N=O', 590]],
-  ['ozone, O₃', 'O–O', '1.5', 1.5, ['O–O', 146], ['O=O', 495]], ['the acetate ion, CH₃COO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]], ['benzene, C₆H₆', 'C–C', '1.5', 1.5, ['C–C', 348], ['C=C', 614]], ['the formate ion, HCOO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]]];
+  ['ozone, O₃', 'O–O', '1.5', 1.5, ['O–O', 146], ['O=O', 495]], ['the acetate ion, CH₃COO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]], ['benzene, C₆H₆', 'C–C', '1.5', 1.5, ['C–C', 348], ['C=C', 614]], ['the formate ion, HCOO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]], ['the benzoate ion, C₆H₅COO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]]];
 const styleResonance = {
   id: 'resonance', title: 'Resonance: what it means, bond order and bond energy', space: 21,
   ladder: [
@@ -529,6 +529,23 @@ const styleMO = {
 
 // ------------------------------------------------------------------------------------------------
 
+// The t7-resonance topic's own frame: what a resonance structure means, the bond order, and how a resonance
+// bond compares with a single bond (its real items ask those). Bond energy belongs to t7-bond-enthalpy.
+const styleResonanceFrame = {
+  ...styleResonance,
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['meaning', 'order', 'length']);
+    if (mode !== 'length') return styleResonance.gen(h, { mode });
+    const [sp, bond, ordTxt] = h.pick(RES);
+    return {
+      stem: `Compared with a pure single ${bond} bond, each ${bond} bond in ${sp} is ____.`,
+      right: 'shorter and stronger',
+      wrong: ['longer and weaker', 'the same length as a single bond', 'the same length as a double bond'],
+      explanation: `${sp} has a bond order of ${ordTxt}, between a single and a double bond. A bond of higher order is shorter and stronger than a single bond, but it is not as short or strong as a double bond.`,
+    };
+  },
+};
+
 export const TOPICS_T7 = [
   {
     id: 't7-lattice', acs: 7, sq: 'SQ-1', title: 'Lattice energy', sections: ['7-3'],
@@ -570,7 +587,7 @@ export const TOPICS_T7 = [
   },
   {
     id: 't7-resonance', acs: 7, sq: 'SQ-5', title: 'Resonance and bond order', sections: ['7-6'],
-    styles: [styleResonance],
+    styles: [styleResonanceFrame],
     items: [
       { ref: 'SQ-5', stem: 'What is a resonance structure for the molecule shown? (The guide shows O₂N–N=C=O: N bonded to two O atoms, one by a double bond and one by a single bond, then N–N=C=O.)', choices: ['the same atoms, but with N=N and both O on the first N single-bonded', 'the same connections, but with an N–N≡C triple bond and a ring of O–O', 'C and N swapped: O₂C–N=N=O', 'the same atoms in the same places, with the N=O double bond moved to the other oxygen'], answer: 'D', style: 'resonance', explanation: 'Resonance structures keep every atom in the same place and move only electrons. Moving the N=O double bond to the other oxygen (and its lone pairs with it) is a valid resonance structure. Swapping atoms or changing which atoms are bonded makes a different molecule.' },
       { ref: 'PQ-11', stem: 'The resonance structures for benzene (two drawings with the three double bonds in alternate positions) indicate that the', choices: ['bonds between carbons in benzene are identical.', 'benzene molecule exists as two unique structures.', 'benzene molecule alternates between forms I and II.', 'carbon-carbon single bonds are longer than the double bonds.'], answer: 'A', style: 'resonance', explanation: 'The real molecule is a single hybrid: all six C–C bonds are identical (bond order 1.5). It does not exist as, or flip between, the two drawings, and it has no separate single and double bonds.' },

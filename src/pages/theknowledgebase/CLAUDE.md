@@ -308,18 +308,8 @@ question might veer into — breadth is fine, it just has to be paid for in ques
 ---
 
 ## Why these rules exist (do not repeat this)
-
-The ASVAB deck here was polluted by bulk import and **Trey stopped using the tool**:
-
-- **258 of 786 ASVAB questions are junk** — Open Trivia DB / Trivia API / MMLU imports.
-  *"What are male cows called?"* is filed under Physical Science. A **1,199-character AP
-  Physics C** oscillator problem is filed under Mechanical Comprehension.
-- ~60 core questions are **misfiled** (electronics/biology under `arithmetic-reasoning`);
-  12 "arithmetic reasoning" questions contain **no digits**.
-- `difficulty` was assigned **per block**, not per question.
-
-`ingestion/` (mmluAdapter, openTdbAdapter, triviaApiAdapter) is the **dead code that
-caused this**. It is slated for deletion — do not revive or extend it.
+The ASVAB deck was polluted by bulk import and **Trey stopped using the tool** (the numbers are in `LESSONS.md` here).
+`ingestion/` (mmluAdapter, openTdbAdapter, triviaApiAdapter) is the dead code that caused it: slated for deletion, never revive or extend it.
 
 ---
 
@@ -858,3 +848,13 @@ results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` p
   identical frame with new numbers/substances), no matter how many guides asked it. Trey: *"if 2 exams cover the same topic, just
   give me 3 questions for that, so 3 questions instead of 6."* Implemented in `courses/chem/practiceExam/` (one style = one
   generator; its test pins every style to 3 questions and the real question's answer).
+- (2026-12-06) **A course test shows right or wrong the moment he taps an answer, and stays on that question.** Only the tapped
+  choice lights up (green right, red wrong); the right answer is never revealed when he is wrong. `courses/chem/views/ChemDrillRunner.jsx`,
+  the "Check each answer" switch (on by default); answers stay changeable. His words: `LESSONS.md` here.
+- (2026-12-06) **Mid-test reference sheet: about 80% of the screen, centred, closes on a tap outside, periodic table first** (`chq-ref-panel`).
+- (2026-12-06) **Every test has one-click "Copy question" on the live question and "Copy question and answer" on each missed question
+  in the results** (the AFOQT pattern). Chem: `ChemDrillRunner.jsx` (`questionText`).
+- (2026-12-06) **"Stuck? Practice this" (5 or 10 versions) on every question a template can generate**, ACS final and practice exam
+  included; a shortfall shows on the label. Fixed real questions (Exam 2 review) say they have no generator. `ChemDrillRunner.jsx`, `ChemResources.jsx`.
+- (2026-12-06) **Periodic table alternates:** one entry each in `PERIODIC_TABLES` (`ChemResources.jsx`), file in `public/chem/`; an outside
+  table shows its licence `credit` (CC BY-SA needs it); only ship a table whose licence is confirmed on its file page, else ask first.

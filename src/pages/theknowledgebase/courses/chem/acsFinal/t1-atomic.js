@@ -499,7 +499,7 @@ const styleEnriched = {
     const na = pa / 10, nb = 10 - na;
     const box = (x, y) => `${x} ${supD(a)}${sy} and ${y} ${supD(b)}${sy} atoms`;
     return {
-      stem: `An enriched sample of ${nm} contains ${fx(pa, 1)}% ${supD(a)}${sy} and ${fx(100 - pa, 1)}% ${supD(b)}${sy}. Which ten-atom drawing shows this sample?`,
+      stem: `An enriched sample of ${nm} contains ${fx(pa, 1)}% ${supD(a)}${sy} and ${fx(100 - pa, 1)}% ${supD(b)}${sy}. Which ten-atom drawing shows this sample? (The guide shows four ten-atom drawings; here are their counts.)`,
       right: box(na, nb), wrong: [box(nb, na), box(5, 5), box(0, 10), box(10, 0), box(na + 1, nb - 1)].filter((x) => !x.includes('-')),
       explanation: `${pa}% of 10 atoms is ${na} atoms of ${supD(a)}${sy}; the other ${100 - pa}% is ${nb} atoms of ${supD(b)}${sy}.\n\nPercent abundance counts atoms, so the drawing must show the same ratio.`,
     };

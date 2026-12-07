@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // The lookup sheet — everything that is memorise-or-lose on Exam 1, on one page.
@@ -16,7 +17,19 @@ import { useNavigate } from 'react-router-dom';
 // chem drill." A reference you have to LEAVE the run to read is not available during the run,
 // so `ChemReferenceContent` is exported on its own and ChemDrillRunner renders it in a drawer
 // over the live question. Duplicating the tables into the drawer would guarantee they drift.
+// Every periodic table on the sheet. The first is the one quizzes hand out; the rest open from
+// "Periodic table alternates". Files live in public/chem/ (served as-is).
+const PERIODIC_TABLES = [
+  { id: 'standard', label: 'Quiz table', src: '/chem/periodic-table.jpg', alt: 'Periodic table of the elements, with atomic number, symbol, atomic mass and name, colour-coded for metal, metalloid and nonmetal' },
+  { id: 'second', label: 'Second copy', src: '/chem/periodic-table-2.jpg', alt: 'Periodic table of the elements, second copy' },
+  { id: 'polarity', label: 'Polarity (electronegativity)', src: '/chem/periodic-table-electronegativity.png', alt: 'Periodic table with the electronegativity value of each element, used to judge bond and molecule polarity', credit: 'Public domain (CC0), Wikimedia Commons.' },
+  { id: 'ionization', label: 'Ionization energy', src: '/chem/periodic-table-ionization-energy.svg', alt: 'Periodic table with the first ionization energy of each element', credit: 'CC BY-SA 3.0, Wikimedia Commons.' },
+];
+
 export function ChemReferenceContent() {
+  const [altOpen, setAltOpen] = useState(false);
+  const [tableId, setTableId] = useState('standard');
+  const table = PERIODIC_TABLES.find((t) => t.id === tableId);
   return (
     <>
       <h2>Chem 1210 — reference sheet</h2>
@@ -24,6 +37,34 @@ export function ChemReferenceContent() {
         Everything that is memorise-or-lose for Exam 1 (Ch 1–2), in one place. Built from the
         equalities your own quizzes handed you and the list in your class notes.
       </p>
+
+      {/* --- Periodic table ---------------------------------------------------- */}
+      {/* PerTable.jpg from his Drive folder — the OpenStax table, which is the one his AcademiQ
+          text uses and the one the syllabus says is PROVIDED during quizzes. Worth having here
+          precisely because he should practise with the same one he will sit the exam with.
+          Kept first on the sheet (Trey, 2026-12-06): it is the one thing he reaches for mid-question. */}
+      <section className="chq-res-block chq-res-block--wide">
+        <div className="chq-res-titlerow">
+          <h3>Periodic table</h3>
+          <button className="chq-btn chq-ghost" aria-expanded={altOpen} onClick={() => setAltOpen((v) => !v)}>
+            Periodic table alternates
+          </button>
+          {altOpen && PERIODIC_TABLES.map((t) => (
+            <button key={t.id} className={'chq-btn' + (t.id === tableId ? ' chq-primary' : '')} onClick={() => setTableId(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <p className="chq-res-sub">
+          {table.id === 'standard'
+            ? 'The same table you are given during quizzes. Atomic masses are on it, so you are never expected to memorise them.'
+            : table.label + '. Tap the picture to open it full size.'}
+        </p>
+        <a className="chq-res-figure" href={table.src} target="_blank" rel="noreferrer">
+          <img src={table.src} alt={table.alt} loading="lazy" />
+        </a>
+        {table.credit && <p className="chq-res-sub">Image: {table.credit}</p>}
+      </section>
 
       {/* --- Lewis structures ---------------------------------------------------- */}
       {/* Trey, 2026-11-11: the step-by-step he works these problems from, kept short and titled so
@@ -177,21 +218,6 @@ export function ChemReferenceContent() {
           the heat capacity of the whole object. ΔT is final minus initial, so it is negative when
           something cools, and then q comes out negative too.
         </p>
-      </section>
-
-      {/* --- Periodic table ---------------------------------------------------- */}
-      {/* PerTable.jpg from his Drive folder — the OpenStax table, which is the one his AcademiQ
-          text uses and the one the syllabus says is PROVIDED during quizzes. Worth having here
-          precisely because he should practise with the same one he will sit the exam with. */}
-      <section className="chq-res-block chq-res-block--wide">
-        <h3>Periodic table</h3>
-        <p className="chq-res-sub">
-          The same table you are given during quizzes. Tap to open full size — atomic masses are
-          on it, so you are never expected to memorise them.
-        </p>
-        <a className="chq-res-figure" href="/chem/periodic-table.jpg" target="_blank" rel="noreferrer">
-          <img src="/chem/periodic-table.jpg" alt="Periodic table of the elements, with atomic number, symbol, atomic mass and name, colour-coded for metal, metalloid and nonmetal" loading="lazy" />
-        </a>
       </section>
 
       {/* --- SI base units ------------------------------------------------- */}

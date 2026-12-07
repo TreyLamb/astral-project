@@ -1,0 +1,1900 @@
+{
+ "id": "mmahp-ch16",
+ "title": "MMAHP Ch 16: practice questions for OLQ 16 (none starred by the professor; every answer derived from his text)",
+ "courseCode": "MICR 2060",
+ "sourceFile": "16. Microbial Ecology and Applied microbiology.pdf",
+ "chapters": [
+  {
+   "number": 16,
+   "title": "Microbial Ecology and Applied Microbiology",
+   "sections": [
+    {
+     "heading": "Preamble and Population Ecology",
+     "questions": [
+      {
+       "id": "ch16-q1",
+       "number": 1,
+       "stem": "Which of these is a biotic component of an environment?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Minerals."
+        },
+        {
+         "letter": "B",
+         "text": "Water current."
+        },
+        {
+         "letter": "C",
+         "text": "Number of sunny days/year."
+        },
+        {
+         "letter": "D",
+         "text": "Bacterial endospores in the soil."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 1): biotic components \"include all genome creatures, including human cells, and other cellular and acellular microbes\"; abiotic components are physical elements (heat, light, water currents) and chemicals such as water and minerals. Bacterial endospores are the only living-origin item.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q2",
+       "number": 2,
+       "stem": "Which of the following is the subject of population ecology?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "All members of all species."
+        },
+        {
+         "letter": "B",
+         "text": "All biotic and abiotic components."
+        },
+        {
+         "letter": "C",
+         "text": "All individuals of a specific species."
+        },
+        {
+         "letter": "D",
+         "text": "An individual organism of a species."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 2): \"A population is all the individuals of one species in a particular environment\"; population ecology studies \"the interactions of a population with its environment.\" A is community ecology, B is ecosystem ecology and D is organismal ecology.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q3",
+       "number": 3,
+       "stem": "A population ecologist studies all the following EXCEPT_______.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Examining if Streptococcus pyogenes is distributed randomly, uniformly, or clustered in the nasal cavity."
+        },
+        {
+         "letter": "B",
+         "text": "Examining if Enterococcus feacalis counts in the urine are influenced by the menstruation cycle."
+        },
+        {
+         "letter": "C",
+         "text": "Conducting a metagenomic survey of bacterial species found in the urinary tract."
+        },
+        {
+         "letter": "D",
+         "text": "Examining if Enterococcus faecalis count is influenced by contraceptive use."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 2): a population ecologist studies the distribution of a species (uniform, random or clustered), its density and growth, and what influences them. A metagenomic survey of all bacterial species in the urinary tract is a community- level study (page 4: species diversity).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q4",
+       "number": 4,
+       "stem": "Which of the following is a limiting factor for the growth of E. coli in a person’s intestine?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "A person uses doxycycline to treat arthritis."
+        },
+        {
+         "letter": "B",
+         "text": "High lactose and low glucose availability."
+        },
+        {
+         "letter": "C",
+         "text": "Body temperature."
+        },
+        {
+         "letter": "D",
+         "text": "Oxygen."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 3): \"A limiting factor is a single most important density-independent factor that controls population growth,\" and density-independent factors include \"the presence of populations of other species and extreme changes in oxygen concentration, pH, osmotic pressure, and temperature.\" Doxycycline in the person is an outside factor that stops E. coli growth. Body temperature is the normal optimum for E. coli, and the options on lactose or glucose are not extreme limits. Not certain. How sure I am: medium-low (about 55/45). Runner-up D (oxygen), because his text gives oxygen as the key limiting factor for aerobic bacteria (page 3). I chose A because E. coli is not strictly aerobic and the intestine is a low- oxygen place, so the question seems to want an outside factor that actually limits E. coli. Check this one on your first attempt.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "D"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Community ecology",
+     "questions": [
+      {
+       "id": "ch16-q5",
+       "number": 5,
+       "stem": "Excess organic nutrients, phosphates, and nitrates have created a large dead zone in the estuaries of nearly all rivers and shallow gulfs, including the Gulf of Mexico. Which of the following is the limiting factor that has created the dead zone?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Salinity."
+        },
+        {
+         "letter": "B",
+         "text": "Overfishing."
+        },
+        {
+         "letter": "C",
+         "text": "Temperature."
+        },
+        {
+         "letter": "D",
+         "text": "Nutrient imbalance."
+        },
+        {
+         "letter": "E",
+         "text": "Oxygen concentration."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 3): \"oxygen depletion creates dead zones in the lakes and gulfs. Large areas of the Gulf of Mexico... turn into a dead zone when the dissolved oxygen is depleted by excessive bacterial growth.\" The nutrient excess (option D) is the cause of the growth; oxygen is the limiting factor.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q6",
+       "number": 6,
+       "stem": "Water and mud of a freshwater lake are expected to contain all the following microbes EXCEPT_________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "green algae, such as Volvox"
+        },
+        {
+         "letter": "B",
+         "text": "cyanobacteria, such as Nostoc"
+        },
+        {
+         "letter": "C",
+         "text": "Gram-negative bacteria, such as E. coli"
+        },
+        {
+         "letter": "D",
+         "text": "Gram-negative bacteria such as Pseudomonas"
+        },
+        {
+         "letter": "E",
+         "text": "methanogens (Archaea), such as Methanosarcina"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 8): clean fresh water contains soil bacteria, cyanobacteria, algae, protozoa and worms, and microbes of the freshwater environment include archaea, bacteria, cyanobacteria and algae. \"Enteric microbes such as E. coli... may be present in water if animal waste or raw sewage is released,\" so E. coli is not expected in a clean freshwater lake. Methanogens (archaea) live in the mud; Pseudomonas is a common soil and water bacterium.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q7",
+       "number": 7,
+       "stem": "All the following organisms have a mutual relationship with trees. Which organisms protect plant roots from microbial infections by covering the root hairs?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Azotobacter sp., and Beijerinckia sp. (free-living nitrogen fixers)."
+        },
+        {
+         "letter": "B",
+         "text": "Bradyrhizobium sp., and Frankia sp, (root nodule nitrogen fixer)."
+        },
+        {
+         "letter": "C",
+         "text": "Hymenoscyphus sp. (an endomycorrhizal organism)."
+        },
+        {
+         "letter": "D",
+         "text": "Sistotrema sp. (an ectomycorrhizal organism)."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 10): ectomycorrhizae \"are fungi that cover the root hairs like a mat,\" while endomycorrhizae grow inside the root; \"the fungi offer protection from pathogens and mineral nutrients to the plants.\" Azotobacter, Bradyrhizobium and Frankia fix nitrogen.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q8",
+       "number": 8,
+       "stem": "Why is a predator-prey relationship, not a competition?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Because predator and prey coevolve."
+        },
+        {
+         "letter": "B",
+         "text": "Because predators do not eliminate the prey population."
+        },
+        {
+         "letter": "C",
+         "text": "Because predators and prey occupy the same trophic level."
+        },
+        {
+         "letter": "D",
+         "text": "If the predator population decreases, the prey population increases."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 5): \"the predator-prey relationship is not a competition because predators and prey do not eliminate each other through the process.\" (His example: bacteriophage lambda stops killing E. coli when the bacterial population gets low and takes the lysogenic route.)",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q9",
+       "number": 9,
+       "stem": "Which of these infants will most certainly have a primary succession of resident microbiota to have a mature resident microbiota like her healthy mother?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The infant was delivered vaginally and breastfed."
+        },
+        {
+         "letter": "B",
+         "text": "The baby is the result of in vitro fertilization (IVF)."
+        },
+        {
+         "letter": "C",
+         "text": "An infant was delivered surgically and bottle-fed with a highly nutritious formula."
+        },
+        {
+         "letter": "D",
+         "text": "A prematurely born infant has been placed in an incubator for weeks in an oxygen chamber."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 7): the newborn intestine is sterile and gets populated with bacteria within a day (primary succession); \"other body surfaces, including the eye, mouth, nose, middle ear, and vagina of an infant, get populated by maternal microbiota during and after childbirth.\" A vaginal delivery and breastfeeding give the most contact with the mother's microbiota.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q10",
+       "number": 10,
+       "stem": "Probiotics and fecal transplantation are intended to achieve all these EXCEPT_______.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "permitting a primary succession leading to the achievement of beneficial resident microbiota "
+        },
+        {
+         "letter": "B",
+         "text": "preventing colonization of the colon by harmful environmental microbes"
+        },
+        {
+         "letter": "C",
+         "text": "helping a normal resident biota to establish in the intestine"
+        },
+        {
+         "letter": "D",
+         "text": "treating conditions such as obesity and irritable bowel syndrome"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 7): after a disturbance, \"a disturbed environment gets repopulated... through a process known as secondary succession,\" and probiotics and fecal transplantation \"help reestablish the normal gut microbiota.\" Primary succession is the first colonization of a fresh environment, such as a newborn gut, so it is not what these treatments achieve. B, C and D match his text (also obesity and irritable bowel syndrome).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q11",
+       "number": 11,
+       "stem": "Soil is different from sand for having _______, and soil is water-logged when _________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "humus/ all soil capillaries are occupied by water"
+        },
+        {
+         "letter": "B",
+         "text": "finer rock particles/ all soil capillaries are occupied by air"
+        },
+        {
+         "letter": "C",
+         "text": "clay particles and minerals/ aquatic microbes are more abundant than terrestrial microbes"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 9-10): soil is \"granulated rocks, organic substances (mainly polysaccharides of plant origin), moisture, and microbes\" (the organic material is humus; sand lacks it); soil \"can be inundated and waterlogged (i.e., devoid of gaseous oxygen; the capillaries are occupied entirely by water).\"",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q12",
+       "number": 12,
+       "stem": "Live bacteria can be harvested _______ kilometers above sea level, and bacteria constitute ______ % of all particulate materials in the zone to help seed cloud formation.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "0.1/ 50"
+        },
+        {
+         "letter": "B",
+         "text": "100 /10"
+        },
+        {
+         "letter": "C",
+         "text": "10/ 20"
+        },
+        {
+         "letter": "D",
+         "text": "1/ 30"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 11): \"Scientists have used airplanes to collect particles 10 km above sea level and found that about 20% of the particles are bacterial cells. These floating bacteria help seed cloud formation.\"",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q13",
+       "number": 13,
+       "stem": "Which of these microbes are the producers of a freshwater lake?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Insects, worms and their larvae, and flagellated and amoeboid protozoa."
+        },
+        {
+         "letter": "B",
+         "text": "Algae, cyanobacteria, purple sulfur bacteria, and green sulfur bacteria."
+        },
+        {
+         "letter": "C",
+         "text": "Fungi, and facultative-anaerobic and anaerobic bacteria."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 11): producers are autotrophs: \"photosynthetic bacteria, chemosynthetic bacteria, and chloroplasts of algae and plants.\" Algae, cyanobacteria and purple and green sulfur bacteria are producers; insects, worms and protozoa are consumers; fungi and some bacteria are decomposers.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q14",
+       "number": 14,
+       "stem": "Hookworm larvae eat on paramecia; paramecia eat on Anacystis sp. (a cyanobacterium); and Anacystis sp. depends on minerals, water, and CO2 for nutrients. This is an example of ______ for the environment of a marshland.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "a food web"
+        },
+        {
+         "letter": "B",
+         "text": "a food chain"
+        },
+        {
+         "letter": "C",
+         "text": "a food pyramid"
+        },
+        {
+         "letter": "D",
+         "text": "a complete energy diagram"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 11): \"Energy from the producers passes through a series of different consumers. The series is called a food chain. The interconnected food chains of an environment constitute the food web.\" Anacystis (producer), paramecia, hookworm larvae form one single series.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q15",
+       "number": 15,
+       "stem": "Which of these communities is expected to be most stable if affected by changes in biotic and abiotic components?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The ecosystem is nutrient-rich but has a low annual heat budget."
+        },
+        {
+         "letter": "B",
+         "text": "It is made of many species and has an overly complex food web."
+        },
+        {
+         "letter": "C",
+         "text": "It is made of a few species, and its food web is clearly defined."
+        },
+        {
+         "letter": "D",
+         "text": "The community is newly established and evolving."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 4): \"More diverse (species-rich) communities are more stable than less diverse communities.\"",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Biogeochemical cycles",
+     "questions": [
+      {
+       "id": "ch16-q16",
+       "number": 16,
+       "stem": "Nutrient cycling on the global scale is necessary because __________; and _________ is a geochemical process in cycling.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "nutrients are randomly distributed in the earth’s crust/ breakdown of dead organisms by decomposers"
+        },
+        {
+         "letter": "B",
+         "text": "amounts of soluble macronutrients in the earth’s crust are limited/ tectonic movement"
+        },
+        {
+         "letter": "C",
+         "text": "about 70% of the earth’s crust is covered by water/ photosynthesis"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 11): \"There is a limited supply of soluble macronutrients (i.e., carbon, nitrogen, sulfur, and phosphorus compounds)... in the Earth's crust,\" so they must be recycled. The geochemical part of recycling includes \"movement of the Earth's crust\" (tectonic movement).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q17",
+       "number": 17,
+       "stem": "Microbes play no role in which of these cycles?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The water cycle."
+        },
+        {
+         "letter": "B",
+         "text": "The sulfur cycle."
+        },
+        {
+         "letter": "C",
+         "text": "The carbon cycle."
+        },
+        {
+         "letter": "D",
+         "text": "The nitrogen cycle."
+        },
+        {
+         "letter": "E",
+         "text": "The phosphorus cycle."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 11): \"Oxygen and water are recycled entirely by the physical/geochemical processes.\" Microbes are central to the carbon, nitrogen, sulfur and (to a limited degree) phosphorus cycles (page 14: \"Microbes only have a limited role in phosphate cycling\").",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q18",
+       "number": 18,
+       "stem": "Microbes are least involved in which of these steps of the carbon cycle?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Carbon fixation."
+        },
+        {
+         "letter": "B",
+         "text": "Decomposition."
+        },
+        {
+         "letter": "C",
+         "text": "Production of fossil fuels."
+        },
+        {
+         "letter": "D",
+         "text": "Release of methane gas."
+        },
+        {
+         "letter": "E",
+         "text": "Respiratory carbon release."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 12): microbes fix carbon (photosynthesis), release carbon by respiration and decomposition, and methanogens release methane; but \"Some fixed carbon deposits at the bottom of water bodies and get covered by sediments. The trapped fixed carbon becomes peat and later coal, oil, and gas deposits through geological processes.\"",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q19",
+       "number": 19,
+       "stem": "Which of these aspects of the carbon cycle is entirely microbial, NOT at all anthropogenic?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Atmospheric CO2 levels increased from 260 ppm to 425 ppm in about 200 years."
+        },
+        {
+         "letter": "B",
+         "text": "Ocean pH dropped from 8.3 to 8.1 (by 30%) in about 200 years."
+        },
+        {
+         "letter": "C",
+         "text": "Release of about 500 million tons of methane per year."
+        },
+        {
+         "letter": "D",
+         "text": "Mining of 9 billion tons of fossil carbon per year."
+        },
+        {
+         "letter": "E",
+         "text": "Fixation of 100 billion tons of carbon per year."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 11-12): \"All producers and decomposers are microbes\" (his definition includes chloroplasts), and \"Every year, chloroplasts (of plants and algae), cyanobacteria, and green and purple photosynthetic bacteria fix some 1.1 × 10^11 tons of CO2 to synthesize organic carbon compounds.\" Fixation of about 100 billion tons of carbon is the microbial step with no human input. A, B and D are human effects (CO2 rise from burning, ocean pH drop, fossil mining). Not certain. How sure I am: medium. Runner-up C (methane release), because methanogens release methane (page 12). His chapter does not give \"500 million tons of methane,\" and humans also release methane (landfills, gas), so C is not clearly \"not at all anthropogenic.\"",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "C"
+       ]
+      },
+      {
+       "id": "ch16-q20",
+       "number": 20,
+       "stem": "The nitrogen cycle involves microbial nitrogen fixation. Which of these reactions is nitrogen fixation?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "N2+ H2à NH3"
+        },
+        {
+         "letter": "B",
+         "text": "NO3-à NO2- + O2"
+        },
+        {
+         "letter": "C",
+         "text": "N2 + H2OàNH3 + H2"
+        },
+        {
+         "letter": "D",
+         "text": "NH3 + H2O à NH4+ + -OH-"
+        },
+        {
+         "letter": "E",
+         "text": "NH4+ + O2 à NO2- + H20 + 2H+"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 13): nitrogen fixation is written as N2 + 16 ATP + 16 H2O + 8 e- + 8 H+ giving 2 NH3 + H2 + 16 ADP + 16 phosphate. Option C (N2 + H2O -> NH3 + H2) is the biological fixation reaction. D is the ammonia-to-ammonium step and E is nitrification (ammonium to nitrite). Not certain. How sure I am: medium. Runner-up A (N2 + H2 -> NH3): on page 9 he writes the nitrogenase reaction as N2 + 3H2 -> 2NH3, and the Haber process on page 13 is also N2 + 3H2 -> 2NH3 (chemical, not microbial). I chose C because the stem says microbial fixation and C matches his page 13 equation.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "A"
+       ]
+      },
+      {
+       "id": "ch16-q21",
+       "number": 21,
+       "stem": "Which of these aspects of the phosphate cycle is the most threatening to current agricultural processes?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Precipitation of phosphate compounds in seawater."
+        },
+        {
+         "letter": "B",
+         "text": "Mining of 250 million tons of phosphate minerals per year."
+        },
+        {
+         "letter": "C",
+         "text": "Leashing of phosphate fertilizers to groundwater, lakes, and rivers."
+        },
+        {
+         "letter": "D",
+         "text": "Eutrophication due to excess phosphate and nitrates in freshwater."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 14): \"Phosphates precipitate in saltwater and deposit on the bottom of the seas. It takes millions of years of tectonic movement of the Earth's crust for the sea-bottom phosphate to return to the land. Scientists predict that the phosphate ores that can be mined affordably will be depleted in 50-100 years. At that point, phosphate must be recovered from the seafloor to sustain agriculture.\" Not certain. How sure I am: medium. Runner-up B (mining 250 million tons a year), the cause of the depletion. I chose A because his text ties the long-term loss to the seafloor deposition that takes millions of years to reverse.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "B"
+       ]
+      },
+      {
+       "id": "ch16-q22",
+       "number": 22,
+       "stem": "Some sulfur bacteria can catalyze one or more of these chemical reactions. Which of the reactions would radically alter the pH of a pool of mining wastewater?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "H2S à S +H+ + 2c-."
+        },
+        {
+         "letter": "B",
+         "text": "H2S +O2 àS + H20 + ATP."
+        },
+        {
+         "letter": "C",
+         "text": "CO2 + H+ NADPHà glucose + H2O."
+        },
+        {
+         "letter": "D",
+         "text": "FeS + O2 + H2O à Fe + SO42-+ H+ + ATP."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 15): Thiobacillus, an extreme acidophile, \"can also use iron sulfide to produce sulfuric acid and elemental iron,\" and sulfuric acid accumulates in mining pools \"where pH may reach 2.0.\" Reaction D (FeS + O2 + H2O -> Fe + SO4 2- + H+ + ATP) makes sulfate and H+ (sulfuric acid). A and B only make elemental sulfur; C is photosynthesis.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q23",
+       "number": 23,
+       "stem": "Acid rain is an anthropogenic effect on the nitrogen and sulfur cycles. Which of these is the source of acid rain? Note: Please be specific.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Extraction of about 9 billion tons of fossil fuels."
+        },
+        {
+         "letter": "B",
+         "text": "Iron mining and storing mining wastewater in holding pools."
+        },
+        {
+         "letter": "C",
+         "text": "Fixation of about 200 million tons of nitrogen by the Haber process."
+        },
+        {
+         "letter": "D",
+         "text": "The release of about 34 billion tons of gases (produced by burning fossil fuels)."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 13-15): oxides of nitrogen and sulfur come from \"burning fossil fuels\" (page 12), and \"Oxides of sulfur react with moisture and produce sulfate ions and later sulfuric acid, a major contributor to acid rain (the other major contributor to acid rain is nitric acid)\" (page 15). The specific source is the gases released by burning, not the extraction of fuel, mining wastewater or the Haber process.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q24",
+       "number": 24,
+       "stem": "Which of these is not a pollutant?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Chemical substances that accumulate faster than they are recycled by biological/geochemical entries."
+        },
+        {
+         "letter": "B",
+         "text": "High-decibel sounds generated by various types of vehicles and factories."
+        },
+        {
+         "letter": "C",
+         "text": "Hot water released by cooling towers of electrical plants."
+        },
+        {
+         "letter": "D",
+         "text": "Excess groundwater extracted and used in agriculture."
+        },
+        {
+         "letter": "E",
+         "text": "Excess light in the urban areas."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 15-16): pollutants are contaminants that accumulate faster than they can be recycled (A); physical pollutants include \"light and sound pollution in cities\" (B, E) and \"thermal pollution in rivers and lakes (due to the release of hot... water from power generators)\" (C). Extracting groundwater for agriculture is not listed as a pollutant (it causes the water table to sink; page 18).",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Microbiology of drinking water",
+     "questions": [
+      {
+       "id": "ch16-q25",
+       "number": 25,
+       "stem": "Which of the following water samples is contaminated?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Water of Utah Lake (water is brownish due to algal bloom)."
+        },
+        {
+         "letter": "B",
+         "text": "Water of Great Salt Lake (water is transparent but contains methyl mercury)."
+        },
+        {
+         "letter": "C",
+         "text": "Water of Citarum River of Indonesia (water is murky with floating plastic materials)."
+        },
+        {
+         "letter": "D",
+         "text": "Water of the Holy Ganges River of India (water is smelly due to excessive coliforms)."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 16): \"Water is considered contaminated when unwanted chemicals or microbes are present in water without changing the taste, smell, or appearance... Smelly water and water with altered taste and appearance are considered polluted.\" The Great Salt Lake looks clear (methyl mercury) so it is contaminated; the other three show visible or smell changes (brown algal bloom, murky with plastic, smelly).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q26",
+       "number": 26,
+       "stem": "Which of these polluted/contaminated surface water can be processed to produce drinking water?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "River water contains high levels of organic carbon, nitrates, and phosphates."
+        },
+        {
+         "letter": "B",
+         "text": "Well water containing some radioactive nuclides such as 238U and 222Rn."
+        },
+        {
+         "letter": "C",
+         "text": "Lake water containing high levels of polychlorinated biphenyl (PCB)."
+        },
+        {
+         "letter": "D",
+         "text": "Groundwater containing mercury and lead compounds."
+        },
+        {
+         "letter": "E",
+         "text": "Any of these water types."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 19): because of cost, \"polluted water and water containing heavy metals such as lead, mercury, and uranium, toxic chemicals such as hexavalent chromium compounds, and nonbiodegradable toxic organic compounds such as PCB are not used in producing drinking water.\" Organic carbon, nitrates and phosphates are biodegradable (page 17), so river water loaded with them can be treated.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q27",
+       "number": 27,
+       "stem": "Which of the following is an example of bioremediation in situ?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Spraying potato starch on the seacoast that had a crude oil spill."
+        },
+        {
+         "letter": "B",
+         "text": "Growing tolerant plants on a polluted site and later removing the biomass."
+        },
+        {
+         "letter": "C",
+         "text": "Removing soil from a polluted factory site for treatment at a remediation plant."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 17): oil-contaminated gulfs and seashores \"are generally treated in situ... fertilizers or soluble nutrients (such as corn starch) are sprayed, and air is bubbled.\" Growing tolerant plants and removing them is phytoremediation (an alternative process), and removing soil to a plant is treatment away from the site.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q28",
+       "number": 28,
+       "stem": "Which of these operations falls in the drinking water processing ‘pretreatment’ category?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Adding soda-lime and alum to water to flocculate."
+        },
+        {
+         "letter": "B",
+         "text": "Flocculated water is stored in a large holding tank."
+        },
+        {
+         "letter": "C",
+         "text": "Filtered water treated with chlorine, ozone, or UV light."
+        },
+        {
+         "letter": "D",
+         "text": "Ammonium sulfate and fluoride added to the treated water."
+        },
+        {
+         "letter": "E",
+         "text": "Water free of sediments passed through a thick bed of fine sand."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 19): pretreatment: water is held in a tank, lime or soda ash raises the pH above 7, \"Flocculating agents such as alum... are added.\" Option A is that step. Storage comes before flocculation, not after (B); C is disinfection; D is additives; E is filtration.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q29",
+       "number": 29,
+       "stem": "What happens to naturally occurring microbes in surface water after being processed for making drinking water?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Naturally occurring microbes are removed by a wire mesh filter before flocculation."
+        },
+        {
+         "letter": "B",
+         "text": "Naturally occurring microbes are kept in drinking water to prevent the intrusion of unnatural microbes."
+        },
+        {
+         "letter": "C",
+         "text": "Naturally occurring microbes are removed by flocculation, sedimentation, filtration, and treatment processes."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 19-20): the treatment chain (flocculation, sedimentation, sand filtration and disinfection with chlorine, ozone or UV light) is meant to remove microbes; the wire screen at the start only removes large objects (Fig. 16.15). The natural microbes are not kept.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q30",
+       "number": 30,
+       "stem": "Hard water has excess ____________, and those components are removed by __________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "calcium and magnesium slats/ adding lime or passing through a zeolite filter"
+        },
+        {
+         "letter": "B",
+         "text": "insecticide, herbicide, and metal ions/ adding ammonium sulfate to water"
+        },
+        {
+         "letter": "C",
+         "text": "halomethane and haloacetic acid/ passing water through a carbon filter"
+        },
+        {
+         "letter": "D",
+         "text": "unwanted natural microbes/ killed by UV light, chlorine, or ozone"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 20): \"hard water (containing excess calcium and magnesium salts) is softened by adding lime and soda ash or passing through ion-exchange columns containing zeolite.\" Ammonium sulfate chelates insecticides, herbicides and metal ions.",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Testing microbial contamination of water",
+     "questions": [
+      {
+       "id": "ch16-q31",
+       "number": 31,
+       "stem": "Which of the following microbial water testing methods shows hydrogen sulfide production by coliforms?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Standard plate count using eosin-methylene blue (EMB) plates."
+        },
+        {
+         "letter": "B",
+         "text": "Membrane filter technique using eosin-methylene blue (EMB) plates."
+        },
+        {
+         "letter": "C",
+         "text": "Darkening of water in a reagent bottle incubated at 35 degrees C for 24 hours."
+        },
+        {
+         "letter": "D",
+         "text": "Colilert bottle kit (water turns blue after incubating at 35 degrees C for 24 hours)."
+        },
+        {
+         "letter": "E",
+         "text": "Coli-Tray kit (water glows yellow after incubating at 35 degrees C for 24 hours, examined under UV light)."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 20): \"The hydrogen sulfide test utilizes the ability of the coliforms to produce H2S... incubated at 35 degrees C for 24 hours,\" and \"The color of the water sample turns dark black if coliforms are present in the water sample.\" Colilert turns yellow (and E. coli fluoresces under UV); the membrane filter method uses selective agar.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q32",
+       "number": 32,
+       "stem": "A water sample was found to have high biological oxygen demand (BOD). It means the water sample _____.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "is loaded with organic chemicals, phosphates, and nitrates"
+        },
+        {
+         "letter": "B",
+         "text": "is loaded with aerobic bacteria and algae"
+        },
+        {
+         "letter": "C",
+         "text": "has high levels of dissolved oxygen"
+        },
+        {
+         "letter": "D",
+         "text": "is contaminated but not polluted"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 21): wastewater \"contains high concentrations of nutrients such as organic carbon, nitrogen, and phosphorus compounds. These nutrients increase biological oxygen demands (BOD)... The higher the nutrient-richness of a water sample, the higher the BOD.\" High BOD means a lot of organic nutrients, not a lot of dissolved oxygen.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q33",
+       "number": 33,
+       "stem": "What is water fouling, and why would high-BOD water release to rivers and lakes foul them?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "accumulation of unwanted floating materials/ high-BOD water activates excess growth of aerobes that depletes dissolved oxygen"
+        },
+        {
+         "letter": "B",
+         "text": "water becomes colored/ high-BOD water reacts with dissolved chemicals and generates colored chemical substances"
+        },
+        {
+         "letter": "C",
+         "text": "water turns smelly/ high-BOD water kills beneficial microbes"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 21-22): oxygen in clean water \"can be depleted very quickly by microbes if excess nutrients are present\"; the dead aerobic organisms release more nutrients, \"that leads to more bacterial growth and, ultimately, water fouling.\" So high-BOD water makes aerobes grow, which uses up the dissolved oxygen. B and C give mechanisms his text never mentions.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q34",
+       "number": 34,
+       "stem": "Why does a large, open, clean waterbody's microbial growth curve stay exponentially indefinitely?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Because open, clean waterbodies are nutrient-poor, wastes created there are recycled by some microbes."
+        },
+        {
+         "letter": "B",
+         "text": "Because microbial population density in clean open waterbodies stays at the carrying capacity."
+        },
+        {
+         "letter": "C",
+         "text": "Because a logistic growth curve of microbes is only possible in laboratory environments."
+        },
+        {
+         "letter": "D",
+         "text": "Because open waterbodies are exposed to many environmental factors."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 3-4): \"The growth curve usually does not enter a declining phase in natural environments, because metabolic wastes released by a species are recycled by other species of the community,\" and a pristine lake is nutrient- poor. Option A is the only one that matches this. Not certain. How sure I am: medium-low. The stem says \"stay exponentially indefinitely,\" but his Figure 16.3 caption says exponential growth \"is generally unsustainable\" and that the growth is exponential only \"if the resources are abundant and toxic metabolic wastes are recycled.\" I chose A because of the waste-recycling reason; option B (carrying capacity) describes a stationary population, which is not exponential.",
+       "confidence": "unsure",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q35",
+       "number": 35,
+       "stem": "The oxygen concentration of a water sample was 9 ppm on day 0 and 2 ppm on day 5. What is the BOD5 of the water sample?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "2 ppm."
+        },
+        {
+         "letter": "B",
+         "text": "7 ppm."
+        },
+        {
+         "letter": "C",
+         "text": "9 ppm."
+        },
+        {
+         "letter": "D",
+         "text": "11 ppm."
+        },
+        {
+         "letter": "E",
+         "text": "BOD cannot be calculated based on the information given."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 22): \"BOD is the difference in oxygen concentration (in ppm) between the first and the second measurement.\" 9 ppm - 2 ppm = 7 ppm (BOD5 means the bottle was incubated 5 days).",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Wastewater treatment",
+     "questions": [
+      {
+       "id": "ch16-q36",
+       "number": 36,
+       "stem": "Which of the following processes is a secondary treatment of wastewater involving a trickling filter?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Passing water through a wire grit."
+        },
+        {
+         "letter": "B",
+         "text": "Storing water in a sedimentation tank."
+        },
+        {
+         "letter": "C",
+         "text": "Aeration of water on a non-submerged biofilm."
+        },
+        {
+         "letter": "D",
+         "text": "Aeration of water with a submerged activated biofilm."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 23): a trickling filter is a bed of porous stones or plastic with a biofilm; \"the film is kept wet but not submerged.\" The activated sludge method uses suspended biofilm on floc (option D); the wire grit and sedimentation tank are primary treatment.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q37",
+       "number": 37,
+       "stem": "Primary and secondary treatments reduce the BOD of wastewater by 85-95%. All the following steps are considered tertiary treatment aimed at removing the remaining organic carbon, nitrates, and phosphates of wastewater EXCEPT __________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "settling and further removal of sludge"
+        },
+        {
+         "letter": "B",
+         "text": "passing water through ion exchange columns"
+        },
+        {
+         "letter": "C",
+         "text": "release of the aerated effluent to artificial wetlands"
+        },
+        {
+         "letter": "D",
+         "text": "aeration of the effluent in a pool to encourage microbial growth"
+        },
+        {
+         "letter": "E",
+         "text": "growing and removing bacteria that accumulate volutin granules in the cell"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 23-24): tertiary treatment removes more nitrates and phosphates by aeration in a pool, settling and removing sludge, artificial wetlands, denitrifying bacteria, and phosphate-accumulating bacteria (\"bacteria that accumulate phosphate in their cells\"; option E describes these bacteria by their volutin granules, the phosphate-storing granules). Ion exchange resins and activated charcoal are for heavy metals and non-biodegradable organic chemicals, which \"tertiary treatment does not remove.\"",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q38",
+       "number": 38,
+       "stem": "Wastewater after tertiary treatment may contain some levels of all these EXCEPT ________, and the treated water is released/used in all these ways EXCEPT_________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "pathogenic microbes/ processed to make drinking water"
+        },
+        {
+         "letter": "B",
+         "text": "nonbiodegradable organic chemicals/ released to the lake and rivers"
+        },
+        {
+         "letter": "C",
+         "text": "heavy metals/ used in irrigation, toilet flushing, firefighting, industrial cooling, etc."
+        },
+        {
+         "letter": "D",
+         "text": "organic chemicals, nitrates, and phosphates/ released to recreational ponds or deep aquifers"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 24): tertiary treatment \"does not remove heavy metals and non-biodegradable organic chemicals,\" and nitrates, phosphates and organics may remain, so these three can be in the treated water; pathogens are removed by disinfection. Treated wastewater \"is usually not directly processed for deriving drinking water\" (only in places such as Southern California), but it is released to lakes and rivers, used for irrigation, toilet flushing, firefighting and cooling, or used to recharge aquifers.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q39",
+       "number": 39,
+       "stem": "About 40% of US households use septic tanks to process wastewater. Which of these contributes the most to reducing the wastewater's BOD before the released water enters the surrounding watershed?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Releasing gas through the gas outlet."
+        },
+        {
+         "letter": "B",
+         "text": "Preventing waterlogging in the backyard."
+        },
+        {
+         "letter": "C",
+         "text": "The settling of solid waste in the holding tank."
+        },
+        {
+         "letter": "D",
+         "text": "Releasing water to the backyard using porous plastic pipes."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 24): in a septic tank \"little or no treatment takes place in the tank itself. Overflow liquid passes through a gravel bed, porous pipes, and then dissipates in the soil. Some reduction of BOD is accomplished if the gravel bed and soil are well-aerated.\"",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Solid waste disposal",
+     "questions": [
+      {
+       "id": "ch16-q40",
+       "number": 40,
+       "stem": "Which of these is avoided in planning/operating a landfill for solid waste disposal?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The location away from cities, wetlands, geological faults, and floodplains."
+        },
+        {
+         "letter": "B",
+         "text": "Layers of impermeable membrane and clay between layers of solid wastes."
+        },
+        {
+         "letter": "C",
+         "text": "Air pipes for aeration (to activate microbial growth)."
+        },
+        {
+         "letter": "D",
+         "text": "Porous pipes for methane and other gases to escape."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 25-26): a modern landfill has a clay layer over a non-permeable plastic liner, layers of clay and gas pipes between layers of waste, collection of leachate, and collection of the methane that anaerobic microbes make; adding air to activate aerobic growth would work against methane production, which needs anaerobic conditions (see question 41). His text does not mention air pipes in a landfill; it describes gas pipes that carry the methane away.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q41",
+       "number": 41,
+       "stem": "To increase methane production in a landfill or a biogas plant, all the following should be done EXCEPT ________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "plenty of water should be supplied"
+        },
+        {
+         "letter": "B",
+         "text": "organic contents should be increased"
+        },
+        {
+         "letter": "C",
+         "text": "cooling mechanisms should be installed"
+        },
+        {
+         "letter": "D",
+         "text": "anaerobic conditions should be maintained"
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 25-26): methane production \"can be significantly increased by spraying water on the pile,\" needs plenty of organic matter and anaerobic conditions; sludge digestion is enhanced by heating to 55 degrees C. Cooling would slow the microbes.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q42",
+       "number": 42,
+       "stem": "Why is incineration of solid waste acceptable in some countries?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Because the process releases carbon dioxide and other gases directly into the atmosphere (not soil and water)."
+        },
+        {
+         "letter": "B",
+         "text": "Because the process requires less space, and the technology to capture harmful flu may be affordable."
+        },
+        {
+         "letter": "C",
+         "text": "Because the process releases particulates and heavy metals into the atmosphere (not soil and water)."
+        },
+        {
+         "letter": "D",
+         "text": "Because the process is less costly, it creates fewer pollutants than landfills."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 25): \"Incineration plants require a very small land area\"; \"Metals and particulates can be recaptured\"; and \"Countries (such as Japan) with a severe shortage of land have few alternatives to incineration.\"",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q43",
+       "number": 43,
+       "stem": "Which of the following statements is CORRECT regarding the recycling of solid wastes?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Biogas manufacturing of solid wastes is a recycling process."
+        },
+        {
+         "letter": "B",
+         "text": "Composting is a rapid and efficient method of recycling nutrients."
+        },
+        {
+         "letter": "C",
+         "text": "Recycling reduces the release of greenhouse gases and soil pollutants to near zero."
+        },
+        {
+         "letter": "D",
+         "text": "Reducing consumption is more effective than recycling in terms of greenhouse gas release."
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 26): composting \"reduces pressure on the community landfill but does not reduce the emission of greenhouse gases such as CO2 and methane. Reducing consumption is more helpful than recycling and composting.\" Composting takes about 18 months, so it is not rapid.",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Food spoilage",
+     "questions": [
+      {
+       "id": "ch16-q44",
+       "number": 44,
+       "stem": "Spoilage is undesirable changes in food items by intrinsic and extrinsic factors. Which of these is an intrinsic factor (and which of these food items has the lowest water activity)?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Oxidation of fat (fresh meat)."
+        },
+        {
+         "letter": "B",
+         "text": "Change in texture due to loss of moisture (fresh fruits)."
+        },
+        {
+         "letter": "C",
+         "text": "Water activity and enzymes in the food items (dry fruits)."
+        },
+        {
+         "letter": "D",
+         "text": "Microbial growth, enzymes, toxins, and other wastes (pasteurized milk)."
+        },
+        {
+         "letter": "E",
+         "text": "Chemical changes of food additives and leachate of the containers (unpasteurized milk)."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 28-29): intrinsic factors include physical barriers, natural antimicrobials, nutrient richness, pH and water activity (and the enzymes already in the food). Of the foods listed, dry fruit has the lowest water activity (dry fish is about 0.75, jam 0.85, fresh meat and milk about 0.97).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q45",
+       "number": 45,
+       "stem": "The major agents for microbial spoilage of grains, oil seeds, fruits, and vegetables are _________, and the same for meat, dairy, fish, and poultry are _________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "fungi/bacteria"
+        },
+        {
+         "letter": "B",
+         "text": "bacteria/ enteric viruses"
+        },
+        {
+         "letter": "C",
+         "text": "enteric viruses/ worm eggs and larvae"
+        },
+        {
+         "letter": "D",
+         "text": "pesticides and herbicides/ worm eggs and larvae"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 27, Table 16.2): grains, oilseeds and nuts, fruits and vegetables are spoiled mainly by fungi (Aspergillus, Rhizopus, Penicillium, Fusarium); meat, poultry, dairy and fish by bacteria (Pseudomonas, Salmonella, Escherichia, Listeria, Clostridium).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q46",
+       "number": 46,
+       "stem": "Which of these intrinsic elements of food items resist food spoilage?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Physical and chemical aspects, including husk, rind, shell, acidity, and alkaloids."
+        },
+        {
+         "letter": "B",
+         "text": "High Water Activity."
+        },
+        {
+         "letter": "C",
+         "text": "Nutrient richness"
+        },
+        {
+         "letter": "D",
+         "text": "Neutral pH"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 28): intrinsic factors that resist spoilage are \"physical barriers (such as the rind of fruits, husk of seeds and nuts, and shell of eggs, etc.), naturally occurring antimicrobial agents present in food,\" and acidic pH (\"Foods of acidic pH are highly stable\"). High water activity, nutrient richness and neutral pH promote spoilage (Table 16.3).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q47",
+       "number": 47,
+       "stem": "Which of these is step three of household safe food handling?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Cook."
+        },
+        {
+         "letter": "B",
+         "text": "Clean."
+        },
+        {
+         "letter": "C",
+         "text": "Procure."
+        },
+        {
+         "letter": "D",
+         "text": "Separate."
+        },
+        {
+         "letter": "E",
+         "text": "Chill and store."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 29): He lists \"four basic rules (also called the CSCC rules...) of food handling\": Clean, Separate, Cook and Chill. The third rule is Cook. (He adds Check and Throw Away as two more USDA rules.) Not certain. How sure I am: fairly sure. The option list also has \"Procure\" and \"Chill and store,\" which come from his sentence that safe handling involves \"the acquisition, storage, and preparation\" (page 29), but his numbered rules are Clean, Separate, Cook, Chill, so Cook is the third.",
+       "confidence": "unsure",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Foodborne infections and illnesses",
+     "questions": [
+      {
+       "id": "ch16-q48",
+       "number": 48,
+       "stem": "Which foodborne illnesses are mismatched with the causative agents or source food item?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Blood infection and meningitis/ unpasteurized milk and fermented meat."
+        },
+        {
+         "letter": "B",
+         "text": "Diarrhea/ leftover food eaten after warming in a microwave oven"
+        },
+        {
+         "letter": "C",
+         "text": "Paralytic disease/ canned food and uninspected shellfish."
+        },
+        {
+         "letter": "D",
+         "text": "Tuberculosis/ unpasteurized milk."
+        },
+        {
+         "letter": "E",
+         "text": "Hepatitis/ fermented food."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 30, Table 16.4): hepatitis A comes from contaminated shellfish eaten raw and from produce washed in contaminated water or touched by contaminated hands, not from fermented food. The other pairs match: blood infection and meningitis (Listeria in unpasteurized milk, cold cuts), diarrhea (Clostridium perfringens grown in prepared food, Bacillus cereus), paralytic disease (botulinum toxin in canned food; algal toxins in shellfish), tuberculosis (Mycobacterium bovis in unpasteurized milk).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q49",
+       "number": 49,
+       "stem": "Of the foodborne diarrheal diseases, intestinal anthrax is caused by contaminated __________, and cholera is caused by contaminated water and __________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "meat/ fish and shellfish"
+        },
+        {
+         "letter": "B",
+         "text": "milk/ fruits and vegetables"
+        },
+        {
+         "letter": "C",
+         "text": "cereals/ unpasteurized milk"
+        },
+        {
+         "letter": "D",
+         "text": "cooked rice/ poultry and eggs"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 30, Table 16.4): diarrhea from Bacillus anthracis comes from meat, and Vibrio species (cholera and related) from shellfish. (Page 16 also says anthrax diarrhea comes from eating meat contaminated with its exotoxins.)",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q50",
+       "number": 50,
+       "stem": "The major food sources for diarrhea/gastroenteritis caused by Salmonella enterica are __________, the same for meningitis (caused by Listeria monocytogenes) are __________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "poultry and eggs/salad, cold cut meats, and unpasteurized milk and cheese"
+        },
+        {
+         "letter": "B",
+         "text": "fish and shellfish/ canned non-acidic foods"
+        },
+        {
+         "letter": "C",
+         "text": "game animals/ fermented fish and meat"
+        },
+        {
+         "letter": "D",
+         "text": "imported nuts/imported spices"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 30, Table 16.4): Salmonella: poultry and egg; Listeria meningitis: \"uncooked or undercooked meat, raw salad, and unpasteurized milk, deli meat, and cheese.\"",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Manufactured food",
+     "questions": [
+      {
+       "id": "ch16-q51",
+       "number": 51,
+       "stem": "Which of these Hazard Analysis and Critical Control Points (HCAAP) applies to the production facilities?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Conditions of utensils."
+        },
+        {
+         "letter": "B",
+         "text": "Employee health and proper handwashing by workers."
+        },
+        {
+         "letter": "C",
+         "text": "Contact of raw products and unsanitary products to food items."
+        },
+        {
+         "letter": "D",
+         "text": "Safety of water contacting food items and the preparation surfaces."
+        },
+        {
+         "letter": "E",
+         "text": "Pest control and proper labeling/safe storage of hazardous chemicals."
+        }
+       ],
+       "answer": "E",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 31, Table 16.5): the items listed for production facilities are contact of non-food chemicals (lubricants, disinfectants) with food, proper labeling and safe storage of the hazardous chemicals, and exclusion of pests. Handwashing and employee health apply to food handlers; water safety, utensils and raw-product contact apply to production methods.",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Microbes in food manufacturing: Fermented dairy, meat, and vegetables",
+     "questions": [
+      {
+       "id": "ch16-q52",
+       "number": 52,
+       "stem": "Which of the following dairy products is not a fermented food item?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Sweet acidophilus milk."
+        },
+        {
+         "letter": "B",
+         "text": "Cultured buttermilk."
+        },
+        {
+         "letter": "C",
+         "text": "Acidophilus milk."
+        },
+        {
+         "letter": "D",
+         "text": "Sour cream."
+        },
+        {
+         "letter": "E",
+         "text": "Yogurt."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 32): \"Sweet acidophilus milk contains 2-5% (by volume) of Lactobacillus acidophilus starter culture. The mixture is used as a probiotic (live microbes used for health benefits) without fermentation\"; only sour acidophilus milk is fermented (for several days at 37 degrees C). Cultured buttermilk, sour cream and yogurt are fermented.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q53",
+       "number": 53,
+       "stem": "Dairy products are fermnted with a starter culture containing each of these genera of bacteria EXCEPT the genus ____________, which is used in fermenting meat and vegetables.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Propionibacterium"
+        },
+        {
+         "letter": "B",
+         "text": "Streptococcus"
+        },
+        {
+         "letter": "C",
+         "text": "Lactobacillus"
+        },
+        {
+         "letter": "D",
+         "text": "Pediococcus"
+        },
+        {
+         "letter": "E",
+         "text": "Penicillium"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 32-34 and Table 16.6): dairy starters use Streptococcus, Lactobacillus and Propionibacterium (cheese), and Penicillium (a fungus, in cheese); Pediococcus is used for meat (with Lactobacillus) and pickled vegetables but not dairy.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q54",
+       "number": 54,
+       "stem": "Of the additives added to meat before fermentation, __________ prevents germination of endospores and enhances radish color but adds potential carcinogens.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "spices."
+        },
+        {
+         "letter": "B",
+         "text": "sugar and salt."
+        },
+        {
+         "letter": "C",
+         "text": "sodium nitrite."
+        },
+        {
+         "letter": "D",
+         "text": "organic food colors."
+        },
+        {
+         "letter": "E",
+         "text": "starter culture containing Lactobacillus sp. and/or Pediococcus sp."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 33): \"sodium nitrite (NaNO2) suppresses the germination of bacterial endospores (especially the endospores of Clostridium botulinum) and enhances the reddish color of processed meat.\" Nitrite can form nitrosamines, which are carcinogens.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q55",
+       "number": 55,
+       "stem": "In fermenting vegetables, _________ causes pickling, and ________ is not needed for the process.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "treating with sodium hydroxide solution/ a gas outlet in the vat"
+        },
+        {
+         "letter": "B",
+         "text": "adding lime or alum to the vat/ incubating the vat at temperature"
+        },
+        {
+         "letter": "C",
+         "text": "adding salt to 8%/ a starter culture containing Lactobacillus sp., Pediococcus sp., and Leuconostoc sp."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 34): pickling is \"curing in brine containing 8% NaCl\"; \"Lactic acid bacteria (of genera Lactobacillus, Pediococcus, Leuconostoc, etc.) abundant in raw fruits and vegetables serve as the starters,\" so no starter culture needs to be added. (Lime or alum makes pickles crunchy and sodium hydroxide removes the bitter polysaccharide from olives, but neither causes pickling.)",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Microbes in food manufacturing: Fermented alcoholic beverages",
+     "questions": [
+      {
+       "id": "ch16-q56",
+       "number": 56,
+       "stem": "Which of these items is the so-called ‘Must’ (the item fermented to prepare alcoholic beverages)?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Dried and milled sprouted barley seeds."
+        },
+        {
+         "letter": "B",
+         "text": "Grape juice with solids (mechanically crushed grape bunches)."
+        },
+        {
+         "letter": "C",
+         "text": "Fluid separated from cooked milled sprouted barley seed suspended in water"
+        },
+        {
+         "letter": "D",
+         "text": "Dried and milled sprouted barley suspended in water and heated to activate amylase."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 34): \"Select cultivars of... grapes... are crushed in a machine. The resulting mix of juice and solids is called must.\"",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q57",
+       "number": 57,
+       "stem": "Which of the following is a lager beer?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Grape juice, fermented at room temperature, alcohol contents 12-15%."
+        },
+        {
+         "letter": "B",
+         "text": "Malted barley starch with hop extract, fermented at 24oC, alcohol contents 3-6%."
+        },
+        {
+         "letter": "C",
+         "text": "Malted barley starch with hop extract, fermented at 10oC, alcohol contents 3-6%."
+        },
+        {
+         "letter": "D",
+         "text": "Malted grain starch, fermented at room temperature, alcohol contents up to 35-46%."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 35): beer is made from malted barley starch with hop resins; fermentation is performed at 15-24 degrees C to produce ale beer or at about 10 degrees C to produce lager beer; beer is about 5% alcohol (light beer 2-4%). Spirits are 35-46% alcohol; wine reaches about 15%.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q58",
+       "number": 58,
+       "stem": "Tequila is a standalone spirit for ______; spirits are different from beer in terms of ___________.",
+       "options": [
+        {
+         "letter": "A",
+         "text": "being derived from fruits, not grains/ fungus species used in fermenting"
+        },
+        {
+         "letter": "B",
+         "text": "containing alcohol contents over 35%/ temperature maintained during fermentation"
+        },
+        {
+         "letter": "C",
+         "text": "not being aged before bottling/ how alcohol is aged and processed after fermentation"
+        },
+        {
+         "letter": "D",
+         "text": "not being fermented by a fungus/ sources of fermentable sugar and length of fermentation"
+        }
+       ],
+       "answer": "D",
+       "answerSource": "derived",
+       "answerRationale": "His text (pages 36-37 and Table 16.6): \"Tequila is produced from fluid extracted from blue agave and is fermented by a bacterium (Zymomonas mobilis),\" so it is not fermented by a fungus (yeast), unlike other spirits. Spirits come from many sugar and starch sources (grains, fruits, tubers, sugarcane, agave) and their mash keeps releasing sugar during fermentation, whereas beer is made from malted grain and is not distilled. Not certain. How sure I am: medium (about 70%). Runner-up C: the second half of C (\"how alcohol is aged and processed after fermentation,\" meaning distillation) matches his Figure 16.26 caption, but the first half of C (\"not being aged before bottling\") is wrong because spirits are aged in wooden casks.",
+       "confidence": "unsure",
+       "likelyOptions": [
+        "C"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Additional fermented foods",
+     "questions": [
+      {
+       "id": "ch16-q59",
+       "number": 59,
+       "stem": "How are sourdough breads different from ordinary raised breads?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Sourdough bread dough, unlike ordinary bread, is mixed with a starter culture of lactic acid bacteria before fermenting."
+        },
+        {
+         "letter": "B",
+         "text": "Sourdough bread is raised by CO2 released by bacteria, whereas ordinary breads are raised CO2 released by yeast."
+        },
+        {
+         "letter": "C",
+         "text": "Sourdough bread retains alcohol, whereas ordinary bread loss loses alcohol during baking."
+        },
+        {
+         "letter": "D",
+         "text": "Sourdough bread dough is acidified with citrus fruits before raising and baking."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 36): \"A starter culture of lactic acid bacteria can be added to the dough to produce (fermented) sourdough bread.\" Both breads are raised by carbon dioxide from baker's yeast; alcohol evaporates in baking.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q60",
+       "number": 60,
+       "stem": "Which of these is correct about soy sauce?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "The starter culture for soy sauce fermentation consists of salt-tolerant Lactobacilli and Pediococcus sp."
+        },
+        {
+         "letter": "B",
+         "text": "Soy sauce contains up to 18% salt and may contain carcinogens such as ethyl carbamate."
+        },
+        {
+         "letter": "C",
+         "text": "The fungus Aspergillus oryzae ferments amino acids and sugars released from soy flour."
+        },
+        {
+         "letter": "D",
+         "text": "Aging and additives are unnecessary for enhancing soy sauce flavor."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 36): salt is added \"to a final concentration of about 18%\" and traditionally made soy sauce \"may contain toxic chemicals including ethyl carbamate, a carcinogen.\" No starter culture is added, enzymes of Aspergillus oryzae digest the starch and proteins, and aging for a year or more is part of the process.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q61",
+       "number": 61,
+       "stem": "Which of these is brewed vinegar?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Alcohol in the fermented juice or mashed grain oxidized to acetic acid by the enzymes of Gluconobacter sp."
+        },
+        {
+         "letter": "B",
+         "text": "An aqueous solution of acetic acid synthesized using methanol and carbon monoxide."
+        },
+        {
+         "letter": "C",
+         "text": "Apple or grape juice fermented with a mixture of yeast and anaerobic bacteria."
+        },
+        {
+         "letter": "D",
+         "text": "Glutamic acid released by Micrococcus glutamicus in a rich culture broth."
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 36): \"Vinegar (4% acetic acid by volume) is generally produced from dilute alcohol by acetic acid bacteria of the genera Acetobacter and Gluconobacter.\" Kombucha vinegar uses yeast and anaerobic bacteria; spirit vinegar can be synthetic; glutamic acid is monosodium glutamate.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q62",
+       "number": 62,
+       "stem": "Which of these is the THIRD of the four procedures in manufacturing gasohol?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Sugar is obtained from diverse sources of starch, sucrose, and other polysaccharides, including cellulose."
+        },
+        {
+         "letter": "B",
+         "text": "Sugar is released from starch by malting and mashing, fungal enzymes, or sulfuric acid."
+        },
+        {
+         "letter": "C",
+         "text": "Sugar is fermented by high alcohol-tolerant yeast, and then ethanol is distilled."
+        },
+        {
+         "letter": "D",
+         "text": "Distilled ethanol is mixed/blended with petroleum."
+        }
+       ],
+       "answer": "C",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 36): fuel-grade ethanol: sugar is first obtained from the starch or sugar source (1), sugar is released from starch by malting and mashing, dilute sulfuric acid or fungal amylase (2), the mash is fermented \"using high-alcohol- tolerant strains of yeast\" and the alcohol is then separated by distillation (3), and the ethanol is blended with petroleum to make gasohol (4).",
+       "likelyOptions": []
+      }
+     ]
+    },
+    {
+     "heading": "Food preservation",
+     "questions": [
+      {
+       "id": "ch16-q63",
+       "number": 63,
+       "stem": "Of the perishable food items, __________ can be cold-pasteurized, and _________ food items are industrially autoclaved and then aseptically handled for canning (to prevent contamination with and germination of Clostridium botulinum endospores).",
+       "options": [
+        {
+         "letter": "A",
+         "text": "milk/ non-acidic"
+        },
+        {
+         "letter": "B",
+         "text": "fruit juice/ non-acidic"
+        },
+        {
+         "letter": "C",
+         "text": "dairy products other than milk/ acidic"
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 38): \"fruit juices are cold pasteurized using high pressure\"; \"food items of neutral pH are autoclaved (to inactivate Clostridium botulinum endospores) before canning,\" while acidic foods are only cooked. Milk is heat- pasteurized.",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q64",
+       "number": 64,
+       "stem": "Which of these statements is CORRECT about food freezing?",
+       "options": [
+        {
+         "letter": "A",
+         "text": "Worm eggs and larvae in fish and meat (including meat of wild games) inactivate if frozen at -21 degrees C for seven days."
+        },
+        {
+         "letter": "B",
+         "text": "Non-defrosting freezers are better than self-defrosting freezers for long-term storage of food items."
+        },
+        {
+         "letter": "C",
+         "text": "Freezing (a -15 degrees C for a week) kills fungi, protozoa, and bacteria and inactivates viruses."
+        },
+        {
+         "letter": "D",
+         "text": "Fatty foods become rancid in the freezer as cellular lipases break down lipids."
+        },
+        {
+         "letter": "E",
+         "text": "Freezer burn is the denaturing and coagulation of proteins."
+        }
+       ],
+       "answer": "B",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 38): \"Self-defrosting freezers should not be used for storing frozen food because repeated heat-thaw cycles... damage food texture.\" The others are wrong: worm eggs in the meat of game animals \"may or may not be killed\" at -21 degrees C (A); freezing does not kill all fungi, protozoa, bacteria and viruses (C); fatty foods turn rancid by oxidation of unsaturated fats (D); freezer burn is dehydration and oxidative damage (E).",
+       "likelyOptions": []
+      },
+      {
+       "id": "ch16-q65",
+       "number": 65,
+       "stem": "The FDA approved food irradiation only using gamma radiation emitted by radioactive cobalt isotopes (60Co27), mainly because the isotope___________, and the dose needed for fully decontaminating red meat is ______ kiloGray (kGy).",
+       "options": [
+        {
+         "letter": "A",
+         "text": "is not fissile/ 4.5-7.0"
+        },
+        {
+         "letter": "B",
+         "text": "emits weak gamma radiation/ 1-3"
+        },
+        {
+         "letter": "C",
+         "text": "has a short half-life of 5 years/ 3-5"
+        }
+       ],
+       "answer": "A",
+       "answerSource": "derived",
+       "answerRationale": "His text (page 38-39, Table 16.7): cobalt-60 was approved \"because the cobalt isotope has a half-life of about 5 years, it generates strong gamma radiation, the isotope is easy to manufacture and dispose of, but the isotope is not fissile\"; the dose for red meat is 4.5 kGy (fresh) and 7.0 kGy (frozen). 3.0 kGy is for poultry and 1.0 kGy for all food (insect control).",
+       "likelyOptions": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

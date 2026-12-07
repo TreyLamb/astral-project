@@ -229,6 +229,12 @@ his fastest or tied with lap 1. He does not set a number for the last lap. The p
 the start of the last lap (goal minus his lap 1 time). His 11/26 400s show the same shape: 1:46 first, 1:46 last.
 The 10/22 lap splits are not on record anywhere (only the 16:42 total); add them here if he sends them.
 
+**RESULT Thu 12/3 (Trey, 2026-12-03): PFRA retest 2-mile = 16:27** (8:14 per mile; about VDOT 36.3 by the Daniels formula, up from 35.6).
+15 s faster than 10/22 (16:42). Missed his stated goals: 15:46 (by 41 s) and the 16:08 bare minimum (by 19 s). Splits per 0.2 mile
+(cumulative checked, all add up): 1:29, 1:36, 1:40, 1:38, 1:41, 1:45, 1:43, 1:44, 1:43, 1:28. Cumulative 1:29, 3:05, 4:45, 6:23, 8:04,
+9:49, 11:32, 13:16, 14:59, 16:27. Mile 1 = 8:04, mile 2 = 8:23 (19 s slower). Shape: fast start (lap 1 = 7:25 per mile pace),
+laps 2-9 between 1:36 and 1:45, last lap fastest at 1:28 (7:20 per mile pace), which matches how he says he races.
+
 | Lap (outdoors) | 15:46 lap | Clock | 16:08 lap | Clock |
 |---|---|---|---|---|
 | 1 | 1:55 | 1:55 | 1:58 | 1:58 |

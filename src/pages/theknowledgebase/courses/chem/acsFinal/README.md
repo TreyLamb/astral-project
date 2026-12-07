@@ -4,6 +4,13 @@ Built 2026-12-02 for the CHEM 1210 ACS final (Mon 2026-12-07, 1 PM; ACS first-te
 Trey: every question must be a real ACS study-guide question or a sibling in the identical ACS frame and difficulty;
 pick one topic, pick how many questions; hints on every question.
 
+**The standard for every question (Trey, 2026-12-06):** a question is either a real ACS study-guide question, or a version
+of one. A version keeps the guide question's wording and its question type, and changes only up to three variables, such
+as the element, the substance or the numbers. Wording changes only to fit those variables. Changing the question type or
+the point it tests is not allowed, and neither is a style invented for the bank. Examples Trey gave: "Which compound
+contains a +1 ion?" (only the compounds change); "Bromine occurs naturally as a mixture of two isotopes..." (the element,
+and the two masses, change). Styles with no real guide item behind them were removed on 2026-12-06 (six in t8-states.js).
+
 - Source: Drive `SupplementalCourseDocs/chem/acs exam study guide 2nd edition.pdf`, first-term chapters only
   (Toolbox + Ch 1-8 = course chapters 1-10). PDF page = printed page + 6 or + 7 (check the page footer).
 - One file per ACS chapter (`t0-toolbox.js` ... `t8-*.js`). A TOPIC = one worked Study Question + the Practice

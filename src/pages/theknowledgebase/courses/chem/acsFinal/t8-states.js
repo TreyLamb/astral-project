@@ -562,7 +562,7 @@ export const TOPICS_T8 = [
     id: 't8-gas-laws', acs: 8, sq: 'SQ-3', title: 'Combined gas law: one gas in two conditions', sections: ['9-3'],
     styles: [
       reuse('chem1-09-single-law-unknown-condition', LADDER_GAS_LAW), reuse('chem1-09-single-law-final', LADDER_GAS_LAW),
-      reuse('chem1-09-combined-any-unknown', LADDER_GAS_LAW), reuse('chem1-09-law-proportional-reasoning', LADDER_GAS_LAW),
+      reuse('chem1-09-law-proportional-reasoning', LADDER_GAS_LAW),
     ],
     items: [
       {
@@ -607,7 +607,6 @@ export const TOPICS_T8 = [
     id: 't8-partial-pressure', acs: 8, sq: 'SQ-5', title: 'Gas mixtures and partial pressure', sections: ['9-4'],
     styles: [
       reuse('chem1-09-dalton-particle-picture', LADDER_PARTIAL), reuse('chem1-08-mole-fraction-pressure', LADDER_PARTIAL),
-      reuse('chem1-09-dalton-mole-fraction-mass', LADDER_PARTIAL),
     ],
     items: [
       { ref: 'SQ-5', stem: 'If the diagram shown is representative of the particles in a sample of ideal gases, which statement is true? (The diagram shows 4 particles of gas A, 5 particles of gas B and 3 particles of gas C.)', choices: ['A has the largest partial pressure.', 'B has the largest partial pressure.', 'C has the largest partial pressure.', 'All partial pressures are equal.'], answer: 'B', style: 'dalton-particle-picture', explanation: 'Count the particles: 4 of A, 5 of B, 3 of C, which stand for moles. The partial pressure is the pressure a gas would exert alone in the container, and by Avogadro\'s law pressure is proportional to moles, so the gas with the most particles (B) has the largest partial pressure.' },
@@ -619,7 +618,7 @@ export const TOPICS_T8 = [
     id: 't8-kmt', acs: 8, sq: 'SQ-6', title: 'Kinetic molecular theory and molecular speeds', sections: ['9-5'],
     styles: [
       styleMbLabel, reuse('chem1-09-mb-curves', LADDER_KMT), reuse('chem1-09-kmt-reasoning', LADDER_KMT),
-      reuse('chem1-09-kmt-speed-calcs', LADDER_KMT), reuse('chem1-09-graham-rate-ratio', LADDER_KMT),
+      reuse('chem1-09-graham-rate-ratio', LADDER_KMT),
     ],
     items: [
       { ref: 'SQ-6', stem: 'The graph represents four different gases at the same temperature. Which are the correct labels for curves I-IV? (Curve I peaks at the lowest speed and is the tallest and narrowest; curve IV peaks at the highest speed and is the lowest and broadest.)', choices: ['I CO₂, II F₂, III Cl₂, IV Kr', 'I Kr, II CO₂, III Cl₂, IV F₂', 'I Kr, II Cl₂, III CO₂, IV F₂', 'I F₂, II CO₂, III Cl₂, IV Kr'], answer: 'C', style: 'mb-label', p: { ids: ['Kr', 'Cl2', 'CO2', 'F2'] } },
@@ -641,7 +640,7 @@ export const TOPICS_T8 = [
   },
   {
     id: 't8-boiling-point', acs: 8, sq: 'SQ-8', title: 'Boiling point and intermolecular forces', sections: ['10-2'],
-    styles: [reuse('chem1-10-bp-rank-from-forces', LADDER_BP), styleBpExtreme, reuse('chem1-10-bp-which-higher', LADDER_BP)],
+    styles: [reuse('chem1-10-bp-rank-from-forces', LADDER_BP), styleBpExtreme],
     items: [
       { ref: 'SQ-8', stem: 'What is the correct order of increasing normal boiling point of NaCl, Br₂ and ICl?', choices: ['Br₂ < ICl < NaCl', 'ICl < Br₂ < NaCl', 'NaCl < Br₂ < ICl', 'NaCl < ICl < Br₂'], answer: 'A', style: 'bp-rank-from-forces', explanation: 'Stronger attractions mean a higher boiling point. NaCl is ionic (the strongest). ICl is polar, so it has dispersion and dipole-dipole forces. Br₂ is nonpolar with dispersion forces only, so it is lowest: Br₂ < ICl < NaCl. (These rules compare molecules of similar size, as Br₂ and ICl are.)' },
       { ref: 'PQ-21', stem: 'Which substance has the lowest boiling point?', choices: ['CH₄', 'CCl₄', 'CBr₄', 'CI₄'], answer: 'A', style: 'bp-extreme', explanation: 'All four are nonpolar tetrahedral molecules with only dispersion forces, so size decides. CH₄ (16 g·mol⁻¹) is the smallest, so it has the weakest dispersion forces and the lowest boiling point; CCl₄ is 154, CBr₄ 332 and CI₄ 520 g·mol⁻¹.' },
@@ -669,7 +668,7 @@ export const TOPICS_T8 = [
   },
   {
     id: 't8-phase-diagrams', acs: 8, sq: 'SQ-11', title: 'Phase diagrams and changes of state', sections: ['10-4'],
-    styles: [stylePressureChange, stylePdMove, stylePdPoint, reuse('chem1-10-pd-path-change', LADDER_PD), reuse('chem1-10-pd-features', LADDER_PD, { space: 27 })],
+    styles: [stylePressureChange, stylePdMove, stylePdPoint],
     items: [
       { ref: 'SQ-11', stem: 'A pure substance is initially at 365 K and 545 torr. What happens to the substance when the pressure is increased to 760 torr at constant temperature? (In the guide\'s phase diagram the starting point lies in the gas region and the end point, at the same temperature, lies in the liquid region.)', choices: ['The substance boils and becomes a gas.', 'The substance melts and becomes a liquid.', 'The substance sublimes and becomes a gas.', 'The substance condenses and becomes a liquid.'], answer: 'D', style: 'pd-pressure-change', p: { T: 365, P1: 545, P2: 760, vp: 650, up: true } },
       { ref: 'PQ-28', stem: 'Which point corresponds to the normal boiling point of a substance? (In the guide\'s phase diagram, point A is where the three lines meet, point B is where the solid-liquid line crosses the 1 atm line, point C is where the liquid-gas line crosses the 1 atm line, and point D is the upper end of the liquid-gas line.)', choices: ['Point A', 'Point B', 'Point C', 'Point D'], answer: 'C', style: 'pd-feature-point', p: { order: ['triple', 'melt', 'boil', 'crit'], ask: 'boil', forms: [0, 0, 0, 0] } },
