@@ -5,7 +5,7 @@
 // CH1_REAL_ITEMS — verbatim questions from Trey's actual AcademiQ quizzes (Quiz 2/3/4, sections
 // 1-4 through 1-7) plus one he pasted himself (bookq's.md). This is AGENT-PROMPT.md §5's class 8
 // "REAL TEST ITEM": kept verbatim, provenance-tagged. Source PDFs live in
-// G:\My Drive\SupplementalCourseDocs\CHEM 1210\ ("q2. sec 1.4-1.5 #2/#3.pdf", "q3.1-3*.pdf",
+// G:\My Drive\SupplementalCourseDocs\CHEM1210\ ("q2. sec 1.4-1.5 #2/#3.pdf", "q3.1-3*.pdf",
 // "q4.1-7.1.pdf") — AcademiQ draws each quiz from a small per-section item pool, so 6 exports
 // across 3 quizzes gave near-complete coverage with heavy repeats across attempts; duplicates are
 // collapsed here to one entry, keeping the clearest phrasing/best explanation seen.

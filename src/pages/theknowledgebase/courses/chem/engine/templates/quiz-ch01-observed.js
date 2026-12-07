@@ -1,5 +1,5 @@
 // Built from Trey's OWN GRADED QUIZZES — Canvas attempt-review exports of Quiz 2 (Sec 1-4 to
-// 1-5), Quiz 3 (Sec 1-6) and Quiz 4 (Sec 1-7), in `SupplementalCourseDocs/CHEM 1210/`.
+// 1-5), Quiz 3 (Sec 1-6) and Quiz 4 (Sec 1-7), in `SupplementalCourseDocs/CHEM1210/`.
 // All six PDFs are Exam 1 material. This is the highest-fidelity source in the whole project:
 // the instructor's actual wording, his actual distractors, and the answer he marked correct.
 //

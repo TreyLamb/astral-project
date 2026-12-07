@@ -18,6 +18,17 @@ import { buildTopicSet, buildAcsFinal } from '../acsFinal/index.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
+// HELP ME (Trey, 2026-12-06): opens Perplexity with the question pasted in and a short ask to be
+// TAUGHT it rather than handed the answer. It is a link, not window.open, so Safari on his iPhone
+// never blocks it as a popup, and the test stays open in its own tab.
+const HELP_PROMPT = "I'm studying for my general chemistry final (ACS first-term level) and I'm stuck on the question below. "
+  + 'First list the foundational concepts, equations and constants I should already know to answer it, and explain each one briefly. '
+  + 'Then teach me how to solve it step by step, saying why each step is done, so I can solve similar problems on my own. '
+  + 'Finally, tell me what mistake each wrong answer choice comes from.';
+const helpUrl = (q) => `https://www.perplexity.ai/search?q=${encodeURIComponent(
+  `${HELP_PROMPT}\n\n${q.stem}\n\n${q.choices.map((c, i) => `${LETTERS[i]}. ${c}`).join('\n')}`,
+)}`;
+
 // The run in progress is saved to this browser after every answer, so a crash or a refresh never
 // costs a test again (2026-11-02: a results-screen crash lost a 40-question, 3-hour run).
 // /TKB/courses/chem/drill/run?resume=last reopens it, answers and position intact.
@@ -384,6 +395,7 @@ export default function ChemDrillRunner({ practice = null }) {
 
       {/* Side panel: on a PC it sits to the right of the question; on a phone it drops below. */}
       <aside className="chq-side">
+        <a className="chq-btn chq-help" href={helpUrl(q)} target="_blank" rel="noopener noreferrer">HELP ME</a>
         {(() => {
           const hints = chemHints(q, allChemTemplates().find((t) => t.id === q.templateId)?.name);
           return (

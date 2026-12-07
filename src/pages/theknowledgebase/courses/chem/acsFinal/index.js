@@ -7,7 +7,7 @@
 // difficulty."
 //
 // SOURCE: "Preparing for Your ACS Examination in General Chemistry", 2nd ed. (ACS Exams, 2018),
-// Drive SupplementalCourseDocs/chem/acs exam study guide 2nd edition.pdf. First-term chapters only
+// Drive SupplementalCourseDocs/CHEM1210/ACS_StudyGuide.pdf. First-term chapters only
 // (Toolbox + Ch 1-8 = his CHEM 1210 chapters 1-10); chapters 9-16 are second term and are not here.
 //
 // TOPIC = one worked Study Question (SQ) of the guide plus the Practice Questions (PQ) the guide

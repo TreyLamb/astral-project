@@ -161,7 +161,7 @@ export const EXAMS = [
 //
 // Bump this as the term moves. Everything scoped by it follows automatically:
 // Quick Review's default and its "not covered yet" labels both read from here.
-export const STUDIED_THROUGH_CHAPTER = 6; // 2026-10-27: Quizzes 18-20 cover ch 6, Exam 3 (ch 1-6) is 2026-11-02
+export const STUDIED_THROUGH_CHAPTER = 10; // 2026-12-06: Quizzes 26-28 covered ch 9-10; the ACS final (ch 1-10) is 2026-12-07
 
 /** The exam whose scope matches how far the class has got — Quick Review's default. */
 export const currentExamId = () =>

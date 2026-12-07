@@ -1,6 +1,6 @@
 // Gaps found by auditing the bank against Trey's ACTUAL assigned textbook — the AcademiQ
 // "Fall 2026 Chem 1210" course text his instructor wrote and hosts himself, exported to
-// `SupplementalCourseDocs/CHEM 1210/_academiq/` on 2026-09-02.
+// `SupplementalCourseDocs/CHEM1210/_academiq/` on 2026-09-02.
 //
 // WHY THIS FILE EXISTS AS ITS OWN SOURCE (2026-09-09)
 // The bank's first 88 templates were built from the ACS study guide's "Specific topics covered"

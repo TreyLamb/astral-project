@@ -38,7 +38,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://learn-ai-danielscott26.replit.app';
-const DEFAULT_OUT = 'G:/My Drive/SupplementalCourseDocs/CHEM 1210/_academiq';
+const DEFAULT_OUT = 'G:/My Drive/SupplementalCourseDocs/CHEM1210/_academiq';
 
 const argv = process.argv.slice(2);
 const has = (f) => argv.includes(f);

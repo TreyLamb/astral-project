@@ -35,7 +35,7 @@ exactly where to pick up. Update it at the end of every working block.
 
 Trey photographed it 2026-10-06 12:15 (the night before Exam 2). Transcribed the same hour:
 
-- **`<DRIVE>:\My Drive\SupplementalCourseDocs\CHEM 1210\IMG_8608-8609_exam-prep-study-guide.md`**
+- **`<DRIVE>:\My Drive\SupplementalCourseDocs\CHEM1210\IMG_8608-8609_exam-prep-study-guide.md`**
   (human-readable) and **`.json`** (structured: per-question `topics`/`skills`, a `topicIndex`,
   and both figures described in words). Source photos are `IMG_8608.HEIC` (Q1–22) and
   `IMG_8609.HEIC` (Q23–34). **Read the .md/.json — do not re-OCR the HEICs.**
@@ -65,7 +65,7 @@ MICR 2060's course detail page, "Read" section). Full technical detail, the matc
 real limitations, and the format inconsistencies handled: `AGENT-PROMPT.md` §3 "D in detail".
 
 - **All 76 MICR 2060 Canvas files are now actually on disk** at
-  `SupplementalCourseDocs/MICR 2060/files/` — they weren't before this session (only the module
+  `SupplementalCourseDocs/MICR2060/files/` — they weren't before this session (only the module
   *listing* had ever been captured). Getting them required a second browser script,
   `canvasDownloadFiles.js` (also copied to the Drive root next to `canvasCapture.js`), because
   this Canvas tenant's captured file URLs carry no verifier token and 500/redirect on any
@@ -235,7 +235,7 @@ filter dropdown — both already built into `WorksheetViewer.jsx`) extended to t
   mechanism this question isn't testing; a membrane hole directly and unambiguously destroys the
   proton gradient the synthase depends on, the same mechanism real uncouplers (DNP) use. Kept C.
 - **Next worksheet found and built: `mmahp-ch5-8`** (id `mmahp-ch5-8`, title "MMAHP Ch 5-8 — MCIs
-  for OLQ 5-8"), source `SupplementalCourseDocs/MICR 2060/files/MCI for OLQs 5-8 on MMAHP Ch 5-8.pdf`
+  for OLQ 5-8"), source `SupplementalCourseDocs/MICR2060/files/MCI for OLQs 5-8 on MMAHP Ch 5-8.pdf`
   — found alongside the ch1-4 PDF and its Canvas copy, confirming the Canvas-recovery pull from
   earlier this session got the whole series. 251 questions across 4 chapters (ch5 "Microbial
   Metabolism I" [64] — same title as ch1-4's own ch4, a real authoring quirk in the source, not a
@@ -807,7 +807,7 @@ produced no files**. Nothing from it was committed — the tree is clean, not ha
 - **Course-material source correction:** the MMAHP/MCI microbiology worksheet (`mmahp-ch1-4`)
   really is MICR 2060 — that was never in question. What *was* wrong: Trey's chem questions
   this whole thread were about a different, misidentified file. The actual **CHEM 1210**
-  source is `SupplementalCourseDocs/chem/acs exam study guide 2nd edition.pdf` — the official
+  source is `SupplementalCourseDocs/CHEM1210/acs exam study guide 2nd edition.pdf` — the official
   ACS "Preparing for Your ACS Examination in General Chemistry," 2nd ed. (2018), 209 pages,
   native text layer (readable, though exponents/subscripts/nuclear notation extract as
   garbage in plain-text — the rendered page itself is clean; use the `getScreenshot` render

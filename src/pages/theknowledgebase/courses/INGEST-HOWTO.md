@@ -174,7 +174,7 @@ Then **click through a handful of sections normally.** Each one you open gets ca
 })();
 ```
 
-Drop the downloaded `academiq-capture.json` into `SupplementalCourseDocs/chem/`.
+Drop the downloaded `academiq-capture.json` into `SupplementalCourseDocs/CHEM1210/`.
 
 **Then tell me, and I'll write a crawler that pulls the whole book in one go.** I need that
 capture first because I can't see the API's endpoint names from outside the login — with it, the

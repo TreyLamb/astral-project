@@ -6,7 +6,7 @@ Written 2026-10-13 after the instructor's **"MCI for OLQs 5-8 Answered & Explain
 
 ## 1. The key: where it is, when it opens, how to read it
 
-- File: `G:\My Drive\SupplementalCourseDocs\MICR 2060\files\MCI for OLQs 5-8 Answered & Explained.pdf`
+- File: `G:\My Drive\SupplementalCourseDocs\MICR2060\files\MCI for OLQs 5-8 Answered & Explained.pdf`
   (the 1-4 key is next to it). Applying it is one command:
   `node scripts/importMicrKey.mjs "<key.pdf>" --worksheet <worksheet.json> [--apply]` — dry run by default,
   refuses to write unless every question matches by number, stem and option text.

@@ -181,7 +181,7 @@ One-time actions, ordered by how much each unblocks. Total ≈ 10 minutes.
    due dates, not submission status. Steps: `INGEST-HOWTO.md` → "Canvas capture".
 7. **Chem quiz attempt PDFs** for every quiz taken since Quiz 4 — the single best study source
    (exact wording + what he missed). Canvas → quiz → attempt review → Print → Save as PDF → drop
-   in `SupplementalCourseDocs/CHEM 1210/`.
+   in `SupplementalCourseDocs/CHEM1210/`.
 
 ---
 

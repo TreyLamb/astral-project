@@ -2,7 +2,7 @@
 //
 // Source: IMG_8608.HEIC (Q1-22) + IMG_8609.HEIC (Q23-34), photographed by Trey 2026-10-06 and
 // transcribed the same hour by a parallel session into
-// `SupplementalCourseDocs/CHEM 1210/IMG_8608-8609_exam-prep-study-guide.{md,json}` — read those,
+// `SupplementalCourseDocs/CHEM1210/IMG_8608-8609_exam-prep-study-guide.{md,json}` — read those,
 // never re-OCR the photos. The sheet has NO answer key: every answer below was worked here and
 // every number recomputed. Stems are the sheet's wording (verbatim is required for his own course
 // material — theknowledgebase/CLAUDE.md), except where a figure had to be put into words (Q21,

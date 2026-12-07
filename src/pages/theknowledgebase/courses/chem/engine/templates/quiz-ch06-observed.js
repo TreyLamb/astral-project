@@ -1,5 +1,5 @@
 // Built from Trey's own graded CHEM 1210 Quiz 19 (Sec 6-3 to 6-4) and Quiz 20 (Sec 6-5), taken
-// 2026-11-02 the morning of Exam 3. PDFs: `SupplementalCourseDocs/chem/` (lowercase folder; these
+// 2026-11-02 the morning of Exam 3. PDFs: `SupplementalCourseDocs/CHEM1210/` (lowercase folder; these
 // two DO have a text layer, unlike the Exam 1 quizzes).
 //
 // These are GENERATORS modelled on the quiz's question KINDS, never copies of its items (Trey,

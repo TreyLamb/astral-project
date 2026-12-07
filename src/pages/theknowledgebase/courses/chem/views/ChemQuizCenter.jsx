@@ -205,7 +205,7 @@ export default function ChemQuizCenter() {
               <strong>From you:</strong> the attempt-review PDF for{' '}
               {needExport.map((q) => `Quiz ${q.num}`).join(', ')} — your exact questions, and the ones you missed, are the
               best practice there is. Canvas → the quiz → your attempt → Print → Save as PDF → drop it in
-              <code> SupplementalCourseDocs/CHEM 1210/</code>.
+              <code> SupplementalCourseDocs/CHEM1210/</code>.
             </p>
           )}
           {upcomingThin.length > 0 && (

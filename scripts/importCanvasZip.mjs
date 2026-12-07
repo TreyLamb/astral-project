@@ -30,7 +30,7 @@ if (!fs.existsSync(zipPath)) {
   process.exit(1);
 }
 
-const dest = path.join(OUT, COURSE, 'files');
+const dest = path.join(OUT, COURSE.replace(/\s+/g, ''), 'files');
 fs.mkdirSync(dest, { recursive: true });
 
 /**

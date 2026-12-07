@@ -19,7 +19,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 
 const DATA_DIR = path.join(import.meta.dirname, '../src/pages/theknowledgebase/courses/micr2060/reader/data');
-const SRC_DIR = 'G:/My Drive/SupplementalCourseDocs/MICR 2060/files';
+const SRC_DIR = 'G:/My Drive/SupplementalCourseDocs/MICR2060/files';
 const SCRATCH = path.join(import.meta.dirname, '../.openstax-match-tmp');
 
 // Real internal chapter numbers verified against each PDF's own "Chapter N" text - the folder's

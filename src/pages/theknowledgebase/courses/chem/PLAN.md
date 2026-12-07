@@ -214,4 +214,5 @@ temperature readings disagree with real data, so phase questions are built only 
 **Known gaps:** solids and unit cells (the book has no section on them; `chem1-08-bcc-density` stays the only one, 0 siblings),
 gas collected over water (not in the book), the ACS gate for 9-2 (the ACS guide has no manometer item), ACS-band depth in
 9-4, 10-2, 10-3 and 10-4 (5, 4, 5, 5 of the 6 needed), and the Maxwell-Boltzmann and vapor-pressure legacy templates still
-have only 4 practice siblings. `STUDIED_THROUGH_CHAPTER` is untouched at 6; it needs to be raised as the class reaches the chapters.
+have only 4 practice siblings. `STUDIED_THROUGH_CHAPTER` raised 6 -> 10 on 2026-12-06 (class finished ch 10; final 12-07),
+so Exam prep and Quick Review now default to the Final. Not pushed as of that date.

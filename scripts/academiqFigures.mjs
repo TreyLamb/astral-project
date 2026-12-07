@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const BASE = 'https://learn-ai-danielscott26.replit.app';
-const DEFAULT_DIR = 'G:/My Drive/SupplementalCourseDocs/CHEM 1210/_academiq';
+const DEFAULT_DIR = 'G:/My Drive/SupplementalCourseDocs/CHEM1210/_academiq';
 
 const argv = process.argv.slice(2);
 const arg = (f, d = null) => {

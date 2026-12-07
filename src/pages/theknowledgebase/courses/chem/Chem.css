@@ -451,6 +451,7 @@
 .chq-main { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
 .chq-side { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
 .chq-side .chq-hints { display: flex; flex-direction: column; gap: .5rem; }
+.chq-help { font-weight: 700; letter-spacing: .04em; text-align: center; text-decoration: none; min-height: 44px; display: flex; align-items: center; justify-content: center; }
 @media (min-width: 1000px) {
   .chq-runner-body { grid-template-columns: minmax(0, 1fr) minmax(300px, 30%); }
   .chq-side { position: sticky; top: 1rem; }

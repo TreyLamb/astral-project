@@ -73,8 +73,11 @@ const slug = (s) => String(s).replace(/[<>:"/\\|?*\x00-\x1f]/g, '').replace(/\s+
 function courseFolder(rec) {
   const raw = String(rec.course_code || rec.name || 'course').split('|')[0].trim();
   const m = raw.match(/^([A-Z]{2,5})[\s-]*(\d{3,4}[A-Z]?)\b/i);
-  return slug(m ? `${m[1].toUpperCase()} ${m[2].toUpperCase()}` : raw);
+  if (!m) return slug(raw);
+  const code = `${m[1].toUpperCase()}${m[2].toUpperCase()}`;
+  return COURSE_FOLDER[code] ?? code;
 }
+const COURSE_FOLDER = { AERO1100: 'AEROS110', AERO2100: 'AEROS210' };
 const ensure = (d) => fs.mkdirSync(d, { recursive: true });
 // Canvas stores due_at in UTC. A deadline of 11:59pm Denver is 05:59Z the NEXT DAY, so
 // formatting in UTC reports almost every deadline one day late - which for a scheduling tool is

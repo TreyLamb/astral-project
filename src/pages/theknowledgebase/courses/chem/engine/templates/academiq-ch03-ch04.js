@@ -3,7 +3,7 @@
 // Two halves:
 //
 // 1. BOOK BANKS - the "Additional Exercises" that close every section of AcademiQ chapters 3 and
-//    4 (`SupplementalCourseDocs/CHEM 1210/_academiq/ch03-*.md`, `ch04-*.md`). His instructor
+//    4 (`SupplementalCourseDocs/CHEM1210/_academiq/ch03-*.md`, `ch04-*.md`). His instructor
 //    writes the midterms against this book, so its own multiple-choice items are the closest
 //    thing to the exam's voice that exists. Quoted as written - required for course material
 //    (theknowledgebase/CLAUDE.md scope note).

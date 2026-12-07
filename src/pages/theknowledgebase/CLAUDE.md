@@ -100,7 +100,7 @@ convention — see `DATA-MODEL.md`'s Content Strategy section).
 
 ℹ️ **An instructor's own review handout is the highest-value document in the folder — treat it
 as an exam blueprint, not as more notes.** Added 2026-09-09 after CHEM 1210's "Ch 1-2 Review"
-(`SupplementalCourseDocs/IMG_0008.jpg`, `IMG_0009.jpg`) turned out to surface **fifteen skills
+(`SupplementalCourseDocs/CHEM1210/IMG_0008.jpg`, `IMG_0009.jpg`) turned out to surface **fifteen skills
 the 88-template chem bank could not ask at all** — acid nomenclature, accuracy vs. precision,
 counting significant figures, squared-unit conversion, the law of definite proportions, ionic
 vs. molecular classification, and more. A bank built from a textbook's chapter structure will
@@ -148,7 +148,7 @@ instructor's own midterms, even when the course ends in that standardized exam.*
 2026-09-09 auditing chem. CHEM 1210's final really is an ACS exam, so building the first 88
 templates from the ACS study guide's topic lists was defensible — but the four midterms are
 written by the instructor against **his own textbook** (AcademiQ, exported to
-`SupplementalCourseDocs/CHEM 1210/_academiq/`, 10 chapters / 55 sections / 748k chars), and
+`SupplementalCourseDocs/CHEM1210/_academiq/`, 10 chapters / 55 sections / 748k chars), and
 nobody had ever checked the bank against it. Reading ONE section of it (§1-6) against the bank
 turned up three more untested skills, one of which (`reading an instrument to one estimated
 digit`) was **taught by our own lesson and tested by nothing** — an orphan under Doctrine rule 2
@@ -156,7 +156,7 @@ that hid because it shares the `significant-figures` concept id with the arithme
 Audit against the actual assigned text, section by section, before believing a coverage number.
 
 🔴 **His Canvas quiz PDFs ARE the best source in the project — and the questions start on
-PAGE 3.** Six graded attempt-reviews in `SupplementalCourseDocs/CHEM 1210/`, carrying the
+PAGE 3.** Six graded attempt-reviews in `SupplementalCourseDocs/CHEM1210/`, carrying the
 instructor's exact wording, his exact distractors, the marked correct answer AND per-distractor
 feedback. Two traps stack, and hitting both got them written off as empty on 2026-09-09:
 
@@ -261,7 +261,7 @@ hints, and with A-D answer hotkeys he had already asked to be removed (Ctrl+C an
 - **no letter hotkeys for answering**, and no hotkey ever fires on a Ctrl/Cmd/Alt chord;
 - the reference sheet openable mid-run where the course has one.
 Before claiming a feature "doesn't exist", search the whole repo AND his Drive (the Exam 2 hint ladders lived in
-`SupplementalCourseDocs/CHEM 1210/Exam2_Skill_Sweep.html`). Batch fixes into ONE push. Open follow-up: rebuild the CHEM runner
+`SupplementalCourseDocs/CHEM1210/Exam2_Skill_Sweep.html`). Batch fixes into ONE push. Open follow-up: rebuild the CHEM runner
 on the shared pattern.
 
 ## 📚 Public sources for study material: the `public-curriculum` skill
@@ -826,6 +826,11 @@ Add under a ## Environment / Tooling section.\n\n## Shell & editing on this mach
 12. A direct, obvious way to START a test from the place he will look for it. A study page that lists templates with no start
    button is a dead end.
 13. Works on his iPhone in Safari at phone width: tap targets, no hover-only controls.
+
+(2026-12-06) **CHEM tests: a HELP ME button on every question** opens Perplexity in a new tab with the question, its choices
+and a 4-sentence ask to be taught it (foundations first, then the steps, never just the answer): `helpUrl` in
+`courses/chem/views/ChemDrillRunner.jsx`. It is a plain link, not `window.open`, so iPhone Safari never blocks it. Not on the
+AFOQT runners unless he asks.
 
 ## 🧪 Question engines (AFOQT, course engines, every future test): read the skill FIRST
 

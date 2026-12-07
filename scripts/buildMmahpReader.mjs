@@ -17,7 +17,7 @@ import { execSync } from 'node:child_process';
 import { PDFParse } from 'pdf-parse';
 import sharp from 'sharp';
 
-const SRC_DIR = 'G:/My Drive/SupplementalCourseDocs/MICR 2060/files';
+const SRC_DIR = 'G:/My Drive/SupplementalCourseDocs/MICR2060/files';
 const OUT_DIR = path.join(import.meta.dirname, '../src/pages/theknowledgebase/courses/micr2060/reader/data');
 const IMG_OUT_DIR = path.join(import.meta.dirname, '../public/mmahp');
 const IMG_PUBLIC_BASE = '/mmahp';
