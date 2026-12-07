@@ -104,6 +104,18 @@ export default function ChemExamPrep() {
       </section>
 
       <section className="chq-sheet-callout">
+        <h3>ACS study guide questions</h3>
+        <p className="chq-note">
+          Every real question from the official ACS study guide, as written, with a copy button on each one.
+        </p>
+        <div className="chq-row chq-wrap-row">
+          <button className="chq-btn chq-primary" onClick={() => navigate('/TKB/courses/chem/acs-questions')}>
+            Open the ACS study guide questions
+          </button>
+        </div>
+      </section>
+
+      <section className="chq-sheet-callout">
         <h3>Study-guide practice exam</h3>
         <p className="chq-note">
           Every kind of question from your review sheets (Chapter 1-2 Review, Exam 1 Review, Exam 2 review

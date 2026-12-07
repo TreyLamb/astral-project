@@ -4,7 +4,7 @@ Built 2026-12-02 for the CHEM 1210 ACS final (Mon 2026-12-07, 1 PM; ACS first-te
 Trey: every question must be a real ACS study-guide question or a sibling in the identical ACS frame and difficulty;
 pick one topic, pick how many questions; hints on every question.
 
-- Source: Drive `SupplementalCourseDocs/CHEM1210/ACS_StudyGuide.pdf`, first-term chapters only
+- Source: Drive `SupplementalCourseDocs/chem/acs exam study guide 2nd edition.pdf`, first-term chapters only
   (Toolbox + Ch 1-8 = course chapters 1-10). PDF page = printed page + 6 or + 7 (check the page footer).
 - One file per ACS chapter (`t0-toolbox.js` ... `t8-*.js`). A TOPIC = one worked Study Question + the Practice
   Questions the guide lists under it. Each topic: `items` (real questions, guide order, guide's A-D order and key)
@@ -18,11 +18,33 @@ pick one topic, pick how many questions; hints on every question.
 Checks: `npx vitest run src/pages/theknowledgebase/courses/chem/acsFinal` (real keys, 400 sibling draws per style,
 20 distinct questions per topic, 5+ hints per question, 70-question final).
 
+- 2026-12-04 (Trey): do not rebuild what exists. Before writing a generator, check `engine/templates/` for the same
+  chapter (`ch07-structure-bonding.js` has 13 templates, `ch08-states-of-matter.js` 15, and `acs-ch00/01/03`,
+  `acs-exam3-heat/stoich` and `ch09/ch10` already exist). Import and reuse them; add only the ACS-guide items they do not cover.
+  `t7-bonding.js` was written as a parallel bank with its own generators and has not been rebuilt on those templates.
+- An item can be checked three ways: `p` (the generator reproduces the guide's key), `calc` (the key is recomputed from the
+  guide's own givens, within 0.6 % and no other choice fits; used for items whose frame is an engine template), or a written
+  `explanation` only (conceptual items, checked by hand against the guide's own worked answer).
+
 ## Status
-- Done: Toolbox (7 topics), Ch 1 (9), Ch 2 (11), Ch 3 (8), Ch 4 (7), Ch 5 Solutions (11), Ch 6 Heat (9).
-- Ch 7 Bonding: `t7-bonding.js` is written (13 topics) but NOT imported in `index.js`, because wiring it in fails 9
-  checks (2026-12-06): formal-charge PQ-6 generator gives NH₄⁺ where the guide keys CO (a wrong answer); sigma-pi
-  deals 2 choices for zero-π molecules (ethanol); mo deals 3 (H₂ / He₂²⁺); formal-charge, resonance, bond-enthalpy and
-  bond-strength make 13-26 distinct siblings where 30 are required. Fix those, then import `TOPICS_T7`.
-- Ch 8 States of Matter (course ch 9-10): no file yet. Until it exists, gases/IMF/phases are only in the course engine
-  (`engine/templates/ch08-*`, `ch09-*`, `ch10-*`), reached from Exam prep with the Final scope.
+All nine first-term chapters are in and `npx vitest run src/pages/theknowledgebase/courses/chem/acsFinal` is green.
+
+| Chapter | Topics | Guide items | Generators | Built from |
+|---|---|---|---|---|
+| Toolbox | 7 | 22 | 15 | written for this bank |
+| Ch 1 Atomic structure | 9 | 39 | 21 | written for this bank |
+| Ch 2 Electronic structure | 11 | 41 | 15 | written for this bank |
+| Ch 3 Mole | 8 | 38 | 14 | written for this bank |
+| Ch 4 Stoichiometry | 7 | 37 | 10 | written for this bank |
+| Ch 5 Solutions | 11 | 41 | 12 | written for this bank |
+| Ch 6 Heat | 9 | 39 | 11 | written for this bank |
+| Ch 7 Bonding | 13 | 43 | 14 | written for this bank (parallel to `ch07-structure-bonding.js`, not rebuilt on it) |
+| Ch 8 States of matter | 11 | 41 | 39 | 27 engine templates reused, 12 written |
+
+Ch 8 (`t8-states.js`, guide pages 97-110): every SQ and PQ is an item with its printed choices and key. Reused from
+`engine/templates/` through `reuse()`: 26 from `ch09-*.js` and `ch10-*.js` plus `chem1-08-mole-fraction-pressure`. Not reused:
+the other `ch08-states-of-matter.js` templates (they deal 2 or 3 choices, or fewer than 30 different questions). Written (12):
+ideal-conditions wording, speed-curve labels, hydrogen-bond picture, dipole-dipole compounds, lowest or highest boiling
+point, vapor pressure curves, atoms per unit cell, density from a unit cell, class of a solid, pressure change at constant
+temperature, name of a change of state, named point of a phase diagram. Of the 41 items, 12 are pinned to a generator
+(`p`), 11 are recomputed (`calc`) and 18 are conceptual with a written explanation. The guide's figures are described in words.

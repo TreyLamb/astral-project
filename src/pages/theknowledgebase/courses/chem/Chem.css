@@ -491,4 +491,7 @@
   width: 4.5rem; padding: .45em .5em; border: 1px solid var(--tkb-border); border-radius: 6px;
   background: var(--tkb-surface); color: var(--tkb-ink); font: inherit;
 }
+.chq-acs-copy-item { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin: 0 0 1.1rem; }
+.chq-acs-copy-item p { margin: 0; }
+.chq-acs-copy-item ol { margin: 0; padding-left: 1.6rem; }
 .chq-linkish { background: none; border: 0; padding: 0; color: var(--tkb-accent); font: inherit; text-decoration: underline; cursor: pointer; }

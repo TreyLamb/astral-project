@@ -129,10 +129,12 @@ const FC = [
   ['the tetrafluoroborate ion, BF₄⁻', 'boron', -1, 'four B–F single bonds, no lone pairs'], ['carbon dioxide, CO₂', 'carbon', 0, 'two C=O double bonds'], ['formaldehyde, H₂CO', 'carbon', 0, 'one C=O and two C–H bonds'],
   ['the phosphate ion, PO₄³⁻ drawn with one P=O and three P–O⁻', 'phosphorus', 0, 'one double bond and three single bonds'], ['the sulfate ion, SO₄²⁻ drawn with four S–O single bonds', 'sulfur', 2, 'four single bonds, no lone pairs'],
   ['dinitrogen monoxide, N₂O (N=N=O)', 'central nitrogen', 1, 'two double bonds, no lone pairs'], ['the perchlorate ion, ClO₄⁻ drawn with four Cl–O single bonds', 'chlorine', 3, 'four single bonds, no lone pairs'], ['water, H₂O', 'oxygen', 0, 'two single bonds and two lone pairs'],
+  ['the hydroxide ion, OH⁻', 'oxygen', -1, 'one O–H bond and three lone pairs'], ['the amide ion, NH₂⁻', 'nitrogen', -1, 'two N–H bonds and two lone pairs'], ['the nitrite ion, NO₂⁻ (O=N–O⁻)', 'nitrogen', 0, 'one double bond, one single bond and one lone pair'],
+  ['ammonia, NH₃', 'nitrogen', 0, 'three N–H bonds and one lone pair'], ['the borohydride ion, BH₄⁻', 'boron', -1, 'four B–H bonds, no lone pairs'], ['sulfur dioxide, SO₂ (O=S=O with one lone pair on S)', 'sulfur', 0, 'two double bonds and one lone pair'],
 ];
 const fcStr = (n) => (n > 0 ? `+${n}` : n === 0 ? '0' : `−${-n}`);
 const styleFormalCharge = {
-  id: 'formal-charge', title: 'Formal charge',
+  id: 'formal-charge', title: 'Formal charge', space: 24,
   ladder: [
     'You need the formula: formal charge = (valence electrons) − (nonbonding electrons) − (number of bonds).',
     'Draw the best Lewis structure first, or use the one you are shown.',
@@ -142,7 +144,7 @@ const styleFormalCharge = {
   gen(h, p) {
     const mode = p?.mode ?? h.pick(['value', 'value', 'which']);
     if (mode === 'which') {
-      const neg = h.rng() < 0.6;
+      const neg = p ? p.neg : h.rng() < 0.6;
       if (neg) return { stem: 'Which molecule contains carbon with a negative formal charge?', right: 'CO', wrong: ['CO₂', 'H₂CO', 'CH₄'], explanation: 'In CO (C≡O with a lone pair on each atom), carbon has 4 − 2 − 3 = −1. In CO₂, H₂CO and CH₄ carbon makes four bonds with no lone pairs: 4 − 0 − 4 = 0.' };
       return { stem: 'Which species contains nitrogen with a positive formal charge?', right: 'NH₄⁺', wrong: ['NH₃', 'N₂', 'HCN'], explanation: 'In NH₄⁺, N makes four bonds with no lone pair: 5 − 0 − 4 = +1. In NH₃ (3 bonds + 1 lone pair), N₂ (3 bonds + 1 lone pair) and HCN (3 bonds + 1 lone pair) nitrogen is 5 − 2 − 3 = 0.' };
     }
@@ -199,7 +201,7 @@ const styleLewis = {
 const RES = [['the nitrate ion, NO₃⁻', 'N–O', '4/3', 1.333, ['N–O', 222], ['N=O', 590]], ['the carbonate ion, CO₃²⁻', 'C–O', '4/3', 1.333, ['C–O', 358], ['C=O', 799]], ['the nitrite ion, NO₂⁻', 'N–O', '1.5', 1.5, ['N–O', 222], ['N=O', 590]],
   ['ozone, O₃', 'O–O', '1.5', 1.5, ['O–O', 146], ['O=O', 495]], ['the acetate ion, CH₃COO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]], ['benzene, C₆H₆', 'C–C', '1.5', 1.5, ['C–C', 348], ['C=C', 614]], ['the formate ion, HCOO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]]];
 const styleResonance = {
-  id: 'resonance', title: 'Resonance: what it means, bond order and bond energy',
+  id: 'resonance', title: 'Resonance: what it means, bond order and bond energy', space: 21,
   ladder: [
     'You need the meaning of resonance: the real structure is ONE average (hybrid) of the drawn structures; only electrons move between them, never atoms.',
     'Resonance structures keep every atom in place and the same total number of electrons.',
@@ -242,7 +244,7 @@ const BRXN = [
 ];
 const sumB = (o) => Object.entries(o).reduce((s, [b, n]) => s + n * BE[b], 0);
 const styleBondEnthalpy = {
-  id: 'bond-enthalpy', title: 'ΔH from bond enthalpies',
+  id: 'bond-enthalpy', title: 'ΔH from bond enthalpies', space: 13,
   ladder: [
     'You need ΔH ≈ Σ(bond enthalpies of bonds BROKEN) − Σ(bond enthalpies of bonds FORMED).',
     'Draw (or picture) every molecule so you can count each kind of bond; multiply by the coefficients.',
@@ -265,7 +267,7 @@ const styleBondEnthalpy = {
 
 const STRENGTH = [['C', [['C₂H₆ (H₃C–CH₃)', 1], ['C₂H₄ (H₂C=CH₂)', 2], ['C₂H₂ (HC≡CH)', 3], ['benzene, C₆H₆', 1.5]]], ['N', [['N₂H₄ (H₂N–NH₂)', 1], ['N₂H₂ (HN=NH)', 2], ['N₂ (N≡N)', 3]]], ['O', [['H₂O₂ (HO–OH)', 1], ['O₂ (O=O)', 2], ['O₃', 1.5]]]];
 const styleBondStrength = {
-  id: 'bond-strength', title: 'Bond order, bond length and bond strength',
+  id: 'bond-strength', title: 'Bond order, bond length and bond strength', space: 26,
   ladder: [
     'You need the link between bond order and bond properties.',
     'More shared electron pairs between the same two atoms pull them closer and hold them tighter.',
@@ -454,10 +456,10 @@ const styleHybrid = {
 
 // [name, sigma, pi]
 const SP = [['benzene, C₆H₆', 12, 3], ['benzoic acid, C₆H₅COOH', 15, 4], ['ethylene, C₂H₄', 5, 1], ['acetylene, C₂H₂', 3, 2], ['carbon dioxide, CO₂', 2, 2], ['hydrogen cyanide, HCN', 2, 2],
-  ['formaldehyde, H₂CO', 3, 1], ['acetic acid, CH₃COOH', 7, 1], ['acrylonitrile, CH₂=CH–C≡N', 6, 3], ['acetone, CH₃COCH₃', 9, 1], ['ethanol, CH₃CH₂OH', 8, 0], ['nitrogen, N₂', 1, 2],
+  ['formaldehyde, H₂CO', 3, 1], ['acetic acid, CH₃COOH', 7, 1], ['acrylonitrile, CH₂=CH–C≡N', 6, 3], ['acetone, CH₃COCH₃', 9, 1], ['propene, CH₃–CH=CH₂', 8, 1], ['nitrogen, N₂', 1, 2],
   ['propyne, CH₃C≡CH', 6, 2], ['1,3-butadiene, CH₂=CH–CH=CH₂', 9, 2], ['styrene, C₆H₅–CH=CH₂', 16, 4], ['toluene, C₆H₅–CH₃', 15, 3], ['acetaldehyde, CH₃CHO', 6, 1], ['urea, (NH₂)₂CO', 7, 1]];
 const styleSigmaPi = {
-  id: 'sigma-pi', title: 'Counting σ and π bonds',
+  id: 'sigma-pi', title: 'Counting σ and π bonds', space: 18,
   ladder: [
     'You need: a single bond is 1 σ; a double bond is 1 σ + 1 π; a triple bond is 1 σ + 2 π.',
     'Draw the full structure, including every C–H bond (they are easy to forget).',
@@ -509,7 +511,7 @@ const styleMO = {
       const A = diatomic(a), B = diatomic(b);
       const row = (x, y) => `${a[0]}: ${fmtBO(x)}; ${b[0]}: ${fmtBO(y)}`;
       const right = row(A.bo, B.bo);
-      return { stem: `What are the bond orders of ${a[0]} and ${b[0]}?`, right, wrong: [row(A.bo * 2, B.bo * 2), row(B.bo, A.bo), row(A.bo + 1, B.bo + 1), row(A.bo, B.bo + 0.5)].filter((w) => w !== right), explanation: `Bond order = ½(bonding − antibonding). ${a[0]}: ${fmtBO(A.bo)}. ${b[0]}: ${fmtBO(B.bo)}.` };
+      return { stem: `What are the bond orders of ${a[0]} and ${b[0]}?`, right, wrong: [row(A.bo * 2, B.bo * 2), row(B.bo, A.bo), row(A.bo + 1, B.bo + 1), row(A.bo, B.bo + 0.5), row(A.bo + 0.5, B.bo), row(A.bo + 1, B.bo)].filter((w) => w !== right), explanation: `Bond order = ½(bonding − antibonding). ${a[0]}: ${fmtBO(A.bo)}. ${b[0]}: ${fmtBO(B.bo)}.` };
     }
     const d = p ? DIAT.find((x) => x[0] === p.f) : h.pick(DIAT);
     const r = diatomic(d);
@@ -552,7 +554,7 @@ export const TOPICS_T7 = [
     items: [
       { ref: 'SQ-3', stem: 'What is the formal charge on the nitrogen atom in nitric acid, HNO₃?', choices: ['−1', '0', '+1', '+5'], answer: 'C', style: 'formal-charge', p: { mode: 'value', k: 0 } },
       { ref: 'PQ-5', stem: 'What is the formal charge on the phosphorus atom in the phosphate ion as shown? (The guide draws P with one P=O double bond and three P–O⁻ single bonds.)', choices: ['−3', '−1', '0', '+5'], answer: 'C', style: 'formal-charge', explanation: 'P: 5 valence electrons, no lone pairs, 4 bonds (one double counts 2, three single count 1 each, total 5 bond lines... count bonds as 5 shared pairs). Formal charge = 5 − 0 − 5 = 0. The −3 charge sits on the three single-bonded oxygens; +5 is the oxidation number.' },
-      { ref: 'PQ-6', stem: 'Which molecule contains carbon with a negative formal charge?', choices: ['CO', 'CO₂', 'H₂CO', 'CH₄'], answer: 'A', style: 'formal-charge', p: { mode: 'which' } },
+      { ref: 'PQ-6', stem: 'Which molecule contains carbon with a negative formal charge?', choices: ['CO', 'CO₂', 'H₂CO', 'CH₄'], answer: 'A', style: 'formal-charge', p: { mode: 'which', neg: true } },
     ],
   },
   {

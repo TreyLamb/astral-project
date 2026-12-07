@@ -36,6 +36,15 @@ describe('ACS final bank', () => {
             const g = style.gen(makeHelpers(mulberry32(1), 1), item.p);
             expect(norm(g.right), `${item.ref}: generator says ${g.right}, guide says ${item.choices[idx]}`).toBe(norm(item.choices[idx]));
           }
+          if (item.calc) {
+            const got = item.calc();
+            if (typeof got === 'string') expect(norm(got), `${item.ref}: recomputed ${got}`).toBe(norm(item.choices[idx]));
+            else {
+              const near = (c) => Math.abs(got - parseFloat(c.replace('−', '-'))) <= 0.006 * Math.abs(got);
+              expect(near(item.choices[idx]), `${item.ref}: recomputed ${got}, guide key ${item.choices[idx]}`).toBe(true);
+              item.choices.forEach((c, i) => { if (i !== idx) expect(near(c), `${item.ref}: recomputed ${got} also fits ${c}`).toBe(false); });
+            }
+          }
         });
       }
 

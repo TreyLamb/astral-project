@@ -33,6 +33,8 @@ import { TOPICS_T3 } from './t3-mole.js';
 import { TOPICS_T4 } from './t4-stoich.js';
 import { TOPICS_T5 } from './t5-solutions.js';
 import { TOPICS_T6 } from './t6-heat.js';
+import { TOPICS_T7 } from './t7-bonding.js';
+import { TOPICS_T8 } from './t8-states.js';
 
 export const ACS_CHAPTERS = [
   { acs: 0, title: 'Toolbox (Foundational Concepts)', course: 'Course ch 1-2' },
@@ -47,7 +49,7 @@ export const ACS_CHAPTERS = [
 ];
 const CH_NAME = { 0: 'Toolbox', 1: 'Ch 1', 2: 'Ch 2', 3: 'Ch 3', 4: 'Ch 4', 5: 'Ch 5', 6: 'Ch 6', 7: 'Ch 7', 8: 'Ch 8' };
 
-export const TOPICS = [...TOPICS_T0, ...TOPICS_T1, ...TOPICS_T2, ...TOPICS_T3, ...TOPICS_T4, ...TOPICS_T5, ...TOPICS_T6];
+export const TOPICS = [...TOPICS_T0, ...TOPICS_T1, ...TOPICS_T2, ...TOPICS_T3, ...TOPICS_T4, ...TOPICS_T5, ...TOPICS_T6, ...TOPICS_T7, ...TOPICS_T8];
 export const topicById = (id) => TOPICS.find((t) => t.id === id);
 /** Course chapter a topic belongs to (from its first book section). */
 export const courseChapterOf = (topic) => Number(String(topic.sections[0]).split('-')[0]);
