@@ -13,22 +13,33 @@ import { chemHints } from '../engine/hints';
 import ChemStem, { inline } from './ChemStem';
 import ChemFigure from './ChemFigure';
 import { allChemTemplates } from '../engine/generator';
-import { buildPracticeSet } from '../engine/practice';
-import { buildPracticeExam } from '../practiceExam/index.js';
-import { buildTopicSet, buildAcsFinal } from '../acsFinal/index.js';
+import { buildPracticeSet, practiceSource, FIXED_SHEET_NOTE } from '../engine/practice';
+import { buildPracticeExam, styleVariants, styleOfQuestion } from '../practiceExam/index.js';
+import { buildTopicSet, buildAcsFinal, buildAcsFinalPaired, ACS_FINAL_N, acsVariants, acsStyleOf } from '../acsFinal/index.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 // HELP ME (Trey, 2026-12-06): opens Perplexity with the question pasted in and a short ask to be
-// TAUGHT it rather than handed the answer. It is a link, not window.open, so Safari on his iPhone
-// never blocks it as a popup, and the test stays open in its own tab.
-const HELP_PROMPT = "I'm studying for my general chemistry final (ACS first-term level) and I'm stuck on the question below. "
-  + 'First list the foundational concepts, equations and constants I should already know to answer it, and explain each one briefly. '
-  + 'Then teach me how to solve it step by step, saying why each step is done, so I can solve similar problems on my own. '
-  + 'Finally, tell me what mistake each wrong answer choice comes from.';
+// TAUGHT it rather than handed the answer. Every click loads into the same named window, so one
+// Perplexity tab is reused instead of a new tab per question (Trey, 2026-12-06).
+const HELP_WINDOW = 'astral-chem-help';
+const HELP_PROMPT = "I'm studying for General Chemistry 1 (CHEM 1210), the first-term course, and I'm stuck on the question below. "
+  + 'Keep it short: only the important points, no long background. '
+  + 'First name the few concepts, equations and constants I need, with a one-line reason for each. '
+  + 'Then walk me through how to solve it step by step, so I can solve similar problems on my own. '
+  + 'Finally, say in one line what mistake each wrong answer choice comes from.';
 const helpUrl = (q) => `https://www.perplexity.ai/search?q=${encodeURIComponent(
   `${HELP_PROMPT}\n\n${q.stem}\n\n${q.choices.map((c, i) => `${LETTERS[i]}. ${c}`).join('\n')}`,
 )}`;
+
+// Copy puts the question and its choices on the clipboard, the same as the ACS guide copy page and
+// the AFOQT runner (Trey, 2026-12-06: "I thought the rest of our exams had that"). The results screen
+// adds the right answer to it.
+const questionText = (q, withAnswer) => [
+  q.stem,
+  ...q.choices.map((c, i) => `${LETTERS[i]}. ${c}`),
+  ...(withAnswer ? [`Answer: ${LETTERS[q.correctIndex]}. ${q.choices[q.correctIndex]}`] : []),
+].join('\n');
 
 // The run in progress is saved to this browser after every answer, so a crash or a refresh never
 // costs a test again (2026-11-02: a results-screen crash lost a 40-question, 3-hour run).
@@ -86,9 +97,13 @@ export default function ChemDrillRunner({ practice = null }) {
     if (sheet === 'acs-final') {
       return buildAcsFinal({ n: Number(params.get('n')) || 70, real: params.get('real') === '1', seed: Date.now() >>> 0 });
     }
+    // Paired practice final (Trey, 2026-12-07): every question followed by a fresh version of its own kind.
+    if (sheet === 'acs-paired') {
+      return buildAcsFinalPaired({ n: Number(params.get('n')) || ACS_FINAL_N, real: false, seed: Date.now() >>> 0 });
+    }
     const rng = mulberry32(Date.now());
     if (sheet === 'exam2-review') {
-      return REVIEW2_REAL_ITEMS.map((it, i) => {
+      return shuffle(REVIEW2_REAL_ITEMS.map((it, i) => {
         const order = shuffle(it.choices.map((_, j) => j), rng);
         return {
           templateId: `sheet-exam2-${i + 1}`,
@@ -100,7 +115,7 @@ export default function ChemDrillRunner({ practice = null }) {
           errors: null,
           whys: null,
         };
-      });
+      }), rng);
     }
     return buildChemDrill({ count, rng, chapterId: chapter ? chapter.id : null, distinct: isGate, sections, chapterWeights });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -111,6 +126,8 @@ export default function ChemDrillRunner({ practice = null }) {
   // mounted underneath, so "Back to the test" returns to the same question with answers intact.
   const [practiceSet, setPracticeSet] = useState(null);
   const [answers, setAnswers] = useState(() => (resume && !practice ? resume.answers ?? [] : []));
+  // Check each answer (Trey, 2026-12-06): green or red at once, and the runner stays on that question.
+  const [checking, setChecking] = useState(true);
   // Saved only once this run has an answer, so opening a fresh test never wipes a saved one.
   const [done, setDone] = useState(false);
   const [saved] = useState(() => (practice || resume ? null : loadSaved()));
@@ -124,12 +141,20 @@ export default function ChemDrillRunner({ practice = null }) {
   // a chem drill"). It overlays the question rather than navigating away, because leaving the
   // route would discard the run - `questions` is a useMemo keyed on the params, not persisted.
   const [showRef, setShowRef] = useState(false);
+  const [copiedKey, setCopiedKey] = useState(null);
+  const copyTo = (key, text) => {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey((k) => (k === key ? null : k)), 1500);
+    });
+  };
   // The "Explain further" page for a missed question's section, shown over the results. A drawer,
   // not a route: navigating away and back would rebuild the drill and lose the results.
   const [deeper, setDeeper] = useState(null);
   // Hints are revealed one at a time; the first names the constants needed, never their values.
   const [hintN, setHintN] = useState(0);
-  useEffect(() => { setHintN(0); }, [idx]);
+  const [practiceMsg, setPracticeMsg] = useState(null);
+  useEffect(() => { setHintN(0); setPracticeMsg(null); }, [idx]);
   const startedAt = useRef(Date.now());
   const questionStart = useRef(Date.now());
 
@@ -171,8 +196,8 @@ export default function ChemDrillRunner({ practice = null }) {
     next[idx] = entry;
     setAnswers(next);
     questionStart.current = Date.now();
-    if (idx + 1 < questions.length) setIdx(idx + 1);
-  }, [questions, idx, answers, done, finish]);
+    if (!checking && idx + 1 < questions.length) setIdx(idx + 1);
+  }, [questions, idx, answers, done, finish, checking]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -289,6 +314,9 @@ export default function ChemDrillRunner({ practice = null }) {
                           <span className="chq-miss-good">Answer: {q.choices[q.correctIndex]}</span>
                         </>)}
                   </p>
+                  <button className="chq-btn chq-ghost" onClick={() => copyTo(i, questionText(q, true))}>
+                    {copiedKey === i ? 'Copied' : 'Copy question and answer'}
+                  </button>
                   {a.errorWhy && <p className="chq-miss-mode">You {a.errorWhy}.</p>}
                   {q.explanation && <p className="chq-miss-why">{q.explanation}</p>}
                   {q.section && conceptPageFor(q.section) && (
@@ -339,9 +367,18 @@ export default function ChemDrillRunner({ practice = null }) {
   }
 
   const q = questions[idx];
+  const sheetKind = practiceSource(q.templateId);
   const startPractice = (x) => {
-    const set = buildPracticeSet(q, x, mulberry32(Date.now()));
-    setPracticeSet({ ...set, size: x, label: `Practice: ${allChemTemplates().find((t) => t.id === q.templateId)?.name ?? 'this question'}` });
+    if (sheetKind === 'template') {
+      const set = buildPracticeSet(q, x, mulberry32(Date.now()));
+      setPracticeSet({ ...set, size: x, label: `Practice: ${allChemTemplates().find((t) => t.id === q.templateId)?.name ?? 'this question'}` });
+      return;
+    }
+    const seed = Date.now() >>> 0;
+    const made = sheetKind === 'pe' ? styleVariants(q, x, seed) : acsVariants(q, x, seed);
+    if (!made.length) { setPracticeMsg('No new versions of this question could be made.'); return; }
+    const name = (sheetKind === 'pe' ? styleOfQuestion(q) : acsStyleOf(q)?.style)?.title ?? 'this question';
+    setPracticeSet({ questions: made, size: x, label: `Practice: ${name}${made.length < x ? ` (${made.length} of ${x} fresh versions exist)` : ''}` });
   };
   return (
     <div className="chq-runner">
@@ -360,14 +397,17 @@ export default function ChemDrillRunner({ practice = null }) {
           : <button className="chq-btn chq-ghost" onClick={() => finish(answers)}>Finish</button>}
       </header>
 
+      {/* A click anywhere outside the sheet closes it (Trey, 2026-12-06): the scrim is the "outside". */}
       {showRef && (
-        <aside className="chq-ref-drawer">
-          <div className="chq-ref-drawer-head">
-            <strong>Reference</strong>
-            <button className="chq-btn chq-ghost" onClick={() => setShowRef(false)}>Close</button>
-          </div>
-          <div className="chq-ref-drawer-body"><ChemReferenceContent /></div>
-        </aside>
+        <div className="chq-ref-scrim" onClick={() => setShowRef(false)}>
+          <aside className="chq-ref-drawer chq-ref-panel" role="dialog" aria-label="Reference" onClick={(e) => e.stopPropagation()}>
+            <div className="chq-ref-drawer-head">
+              <strong>Reference</strong>
+              <button className="chq-btn chq-ghost" onClick={() => setShowRef(false)}>Close</button>
+            </div>
+            <div className="chq-ref-drawer-body"><ChemReferenceContent /></div>
+          </aside>
+        </div>
       )}
 
       {saved && !saved.done && !dismissSaved && !answers.some(Boolean) && saved.answers?.some(Boolean) && (
@@ -384,12 +424,20 @@ export default function ChemDrillRunner({ practice = null }) {
       <div className="chq-card">
         {q.figure && <ChemFigure figure={q.figure} />}
         <ChemStem text={q.stem} />
+        <button className="chq-btn chq-ghost chq-check-toggle" onClick={() => setChecking((v) => !v)}>
+          Check each answer: {checking ? 'on' : 'off'}
+        </button>
         {/* Picture options: the text names what the picture shows, so it is for screen readers only
             until the results screen, or it would answer the question for him. */}
         <ol className={'chq-choices' + (q.choiceFigures ? ' chq-choices-figs' : '')}>
           {q.choices.map((c, i) => (
             <li key={i}>
-              <button className={'chq-choice' + (answers[idx]?.picked === i ? ' chq-choice-picked' : '')} onClick={() => submit(i)}>
+              <button
+                className={'chq-choice' + (checking && answers[idx]
+                  ? (answers[idx].picked === i ? (answers[idx].correct ? ' chq-right' : ' chq-wrong') : '')
+                  : (answers[idx]?.picked === i ? ' chq-choice-picked' : ''))}
+                onClick={() => submit(i)}
+              >
                 <span className="chq-letter">{LETTERS[i]}</span>
                 {q.choiceFigures?.[i]
                   ? (<><ChemFigure figure={q.choiceFigures[i]} compact /><span className="chq-sr-only">{c}</span></>)
@@ -398,6 +446,11 @@ export default function ChemDrillRunner({ practice = null }) {
             </li>
           ))}
         </ol>
+        {checking && answers[idx] && (
+          <p className="chq-check-note">
+            {answers[idx].correct ? 'Correct.' : 'Not correct.'}
+          </p>
+        )}
       </div>
 
       <div className="chq-row chq-nav">
@@ -413,7 +466,10 @@ export default function ChemDrillRunner({ practice = null }) {
 
       {/* Side panel: on a PC it sits to the right of the question; on a phone it drops below. */}
       <aside className="chq-side">
-        <a className="chq-btn chq-help" href={helpUrl(q)} target="_blank" rel="noopener noreferrer">HELP ME</a>
+        <button className="chq-btn chq-help" onClick={() => window.open(helpUrl(q), HELP_WINDOW)}>HELP ME</button>
+        <button className="chq-btn" onClick={() => copyTo('live', questionText(q))}>
+          {copiedKey === 'live' ? 'Copied' : 'Copy question'}
+        </button>
         {(() => {
           const hints = chemHints(q, allChemTemplates().find((t) => t.id === q.templateId)?.name);
           return (
@@ -436,11 +492,16 @@ export default function ChemDrillRunner({ practice = null }) {
         </p>
       )}
       {practice && q.practiceKind === 'related' && <p className="chq-data-label">Same skill, different kind of question</p>}
-      {!practice && q.templateId && !String(q.templateId).startsWith('sheet-') && (
+      {!practice && q.templateId && (
         <div className="chq-row chq-practice">
           <span className="chq-data-label">Stuck? Practice this:</span>
-          <button className="chq-btn chq-ghost" onClick={() => startPractice(5)}>5 questions</button>
-          <button className="chq-btn chq-ghost" onClick={() => startPractice(10)}>10 questions</button>
+          {sheetKind === 'fixed'
+            ? <span className="chq-note">{FIXED_SHEET_NOTE}</span>
+            : (<>
+                <button className="chq-btn chq-ghost" onClick={() => startPractice(5)}>5 questions</button>
+                <button className="chq-btn chq-ghost" onClick={() => startPractice(10)}>10 questions</button>
+              </>)}
+          {practiceMsg && <span className="chq-note">{practiceMsg}</span>}
         </div>
       )}
       </aside>

@@ -5,7 +5,6 @@ import { mulberry32 } from '../../../engine/rng.js';
 import { makeHelpers } from '../engine/generator.js';
 import { norm } from '../practiceExam/index.js';
 import { chemHints } from '../engine/hints.js';
-import { TOPICS, realQuestion, topicQuestions, buildAcsFinal, buildTopicSet, siblingQuestion } from './index.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ChemFigure from '../views/ChemFigure.jsx';
@@ -26,6 +25,7 @@ function checkFigures(q, where) {
     q.choiceFigures.forEach((f, i) => { expect(f, `${where}: choice ${i} has no picture`).toBeTruthy(); checkFigure(f, `${where} choice ${i}`); });
   }
 }
+import { TOPICS, realQuestion, topicQuestions, buildAcsFinal, buildAcsFinalPaired, buildTopicSet, acsStyleOf, siblingQuestion } from './index.js';
 
 // NaN only as a bare token: NaNO₃ and NaN₃ are real formulas.
 const BAD = /NaN(?![A-Za-z₀-₉])|undefined|Infinity|\[object|\$\{/;
@@ -56,6 +56,15 @@ describe('ACS final bank', () => {
             const style = topic.styles.find((s) => s.id === item.style);
             const g = style.gen(makeHelpers(mulberry32(1), 1), item.p);
             expect(norm(g.right), `${item.ref}: generator says ${g.right}, guide says ${item.choices[idx]}`).toBe(norm(item.choices[idx]));
+          }
+          if (item.calc) {
+            const got = item.calc();
+            if (typeof got === 'string') expect(norm(got), `${item.ref}: recomputed ${got}`).toBe(norm(item.choices[idx]));
+            else {
+              const near = (c) => Math.abs(got - parseFloat(c.replace('−', '-'))) <= 0.006 * Math.abs(got);
+              expect(near(item.choices[idx]), `${item.ref}: recomputed ${got}, guide key ${item.choices[idx]}`).toBe(true);
+              item.choices.forEach((c, i) => { if (i !== idx) expect(near(c), `${item.ref}: recomputed ${got} also fits ${c}`).toBe(false); });
+            }
           }
         });
       }
@@ -121,5 +130,24 @@ describe('ACS final bank', () => {
   it('a mixed topic set splits the count across topics', () => {
     const ids = TOPICS.slice(0, 3).map((t) => t.id);
     expect(buildTopicSet({ topicIds: ids, n: 10, seed: 3 })).toHaveLength(10);
+  });
+
+  it('paired practice final: 140 questions, each pair is one topic and one kind, with a fresh second version', () => {
+    const qs = buildAcsFinalPaired({ n: 70, seed: 5 });
+    expect(qs).toHaveLength(140);
+    for (let i = 0; i < qs.length; i += 2) {
+      const a = qs[i], b = qs[i + 1];
+      expect(b.acs.topic, `pair ${i / 2 + 1} topic`).toBe(a.acs.topic);
+      expect(acsStyleOf(b).style.id, `pair ${i / 2 + 1} kind`).toBe(acsStyleOf(a).style.id);
+      // Some kinds keep the same stem and vary the choices, so compare the whole question, not the stem alone.
+      expect([b.stem, ...b.choices].join('|'), `pair ${i / 2 + 1} is a fresh version`).not.toBe([a.stem, ...a.choices].join('|'));
+    }
+  });
+
+  it('asking for fewer questions than topics still gives every topic one question', () => {
+    const ids = TOPICS.slice(0, 9).map((t) => t.id);
+    const qs = buildTopicSet({ topicIds: ids, n: 5, seed: 3 });
+    expect(qs).toHaveLength(9);
+    expect(new Set(qs.map((q) => q.acs.topic))).toEqual(new Set(ids));
   });
 });

@@ -158,7 +158,7 @@ const fcOf = ([, v, n, b]) => v - n - b;
 const fcStr = (n) => (n > 0 ? `+${n}` : n === 0 ? '0' : `−${-n}`);
 const elementOf = (atomName) => atomName.split(' ').pop();
 const styleFormalCharge = {
-  id: 'formal-charge', title: 'Formal charge',
+  id: 'formal-charge', title: 'Formal charge', space: 24,
   ladder: [
     'You need the formula: formal charge = (valence electrons) − (nonbonding electrons) − (number of bonds).',
     'Draw the best Lewis structure first, or use the one you are shown.',
@@ -255,7 +255,7 @@ const RES = [['the nitrate ion, NO₃⁻', 'N–O', '4/3', 1.333, ['N–O', 222]
   ['the benzoate ion, C₆H₅COO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]], ['the propanoate ion, CH₃CH₂COO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]],
   ['the butanoate ion, CH₃CH₂CH₂COO⁻', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]], ['the oxalate ion, C₂O₄²⁻ (⁻OOC–COO⁻)', 'C–O', '1.5', 1.5, ['C–O', 358], ['C=O', 799]]];
 const styleResonance = {
-  id: 'resonance', title: 'Resonance: what it means, bond order and bond energy',
+  id: 'resonance', title: 'Resonance: what it means, bond order and bond energy', space: 21,
   ladder: [
     'You need the meaning of resonance: the real structure is ONE average (hybrid) of the drawn structures; only electrons move between them, never atoms.',
     'Resonance structures keep every atom in place and the same total number of electrons.',
@@ -307,7 +307,7 @@ const BRXN = [
 ];
 const sumB = (o) => Object.entries(o).reduce((s, [b, n]) => s + n * BE[b], 0);
 const styleBondEnthalpy = {
-  id: 'bond-enthalpy', title: 'ΔH from bond enthalpies',
+  id: 'bond-enthalpy', title: 'ΔH from bond enthalpies', space: 13,
   ladder: [
     'You need ΔH ≈ Σ(bond enthalpies of bonds BROKEN) − Σ(bond enthalpies of bonds FORMED).',
     'Draw (or picture) every molecule so you can count each kind of bond; multiply by the coefficients.',
@@ -363,7 +363,7 @@ const STRENGTH = [
 // A text-only structure for a figure panel (a condensed formula drawn as one label).
 const textFig = (t) => ({ kind: 'mol', atoms: [{ t, x: 0, y: 0 }], bonds: [] });
 const styleBondStrength = {
-  id: 'bond-strength', title: 'Bond order, bond length and bond strength',
+  id: 'bond-strength', title: 'Bond order, bond length and bond strength', space: 26,
   ladder: [
     'You need the link between bond order and bond properties.',
     'More shared electron pairs between the same two atoms pull them closer and hold them tighter.',
@@ -577,7 +577,7 @@ const SP = [
   ['tetrafluoroethylene, F₂C=CF₂', 6, 0, 1, 0], ['carbon disulfide, S=C=S', 3, 0, 2, 0], ['carbon monoxide, C≡O', 2, 0, 0, 1],
 ].map(([name, atoms, rings, d, t]) => ({ name, s: atoms - 1 + rings, pi: d + 2 * t, m: d + t }));
 const styleSigmaPi = {
-  id: 'sigma-pi', title: 'Counting σ and π bonds',
+  id: 'sigma-pi', title: 'Counting σ and π bonds', space: 18,
   ladder: [
     'You need: a single bond is 1 σ; a double bond is 1 σ + 1 π; a triple bond is 1 σ + 2 π.',
     'Draw the full structure, including every C–H bond (they are easy to forget).',
@@ -812,6 +812,23 @@ const FIG = {
     links: [[118, 22], [118, 178], [232, 208], [232, 268]] },
 };
 
+// The t7-resonance topic's own frame: what a resonance structure means, the bond order, and how a resonance
+// bond compares with a single bond (its real items ask those). Bond energy belongs to t7-bond-enthalpy.
+const styleResonanceFrame = {
+  ...styleResonance,
+  gen(h, p) {
+    const mode = p?.mode ?? h.pick(['meaning', 'order', 'length']);
+    if (mode !== 'length') return styleResonance.gen(h, { mode });
+    const [sp, bond, ordTxt] = h.pick(RES);
+    return {
+      stem: `Compared with a pure single ${bond} bond, each ${bond} bond in ${sp} is ____.`,
+      right: 'shorter and stronger',
+      wrong: ['longer and weaker', 'the same length as a single bond', 'the same length as a double bond'],
+      explanation: `${sp} has a bond order of ${ordTxt}, between a single and a double bond. A bond of higher order is shorter and stronger than a single bond, but it is not as short or strong as a double bond.`,
+    };
+  },
+};
+
 export const TOPICS_T7 = [
   {
     id: 't7-lattice', acs: 7, sq: 'SQ-1', title: 'Lattice energy', sections: ['7-3'],
@@ -853,7 +870,7 @@ export const TOPICS_T7 = [
   },
   {
     id: 't7-resonance', acs: 7, sq: 'SQ-5', title: 'Resonance and bond order', sections: ['7-6'],
-    styles: [styleResonance],
+    styles: [styleResonanceFrame],
     items: [
       { ref: 'SQ-5', stem: 'What is a resonance structure for the molecule shown?', figure: FIG['SQ-5'], choices: ['N=N double bond, with the first N keeping its N=O double bond', 'the N=O double bond moved to the other O, with an N–N single bond and an N≡C triple bond', 'C and N swapped: O=C(–O)–N=N=O', 'both N–O bonds single, with N=N=C=O'], choiceFigures: FIG['SQ-5-choices'], answer: 'D', style: 'resonance', explanation: 'Resonance structures keep every atom in the same place and move only electrons, and every atom must still have a reasonable octet. (D) moves the N=O π electrons into the N–N bond: both oxygens are now single-bonded with three lone pairs, and the chain is N=N=C=O. Every atom keeps an octet.\n\n(A) gives the first nitrogen five bonds, and (B) gives carbon five bonds (N≡C plus C=O); second-period atoms cannot expand their octets. (C) swaps a carbon and a nitrogen, which is a different molecule, not a resonance structure.' },
       { ref: 'PQ-11', stem: 'The resonance structures for benzene indicate that the', figure: FIG['PQ-11'], choices: ['bonds between carbons in benzene are identical.', 'benzene molecule exists as two unique structures.', 'benzene molecule alternates between forms I and II.', 'carbon-carbon single bonds are longer than the double bonds.'], answer: 'A', style: 'resonance', explanation: 'The real molecule is a single hybrid of I and II: all six C–C bonds are identical (bond order 1.5). It does not exist as, or flip between, the two drawings, and it has no separate single and double bonds to compare.' },

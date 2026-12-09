@@ -131,6 +131,37 @@ export function styleTriple(style, n, seed) {
   }));
 }
 
+export const styleOfQuestion = (q) => {
+  const m = /^sheet-pe-(.+)-[abc]$/.exec(q?.templateId ?? '');
+  return m ? STYLES.find((s) => s.id === m[1]) ?? null : null;
+};
+
+/**
+ * Up to `count` fresh versions of a practice-exam question, from its style's generator, for the
+ * runner's "Stuck? Practice this" row. Fewer come back when the style runs out of distinct ones.
+ */
+export function styleVariants(q, count, seed = Date.now()) {
+  const style = styleOfQuestion(q);
+  if (!style) return [];
+  const avoid = new Set([`${norm(q.stem.replace(/^\d+[abc]\. /, ''))}|${norm(q.choices[q.correctIndex])}`]);
+  const out = [];
+  for (let k = 0; out.length < count && k < count * 4; k++) {
+    let s;
+    try { s = siblingQuestion(style, (seed * 31 + k * 104729) >>> 0, avoid); } catch { continue; }
+    out.push(tidy({
+      templateId: `sheet-pe-${style.id}-v${out.length + 1}`,
+      section: style.section,
+      stem: s.stem,
+      choices: s.choices, correctIndex: s.correctIndex,
+      explanation: `${s.explanation}\n\nSame style as the question you were on (${style.title}), with new numbers or substances.`,
+      errors: null, whys: null,
+      ladder: LADDERS[style.id] ?? null,
+      practiceKind: 'same',
+    }));
+  }
+  return out;
+}
+
 /**
  * The whole exam, in course order. Filters:
  *   only: 'ex4'         -> styles his Exam 4 review asked (plus nothing else)
@@ -139,7 +170,7 @@ export function styleTriple(style, n, seed) {
 export function buildPracticeExam({ seed = Date.now(), only = null, chapters = null } = {}) {
   const styles = STYLES.filter((s) => (!only || s.asked.some((a) => a.startsWith(`${only}:`)))
     && (!chapters || chapters.includes(chapterOf(s))));
-  return styles.flatMap((s, i) => styleTriple(s, i + 1, (seed + i * 104729) >>> 0));
+  return shuffle(styles.flatMap((s, i) => styleTriple(s, i + 1, (seed + i * 104729) >>> 0)), mulberry32((seed * 13 + 7) >>> 0));
 }
 
 export const practiceExamCounts = () => {

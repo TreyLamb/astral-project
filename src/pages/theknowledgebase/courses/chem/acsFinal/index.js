@@ -34,6 +34,7 @@ import { TOPICS_T4 } from './t4-stoich.js';
 import { TOPICS_T5 } from './t5-solutions.js';
 import { TOPICS_T6 } from './t6-heat.js';
 import { TOPICS_T7 } from './t7-bonding.js';
+import { TOPICS_T8 } from './t8-states.js';
 
 export const ACS_CHAPTERS = [
   { acs: 0, title: 'Toolbox (Foundational Concepts)', course: 'Course ch 1-2' },
@@ -48,7 +49,7 @@ export const ACS_CHAPTERS = [
 ];
 const CH_NAME = { 0: 'Toolbox', 1: 'Ch 1', 2: 'Ch 2', 3: 'Ch 3', 4: 'Ch 4', 5: 'Ch 5', 6: 'Ch 6', 7: 'Ch 7', 8: 'Ch 8' };
 
-export const TOPICS = [...TOPICS_T0, ...TOPICS_T1, ...TOPICS_T2, ...TOPICS_T3, ...TOPICS_T4, ...TOPICS_T5, ...TOPICS_T6, ...TOPICS_T7];
+export const TOPICS = [...TOPICS_T0, ...TOPICS_T1, ...TOPICS_T2, ...TOPICS_T3, ...TOPICS_T4, ...TOPICS_T5, ...TOPICS_T6, ...TOPICS_T7, ...TOPICS_T8];
 export const topicById = (id) => TOPICS.find((t) => t.id === id);
 /** Course chapter a topic belongs to (from its first book section). */
 export const courseChapterOf = (topic) => Number(String(topic.sections[0]).split('-')[0]);
@@ -97,7 +98,16 @@ export function realQuestion(topic, item) {
 }
 
 /** One generated sibling of a style; null when the style cannot make one that is new to `avoid`. */
+// Styles whose generated versions ask a different kind of question from the guide item they came from
+// (read against their items, 2026-12-06). Their real guide items stay; they just get no generated versions,
+// so every question a run shows is a real ACS question or a version of one.
+export const OFF_FRAME = new Set([
+  't1-isotopes/isotope-concept', 't2-photons/rydberg', 't2-quantum-numbers/consistent-n',
+  't3-percent/percent-compare', 't3-empirical-percent/molecular', 't4-limiting/limiting-concept',
+]);
+
 export function siblingQuestion(topic, style, seed, avoid) {
+  if (OFF_FRAME.has(`${topic.id}/${style.id}`)) return null;
   for (let t = 0; t < 60; t++) {
     const rng = mulberry32((seed + t * 7919) >>> 0);
     const h = makeHelpers(rng, seed);
@@ -120,6 +130,32 @@ export function siblingQuestion(topic, style, seed, avoid) {
     }), style.ladder);
   }
   return null;
+}
+
+/** The topic and generator behind an ACS runner question (real item or sibling), or null. */
+export function acsStyleOf(q) {
+  const topic = q?.acs && topicById(q.acs.topic);
+  if (!topic) return null;
+  if (!q.acs.real) return { topic, style: styleOf(topic, q.acs.style) };
+  const item = topic.items.find((it) => it.ref === q.acs.ref);
+  if (!item) return null;
+  return { topic, style: item.style ? styleOf(topic, item.style) : topic.styles[0] };
+}
+
+/**
+ * Up to `count` fresh versions of an ACS question from the generator behind it, for the runner's
+ * "Stuck? Practice this" row. Fewer come back when the generator runs out of distinct ones.
+ */
+export function acsVariants(q, count, seed = Date.now()) {
+  const found = acsStyleOf(q);
+  if (!found) return [];
+  const avoid = new Set([`${norm(q.stem)}|${norm(q.choices[q.correctIndex])}`]);
+  const out = [];
+  for (let k = 0; out.length < count && k < count * 4; k++) {
+    const s = siblingQuestion(found.topic, found.style, (seed * 31 + k * 104729) >>> 0, avoid);
+    if (s) out.push({ ...s, practiceKind: 'same' });
+  }
+  return out;
 }
 
 /**
@@ -166,9 +202,13 @@ function allocate(n, weights) {
 export function buildTopicSet({ topicIds, n = 10, real = true, seed = Date.now() } = {}) {
   const topics = topicIds.map(topicById).filter(Boolean);
   if (!topics.length) return [];
-  const counts = allocate(n, topics.map(() => 1));
-  return topics.flatMap((t, i) => topicQuestions(t, counts[i], { real, seed: (seed + i * 7777) >>> 0 }));
+  // Every chosen topic gets at least one question (Trey, 2026-12-07: 5 questions on 9 topics must not leave 4 topics out).
+  const counts = allocate(Math.max(n, topics.length), topics.map(() => 1));
+  return shuffle(topics.flatMap((t, i) => topicQuestions(t, counts[i], { real, seed: (seed + i * 7777) >>> 0 })), mulberry32((seed * 11 + 5) >>> 0));
 }
+
+/** The real ACS first-term final is 70 questions. */
+export const ACS_FINAL_N = 70;
 
 /**
  * A practice ACS final: `n` questions (the real exam is 70 in 110 minutes), split evenly across
@@ -176,6 +216,24 @@ export function buildTopicSet({ topicIds, n = 10, real = true, seed = Date.now()
  * `inClassOnly` leaves out the few ACS topics his course never taught (each is flagged on its topic).
  */
 export function buildAcsFinal({ n = 70, seed = Date.now(), real = false, inClassOnly = true } = {}) {
+  return shuffle(acsFinalInOrder({ n, seed, real, inClassOnly }), mulberry32((seed * 7 + 3) >>> 0));
+}
+
+/**
+ * The paired practice final (Trey, 2026-12-07): the same `n` questions as buildAcsFinal, but each
+ * one is followed by a fresh version of the same question type, so questions 1-2, 3-4, ... share a
+ * topic and a kind. The pairs keep their order; the pairs themselves are shuffled.
+ */
+export function buildAcsFinalPaired({ n = ACS_FINAL_N, seed = Date.now(), real = false, inClassOnly = true } = {}) {
+  const base = acsFinalInOrder({ n, seed, real, inClassOnly });
+  const pairs = base.map((q, i) => {
+    const second = acsVariants(q, 1, (seed * 13 + i * 2654435) >>> 0)[0];
+    return second ? [q, second] : [q];
+  });
+  return shuffle(pairs, mulberry32((seed * 17 + 9) >>> 0)).flat();
+}
+
+function acsFinalInOrder({ n, seed, real, inClassOnly }) {
   const pool = TOPICS.filter((t) => !inClassOnly || t.inClass !== false);
   const chapters = [...new Set(pool.map((t) => t.acs))].sort((a, b) => a - b);
   const perCh = allocate(n, chapters.map(() => 1));
