@@ -2,7 +2,8 @@
 // Key (p. 68): SQ 1C 2D 3B 4C 5B 6A 7A 8C 9C 10A 11A. PQ 1A 2C 3C 4B 5B 6A 7C 8C 9A 10B 11C 12A 13D 14D 15A
 // 16B 17C 18D 19A 20C 21D 22C 23B 24D 25D 26D 27B 28B 29A 30B.
 // SQ-2 (2.79 vs 2.78 g) and SQ-3 (0.87 vs 0.86 g) were keyed after rounding mid-calculation; they carry written
-// explanations. Particle drawings (SQ-5, SQ-8, PQ-2) are given as counts.
+// explanations. The particle drawings (SQ-5, SQ-8, PQ-2) are figure data; the weak-acid, molarity (compare) and
+// excess-ions styles draw their own.
 
 import { acsMolar, acsMass, parseFormula, sub, sf, sci, fx, pickN, shuffled, cap, CATIONS, ANIONS, ionicFormula, cationName, soluble, chg, el } from './common.js';
 
@@ -52,6 +53,35 @@ const styleElectrolyte = {
   },
 };
 
+// Particle pictures. Dissolved species are labelled circles (a cation small, an anion large), as in the guide.
+const ionSp = (label) => ({ parts: [{ r: /⁺$/.test(label) ? 10 : 13, fill: /^NO₃/.test(label) ? 'hatch' : 'light', t: label, size: 8 }] });
+const WATER = { parts: [{ dx: -7, dy: -5, r: 4.5, fill: 'light' }, { dx: 7, dy: -5, r: 4.5, fill: 'light' }, { dy: 3, r: 6.5, fill: 'dark' }] };
+const SOLUTE = { parts: [{ r: 7, fill: 'dark' }, { r: 2, fill: 'light' }] };
+/** A circular beaker with s solute particles among w water molecules. */
+const beaker = (s, w) => ({
+  kind: 'particles', W: 120, H: 120, species: { solute: SOLUTE, water: WATER },
+  boxes: [{ frame: 'circle', items: [{ sp: 'solute', n: s }, { sp: 'water', n: w }].filter((x) => x.n > 0) }],
+});
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const beakerText = (s, w) => `${plural(s, 'solute particle', 'solute particles')} among ${plural(w, 'water molecule', 'water molecules')}`;
+
+// The weak acid HA as molecules and ions (water not shown): the H is a shaded circle, A a labelled open one.
+function acidBox(a, an, counts) {
+  const aLab = a.slice(1), rA = [...aLab].length > 1 ? 11 : 9;
+  const A = { parts: [{ r: rA, fill: 'light', t: aLab, size: 9 }] }, H = { parts: [{ r: 7, fill: 'hatch', t: 'H', size: 9 }] };
+  const species = {
+    HA: { parts: [{ dx: -5, dy: 5, r: rA, fill: 'light', t: aLab, size: 9 }, { dx: 7, dy: -5, r: 7, fill: 'hatch', t: 'H', size: 9 }] },
+    Hion: { parts: [{ r: 7, fill: 'hatch', t: 'H⁺', size: 9 }] }, Aion: { parts: [{ r: rA + 1, fill: 'light', t: an, size: 9 }] },
+    H2: { parts: [{ dx: -6, r: 7, fill: 'hatch', t: 'H', size: 9 }, { dx: 6, r: 7, fill: 'hatch', t: 'H', size: 9 }] },
+    A2: { parts: [{ dx: -(rA - 1), r: rA, fill: 'light', t: aLab, size: 9 }, { dx: rA - 1, r: rA, fill: 'light', t: aLab, size: 9 }] },
+    Hat: H, Aat: A,
+  };
+  return {
+    kind: 'particles', W: 120, H: 104, species,
+    boxes: [{ items: Object.entries(counts).filter(([, n]) => n > 0).map(([sp, n]) => ({ sp, n })) }],
+  };
+}
+
 const styleWeakAcid = {
   id: 'weak-acid', title: 'Weak acids and bases in water: which ones, and what particles are present',
   ladder: [
@@ -83,6 +113,13 @@ const styleWeakAcid = {
     }
     const [a, an] = h.pick([['HF', 'F⁻'], ['HCN', 'CN⁻'], ['HNO₂', 'NO₂⁻'], ['HClO', 'ClO⁻']]);
     return {
+      choiceFigs: {
+        [`mostly intact ${a} molecules with a few H⁺ and ${an} ions`]: acidBox(a, an, { HA: 3, Hion: 1, Aion: 1 }),
+        [`only H⁺ and ${an} ions, no ${a} molecules`]: acidBox(a, an, { Hion: 4, Aion: 4 }),
+        [`only intact ${a} molecules, no ions`]: acidBox(a, an, { HA: 4 }),
+        [`H₂ molecules and ${an.replace('⁻', '₂')} molecules`]: acidBox(a, an, { H2: 2, A2: 2 }),
+        [`equal numbers of intact ${a} molecules and of ions`]: acidBox(a, an, { HA: 2, Hion: 2, Aion: 2 }),
+      },
       stem: `Which description best illustrates how the weak acid ${a} exists in aqueous solution (water molecules not shown)?`,
       right: `mostly intact ${a} molecules with a few H⁺ and ${an} ions`,
       wrong: [`only H⁺ and ${an} ions, no ${a} molecules`, `only intact ${a} molecules, no ions`, `H₂ molecules and ${an.replace('⁻', '₂')} molecules`, `equal numbers of intact ${a} molecules and of ions`],
@@ -106,7 +143,24 @@ const styleMolarity = {
   ],
   gen(h, p) {
     const [f, name] = p ? SOLUTES.find((x) => x[0] === p.f) : h.pick(SOLUTES);
-    const mode = p?.mode ?? h.pick(['mass', 'mass', 'volume', 'conc', 'procedure']);
+    const mode = p?.mode ?? h.pick(p ? ['mass', 'mass', 'volume', 'conc', 'procedure'] : ['mass', 'mass', 'volume', 'conc', 'procedure', 'compare']);
+    if (mode === 'compare') {
+      const most = h.rng() < 0.7;
+      for (let t = 0; t < 40; t++) {
+        const opts = Array.from({ length: 4 }, () => [h.int(0, 6), h.int(1, 6)]);
+        const frac = opts.map(([x, y]) => x / (x + y));
+        if (new Set(opts.map((o) => o.join())).size < 4 || frac.some((a, i) => frac.some((b, j) => i < j && Math.abs(a - b) < 1e-9))) continue;
+        const best = opts[frac.indexOf(most ? Math.max(...frac) : Math.min(...frac))];
+        const txt = ([x, y]) => beakerText(x, y);
+        return {
+          stem: `Which diagram represents the ${most ? 'most' : 'least'} concentrated solution?`,
+          choiceFigs: Object.fromEntries(opts.map((o) => [txt(o), beaker(...o)])),
+          right: txt(best), wrong: opts.filter((o) => o !== best).map(txt),
+          explanation: `Concentration is the amount of solute per amount of solution, so compare the fraction of all the particles that are solute: ${opts.map((o, i) => `${txt(o)} is ${o[0]}/${o[0] + o[1]} = ${fx(frac[i], 2)}`).join('; ')}.\nThe ${most ? 'largest' : 'smallest'} fraction is ${txt(best)}.`,
+        };
+      }
+      return null;
+    }
     const V = p?.V ?? h.pick([250.0, 500.0, 100.0, 750.0, 50.00, 200.0]);
     const Mv = p?.Mc ?? h.pick([0.0750, 0.200, 0.110, 0.150, 0.500, 0.0250, 1.25]);
     const mol = (V / 1000) * Mv;
@@ -460,6 +514,39 @@ const stylePrecip = {
   },
 };
 
+// The beaker after a precipitation: the solid's ions in a row along the bottom (cation and anion alternating),
+// the ions still free in solution scattered above. Null when there are too many circles to read.
+function afterReaction(h, solid, free) {
+  if (solid.length > 22 || free.length > 22) return null;
+  const W = 300, H = 170;
+  const cations = solid.filter((l) => /⁺$/.test(l)), anions = solid.filter((l) => !/⁺$/.test(l));
+  const order = [];
+  for (let i = 0; cations[i] || anions[i]; i++) order.push(...[cations[i], anions[i]].filter(Boolean));
+  const rOf = (l) => (/⁺$/.test(l) ? 10 : 13);
+  const rows = [[]];
+  let used = 0;
+  for (const l of order) {
+    if (used + 2 * rOf(l) > W - 16) { rows.push([]); used = 0; }
+    rows[rows.length - 1].push(l);
+    used += 2 * rOf(l);
+  }
+  const placed = [];
+  rows.forEach((row, ri) => {
+    let x = (W - row.reduce((t, l) => t + 2 * rOf(l), 0)) / 2;
+    row.forEach((l) => { placed.push({ sp: l, x: Math.round(x + rOf(l)), y: H - 15 - ri * 25 }); x += 2 * rOf(l); });
+  });
+  const floor = H - 15 - rows.length * 25 - 6;
+  const cols = Math.max(1, Math.ceil(Math.sqrt((free.length * W) / Math.max(floor, 30))));
+  const rowsN = Math.ceil(free.length / cols);
+  const slots = shuffled(h, Array.from({ length: cols * rowsN }, (_, i) => i)).slice(0, free.length);
+  const at = free.map((_, i) => [Math.round(((slots[i] % cols) + 0.5 + (h.rng() - 0.5) * 0.4) * (W / cols)), Math.round(((Math.floor(slots[i] / cols)) + 0.5 + (h.rng() - 0.5) * 0.4) * (floor / rowsN)) + 2]);
+  const labels = [...new Set([...solid, ...free])];
+  return {
+    kind: 'particles', W, H, species: Object.fromEntries(labels.map((l) => [l, ionSp(l)])),
+    boxes: [{ label: 'after the reaction', items: free.map((l) => ({ sp: l, n: 1 })), at, solid: placed }],
+  };
+}
+
 const styleExcessIons = {
   id: 'excess-ions', title: 'Which ions are left over after a precipitation reaction',
   ladder: [
@@ -476,18 +563,26 @@ const styleExcessIons = {
       ['MgCl₂(aq) + 2NaOH(aq) → Mg(OH)₂(s) + 2NaCl(aq)', 2, 6, 'MgCl₂', 'NaOH', 'Mg²⁺', 'Cl⁻', 'Na⁺', 'OH⁻', 1, 2, 1, 1],
     ];
     const [eq, , , A, B, ca, aa, cb, ab, kca, kaa] = h.pick(cases);
-    const coefB = Number((eq.match(/\+ (\d)/) ?? [0, 1])[1]);
+    // Reactant side only: BaCl₂ + Na₂SO₄ has no coefficient there, and the product's "+ 2NaCl" must not be read as one.
+    const coefB = Number((eq.split('→')[0].match(/\+ (\d)/) ?? [0, 1])[1]);
     const nA = h.int(2, 6);
-    let nB = h.int(2, 10);
-    if (nA * coefB === nB) nB += 1;
+    // A whole number of reaction units of B, so exactly one reactant is left over and the key is never ambiguous.
+    let nB = coefB * h.int(1, Math.floor(10 / coefB));
+    if (nA * coefB === nB) nB += coefB;
     const ext = Math.min(nA, Math.floor(nB / coefB));
     const leftA = nA - ext, leftB = nB - ext * coefB;
     const ex = leftA > 0 ? `${ca} and ${aa}` : leftB > 0 ? `${cb} and ${ab}` : 'none';
     const right = ex;
+    const PICT = [[['Ag⁺', 2], ['Cl⁻', 2]], [['Ba²⁺', 1], ['SO₄²⁻', 1]], [['Pb²⁺', 1], ['I⁻', 2]], [['Mg²⁺', 1], ['OH⁻', 2]]];
+    const AQ = [[['Ca²⁺', 1], ['NO₃⁻', 2]], [['Na⁺', 2], ['Cl⁻', 2]], [['K⁺', 2], ['NO₃⁻', 2]], [['Na⁺', 2], ['Cl⁻', 2]]];
+    const ci = cases.findIndex((c) => c[0] === eq);
+    const kcb = cases[ci][11], kab = cases[ci][12];
+    const fig = leftA > 0 && leftB > 0 ? null : afterReaction(h, [...PICT[ci].flatMap(([l, n]) => Array(n * ext).fill(l))], [...AQ[ci].flatMap(([l, n]) => Array(n * ext).fill(l)), ...Array(kca * leftA).fill(ca), ...Array(kaa * leftA).fill(aa), ...Array(kcb * leftB).fill(cb), ...Array(kab * leftB).fill(ab)]);
     return {
+      ...(fig && { figure: fig }),
       stem: `${nA} formula units of ${A} and ${nB} formula units of ${B} are mixed in water.\n${eq}\nWhich species is/are present in excess?`,
       right, wrong: [leftA > 0 ? `${aa} only` : `${ab} only`, `${cb} and ${ab}` === right ? `${ca} and ${aa}` : `${cb} and ${ab}`, `${ca}, ${aa} and ${ab}`, 'none'].filter((w) => w !== right),
-      explanation: `${ext} reaction units can run (limited by ${leftA > 0 ? B : A}). Left over: ${leftA} ${A} as ${kca * leftA} ${ca} and ${kaa * leftA} ${aa}${leftB ? `; ${leftB} ${B} as ions` : ''}.\nThe other ions in solution belong to the soluble product (spectators), not to an excess reactant.`,
+      explanation: `The equation uses 1 ${A} for every ${coefB} ${B}, so ${ext} reaction units can run (limited by ${leftA > 0 ? B : A}). Left over: ${leftA > 0 ? `${leftA} ${A}, as ${kca * leftA} ${ca} and ${kaa * leftA} ${aa}` : `${leftB} ${B}, as ${kcb * leftB} ${cb} and ${kab * leftB} ${ab}`}.\nThe other ions in solution belong to the soluble product (spectators), not to an excess reactant.`,
     };
   },
 };
@@ -653,7 +748,9 @@ export const TOPICS_T5 = [
     styles: [styleMolarity],
     items: [
       { ref: 'SQ-2', stem: 'What mass (in g) of magnesium nitrate, Mg(NO₃)₂, are required to produce 250.0 mL of a 0.0750 M solution?', choices: ['0.0188 g', '0.0445 g', '1.61 g', '2.79 g'], answer: 'D', style: 'molarity', explanation: '0.0750 mol/L × 0.2500 L = 0.0188 mol Mg(NO₃)₂. × 148.33 g·mol⁻¹ = 2.78 g (the guide rounds the moles first and gets 2.79 g).\n0.0188 g stops at moles; 1.61 g uses the molar mass of "MgNO₃".' },
-      { ref: 'PQ-2', stem: 'Which solution is the most concentrated? (The guide shows four circles; here are their counts of solute particles and water molecules.)', choices: ['4 solute particles among 5 water molecules', '0 solute particles among 6 water molecules', '4 solute particles among 2 water molecules', '1 solute particle among 3 water molecules'], answer: 'C', style: 'molarity', explanation: 'Concentration is the amount of solute per amount of solution. 4 solute particles among only 2 water molecules is the highest ratio.' },
+      { ref: 'PQ-2', stem: 'Which diagram represents the most concentrated solution?',
+        choiceFigures: [beaker(3, 5), beaker(0, 5), beaker(5, 2), beaker(1, 3)],
+        choices: ['3 solute particles among 5 water molecules', '0 solute particles among 5 water molecules', '5 solute particles among 2 water molecules', '1 solute particle among 3 water molecules'], answer: 'C', style: 'molarity', explanation: 'Concentration is the amount of solute per amount of solution, so compare the fraction of the particles that are solute: A is 3/8, B is 0/5, C is 5/7 and D is 1/4. C, with 5 solute particles among only 2 water molecules, is the most concentrated.' },
       { ref: 'PQ-3', stem: 'What is the best procedure to prepare 0.500 L of a 0.200 M solution of Li₃PO₄? The molar mass of Li₃PO₄ is 115.8 g·mol⁻¹.', choices: ['Weigh 11.6 g of solute and add 0.500 L of water.', 'Weigh 23.2 g of solute and add 0.500 L of water.', 'Weigh 11.6 g of solute and add sufficient water to obtain a final volume of 0.500 L.', 'Weigh 23.2 g of solute and add sufficient water to obtain a final volume of 0.500 L.'], answer: 'C', style: 'molarity', explanation: '0.200 M × 0.500 L = 0.100 mol × 115.8 g·mol⁻¹ = 11.6 g. Molarity is per liter of SOLUTION, so you add water up to a final volume of 0.500 L, not 0.500 L of water.' },
       { ref: 'PQ-4', stem: 'What solution volume is needed to prepare a 0.110 M solution of MgSO₄ using 10.3 g of the compound? The molar mass of MgSO₄ is 120.366 g·mol⁻¹.', choices: ['9.41×10⁻³ L', '0.778 L', '1.11 L', '93.6 L'], answer: 'B', style: 'molarity', explanation: '10.3 g ÷ 120.366 = 0.0856 mol. V = 0.0856 mol ÷ 0.110 mol/L = 0.778 L.' },
       { ref: 'PQ-5', stem: 'What is the molar concentration of a solution made by dissolving 8.56 g of sodium acetate in water and diluting to 750.0 mL? The molar mass of NaC₂H₃O₂ is 82.03 g·mol⁻¹.', choices: ['5.30 M', '0.139 M', '0.104 M', '0.0783 M'], answer: 'B', style: 'molarity', explanation: '8.56 ÷ 82.03 = 0.1044 mol; ÷ 0.7500 L = 0.139 M. 0.104 M forgets to divide by the volume.' },
@@ -682,7 +779,17 @@ export const TOPICS_T5 = [
     id: 't5-solution-stoich', acs: 5, sq: 'SQ-5', title: 'Solution stoichiometry, titrations and excess ions', sections: ['4-6', '4-3'],
     styles: [styleTitration, styleExcessIons],
     items: [
-      { ref: 'SQ-5', stem: 'Aqueous calcium chloride and aqueous silver nitrate react. After the reaction, the guide\'s particle drawing shows a solid of 4 AgCl units and, in solution, 2 Cl⁻, 3 Ca²⁺ and 4 NO₃⁻ ions.\nCaCl₂(aq) + 2AgNO₃(aq) → Ca(NO₃)₂(aq) + 2AgCl(s)\nWhich species is/are present in excess?', choices: ['Cl⁻ only', 'Ca²⁺ and Cl⁻', 'Ag⁺ and NO₃⁻', 'Ca²⁺, Cl⁻ and NO₃⁻'], answer: 'B', style: 'excess-ions', explanation: 'The product Ca(NO₃)₂ accounts for 2 Ca²⁺ and 4 NO₃⁻. What is left beyond the products, 1 Ca²⁺ and 2 Cl⁻, is unreacted CaCl₂: Ca²⁺ and Cl⁻ are in excess.' },
+      { ref: 'SQ-5', stem: 'The figure shows a particulate representation of the resultant solution and solid product after aqueous calcium chloride and aqueous silver nitrate react.\nCaCl₂(aq) + 2AgNO₃(aq) → Ca(NO₃)₂(aq) + 2AgCl(s)\nWhich species is/are present in excess?',
+        figure: {
+          kind: 'particles', W: 280, H: 150,
+          species: { 'Cl⁻': ionSp('Cl⁻'), 'Ca²⁺': ionSp('Ca²⁺'), 'NO₃⁻': ionSp('NO₃⁻'), 'Ag⁺': ionSp('Ag⁺') },
+          boxes: [{
+            items: [{ sp: 'Cl⁻', n: 2 }, { sp: 'Ca²⁺', n: 3 }, { sp: 'NO₃⁻', n: 4 }],
+            at: [[68, 29], [243, 37], [123, 35], [77, 96], [186, 88], [176, 33], [29, 76], [119, 78], [244, 90]],
+            solid: [['Ag⁺', 58], ['Cl⁻', 81], ['Ag⁺', 104], ['Cl⁻', 127], ['Ag⁺', 150], ['Cl⁻', 173], ['Ag⁺', 196], ['Cl⁻', 219]].map(([sp, x]) => ({ sp, x, y: 135 })),
+          }],
+        },
+        choices: ['Cl⁻ only', 'Ca²⁺ and Cl⁻', 'Ag⁺ and NO₃⁻', 'Ca²⁺, Cl⁻ and NO₃⁻'], answer: 'B', style: 'excess-ions', explanation: 'The product Ca(NO₃)₂ accounts for 2 Ca²⁺ and 4 NO₃⁻. What is left beyond the products, 1 Ca²⁺ and 2 Cl⁻, is unreacted CaCl₂: Ca²⁺ and Cl⁻ are in excess.' },
       { ref: 'PQ-11', stem: 'What volume of 0.200 M K₂C₂O₄ is required to react completely with 30.0 mL of 0.100 M Fe(NO₃)₃?\n2Fe(NO₃)₃ + 3K₂C₂O₄ → Fe₂(C₂O₄)₃ + 6KNO₃', choices: ['10.0 mL', '15.0 mL', '22.5 mL', '30.0 mL'], answer: 'C', style: 'titration', explanation: '30.0 mL × 0.100 M = 3.00 mmol Fe(NO₃)₃ × 3/2 = 4.50 mmol K₂C₂O₄ ÷ 0.200 M = 22.5 mL.' },
       { ref: 'PQ-12', stem: 'What volume (in mL) of a 0.0557 M Sr(OH)₂ solution is needed to neutralize 36.4 mL of a 0.0750 M HNO₃ solution?', choices: ['24.5 mL', '36.4 mL', '49.0 mL', '98.0 mL'], answer: 'A', style: 'titration', p: { a: 'HNO3', b: 'Sr(OH)2', solveFor: 'base', Vk: 36.4, Mk: 0.0750, Mu: 0.0557 } },
       { ref: 'PQ-13', stem: 'What volume of 0.100 M HCl is needed to neutralize 25.0 mL of 0.100 M Ba(OH)₂?\n2HCl + Ba(OH)₂ → BaCl₂ + 2H₂O', choices: ['0.250 mL', '12.5 mL', '25.0 mL', '50.0 mL'], answer: 'D', style: 'titration', p: { a: 'HCl', b: 'Ba(OH)2', solveFor: 'acid', Vk: 25.0, Mk: 0.100, Mu: 0.100 } },
@@ -712,7 +819,9 @@ export const TOPICS_T5 = [
     id: 't5-weak-acids', acs: 5, sq: 'SQ-8', title: 'Weak acids and bases in solution', sections: ['4-3'],
     styles: [styleWeakAcid],
     items: [
-      { ref: 'SQ-8', stem: 'Which best illustrates how the weak acid, HF, exists in aqueous solution (water molecules not shown)? (The guide shows four particle drawings; they are described in words here.)', choices: ['only intact HF molecules, no ions', 'intact HF molecules and some H and F atoms, all neutral', 'mostly intact HF molecules with a few H⁺ and F⁻ ions', 'only H⁺ and F⁻ ions, no HF molecules'], answer: 'C', style: 'weak-acid', explanation: 'HF is weak: it ionizes only partly, so the solution is mostly HF molecules with a few H⁺ (H₃O⁺) and F⁻ ions. Only ions would be a strong acid; no ions would be a nonelectrolyte.' },
+      { ref: 'SQ-8', stem: 'Which best illustrates how the weak acid, HF, exists in aqueous solution (water molecules not shown)?',
+        choiceFigures: [acidBox('HF', 'F⁻', { HA: 4 }), acidBox('HF', 'F⁻', { HA: 3, Hat: 1, Aat: 1 }), acidBox('HF', 'F⁻', { HA: 3, Hion: 1, Aion: 1 }), acidBox('HF', 'F⁻', { Hion: 4, Aion: 4 })],
+        choices: ['only intact HF molecules, no ions', 'intact HF molecules and some H and F atoms, all neutral', 'mostly intact HF molecules with a few H⁺ and F⁻ ions', 'only H⁺ and F⁻ ions, no HF molecules'], answer: 'C', style: 'weak-acid', explanation: 'HF is weak: it ionizes only partly, so the solution is mostly HF molecules with a few H⁺ (H₃O⁺) and F⁻ ions. Only ions would be a strong acid; no ions would be a nonelectrolyte.' },
       { ref: 'PQ-20', stem: 'What is a weak acid in water?', choices: ['HBr', 'HCl', 'HF', 'HI'], answer: 'C', style: 'weak-acid', explanation: 'HCl, HBr and HI are strong acids. HF is not on the strong-acid list: it is weak.' },
       { ref: 'PQ-21', stem: 'What particles would be present in NH₃(aq)?', choices: ['water molecules, NH₄⁺ ions and OH⁻ ions', 'water molecules, H₃O⁺ ions and NH₂⁻ ions', 'water molecules and NH₃ molecules', 'water molecules and NH₃ molecules and a small number of NH₄⁺ ions and OH⁻ ions'], answer: 'D', style: 'weak-acid', explanation: 'NH₃ is a weak base: a small fraction reacts with water to give NH₄⁺ and OH⁻, and most stays as NH₃ molecules.' },
     ],

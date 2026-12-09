@@ -2,7 +2,7 @@
 // Key (p. 56): SQ 1B 2D 3D 4C 5A 6A 7A. PQ 1D 2B 3C 4C 5B 6A 7C 8C 9A 10D 11B 12C 13A 14C 15C 16C 17A 18C 19C
 // 20D 21B 22B 23C 24D 25A 26B 27A 28C 29A 30B.
 // PQ-1 (limiting-reagent definition) is listed under SQ-1 in the guide; it is filed with the limiting-reactant
-// topic here so a balancing drill stays a balancing drill. PQ-6 (a full set of coefficients) sits with SQ-1 for the same reason. Particle pictures (SQ-7, PQ-30) are given as counts.
+// topic here so a balancing drill stays a balancing drill. PQ-6 (a full set of coefficients) sits with SQ-1 for the same reason. The particle pictures (SQ-7, PQ-30) are drawn as figure data, and the particle-after style draws its own.
 
 import { acsMolar, parseFormula, sub, sci, sf, fx, pickN, shuffled, cap, AVOGADRO } from './common.js';
 
@@ -371,6 +371,42 @@ const styleLimitingMass = {
   },
 };
 
+// Particle pictures: every molecule is a few touching circles, one fill per element (dark / open), drawn from its formula.
+const ASCII_F = (f) => f.replace(/[₀-₉]/g, (c) => String(c.charCodeAt(0) - 0x2080));
+function molParts(formula, fillOf) {
+  const cnt = parseFormula(ASCII_F(formula));
+  const els = Object.keys(cnt);
+  const atom = (dx, dy, e) => ({ dx, dy, r: 4.5, fill: fillOf[e] });
+  if (Object.values(cnt).reduce((a, b) => a + b, 0) === 2) {
+    const two = els.flatMap((e) => Array(cnt[e]).fill(e));
+    return [atom(-4, 0, two[0]), atom(4, 0, two[1])];
+  }
+  const c = els.find((e) => cnt[e] === 1), o = els.find((e) => e !== c);
+  const outer = cnt[o] === 3 ? [[0, -6.5], [-7, 3.5], [7, 3.5]] : c === 'C' ? [[-8.5, 0], [8.5, 0]] : [[-6, 5], [6, 5]];
+  return [...outer.map(([x, y]) => atom(x, y, o)), atom(0, cnt[o] === 3 ? 0 : -3, c)];
+}
+const turn = (parts) => parts.map((q) => ({ ...q, dx: q.dy, dy: q.dx }));
+/** One box of molecules; counts is [formula, n, parts?] and each kind is dealt half upright, half turned. */
+function mixFig(counts, fillOf, W = 150, H = 130) {
+  const species = {}, items = [];
+  for (const [f, n, custom] of counts) {
+    if (n < 1) continue;
+    const parts = custom ?? molParts(f, fillOf);
+    species[f] = { parts };
+    items.push({ sp: f, n: Math.ceil(n / 2) });
+    if (n > 1) { species[`${f}|v`] = { parts: turn(parts) }; items.push({ sp: `${f}|v`, n: Math.floor(n / 2) }); }
+  }
+  return { kind: 'particles', W, H, species, boxes: [{ items }] };
+}
+const keyFig = (formulas, fillOf, custom = {}) => ({
+  kind: 'particles', boxes: [], species: Object.fromEntries(formulas.map((f) => [f, { parts: custom[f] ?? molParts(f, fillOf) }])),
+  legend: formulas.map((f) => [f, f]),
+});
+
+const NH3_FILL = { N: 'dark', H: 'light' };
+const OF_FILL = { O: 'light', F: 'dark' };
+// The guide's O₂F₄ picture: two bonded open (O) atoms, each carrying two dark (F) atoms.
+const O2F4 = [-9, 9].flatMap((x) => [-8, 8].map((y) => ({ dx: x, dy: y, r: 5, fill: 'dark' }))).concat([-5, 5].map((x) => ({ dx: x, dy: 0, r: 5, fill: 'light' })));
 const PARTICLE_RXNS = [
   ['N₂', 'H₂', 'NH₃', 1, 3, 2], ['O₂', 'F₂', 'OF₂', 1, 2, 2], ['O₂', 'H₂', 'H₂O', 1, 2, 2], ['O₂', 'CO', 'CO₂', 1, 2, 2], ['H₂', 'Cl₂', 'HCl', 1, 1, 2],
   ['O₂', 'NO', 'NO₂', 1, 2, 2], ['N₂', 'O₂', 'NO', 1, 1, 2], ['O₂', 'SO₂', 'SO₃', 1, 2, 2], ['Cl₂', 'F₂', 'ClF₃', 1, 3, 2],
@@ -393,8 +429,14 @@ const styleParticleAfter = {
       const lA = nA - k * ca, lB = nB - k * cb, nP = k * cp;
       const desc = (x, y, z) => [z ? `${z} ${P}` : null, x ? `${x} ${A}` : null, y ? `${y} ${B}` : null].filter(Boolean).join(', ') || 'nothing';
       const right = desc(lA, lB, nP);
-      const wrong = [desc(lA + ca, lB + cb, nP - cp), desc(0, 0, nP + (lA ? lA * cp / ca : lB * cp / cb)), desc(lA, lB, nP / 2), desc(nA, nB, nP), desc(lB, lA, nP)].filter((w) => w !== right && !w.includes('.'));
+      const slate = [[lA + ca, lB + cb, nP - cp], [0, 0, nP + (lA ? lA * cp / ca : lB * cp / cb)], [lA, lB, nP / 2], [nA, nB, nP], [lB, lA, nP]];
+      const wrong = slate.map((x) => desc(...x)).filter((w) => w !== right && !w.includes('.'));
+      const fillOf = { [Object.keys(parseFormula(ASCII_F(A)))[0]]: 'dark', [Object.keys(parseFormula(ASCII_F(B)))[0]]: 'light' };
+      const draw = ([x, y, z]) => mixFig([[P, z], [A, x], [B, y]], fillOf);
+      const choiceFigs = Object.fromEntries([[right, draw([lA, lB, nP])], ...slate.filter((x) => x.every(Number.isInteger)).map((x) => [desc(...x), draw(x)])]);
       return {
+        figure: { kind: 'panels', items: [{ label: 'initial mixture', fig: mixFig([[A, nA], [B, nB]], fillOf) }, { fig: keyFig([A, B, P], fillOf) }] },
+        choiceFigs,
         stem: `A reaction mixture starts with ${nA} molecules of ${A} and ${nB} molecules of ${B}.\n${ca > 1 ? ca : ''}${A}(g) + ${cb > 1 ? cb : ''}${B}(g) → ${cp > 1 ? cp : ''}${P}(g)\nWhich mixture would be present after the reaction is complete?`,
         right, wrong,
         explanation: `Each "recipe" uses ${ca} ${A} and ${cb} ${B} and makes ${cp} ${P}. ${A}: ${nA}/${ca} = ${fx(nA / ca, 1)} recipes; ${B}: ${nB}/${cb} = ${fx(nB / cb, 1)}. Only ${k} complete recipes can run.\nMade: ${nP} ${P}. Left: ${lA} ${A} and ${lB} ${B}.\n\nA picture that keeps unreacted molecules of both reactants is not "complete"; one with no leftovers ignores the limiting reactant.`,
@@ -484,8 +526,14 @@ export const TOPICS_T4 = [
     id: 't4-particle-limiting', acs: 4, sq: 'SQ-7', title: 'Limiting reactant in particle pictures', sections: ['4-5'],
     styles: [styleParticleAfter],
     items: [
-      { ref: 'SQ-7', stem: 'An initial reaction mixture contains 6 molecules of N₂ and 8 molecules of H₂ (the guide shows a particle drawing).\nN₂(g) + 3H₂(g) → 2NH₃(g)\nWhich representation shows what would be present after the reaction is complete?', choices: ['4 NH₃, 4 N₂, 2 H₂', '2 NH₃, 5 N₂, 5 H₂', '4 NH₃, 4 N₂ and 2 lone NH molecules', '8 NH₃ and nothing else'], answer: 'A', style: 'particle-after', explanation: 'Each "recipe" uses 1 N₂ + 3 H₂. 8 H₂ makes only 2 complete recipes (6 H₂), using 2 N₂ and making 4 NH₃. Left: 4 N₂ and 2 H₂.\n2 NH₃ with lots of both reactants is not complete; NH is not a product of this reaction; 8 NH₃ ignores the limiting H₂.' },
-      { ref: 'PQ-30', stem: 'An initial reaction mixture contains 4 molecules of O₂ and 4 molecules of F₂ (the guide shows a particle drawing).\nO₂ + 2F₂ → 2OF₂\nWhich representation shows what would be present after the reaction is complete?', choices: ['2 large molecules, each with 2 O and 4 F atoms', '4 OF₂ and 2 O₂', '2 large molecules, each with 2 O and 4 F atoms, plus 2 O₂', '4 OF₂ and nothing else'], answer: 'B', style: 'particle-after', explanation: '4 F₂ can make 2 recipes (each uses 2 F₂ and 1 O₂), giving 4 OF₂ and using 2 O₂. 2 O₂ are left over.\nThe "large molecule" pictures have the wrong product formula; "4 OF₂ only" loses the leftover oxygen.' },
+      { ref: 'SQ-7', stem: 'An initial reaction mixture of N₂ and H₂ is shown to the right. Which representation shows what would be present after the reaction is complete?\nN₂(g) + 3H₂(g) → 2NH₃(g)',
+        figure: { kind: 'panels', items: [{ label: 'initial mixture', fig: mixFig([['N₂', 6], ['H₂', 8]], NH3_FILL) }, { fig: keyFig(['N₂', 'H₂', 'NH₃'], NH3_FILL) }] },
+        choiceFigures: [mixFig([['N₂', 4], ['H₂', 2], ['NH₃', 4]], NH3_FILL), mixFig([['N₂', 5], ['H₂', 5], ['NH₃', 2]], NH3_FILL), mixFig([['N₂', 3], ['NH₃', 5], ['NH', 1]], NH3_FILL), mixFig([['NH₃', 8]], NH3_FILL)],
+        choices: ['4 NH₃, 4 N₂, 2 H₂', '2 NH₃, 5 N₂, 5 H₂', '5 NH₃, 3 N₂ and 1 NH molecule', '8 NH₃ and nothing else'], answer: 'A', style: 'particle-after', explanation: 'Each "recipe" uses 1 N₂ + 3 H₂. 8 H₂ makes only 2 complete recipes (6 H₂), using 2 N₂ and making 4 NH₃. Left: 4 N₂ and 2 H₂.\n2 NH₃ with lots of both reactants is not complete; 5 NH₃ would need 15 H₂ and NH is not a product of this reaction; 8 NH₃ ignores the limiting H₂.' },
+      { ref: 'PQ-30', stem: 'An initial reaction mixture of O₂ and F₂ is shown to the right. Which representation shows what would be present after the reaction is complete?\nO₂ + 2F₂ → 2OF₂',
+        figure: { kind: 'panels', items: [{ label: 'initial mixture', fig: mixFig([['O₂', 4], ['F₂', 4]], OF_FILL) }, { fig: keyFig(['O₂', 'F₂'], OF_FILL) }] },
+        choiceFigures: [mixFig([['O₂F₄', 2, O2F4]], OF_FILL), mixFig([['OF₂', 4], ['O₂', 2]], OF_FILL), mixFig([['O₂F₄', 2, O2F4], ['O₂', 2]], OF_FILL), mixFig([['OF₂', 4]], OF_FILL)],
+        choices: ['2 large molecules, each with 2 O and 4 F atoms', '4 OF₂ and 2 O₂', '2 large molecules, each with 2 O and 4 F atoms, plus 2 O₂', '4 OF₂ and nothing else'], answer: 'B', style: 'particle-after', explanation: '4 F₂ can make 2 recipes (each uses 2 F₂ and 1 O₂), giving 4 OF₂ and using 2 O₂. 2 O₂ are left over.\nThe "large molecule" pictures have the wrong product formula; "4 OF₂ only" loses the leftover oxygen.' },
     ],
   },
 ];

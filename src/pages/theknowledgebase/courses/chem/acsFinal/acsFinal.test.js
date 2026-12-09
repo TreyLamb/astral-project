@@ -5,7 +5,27 @@ import { mulberry32 } from '../../../engine/rng.js';
 import { makeHelpers } from '../engine/generator.js';
 import { norm } from '../practiceExam/index.js';
 import { chemHints } from '../engine/hints.js';
-import { TOPICS, realQuestion, topicQuestions, buildAcsFinal, buildTopicSet } from './index.js';
+import { TOPICS, realQuestion, topicQuestions, buildAcsFinal, buildTopicSet, siblingQuestion } from './index.js';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ChemFigure from '../views/ChemFigure.jsx';
+
+const KINDS = new Set(['mol', 'mb', 'phase', 'vp', 'particles', 'cell', 'mo', 'overlap', 'levels', 'boxes', 'cylinder', 'panels']);
+// A figure must be a known kind, survive a JSON round trip (saved runs) and draw an <svg>.
+function checkFigure(fig, where) {
+  expect(KINDS.has(fig.kind), `${where}: unknown figure kind ${fig.kind}`).toBe(true);
+  expect(JSON.parse(JSON.stringify(fig)), `${where}: figure is not plain JSON`).toEqual(fig);
+  const html = renderToStaticMarkup(createElement(ChemFigure, { figure: fig }));
+  expect(html, `${where}: figure drew nothing`).toContain('<svg');
+  expect(/NaN|undefined/.test(html), `${where}: figure has NaN/undefined in its markup`).toBe(false);
+}
+function checkFigures(q, where) {
+  if (q.figure) checkFigure(q.figure, where);
+  if (q.choiceFigures) {
+    expect(q.choiceFigures, `${where}: one picture per choice`).toHaveLength(q.choices.length);
+    q.choiceFigures.forEach((f, i) => { expect(f, `${where}: choice ${i} has no picture`).toBeTruthy(); checkFigure(f, `${where} choice ${i}`); });
+  }
+}
 
 // NaN only as a bare token: NaNO₃ and NaN₃ are real formulas.
 const BAD = /NaN(?![A-Za-z₀-₉])|undefined|Infinity|\[object|\$\{/;
@@ -31,6 +51,7 @@ describe('ACS final bank', () => {
           expect(idx).toBeGreaterThanOrEqual(0);
           const q = realQuestion(topic, item);
           expect(BAD.test(`${q.stem} ${q.choices.join(' ')} ${q.explanation}`)).toBe(false);
+          checkFigures(q, `${topic.id} ${item.ref}`);
           if (item.p) {
             const style = topic.styles.find((s) => s.id === item.style);
             const g = style.gen(makeHelpers(mulberry32(1), 1), item.p);
@@ -56,6 +77,14 @@ describe('ACS final bank', () => {
           expect(made).toBeGreaterThan(SAMPLES * 0.8);
           expect(stems.size, `${style.id} distinct questions`).toBeGreaterThanOrEqual(Math.min(style.space ?? 30, 30, SAMPLES / 10));
         });
+
+        it(`${style.id}: sibling figures draw`, () => {
+          const avoid = new Set();
+          for (let seed = 1; seed <= 25; seed++) {
+            const q = siblingQuestion(topic, style, seed * 7717, avoid);
+            if (q) checkFigures(q, `${style.id} seed ${seed}`);
+          }
+        });
       }
 
       it('deals 20 distinct questions with 5+ hints each', () => {
@@ -70,6 +99,20 @@ describe('ACS final bank', () => {
       });
     });
   }
+
+  // Keyed independently of the generator. It once read the product's "+ 2NaCl" as Na₂SO₄'s coefficient and keyed
+  // 4 BaCl₂ + 4 Na₂SO₄ as "Ba²⁺ and Cl⁻ in excess" (the right answer is none), and it could leave both reactants over.
+  it('excess-ions siblings are keyed by the reactant-side mole ratio', () => {
+    const style = TOPICS.flatMap((t) => t.styles).find((s) => s.id === 'excess-ions');
+    const RX = { 'CaCl₂': [2, 'Ca²⁺ and Cl⁻', 'Ag⁺ and NO₃⁻'], 'BaCl₂': [1, 'Ba²⁺ and Cl⁻', 'Na⁺ and SO₄²⁻'], 'Pb(NO₃)₂': [2, 'Pb²⁺ and NO₃⁻', 'K⁺ and I⁻'], 'MgCl₂': [2, 'Mg²⁺ and Cl⁻', 'Na⁺ and OH⁻'] };
+    for (let seed = 1; seed <= 2000; seed++) {
+      const g = style.gen(makeHelpers(mulberry32(seed * 977), seed), null);
+      const [, nA, A, nB] = g.stem.match(/^(\d+) formula units of (\S+) and (\d+) formula units/);
+      const [coefB, exA, exB] = RX[A];
+      expect(Number(nA) * coefB, `seed ${seed}: ${g.stem}`).not.toBe(Number(nB));
+      expect(g.right, `seed ${seed}: ${g.stem}`).toBe(Number(nA) * coefB > Number(nB) ? exA : exB);
+    }
+  });
 
   it('a practice final is 70 questions', () => {
     expect(buildAcsFinal({ n: 70, seed: 7 })).toHaveLength(70);

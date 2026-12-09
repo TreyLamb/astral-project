@@ -93,7 +93,7 @@ export default function ChemExamPrep() {
       </p>
 
       <section className="chq-sheet-callout">
-        <h3>ACS final (Mon Dec 7)</h3>
+        <h3>ACS final (Wed Dec 9)</h3>
         <p className="chq-note">
           The final is the ACS standardized exam. Pick any ACS topic and how many questions you want, or take a full
           70-question practice final. Every question is a real ACS study-guide question or one built in the same frame.

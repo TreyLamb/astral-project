@@ -1,7 +1,8 @@
 // ACS guide, Toolbox (Foundational Concepts), pages 1-8: SQ-1..SQ-7, PQ-1..PQ-15.
 // Answer keys from the guide's own key (p. 8): SQ 1D 2B 3B 4C 5C 6C 7B; PQ 1C 2A 3D 4B 5C 6B 7A 8D 9B
-// 10D 11A 12A 13B 14C 15D. Figures (graduated cylinders, particle boxes) are described in words
-// (Trey, 2026-09-09: questions about mixtures etc. replace particle diagrams).
+// 10D 11A 12A 13B 14C 15D. The guide's figures (SQ-2 and PQ-3 graduated cylinders, SQ-7 / PQ-14 / PQ-15
+// particle boxes) are drawn as figure data (figures/geometry.js + views/ChemFigure.jsx); the sibling
+// styles carry matching figures built from the same data that fixes their answers.
 
 import { sf, sci, fx, pickN, shuffled, el, CATIONS, ANIONS, cationName, ionicFormula, sub, molecularName, PREFIX, ROMAN, cap } from './common.js';
 
@@ -171,8 +172,12 @@ const styleRead = {
       ...(ins.liquid && !ins.down ? [`${fx(lo + 2 * step, d)} ${ins.unit}`] : []),
       val(hi + f * step),
     ];
+    const cyl = ins.kind === 'graduated cylinder'
+      ? { kind: 'cylinder', lo: Number((lo - 4 * step).toFixed(d + 1)), hi: Number((lo + 6 * step).toFixed(d + 1)), step, every: Number((step * 5).toFixed(d + 1)), bottom: Number((lo + f * step).toFixed(d + 2)), edge: Number((lo + 2 * step).toFixed(d + 1)), unit: ins.unit }
+      : null;
     return {
       stem: `A ${ins.kind} is marked every ${step} ${ins.unit}. ${where} What is the reading to the correct number of significant figures?`,
+      ...(cyl && { figure: cyl }),
       right, wrong,
       explanation: `The marks are ${step} ${ins.unit} apart, so the certain digits come from the marks (${fx(lo, d)} ${ins.unit}) and you estimate ONE more digit between them.\n${cap(fText)} is ${fx(f * step, d + 1)} ${ins.unit} past ${fx(lo, d)} ${ins.unit}, so the reading is ${right}.\n\nReporting only ${fx(nearest, d)} throws away the estimated digit; adding another digit (${fx(lo + f * step, d + 2)}) claims precision the marks cannot give.${ins.liquid ? ' A liquid is read at the bottom of the meniscus.' : ''}`,
     };
@@ -630,6 +635,41 @@ const KIND = {
   element4: 'element', compoundB: 'compound', compoundC: 'compound', mix2El: 'homogeneous mixture', heteroLayers: 'heterogeneous mixture', mixGas: 'homogeneous mixture',
 };
 const short = { element: 'element', compound: 'compound', 'homogeneous mixture': 'mixture', 'heterogeneous mixture': 'mixture' };
+
+// Particle pictures, drawn the way the guide draws them: dark and open circles, bonded atoms touching.
+const a = (dx, dy, fill) => ({ dx, dy, r: 6, fill });
+const SP = {
+  D: { parts: [a(0, 0, 'dark')] }, L: { parts: [a(0, 0, 'light')] }, G: { parts: [a(0, 0, 'grey')] },
+  D2: { parts: [a(-5, 0, 'dark'), a(5, 0, 'dark')] }, L2: { parts: [a(-5, 0, 'light'), a(5, 0, 'light')] },
+  D3: { parts: [a(-5, 4, 'dark'), a(5, 4, 'dark'), a(0, -5, 'dark')] },
+  D3b: { parts: [a(-5, -4, 'dark'), a(5, -4, 'dark'), a(0, 5, 'dark')] },
+  D4: { parts: [a(-6.4, -6.4, 'dark'), a(6.4, -6.4, 'dark'), a(-6.4, 6.4, 'dark'), a(6.4, 6.4, 'dark')] },
+  DL: { parts: [a(-4, 3, 'dark'), a(4, -3, 'light')] }, DLb: { parts: [a(4, 3, 'dark'), a(-4, -3, 'light')] },
+  DL2: { parts: [a(7, 4, 'light'), a(-7, 4, 'light'), a(0, -4, 'dark')] },
+  LDL: { parts: [a(-11, 0, 'light'), a(11, 0, 'light'), a(0, 0, 'dark')] },
+  DLG: { parts: [a(-10, 3, 'light'), a(10, 3, 'grey'), a(0, -2, 'dark')] },
+};
+const bottomRow = (n, y, x0, dx = 12) => Array.from({ length: n }, (_, i) => ({ sp: 'D', x: x0 + i * dx, y }));
+const SPEC = {
+  element1: { items: [['D', 6]] }, element2: { items: [['D2', 4]] }, element4: { items: [['D4', 3]] },
+  compound: { items: [['DL', 3], ['DLb', 2]] }, compound3: { items: [['DL2', 4]] }, compoundB: { items: [['LDL', 3]] }, compoundC: { items: [['DLG', 3]] },
+  mixEl: { items: [['D', 4], ['L', 4]] }, mixCmp: { items: [['D2', 3], ['DL', 3]] }, mixElCmp: { items: [['D', 4], ['DL', 3]] },
+  mix2El: { items: [['D2', 3], ['L2', 3]] }, mixGas: { items: [['L', 5], ['D2', 3]] }, mix2Cmp: { items: [['DL', 3], ['DL2', 3]] },
+  hetero: { items: [['DL', 2], ['DLb', 2]], at: [[24, 18], [84, 16], [30, 50], [88, 46]], solid: [...bottomRow(6, 92, 44), ...bottomRow(5, 80, 50)] },
+  hetero2: { items: [['L', 5]], at: [[20, 16], [58, 12], [96, 20], [38, 40], [80, 38]], solid: [...bottomRow(3, 92, 14), ...bottomRow(2, 80, 20), ...bottomRow(1, 68, 26)] },
+  heteroLayers: { items: [['DL', 5], ['L2', 3]], at: [[14, 92], [36, 92], [58, 92], [80, 92], [102, 92], [24, 30], [62, 22], [94, 40]] },
+};
+/** A one-box particle picture for a styled box key (or an explicit spec). */
+const boxFig = (spec, label) => {
+  const s = typeof spec === 'string' ? SPEC[spec] : spec;
+  const used = new Set([...s.items.map(([k]) => k), ...(s.solid ?? []).map((x) => x.sp)]);
+  return {
+    kind: 'particles', W: 120, H: 104,
+    species: Object.fromEntries([...used].map((k) => [k, SP[k]])),
+    boxes: [{ ...(label && { label }), items: s.items.map(([sp, n]) => ({ sp, n })), ...(s.at && { at: s.at }), ...(s.solid && { solid: s.solid }) }],
+  };
+};
+
 const styleClassify3 = {
   id: 'classify-three', title: 'Classify three particle pictures as element, compound or mixture',
   ladder: [
@@ -649,6 +689,7 @@ const styleClassify3 = {
     const wrong = perm.map((pp) => pp.map((i) => names[i]).join(' · ')).filter((s) => s !== rightStr);
     return {
       stem: `Three samples are described at the particle level.\nI: ${BOX[order[0]]}.\nII: ${BOX[order[1]]}.\nIII: ${BOX[order[2]]}.\nWhat are the correct classifications for I, II and III?`,
+      figure: { kind: 'panels', items: order.map((k, i) => ({ fig: boxFig(k), label: ['I', 'II', 'III'][i] })) },
       right: rightStr, wrong: pickN(h, wrong, 4),
       explanation: `${order.map((k, i) => `${['I', 'II', 'III'][i]}: ${BOX[k]} → ${short[KIND[k]]}.`).join('\n')}\n\nAtoms of one kind, even bonded in pairs, are an element; bonded atoms of DIFFERENT kinds in identical particles are a compound; different particles that are not bonded together are a mixture.`,
     };
@@ -696,6 +737,7 @@ const styleWhichBox = {
     return {
       stem: `Which sample represents ${wording}?`,
       right: cap(BOX[right]), wrong: others.map((k) => cap(BOX[k])),
+      choiceFigs: Object.fromEntries([right, ...others].map((k) => [cap(BOX[k]), boxFig(k)])),
       explanation: `${cap(BOX[right])}: that is ${describeBox(right)}.\n${others.map((k) => `${cap(BOX[k])}: ${describeBox(k)}.`).join('\n')}\n\nA solution has two or more kinds of particles spread evenly; a heterogeneous mixture has regions that differ (a settled layer, a separate cluster). Atoms of one kind, even bonded into molecules, are an element.`,
     };
   },
@@ -717,8 +759,8 @@ export const TOPICS_T0 = [
     id: 't0-sigfigs', acs: 0, sq: 'SQ-2', title: 'Significant figures in measurements and measured data', sections: ['1-6'],
     styles: [styleRead, styleTable],
     items: [
-      { ref: 'SQ-2', stem: 'A graduated cylinder is marked every 1 mL. The bottom of the meniscus sits halfway between the 42 mL and 43 mL marks; where the liquid curves up against the glass it reaches the 44 mL mark. What is the reading on this graduated cylinder to the correct number of significant figures? (The guide shows this as a drawing.)', choices: ['42 mL', '42.5 mL', '42.50 mL', '44 mL'], answer: 'B', style: 'read-scale', p: { kind: 'graduated cylinder', step: 1, lo: 42, f: 0.5 } },
-      { ref: 'PQ-3', stem: 'A graduated cylinder is marked every 0.1 mL between the 20 mL and 21 mL labels. The bottom of the meniscus sits about seven-tenths of the way from the 20.5 mL mark to the 20.6 mL mark. What volume should be reported for the liquid? (The guide shows this as a drawing.)', choices: ['20.8 mL', '20.68 mL', '20.6 mL', '20.57 mL'], answer: 'D', style: 'read-scale', p: { kind: 'graduated cylinder', step: 0.1, lo: 20.5, f: 0.7 } },
+      { ref: 'SQ-2', stem: 'What is the reading on this graduated cylinder to the correct number of significant figures?', figure: { kind: 'cylinder', lo: 37, hi: 50, step: 1, every: 10, bottom: 42.5, edge: 43.5, unit: 'mL' }, choices: ['42 mL', '42.5 mL', '42.50 mL', '44 mL'], answer: 'B', style: 'read-scale', p: { kind: 'graduated cylinder', step: 1, lo: 42, f: 0.5 } },
+      { ref: 'PQ-3', stem: 'Based on the figure, what volume should be reported for the liquid?', figure: { kind: 'cylinder', lo: 19.7, hi: 21, step: 0.1, every: 1, bottom: 20.57, edge: 20.8, unit: 'mL' }, choices: ['20.8 mL', '20.68 mL', '20.6 mL', '20.57 mL'], answer: 'D', style: 'read-scale', p: { kind: 'graduated cylinder', step: 0.1, lo: 20.5, f: 0.7 } },
       { ref: 'PQ-4', stem: 'What is the correctly reported mass of water based on the data in the table?\nMass of beaker and water: 29.62 g\nMass of beaker only: 28.3220 g', choices: ['1.3 g', '1.30 g', '1.298 g', '1.2980 g'], answer: 'B', style: 'report-table', p: { a: '29.62', b: '28.3220' } },
     ],
   },
@@ -766,11 +808,24 @@ export const TOPICS_T0 = [
     id: 't0-classify', acs: 0, sq: 'SQ-7', title: 'Classification of matter (particle pictures)', sections: ['1-3'],
     styles: [styleClassify3, styleWhichBox],
     items: [
-      { ref: 'SQ-7', stem: 'Three samples are shown as particle diagrams in the guide.\nI: pairs of identical atoms bonded together, all the same.\nII: single dark atoms and single light atoms scattered together, not bonded to each other.\nIII: identical particles, each one made of two different kinds of atoms bonded together.\nWhat are the correct classifications for I, II and III?', choices: ['element · compound · mixture', 'element · mixture · compound', 'compound · mixture · element', 'mixture · element · compound'], answer: 'B', style: 'classify-three',
-        explanation: 'I has only one kind of atom (bonded in pairs, a molecular element) → element.\nII has two kinds of atoms that are NOT bonded together → a mixture of two elements.\nIII has bonded atoms of two different kinds in identical particles → compound.' },
-      { ref: 'PQ-14', stem: 'Which sample represents a heterogeneous mixture? (The guide shows four particle diagrams; they are described in words here.)', choices: ['Separate single atoms, all of one kind', 'Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Single dark atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'C', style: 'which-box',
+      { ref: 'SQ-7', stem: 'What are the correct classifications for I, II, and III?',
+        figure: {
+          kind: 'panels',
+          items: [
+            { label: 'I', fig: { kind: 'particles', W: 120, H: 104, species: { D3: SP.D3, D3b: SP.D3b }, boxes: [{ items: [{ sp: 'D3', n: 2 }, { sp: 'D3b', n: 2 }], at: [[32, 28], [30, 80], [90, 24], [92, 78]] }] } },
+            { label: 'II', fig: { kind: 'particles', W: 120, H: 104, species: { D: SP.D, L: SP.L }, boxes: [{ items: [{ sp: 'D', n: 4 }, { sp: 'L', n: 4 }], at: [[21, 20], [96, 26], [49, 74], [88, 92], [66, 24], [30, 46], [83, 60], [21, 95]] }] } },
+            { label: 'III', fig: { kind: 'particles', W: 120, H: 104, species: { DL: SP.DL, DLb: SP.DLb }, boxes: [{ items: [{ sp: 'DLb', n: 2 }, { sp: 'DL', n: 2 }], at: [[35, 30], [34, 80], [92, 42], [88, 86]] }] } },
+          ],
+        },
+        choices: ['element · compound · mixture', 'element · mixture · compound', 'compound · mixture · element', 'mixture · element · compound'], answer: 'B', style: 'classify-three',
+        explanation: 'I has only one kind of atom (bonded in groups of three, a molecular element) → element.\nII has two kinds of atoms that are NOT bonded together → a mixture of two elements.\nIII has bonded atoms of two different kinds in identical particles → compound.' },
+      { ref: 'PQ-14', stem: 'Which diagram represents a heterogeneous mixture?',
+        choiceFigures: [boxFig('element1'), boxFig({ items: [['DL', 3], ['DLb', 3]] }), boxFig('hetero'), boxFig('mixElCmp')],
+        choices: ['Separate single atoms, all of one kind', 'Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Single dark atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'C', style: 'which-box',
         explanation: 'A heterogeneous mixture has regions that differ. Only the sample with a packed layer of one substance at the bottom and a different substance above it is non-uniform.\nSingle atoms of one kind = element; identical two-element particles = compound; evenly scattered atoms among molecules = a homogeneous mixture.' },
-      { ref: 'PQ-15', stem: 'Which microscopic representation best represents a solution? (The guide shows four particle diagrams; they are described in words here.)', choices: ['Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Separate single atoms, all of one kind', 'Light atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'D', style: 'which-box',
+      { ref: 'PQ-15', stem: 'Which microscopic representation best represents a solution?',
+        choiceFigures: [boxFig({ items: [['DL', 3], ['DLb', 3]] }), boxFig('hetero'), boxFig({ items: [['L', 7]] }), boxFig({ items: [['L', 7], ['DL', 2], ['DLb', 2]] })],
+        choices: ['Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Separate single atoms, all of one kind', 'Light atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'D', style: 'which-box',
         explanation: 'A solution is a homogeneous mixture: two or more kinds of particles spread evenly.\nIdentical two-element particles = a compound (pure); a settled layer = heterogeneous; atoms of one kind = an element.' },
     ],
   },

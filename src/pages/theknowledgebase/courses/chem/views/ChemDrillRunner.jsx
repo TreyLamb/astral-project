@@ -11,6 +11,7 @@ import { ConceptContent } from './ChemConceptView';
 import { conceptPageFor } from '../concepts';
 import { chemHints } from '../engine/hints';
 import ChemStem, { inline } from './ChemStem';
+import ChemFigure from './ChemFigure';
 import { allChemTemplates } from '../engine/generator';
 import { buildPracticeSet } from '../engine/practice';
 import { buildPracticeExam } from '../practiceExam/index.js';
@@ -269,6 +270,17 @@ export default function ChemDrillRunner({ practice = null }) {
               return (
                 <div key={i} className={a.correct ? 'chq-miss chq-hit' : 'chq-miss'}>
                   <div className="chq-miss-stem"><span className="chq-miss-n">{i + 1}</span><ChemStem text={q.stem} className="chq-stem-inline" /></div>
+                  {q.figure && <ChemFigure figure={q.figure} />}
+                  {q.choiceFigures && (
+                    <div className="chq-fig-row">
+                      {q.choiceFigures.map((f, j) => (
+                        <figure key={j} className={'chq-fig-cell' + (j === q.correctIndex ? ' chq-fig-right' : j === a.picked ? ' chq-fig-wrong' : '')}>
+                          <ChemFigure figure={f} compact />
+                          <figcaption>{LETTERS[j]}. {q.choices[j]}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                   <p className="chq-miss-line">
                     {a.correct
                       ? <span className="chq-miss-good">You: {q.choices[q.correctIndex]}</span>
@@ -370,12 +382,18 @@ export default function ChemDrillRunner({ practice = null }) {
       <div className="chq-runner-body">
       <div className="chq-main">
       <div className="chq-card">
+        {q.figure && <ChemFigure figure={q.figure} />}
         <ChemStem text={q.stem} />
-        <ol className="chq-choices">
+        {/* Picture options: the text names what the picture shows, so it is for screen readers only
+            until the results screen, or it would answer the question for him. */}
+        <ol className={'chq-choices' + (q.choiceFigures ? ' chq-choices-figs' : '')}>
           {q.choices.map((c, i) => (
             <li key={i}>
               <button className={'chq-choice' + (answers[idx]?.picked === i ? ' chq-choice-picked' : '')} onClick={() => submit(i)}>
-                <span className="chq-letter">{LETTERS[i]}</span>{inline(c, i)}
+                <span className="chq-letter">{LETTERS[i]}</span>
+                {q.choiceFigures?.[i]
+                  ? (<><ChemFigure figure={q.choiceFigures[i]} compact /><span className="chq-sr-only">{c}</span></>)
+                  : inline(c, i)}
               </button>
             </li>
           ))}

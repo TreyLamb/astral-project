@@ -53,7 +53,7 @@ export default function ChemAcsFinal() {
       </button>
       <h2>ACS final prep</h2>
       <p className="chq-note">
-        Your final (Mon Dec 7, 1 PM) is the ACS first-term General Chemistry exam: 70 questions in 110 minutes, about
+        Your final (Wed Dec 9) is the ACS first-term General Chemistry exam: 70 questions in 110 minutes, about
         1.5 minutes each, with a periodic table and a few constants. Every question here is either a real question from
         the official ACS study guide or a new one built in exactly the same frame and difficulty. Topics are the guide's
         own, for first-term chemistry only (your chapters 1-10). {totals.topics} topics · {totals.real} real ACS
