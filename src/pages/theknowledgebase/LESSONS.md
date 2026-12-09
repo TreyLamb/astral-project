@@ -23,3 +23,8 @@ The ASVAB deck here was polluted by bulk import and **Trey stopped using the too
   of our exams had that."*
 - Stuck? Practice this: *"That button should be on nearly every type of question that can have multiple versions created
   from a template. I haven't seen it for ANY of the acs final."*
+
+## 2026-12-08: Esc ended the CHEM test
+The CHEM runner bound Esc to "end the run" and advertised it ("Esc to end"). Trey pressed Esc by accident mid-test (the
+night before the ACS final) and lost the run: *"I hit esc during the test and it ended the test. NOT SUPPOSED TO HAPPEN.
+REMOVE THAT NOW."* Rule 9a in CLAUDE.md: no key ends a test; Esc closes panels only.

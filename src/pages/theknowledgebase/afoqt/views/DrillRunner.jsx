@@ -429,7 +429,7 @@ export default function DrillRunner() {
     const onKey = (e) => {
       // The global Notes scratchpad (src/components/NotesPanel.jsx) floats over every page,
       // this one included - without this guard, typing a note mid-drill fires answer letters,
-      // arrow-key navigation and Escape-ends-the-run into the quiz behind it.
+      // and arrow-key navigation into the quiz behind it. No key ends the run (TKB CLAUDE.md rule 9a).
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (done) return;
@@ -441,7 +441,6 @@ export default function DrillRunner() {
       // voice being on, because a browser refuses to speak before the toggle's user gesture and a
       // key that silently does nothing is worse than one that does not exist.
       if (voice.on && e.key.toUpperCase() === 'R') { e.preventDefault(); voice.readQuestion(); return; }
-      if (e.key === 'Escape') { e.preventDefault(); finish(answers); return; }
       if (e.key === 'ArrowLeft') { e.preventDefault(); setCurrent((c) => Math.max(0, c - 1)); }
       if (e.key === 'ArrowRight') { e.preventDefault(); setCurrent((c) => Math.min(questions.length - 1, c + 1)); }
     };
@@ -792,7 +791,7 @@ export default function DrillRunner() {
             <button className="afq-btn" disabled={current === questions.length - 1} onClick={() => setCurrent((c) => Math.min(questions.length - 1, c + 1))}>Forward →</button>
             <p className="afq-hint">
               Press {LETTERS.slice(0, q.choices.length).join(' / ')} to answer · ←/→ to move
-              {voice.on ? ' · R to re-read' : ''} · Esc to end
+              {voice.on ? ' · R to re-read' : ''}
             </p>
           </div>
         </div>

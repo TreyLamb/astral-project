@@ -215,11 +215,11 @@ export default function ChemDrillRunner({ practice = null }) {
       if (e.key === 'ArrowRight') { e.preventDefault(); setIdx((i) => Math.min(questions.length - 1, i + 1)); return; }
       // NO letter hotkeys for answers (Trey, 2026-11-02, said it before: a stray key or Ctrl+C
       // answered the question). Answers are tap/click only.
-      // Escape closes the reference first if it is open, and only ends the run otherwise -
-      // ending a 40-question drill because you wanted to shut a panel is not recoverable.
+      // Escape only closes the reference sheet and never ends the run: a stray Esc lost a whole test.
       if (e.key === 'Escape') {
+        if (!showRef) return;
         e.preventDefault();
-        if (showRef) setShowRef(false); else finish(answers);
+        setShowRef(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -461,7 +461,7 @@ export default function ChemDrillRunner({ practice = null }) {
           : <button className="chq-btn chq-primary" onClick={() => finish(answers)}>Finish test</button>}
       </div>
 
-      <p className="chq-hint">Tap an answer · ← / → to move · H for a hint · R for the reference sheet · Esc to end</p>
+      <p className="chq-hint">Tap an answer · ← / → to move · H for a hint · R for the reference sheet</p>
       </div>
 
       {/* Side panel: on a PC it sits to the right of the question; on a phone it drops below. */}
