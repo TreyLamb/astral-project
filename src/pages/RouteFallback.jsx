@@ -17,7 +17,7 @@ export default function RouteFallback() {
 
   return (
     <div style={{ padding: '80px 24px', textAlign: 'center', color: '#94a3b8' }}>
-      <h1 style={{ fontSize: '3rem', margin: 0, color: '#e2e8f0' }}>404</h1>
+      <h1 style={{ fontSize: '3.125rem', margin: 0, color: '#e2e8f0' }}>404</h1>
       <p style={{ marginTop: 12 }}>
         Nothing is routed at <code style={{ color: '#f87171' }}>{location.pathname}</code>.
       </p>

@@ -37,12 +37,12 @@
 
 .tkb-wrapper .tkb-bubble-name {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   line-height: 1.2;
 }
 
 .tkb-wrapper .tkb-bubble-count {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   opacity: 0.85;
 }
 

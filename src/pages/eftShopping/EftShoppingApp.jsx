@@ -7,6 +7,7 @@ import { priceFieldsFrom } from './eftPrices';
 import { GAME_MODES } from './eftNormalize';
 import { read, write, DEFAULTS } from './eftStorage';
 import { addToList } from './eftListLogic';
+import { withLaterDefaults } from './eftHideoutLogic';
 import { fmtAgo } from './EftBits';
 
 import HideoutView from './views/HideoutView';
@@ -219,6 +220,7 @@ export default function EftShoppingApp() {
 
   const value = useMemo(() => ({
     ...store,
+    targets: withLaterDefaults(store.targets, store.prefs.laterStations, stations),
     update,
     addToShoppingList,
     reloadStore,

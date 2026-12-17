@@ -11,6 +11,7 @@ Salewa seen twice" from "two Salewas", so the help text says so instead of guess
 import csv
 import time
 
+import modrank
 import scanner
 
 # What a highlight can rank by. "qty" is the number of pieces (rounds and roubles count one per stack
@@ -23,11 +24,12 @@ HIGHLIGHTS = {
     "perSlot": "Highest value per slot",
 }
 # (title, width, anchor, stretches) - the tally list's columns, in the order they are shown
-COLUMNS = {"no": ("#", 46, "center", False), "item": ("Item", 260, "w", True), "qty": ("Qty", 70, "e", False),
-           "unit": ("Each", 92, "e", False), "total": ("Total", 104, "e", False),
-           "perSlot": ("Per slot", 88, "e", False), "slots": ("Slots", 60, "e", False),
+COLUMNS = {"no": ("#", 46, "center", False), "item": ("Item", 260, "w", True), "rank": ("Rank", 84, "center", False),
+           "qty": ("Qty", 70, "e", False),
+           "unit": ("Each", 92, "e", False), "perSlot": ("Per slot", 90, "e", False),
+           "total": ("Total", 104, "e", False), "slots": ("Slots", 60, "e", False),
            "shots": ("Screens", 80, "center", False), "price": ("Price from", 170, "w", False)}
-SORTABLE = ("item", "qty", "unit", "total", "perSlot", "slots", "shots", "price")
+SORTABLE = ("item", "rank", "qty", "unit", "total", "perSlot", "slots", "shots", "price")
 KIND_ORDER = {"item": 0, "ammo": 1, "unsure": 2}
 
 
@@ -38,12 +40,12 @@ def combine(results, book, cfg):
     screenshots it was seen in ("shots"), so a row that looks doubled can be traced to the pages."""
     items, seen = [], {}
     for res in results:
-        for it in res.get("items") or []:
-            items.append(it)
-            seen.setdefault(it["id"], set()).add(res["n"])
+        items.extend((it, res["n"]) for it in res.get("items") or [])
     if not items:
         return []
-    rows = scanner.value_items(items, book, dict(cfg, bag_mode=True))
+    rows = scanner.value_items([it for it, _ in items], book, dict(cfg, bag_mode=True))
+    for it, n in items:   # after valuing: a dog tag's row is its level, set there
+        seen.setdefault(it.get("row", it["id"]), set()).add(n)
     for r in rows:
         r["shots"] = sorted(seen.get(r["id"], ()))
     return rows
@@ -76,6 +78,10 @@ def metric(row, key):
         return row.get("slots") or 0
     if key == "shots":
         return len(row.get("shots") or ())
+    if key == "rank":       # stat rank first, true rank breaks ties; unranked rows sort as 0
+        n = len(modrank.ORDER)
+        return (n - modrank.ORDER.index(row["rank"])) * (n + 1) + n - modrank.ORDER.index(row["trueRank"]) \
+            if row.get("rank") else 0
     if row["kind"] != "item":
         return 0
     return row.get(key) or 0
@@ -83,6 +89,12 @@ def metric(row, key):
 
 def shown_name(row):
     return row.get("nick") or row["name"]
+
+
+def rank_text(row):
+    if not row.get("rank"):
+        return ""
+    return f"{row['rank']}/{row['trueRank']}" + (f" ({row['rankAll']})" if row.get("rankAll") else "")
 
 
 def top_ids(rows, key, n):
@@ -144,12 +156,12 @@ def summary(rows):
 
 def table(rows):
     """The rows as plain cells, header first - the same columns the window shows."""
-    head = ["#", "Item", "Official name", "Qty", "Each (RUB)", "Total (RUB)", "Per slot (RUB)", "Slots",
-            "Screenshots", "Price from"]
+    head = ["#", "Item", "Official name", "Rank / true rank", "Qty", "Each (RUB)", "Total (RUB)", "Per slot (RUB)",
+            "Slots", "Screenshots", "Price from"]
     body = []
     for n, r in enumerate(rows, 1):
         priced = r["kind"] == "item"
-        body.append([n, shown_name(r), r["name"], r.get("qty") or 0,
+        body.append([n, shown_name(r), r["name"], rank_text(r), r.get("qty") or 0,
                      r.get("unit") if priced else None, r.get("total") if priced else None,
                      r.get("perSlot") if priced else None, r.get("slots") or 0,
                      ", ".join(str(s) for s in r.get("shots") or ()), price_note(r)])

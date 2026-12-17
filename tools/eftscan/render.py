@@ -25,6 +25,8 @@ def rank_value(row, grade_by):
 
 
 UNSURE_COLOR = "#ff2d3a"
+TRADER_COLOR = "#22d3ee"   # a trader pays more than the flea: a cyan frame and cyan list text, never a tier colour
+RANK_TOP_COLOR = "#ffd24a"  # the rare S+ mod rank on the screenshot
 AMMO_TIERS = ["S", "A", "B", "C", "D"]
 
 
@@ -48,7 +50,7 @@ def decorate(rows, tiers, grade_by):
     for r in rows:
         if r["kind"] == "item":
             idx = tier_index(rank_value(r, grade_by), tiers)
-            r["tier"], r["color"], r["label"] = idx, tiers[idx]["color"], str(r["no"])
+            r["tier"], r["color"], r["label"] = idx, tiers[idx]["color"], str(r["no"]) + ("~" if r.get("thin") else "")
         elif r["kind"] == "ammo":
             idx = AMMO_TIERS.index(r["ammoTier"])
             r["tier"], r["color"], r["label"] = idx, tiers[idx]["color"], r["ammoTier"]
@@ -116,6 +118,36 @@ def effective_grade(grade_by, bag_mode):
     return grade_by if bag_mode or grade_by != "total" else "unit"
 
 
+def _dashed_box(img, p0, p1, col, dash=8, gap=5, inset=2):
+    """Same weight as the solid box, drawn just inside the cell: neighbouring cells share a border, and two dash
+    patterns on one line read as noise (Trey, 2026-12-14: "The dashed boxes are super crazy")."""
+    (xa, ya), (xb, yb) = (p0[0] + inset, p0[1] + inset), (p1[0] - inset, p1[1] - inset)
+    for x in range(xa, xb, dash + gap):
+        for yy in (ya, yb):
+            cv2.line(img, (x, yy), (min(x + dash, xb), yy), col, 1)
+    for y in range(ya, yb, dash + gap):
+        for xx in (xa, xb):
+            cv2.line(img, (xx, y), (xx, min(y + dash, yb)), col, 1)
+
+
+def numbered_pictures(shots, rows, numbers=True):
+    """Every picture of one scan (a right-drag adds one), numbered from the same rows, one under the other with a
+    gold line between them."""
+    outs = [numbered_screenshot(s["screen"], s["items"], rows, s["boxes"], numbers) for s in shots]
+    if len(outs) == 1:
+        return outs[0]
+    w = max(o.shape[1] for o in outs)
+    bg = (17, 15, 13)   # the panel's picture background, #0d0f11
+    parts = []
+    for n, o in enumerate(outs):
+        if n:
+            line = np.full((14, w, 3), bg, np.uint8)
+            line[6:8] = hex_to_bgr(RANK_TOP_COLOR)
+            parts.append(line)
+        parts.append(np.concatenate([o, np.full((o.shape[0], w - o.shape[1], 3), bg, np.uint8)], axis=1))
+    return np.concatenate(parts, axis=0)
+
+
 def numbered_screenshot(screen, items, rows, boxes, numbers=True):
     """The scanned area: each item gets a thin box in its row's colour and a bold coloured number in its
     top-left corner - the number is just coloured text, with no filled tag or highlight behind it. The
@@ -127,7 +159,7 @@ def numbered_screenshot(screen, items, rows, boxes, numbers=True):
     y1 = min(screen.shape[0], max(b[1] + b[3] for b in boxes))
     out = screen[y0:y1, x0:x1].copy()
     for it in sorted(items, key=lambda i: -i["wpx"] * i["hpx"]):
-        row = row_of.get(it["id"])
+        row = row_of.get(it.get("row", it["id"]))   # a dog tag's row is its level, not its item id
         if not row:
             continue
         hexc = row["color"]
@@ -137,7 +169,23 @@ def numbered_screenshot(screen, items, rows, boxes, numbers=True):
         w, h = it["wpx"], it["hpx"]
         if dark:  # a black line vanishes on this UI: give it a light edge underneath
             cv2.rectangle(out, (x, y), (x + w, y + h), (235, 235, 235), 3)
-        cv2.rectangle(out, (x, y), (x + w, y + h), col, 1)
+        if row.get("thin"):   # few flea offers, priced at the cheapest: a dashed box says "rough"
+            _dashed_box(out, (x, y), (x + w, y + h), col)
+        else:
+            cv2.rectangle(out, (x, y), (x + w, y + h), col, 1)
+        if row.get("traderBeats"):
+            cv2.rectangle(out, (x - 3, y - 3), (x + w + 2, y + h + 2), hex_to_bgr(TRADER_COLOR), 2)
+        if row.get("rank"):   # weapon-mod rank / true rank, bottom-right; gold only for the rare S+
+            text = f"{row['rank']}/{row['trueRank']}" + (f" ({row['rankAll']})" if row.get("rankAll") else "")
+            rs = 0.5 if min(w, h) > 40 else 0.42
+            (rw, _rh), _b = cv2.getTextSize(text, cv2.FONT_HERSHEY_DUPLEX, rs, 1)
+            while rw > w - 6 and rs > 0.3:   # "A/B (D)" on a one-slot item: shrink to stay inside the box
+                rs -= 0.04
+                (rw, _rh), _b = cv2.getTextSize(text, cv2.FONT_HERSHEY_DUPLEX, rs, 1)
+            org = (x + max(2, w - rw - 4), y + h - 5)
+            ink = hex_to_bgr(RANK_TOP_COLOR) if "S+" in text else (240, 240, 240)
+            cv2.putText(out, text, org, cv2.FONT_HERSHEY_DUPLEX, rs, (10, 10, 10), 3, cv2.LINE_AA)
+            cv2.putText(out, text, org, cv2.FONT_HERSHEY_DUPLEX, rs, ink, 1, cv2.LINE_AA)
         if not numbers:
             continue
         label = row["label"]

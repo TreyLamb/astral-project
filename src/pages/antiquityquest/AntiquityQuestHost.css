@@ -12,14 +12,14 @@
 }
 
 .aq-host-code-label {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   color: #b8b2d1;
   text-transform: uppercase;
   letter-spacing: 0.2em;
 }
 
 .aq-host-code {
-  font-size: 8rem;
+  font-size: 8.125rem;
   font-weight: 800;
   letter-spacing: 0.15em;
   color: #7c5cff;
@@ -28,19 +28,19 @@
 }
 
 .aq-host-code-label-small {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   color: #b8b2d1;
   letter-spacing: 0.1em;
 }
 
 .aq-host-round-heading {
-  font-size: 3rem;
+  font-size: 3.125rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .aq-host-status {
-  font-size: 2rem;
+  font-size: 2.125rem;
   margin-bottom: 1rem;
 }
 
@@ -50,7 +50,7 @@
 }
 
 .aq-host-players-empty {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   color: #6a6486;
 }
 
@@ -71,7 +71,7 @@
   background: #1f1c30;
   border-radius: 0.75rem;
   padding: 1.25rem 1.75rem;
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   cursor: pointer;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .aq-host-wentout-hint {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   color: #8a84a8;
   margin-bottom: -0.5rem;
 }
@@ -93,14 +93,14 @@
 }
 
 .aq-host-player-score {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   font-weight: 700;
   color: #7c5cff;
   min-width: 5rem;
 }
 
 .aq-status-badge {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 700;
   padding: 0.4rem 1rem;
   border-radius: 999px;
@@ -119,7 +119,7 @@
 }
 
 .aq-btn {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   font-weight: 700;
   padding: 1rem 2.5rem;
   border-radius: 0.75rem;
@@ -138,7 +138,7 @@
 }
 
 .aq-btn-remove {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   padding: 0.5rem 1.25rem;
   border-radius: 0.5rem;
   background: #4d2020;
@@ -175,7 +175,7 @@
   border: 2px solid #ffd166;
   border-radius: 0.75rem;
   padding: 1rem 1.5rem;
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 .aq-host-rejoin-actions {
@@ -184,13 +184,13 @@
 }
 
 .aq-host-rejoin-actions .aq-btn {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   padding: 0.5rem 1.25rem;
   border-radius: 0.5rem;
 }
 
 .aq-host-warning {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   color: #ffd166;
   background: #4d3d14;
@@ -215,13 +215,13 @@
 }
 
 .aq-host-recap-name {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .aq-host-recap-score {
-  font-size: 2rem;
+  font-size: 2.125rem;
   font-weight: 800;
   color: #6ee89a;
   margin-bottom: 0.75rem;
@@ -229,14 +229,14 @@
 
 .aq-host-recap-none {
   color: #6a6486;
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 .aq-host-recap-breakdown {
   list-style: none;
   margin: 0 0 0.75rem;
   padding: 0;
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   color: #b8b2d1;
   display: flex;
   flex-direction: column;
@@ -244,7 +244,7 @@
 }
 
 .aq-host-recap-total {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 700;
   border-top: 1px solid #3a3552;
   padding-top: 0.75rem;
@@ -268,7 +268,7 @@
   background: #1f1c30;
   border-radius: 0.75rem;
   padding: 1.5rem 2rem;
-  font-size: 2rem;
+  font-size: 2.125rem;
 }
 
 .aq-host-final-winner {
@@ -277,7 +277,7 @@
 }
 
 .aq-host-final-rank {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   font-weight: 800;
   color: #6a6486;
   min-width: 2.5rem;
@@ -290,13 +290,13 @@
 }
 
 .aq-host-final-score {
-  font-size: 2.25rem;
+  font-size: 2.375rem;
   font-weight: 800;
   color: #7c5cff;
 }
 
 .aq-host-winner-banner {
-  font-size: 3rem;
+  font-size: 3.125rem;
   font-weight: 800;
   color: #ffd166;
   margin-top: 1rem;
@@ -311,7 +311,7 @@
 }
 
 .aq-host-settings-label {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   color: #8a84a8;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -325,7 +325,7 @@
 }
 
 .aq-theme-option {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   padding: 0.6rem 1.25rem;
   background: #1f1c30;
   color: #b8b2d1;

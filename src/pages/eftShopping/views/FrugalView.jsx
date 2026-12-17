@@ -87,7 +87,7 @@ export default function FrugalView() {
                         onChange={(e) => patchFrugal(row.id, { item: e.target.value })}
                       />
                     </td>
-                    <td style={{ color: 'var(--eft-text-faint)', fontSize: 11, whiteSpace: 'nowrap' }}>is an ingredient in</td>
+                    <td style={{ color: 'var(--eft-text-faint)', fontSize: 13, whiteSpace: 'nowrap' }}>is an ingredient in</td>
                     <td>
                       <input
                         className="eft-input"

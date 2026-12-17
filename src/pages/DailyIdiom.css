@@ -56,14 +56,14 @@
 
 .ci-counter-label {
   font-family: var(--ci-font-mono);
-  font-size: 0.55rem;
+  font-size: 0.675rem;
   letter-spacing: 0.2em;
   color: var(--ci-text-dim);
 }
 
 .ci-counter-value {
   font-family: var(--ci-font-mono);
-  font-size: 1.6rem;
+  font-size: 1.725rem;
   color: var(--ci-accent);
   text-shadow: var(--ci-glow-sm);
   line-height: 1;
@@ -110,7 +110,7 @@
 /* ── Day Badge ────────────────────────────────────────── */
 .ci-day-badge {
   font-family: var(--ci-font-mono);
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   letter-spacing: 0.25em;
   color: var(--ci-accent-dim);
   font-weight: bold;
@@ -119,7 +119,7 @@
 
 /* ── Idiom character ──────────────────────────────────── */
 .ci-char {
-  font-size: clamp(3rem, 10vw, 5rem);
+  font-size: calc(clamp(3rem, 10vw, 5rem) + 2px);
   font-weight: 400;
   line-height: 1;
   color: #ffffff;
@@ -139,18 +139,18 @@
 
 .ci-rom-label {
   font-family: var(--ci-font-mono);
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   letter-spacing: 0.2em;
   color: var(--ci-text-dim);
 }
 
-.ci-rom-value { font-size: 1.1rem; color: var(--ci-accent); }
+.ci-rom-value { font-size: 1.225rem; color: var(--ci-accent); }
 .ci-rom-sep   { color: var(--ci-text-dim); margin: 0 0.25rem; }
 .ci-mono      { font-family: var(--ci-font-mono); }
 
 /* ── Meaning ──────────────────────────────────────────── */
 .ci-meaning {
-  font-size: 1.0rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--ci-text);
   line-height: 1.5;
@@ -169,7 +169,7 @@
 
 .ci-examples-title {
   font-family: var(--ci-font-mono);
-  font-size: 0.6rem;
+  font-size: 0.725rem;
   letter-spacing: 0.25em;
   color: var(--ci-text-dim);
   margin-bottom: 0.75rem;
@@ -186,7 +186,7 @@
 
 .ci-ex-simplified  { color: var(--ci-text-muted); }
 .ci-ex-traditional { color: var(--ci-text); }
-.ci-ex-en          { color: var(--ci-text-muted); font-style: italic; font-size: 0.9rem}
+.ci-ex-en          { color: var(--ci-text-muted); font-style: italic; font-size: 1.025rem}
 
 /* ── Tags ─────────────────────────────────────────────── */
 .ci-tags-row {
@@ -197,7 +197,7 @@
 
 .ci-tag {
   font-family: var(--ci-font-mono);
-  font-size: 0.6rem;
+  font-size: 0.725rem;
   letter-spacing: 0.12em;
   color: var(--ci-accent-dim);
   background: var(--ci-tag-bg);
@@ -214,7 +214,7 @@
 /* ── Next note ────────────────────────────────────────── */
 .ci-next-note {
   font-family: var(--ci-font-mono);
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   letter-spacing: 0.15em;
   color: var(--ci-text-dim);
   font-weight: bold;
@@ -250,7 +250,7 @@
 }
 
 .ci-char-han {
-  font-size: clamp(3rem, 10vw, 5rem);
+  font-size: calc(clamp(3rem, 10vw, 5rem) + 2px);
   font-weight: 400;
   line-height: 1;
   color: #ffffff;
@@ -258,7 +258,7 @@
 }
 
 .ci-char-meaning {
-  font-size: 2rem;
+  font-size: 2.125rem;
   color: transparent;
   font-family: var(--ci-font-body);
   line-height: 1.0;
@@ -277,9 +277,9 @@
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 600px) {
   .ci-card { padding: 1.5rem 1.25rem; }
-  .ci-char { font-size: clamp(2.5rem, 14vw, 3.5rem); }
-  .ci-char-han { font-size: clamp(2.5rem, 14vw, 3.5rem); }
-  .ci-char-meaning { font-size: 1.4rem; }
-  .ci-meaning { font-size: 1.1rem; }
+  .ci-char { font-size: calc(clamp(2.5rem, 14vw, 3.5rem) + 2px); }
+  .ci-char-han { font-size: calc(clamp(2.5rem, 14vw, 3.5rem) + 2px); }
+  .ci-char-meaning { font-size: 1.525rem; }
+  .ci-meaning { font-size: 1.225rem; }
   .ci-counter-bar { padding: 0.5rem 1rem; }
 }

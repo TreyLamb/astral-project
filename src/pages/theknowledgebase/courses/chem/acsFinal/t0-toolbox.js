@@ -3,7 +3,7 @@
 // 10D 11A 12A 13B 14C 15D. Figures (graduated cylinders, particle boxes) are described in words
 // (Trey, 2026-09-09: questions about mixtures etc. replace particle diagrams).
 
-import { sf, sci, fx, pickN, shuffled, el, CATIONS, ANIONS, cationName, ionicFormula, sub, molecularName, PREFIX, ROMAN, cap } from './common.js';
+import { sf, sci, fx, pickN, shuffled, el, CATIONS, ANIONS, cationName, ionicFormula, sub, molecularName, PREFIX, ROMAN, cap, supDigits } from './common.js';
 
 // ------------------------------------------------------------------------------------------------
 // T0-1 Metric prefixes and unit conversions
@@ -703,34 +703,335 @@ const styleWhichBox = {
 
 // ------------------------------------------------------------------------------------------------
 
+// ------------------------------------------------------------------------------------------------
+// Data the clone blocks below draw from (ACS-FOUNDATION-PLAN.md section 5): each pool holds only values that keep the
+// guide item's method, number of steps and trap.
+
+const MU = 'µ';
+const SUPCH = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supInt = (s) => Number(String(s).replace(/⁻/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => SUPCH.indexOf(c)));
+const sci10 = (mant, e) => `${mant}×10${supDigits(e)}`;
+
+// SQ-1: a constant in J·s. (The product hc in J·m and the dipole moment of water in C·m were left out: their extra words
+// score under the 0.6 frame gate in acsFinal.test.js.)
+const PRODUCT_UNITS = {
+  "Planck's constant": { m: '6.626', e: -34, u1: 'J', u2: 's' },
+  'The reduced Planck constant': { m: '1.055', e: -34, u1: 'J', u2: 's' },
+};
+const FIRST_PREFIX = { k: -3, G: -9 };
+
+// PQ-1: a speed in m·s⁻¹ and a target with a length prefix and a time prefix.
+const SPEEDS = {
+  'The speed of light': { m: '3.0', e: 8 },
+  'The speed of sound': { m: '3.43', e: 2 },
+  'The speed of Earth': { m: '2.98', e: 4 },
+  'The speed of a jet': { m: '2.5', e: 2 },
+};
+const SPEED_TARGETS = [`nm·ms⁻¹`, `${MU}m·ms⁻¹`, `nm·${MU}s⁻¹`, `km·${MU}s⁻¹`, `cm·ms⁻¹`];
+const LEN_PRE = { n: -9, [MU]: -6, c: -2, k: 3 };
+const TIME_PRE = { m: -3, [MU]: -6 };
+
+// PQ-2: gas densities in kg·m⁻³ at 0 °C and 1 atm, three significant figures.
+const GAS_DENSITY = { helium: '0.164', air: '1.20', 'carbon dioxide gas': '1.84', 'nitrogen gas': '1.25', 'oxygen gas': '1.43', 'argon gas': '1.78', 'chlorine gas': '3.21', 'neon gas': '0.900', methane: '0.717', 'ammonia gas': '0.771', 'krypton gas': '3.75', 'hydrogen gas': '0.0899' };
+
+// PQ-4: the difference of the two masses, to four decimal places, always rounding to a number that ends in zero.
+const DIFF_TAILS = ['1.2980', '2.4020', '0.8970', '3.1020', '1.7980', '2.6980', '4.0020', '1.9020', '3.5980', '2.1020'];
+
+// Ionic naming (SQ-3, PQ-5, PQ-6, PQ-7).
+const nameInfo = new Map();
+const nameLine = (c, a, name) => { const s = `${fml(c, a)}, ${name}`; nameInfo.set(s, { c, a }); return s; };
+const crossPairs = (cs, as) => cs.flatMap((c) => as.map((a) => [c, a]));
+const noHydrogen = (a) => !/hydrogen/.test(a.name);
+const OXO = POLY.filter((a) => /(ate|ite)$/.test(a.name) && noHydrogen(a));
+const ATE_ITE = OXO.filter((a) => ['nitrate', 'nitrite', 'sulfate', 'sulfite', 'chlorate', 'chlorite'].includes(a.name));
+const otherNumeral = (c) => { const o = VAR_CAT.find((x) => x.f === c.f && x.q !== c.q); return ROMAN[o ? o.q : c.q + 1]; };
+const NAMES = {
+  correctMainOxo: crossPairs(MAIN_CAT, OXO).map(([c, a]) => nameLine(c, a, goodName(c, a))),
+  noNumeral: crossPairs(VAR_CAT, OXO).map(([c, a]) => nameLine(c, a, `${c.name} ${a.name}`)),
+  ateIteSwap: crossPairs(MAIN_CAT, ATE_ITE).map(([c, a]) => nameLine(c, a, `${c.name} ${SWAP[a.name]}`)),
+  wrongNumeralOxo: crossPairs(VAR_CAT, OXO).map(([c, a]) => nameLine(c, a, `${c.name}(${otherNumeral(c)}) ${a.name}`)),
+  wrongNumeralAny: crossPairs(VAR_CAT, ANIONS.filter(noHydrogen)).map(([c, a]) => nameLine(c, a, `${c.name}(${otherNumeral(c)}) ${a.name}`)),
+  correctVarAny: crossPairs(VAR_CAT, ANIONS.filter(noHydrogen)).map(([c, a]) => nameLine(c, a, goodName(c, a))),
+  correctMainPoly: crossPairs(MAIN_CAT, POLY.filter(noHydrogen)).map(([c, a]) => nameLine(c, a, goodName(c, a))),
+  correctMainMono: crossPairs(MAIN_CAT, MONO).map(([c, a]) => nameLine(c, a, goodName(c, a))),
+};
+const distinctFormulas = (list) => new Set(list.map((s) => fml(nameInfo.get(s).c, nameInfo.get(s).a))).size === list.length;
+const checkLines = (list) => list.map((s) => {
+  const { c, a } = nameInfo.get(s);
+  const good = goodName(c, a);
+  return `${fml(c, a)}: ${a.name} is ${-a.q}−, so each metal ion is ${c.q}+ and the correct name is ${good}. ${s.endsWith(`, ${good}`) ? 'The name given is right.' : 'The name given is wrong.'}`;
+}).join('\n');
+// PQ-5: a variable-charge metal with a polyatomic ion, subscripts on both ions, and the cation subscript not equal to the charge.
+const TI_FORMULAS = new Map();
+for (const [c, a] of crossPairs(VAR_CAT, OXO.filter((x) => x.name !== 'dichromate' && x.name !== 'acetate' && x.name !== 'perchlorate'))) {
+  const { nc, na } = ionCountsOf(c, a);
+  if (nc > 1 && na > 1 && nc !== c.q) TI_FORMULAS.set(sub(ionicFormula(c, a)), [c, a]);
+}
+// PQ-6.
+const ODD_NAMES = ODD.map((a) => a.name);
+const oddAnion = (name) => ODD.find((x) => x.name === name);
+const oddCat = (name) => ODD_CATS.find((x) => x.name === name);
+
+// PQ-8 and PQ-9.
+const ROOT_OF = { O: 'oxide', S: 'sulfide', Cl: 'chloride', F: 'fluoride', Br: 'bromide', I: 'iodide', N: 'nitride', P: 'phosphide', Se: 'selenide' };
+const ONE_CENTRAL = MOLS.filter((m) => m[1] === 1 && m[3] > 1 && m[3] <= 7);
+const NAME_TO_MOL = new Map(MOLS.map((m) => [mname(m), m]));
+const TWO_CENTRAL = MOLS.filter((m) => m[1] > 1 && m[1] !== m[3] && m[3] <= 7);
+const FORMULA_NAMES = ['sulfur dioxide', 'sulfur trioxide', 'nitrogen dioxide', 'chlorine dioxide'];
+const ION_LIKE = { 'S,O': ['SO₃²⁻', 'SO₄²⁻'], 'N,O': ['NO₂⁻', 'NO₃⁻'], 'Cl,O': ['ClO₃⁻', 'ClO₄⁻'] };
+const WORD_NUM = { 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven' };
+const GEOMETRY = { 3: 'trigonal pyramidal', 4: 'tetrahedral', 5: 'trigonal bipyramidal', 6: 'octahedral', 2: 'bent', 7: 'pentagonal bipyramidal' };
+
+// Acids (SQ-5, PQ-10, PQ-11): the halogen oxoacid series.
+const HALO_OXO = ACIDS.filter((a) => ['Cl', 'Br', 'I'].includes(a.x) && !a.binary);
+const HALO_BINARY = ACIDS.filter((a) => ['Cl', 'Br', 'I'].includes(a.x) && a.binary);
+const oxoSeries = (x) => HALO_OXO.filter((a) => a.x === x).sort((p, q) => p.o - q.o);
+const acidByName = (name) => ACIDS.find((a) => a.name === name);
+const acidByAqFormula = (s) => HALO_OXO.find((a) => `${sub(a.f)}(aq)` === s);
+
+// Density (SQ-6, PQ-12, PQ-13).
+const DENSITY_PAIRS = Object.fromEntries(PAIRS.map(([[a, da], [b, db]]) => [a, { da, b, db }]));
+const NANO_D = Object.fromEntries(NANO.map(([n, d]) => [n, d.toFixed(d < 10 ? 2 : 1)]));
+
+// Classification (SQ-7, PQ-14, PQ-15): the particle descriptions, as the guide words them.
+const plain = (k) => BOX[k].replace(/ \(like [^)]*\)/, '');
+const BOXES = {
+  element: ['element1', 'element2', 'element4'].map(plain),
+  mixture: ['mixEl', 'mixCmp', 'mixElCmp', 'mix2El', 'mixGas', 'mix2Cmp'].map(plain),
+  compound: ['compound', 'compound3', 'compoundB', 'compoundC'].map(plain),
+  hetero: ['hetero', 'hetero2', 'heteroLayers'].map((k) => cap(plain(k))),
+  homogeneous: ['mixEl', 'mixCmp', 'mixElCmp', 'mix2El', 'mixGas', 'mix2Cmp'].map((k) => cap(plain(k))),
+};
+const GUIDE_LIGHT_SOLUTION = 'Light atoms evenly scattered among molecules made of one dark and one light atom';
+
 export const TOPICS_T0 = [
   {
     id: 't0-units', acs: 0, sq: 'SQ-1', title: 'Metric prefixes and unit conversions', sections: ['1-5', '1-7'],
     styles: [styleUnits, styleGiven],
     items: [
-      { ref: 'SQ-1', stem: "Planck's constant is 6.626×10⁻³⁴ J·s. What is this value in kJ·µs?", choices: ['6.626×10⁻⁴⁰ kJ·µs', '6.626×10⁻³⁷ kJ·µs', '6.626×10⁻³⁴ kJ·µs', '6.626×10⁻³¹ kJ·µs'], answer: 'D', style: 'prefix-compound', p: { what: "Planck's constant", to: ['k', 'µ'] } },
-      { ref: 'PQ-1', stem: 'The speed of light is 3.0×10⁸ m·s⁻¹. What is this speed in nm·ms⁻¹?', choices: ['3.0×10⁻⁴ nm·ms⁻¹', '3.0×10² nm·ms⁻¹', '3.0×10¹⁴ nm·ms⁻¹', '3.0×10²⁰ nm·ms⁻¹'], answer: 'C', style: 'prefix-compound', p: { what: 'The speed of light', to: ['n', 'm'] } },
-      { ref: 'PQ-2', stem: 'The density of helium is 0.164 kg·m⁻³. What is this density in lb·ft⁻³? 1 kg = 2.20 lb and 1 m = 3.28 ft', choices: ['0.0102 lb·ft⁻³', '0.110 lb·ft⁻³', '1.18 lb·ft⁻³', '12.7 lb·ft⁻³'], answer: 'A', style: 'given-factors', p: { what: 'helium' } },
+      { ref: 'SQ-1', stem: "Planck's constant is 6.626×10⁻³⁴ J·s. What is this value in kJ·µs?", choices: ['6.626×10⁻⁴⁰ kJ·µs', '6.626×10⁻³⁷ kJ·µs', '6.626×10⁻³⁴ kJ·µs', '6.626×10⁻³¹ kJ·µs'], answer: 'D',
+        clone: {
+          frame: '{what} is {v} {unit}. What is this value in {to}?',
+          slots: {
+            what: { pool: Object.keys(PRODUCT_UNITS), why: 'Planck constant or the reduced Planck constant, both in J·s: the same two-prefix conversion, one unit to a bigger prefix and one to micro.' },
+            v: { from: (v) => sci10(PRODUCT_UNITS[v.what].m, PRODUCT_UNITS[v.what].e), why: 'The printed value of that constant.' },
+            unit: { from: (v) => `${PRODUCT_UNITS[v.what].u1}·${PRODUCT_UNITS[v.what].u2}`, why: 'The units of that constant.' },
+            to: { from: (v) => `${v.pre}${PRODUCT_UNITS[v.what].u1}·${MU}${PRODUCT_UNITS[v.what].u2}`, why: 'The first unit goes to a thousand-times-bigger prefix (kilo or giga) and the second to micro, as in the guide; mega is left out because then inverting both units lands on the right answer.' },
+            pre: { pool: ['k', 'G'], choice: true, why: 'The first prefix, kilo (as in the guide) or giga.' },
+          },
+          guide: { what: "Planck's constant", v: '6.626×10⁻³⁴', unit: 'J·s', to: `kJ·${MU}s`, pre: 'k' },
+          solve: (v) => {
+            const q = PRODUCT_UNITS[v.what], a = FIRST_PREFIX[v.pre];
+            const out = (x) => `${sci10(q.m, q.e + x)} ${v.to}`;
+            return {
+              right: out(a + 6),
+              wrong: [out(a - 3), out(-a - 6), out(a + 3)],
+              explanation: `Convert each unit on its own.\n${q.u1} → ${v.pre}${q.u1}: the number gets ${10 ** -a} times smaller (×10${supDigits(a)}).\n${q.u2} → ${MU}${q.u2}: the number gets 10⁶ times bigger (×10⁶).\n${v.what} = ${v.v} ${v.unit} = ${sci10(q.m, q.e + a + 6)} ${v.to}.\n\nThe wrong choices invert both conversions, or read ${MU} as 10⁻³ (milli), with the first conversion in either direction.`,
+            };
+          },
+        },
+        style: 'prefix-compound', p: { what: "Planck's constant", to: ['k', 'µ'] } },
+      { ref: 'PQ-1', stem: 'The speed of light is 3.0×10⁸ m·s⁻¹. What is this speed in nm·ms⁻¹?', choices: ['3.0×10⁻⁴ nm·ms⁻¹', '3.0×10² nm·ms⁻¹', '3.0×10¹⁴ nm·ms⁻¹', '3.0×10²⁰ nm·ms⁻¹'], answer: 'C',
+        clone: {
+          frame: '{what} is {v} m·s⁻¹. What is this speed in {to}?',
+          slots: {
+            what: { pool: Object.keys(SPEEDS), why: 'Any speed in m·s⁻¹, named in three words like the guide: the same two prefixes, one on a numerator unit and one on a denominator unit.' },
+            v: { from: (v) => sci10(SPEEDS[v.what].m, SPEEDS[v.what].e), why: 'The printed value of that speed.' },
+            to: { pool: SPEED_TARGETS, why: 'A length prefix on the metre and a time prefix on the second, so one conversion goes with the numerator and one with the denominator. Pairs where inverting one unit gives the same result as inverting the other are left out.' },
+          },
+          guide: { what: 'The speed of light', v: '3.0×10⁸', to: 'nm·ms⁻¹' },
+          solve: (v) => {
+            const q = SPEEDS[v.what];
+            const [lp, tp] = v.to.split('·');
+            const L = -LEN_PRE[lp[0]], T = TIME_PRE[tp[0]];
+            const out = (x) => `${sci10(q.m, q.e + x)} ${v.to}`;
+            return {
+              right: out(L + T),
+              wrong: [out(-L + T), out(-L - T), out(L - T)],
+              explanation: `Convert each unit on its own.\nm → ${lp[0]}m: multiply the number by 10${supDigits(L)}.\ns⁻¹ → ${tp[0]}s⁻¹: the second is in the denominator, so its factor goes the other way: multiply by 10${supDigits(T)}.\n${v.what} = ${v.v} m·s⁻¹ = ${sci10(q.m, q.e + L + T)} ${v.to}.\n\nThe wrong choices invert the length conversion, both conversions, or only the time conversion.`,
+            };
+          },
+        },
+        style: 'prefix-compound', p: { what: 'The speed of light', to: ['n', 'm'] } },
+      { ref: 'PQ-2', stem: 'The density of helium is 0.164 kg·m⁻³. What is this density in lb·ft⁻³? 1 kg = 2.20 lb and 1 m = 3.28 ft', choices: ['0.0102 lb·ft⁻³', '0.110 lb·ft⁻³', '1.18 lb·ft⁻³', '12.7 lb·ft⁻³'], answer: 'A',
+        clone: {
+          frame: 'The density of {what} is {v} kg·m⁻³. What is this density in lb·ft⁻³? 1 kg = 2.20 lb and 1 m = 3.28 ft',
+          slots: {
+            what: { pool: Object.keys(GAS_DENSITY), why: 'A gas: the same two factors (mass once, length cubed) and the same three slips; the conversion factors stay the guide\'s own.' },
+            v: { from: (v) => GAS_DENSITY[v.what], why: 'The density of that gas at 0 °C and 1 atm, three significant figures.' },
+          },
+          guide: { what: 'helium', v: '0.164' },
+          solve: (v) => {
+            const d = Number(v.v);
+            const right = (d * 2.2) / 3.28 ** 3;
+            const f = (x) => `${sf(x, 3)} lb·ft⁻³`;
+            return {
+              right: f(right),
+              wrong: [f((d * 2.2) / 3.28), f(d * 2.2 * 3.28), f(d * 2.2 * 3.28 ** 3)],
+              explanation: `Two units change, so two factors are needed: 1 kg = 2.20 lb for the mass and 1 m = 3.28 ft for the length.\nThe length unit is cubed, so its factor is cubed too: 3.28³ = ${sf(3.28 ** 3, 4)}.\n${v.v} kg·m⁻³ × 2.20 ÷ ${sf(3.28 ** 3, 4)} = ${f(right)}.\n\nThe usual slips: using the length factor once instead of cubing it, multiplying by it where you should divide, or both.`,
+            };
+          },
+        },
+        style: 'given-factors', p: { what: 'helium' } },
     ],
   },
   {
     id: 't0-sigfigs', acs: 0, sq: 'SQ-2', title: 'Significant figures in measurements and measured data', sections: ['1-6'],
     styles: [styleRead, styleTable],
     items: [
-      { ref: 'SQ-2', stem: 'A graduated cylinder is marked every 1 mL. The bottom of the meniscus sits halfway between the 42 mL and 43 mL marks; where the liquid curves up against the glass it reaches the 44 mL mark. What is the reading on this graduated cylinder to the correct number of significant figures? (The guide shows this as a drawing.)', choices: ['42 mL', '42.5 mL', '42.50 mL', '44 mL'], answer: 'B', style: 'read-scale', p: { kind: 'graduated cylinder', step: 1, lo: 42, f: 0.5 } },
-      { ref: 'PQ-3', stem: 'A graduated cylinder is marked every 0.1 mL between the 20 mL and 21 mL labels. The bottom of the meniscus sits about seven-tenths of the way from the 20.5 mL mark to the 20.6 mL mark. What volume should be reported for the liquid? (The guide shows this as a drawing.)', choices: ['20.8 mL', '20.68 mL', '20.6 mL', '20.57 mL'], answer: 'D', style: 'read-scale', p: { kind: 'graduated cylinder', step: 0.1, lo: 20.5, f: 0.7 } },
-      { ref: 'PQ-4', stem: 'What is the correctly reported mass of water based on the data in the table?\nMass of beaker and water: 29.62 g\nMass of beaker only: 28.3220 g', choices: ['1.3 g', '1.30 g', '1.298 g', '1.2980 g'], answer: 'B', style: 'report-table', p: { a: '29.62', b: '28.3220' } },
+      { ref: 'SQ-2', stem: 'A graduated cylinder is marked every 1 mL. The bottom of the meniscus sits halfway between the 42 mL and 43 mL marks; where the liquid curves up against the glass it reaches the 44 mL mark. What is the reading on this graduated cylinder to the correct number of significant figures? (The guide shows this as a drawing.)', choices: ['42 mL', '42.5 mL', '42.50 mL', '44 mL'], answer: 'B',
+        clone: {
+          frame: 'A graduated cylinder is marked every 1 mL. The bottom of the meniscus sits halfway between the {lo} mL and {hi} mL marks; where the liquid curves up against the glass it reaches the {up} mL mark. What is the reading on this graduated cylinder to the correct number of significant figures? (The guide shows this as a drawing.)',
+          slots: {
+            lo: { num: [11, 88, 0], why: 'Any whole-mL mark: the reading is always halfway between two marks one mL apart, so the answer keeps one estimated digit (.5).' },
+            hi: { from: (v) => String(Number(v.lo) + 1), why: 'The next mark, one mL up.' },
+            up: { from: (v) => String(Number(v.lo) + 2), why: 'The mark the liquid climbs to at the glass, one more mark up, as in the guide: the trap of reading the top of the curve.' },
+          },
+          guide: { lo: '42', hi: '43', up: '44' },
+          solve: (v) => ({
+            right: `${v.lo}.5 mL`,
+            wrong: [`${v.lo} mL`, `${v.lo}.50 mL`, `${v.up} mL`],
+            explanation: `The marks are 1 mL apart, so the certain digits come from the marks (${v.lo} mL) and you estimate ONE more digit between them.\nHalfway between ${v.lo} and ${v.hi} is ${v.lo}.5 mL.\n\nReporting only ${v.lo} mL throws away the estimated digit; ${v.lo}.50 mL claims two estimated digits; and ${v.up} mL reads the top of the curve at the glass instead of the bottom of the meniscus.`,
+          }),
+        },
+        style: 'read-scale', p: { kind: 'graduated cylinder', step: 1, lo: 42, f: 0.5 } },
+      { ref: 'PQ-3', stem: 'A graduated cylinder is marked every 0.1 mL between the 20 mL and 21 mL labels. The bottom of the meniscus sits about seven-tenths of the way from the 20.5 mL mark to the 20.6 mL mark. What volume should be reported for the liquid? (The guide shows this as a drawing.)', choices: ['20.8 mL', '20.68 mL', '20.6 mL', '20.57 mL'], answer: 'D',
+        clone: {
+          frame: 'A graduated cylinder is marked every 0.1 mL between the {w0} mL and {w1} mL labels. The bottom of the meniscus sits about {fw}-tenths of the way from the {lo} mL mark to the {hi} mL mark. What volume should be reported for the liquid? (The guide shows this as a drawing.)',
+          slots: {
+            w0: { num: [10, 80, 0], why: 'Any whole-mL label: the cylinder is read between two tenth-of-a-mL marks inside one mL, as in the guide.' },
+            k: { pool: ['1', '2', '3', '4', '5', '6', '7', '8'], choice: true, why: 'The tenth-of-a-mL mark the reading sits above, one to eight, so the next mark stays inside the same mL.' },
+            w1: { from: (v) => String(Number(v.w0) + 1), why: 'The next whole-mL label.' },
+            lo: { from: (v) => `${v.w0}.${v.k}`, why: 'The mark below the meniscus.' },
+            hi: { from: (v) => `${v.w0}.${Number(v.k) + 1}`, why: 'The mark above the meniscus, 0.1 mL up.' },
+            fw: { pool: ['two', 'three', 'four', 'six', 'seven', 'eight'], why: 'A clear fraction of the way between the marks, never halfway, so the estimated digit is a definite second decimal and the nearest-mark trap stays.' },
+          },
+          guide: { w0: '20', k: '5', w1: '21', lo: '20.5', hi: '20.6', fw: 'seven' },
+          ownDistractors: 'The guide\'s 20.8 and 20.68 follow no rule that carries to other marks, so versions use named mistakes in the guide\'s format: the nearest mark, the estimate counted from the upper mark, and the estimate counted down from the upper mark.',
+          solve: (v) => {
+            const tenths = { two: 2, three: 3, four: 4, six: 6, seven: 7, eight: 8 }[v.fw];
+            const lo = Number(v.w0) * 100 + Number(v.k) * 10;
+            const d2 = (x) => `${(x / 100).toFixed(2)} mL`;
+            const nearest = tenths >= 5 ? lo + 10 : lo;
+            return {
+              right: d2(lo + tenths),
+              wrong: [
+                { value: `${(nearest / 100).toFixed(1)} mL`, error: 'reported the nearest mark and dropped the estimated digit' },
+                { value: d2(lo + 10 + tenths), error: 'counted the estimate up from the upper mark' },
+                { value: d2(lo + 10 - tenths), error: 'counted the estimate down from the upper mark' },
+              ],
+              explanation: `The marks are 0.1 mL apart, so the certain digits come from the marks (${v.lo} mL) and you estimate ONE more digit between them.\n${cap(v.fw)}-tenths of the way from ${v.lo} to ${v.hi} is ${tenths} hundredths of a mL past ${v.lo}, so the reading is ${d2(lo + tenths)}.\n\nReporting only the nearest mark throws away the estimated digit, and counting the estimate from the wrong mark moves the digit.`,
+            };
+          },
+        },
+        style: 'read-scale', p: { kind: 'graduated cylinder', step: 0.1, lo: 20.5, f: 0.7 } },
+      { ref: 'PQ-4', stem: 'What is the correctly reported mass of water based on the data in the table?\nMass of beaker and water: 29.62 g\nMass of beaker only: 28.3220 g', choices: ['1.3 g', '1.30 g', '1.298 g', '1.2980 g'], answer: 'B',
+        clone: {
+          frame: 'What is the correctly reported mass of water based on the data in the table?\nMass of beaker and water: {a} g\nMass of beaker only: {b} g',
+          slots: {
+            a: { num: [20, 80, 2], why: 'A mass to two decimal places, as in the guide, so the beaker-only mass has more decimal places and the subtraction rule keeps two.' },
+            tail: { pool: DIFF_TAILS, choice: true, why: 'The difference to four decimal places, always one that rounds to two decimals ending in zero (1.2980 gives 1.30), so the trailing-zero trap stays.' },
+            b: { from: (v) => ((Math.round(Number(v.a) * 1e4) - Math.round(Number(v.tail) * 1e4)) / 1e4).toFixed(4), why: 'The beaker alone, four decimal places, chosen so the difference is the tail.' },
+          },
+          guide: { a: '29.62', tail: '1.2980', b: '28.3220' },
+          solve: (v, h) => styleTable.gen(h, { a: v.a, b: v.b }),
+        },
+        style: 'report-table', p: { a: '29.62', b: '28.3220' } },
     ],
   },
   {
     id: 't0-ionic-names', acs: 0, sq: 'SQ-3', title: 'Naming ionic compounds (polyatomic ions, Roman numerals)', sections: ['2-7'],
     styles: [styleNamedCorrectly, styleFormulaToName, styleAnalog],
     items: [
-      { ref: 'SQ-3', stem: 'Which compound is named correctly?', choices: ['FeCO₃, iron carbonate', 'K₂SO₃, potassium sulfite', 'Sr(NO₃)₂, strontium nitrite', 'Co₂(SO₄)₃, cobalt(II) sulfate'], answer: 'B', style: 'named-correctly',
+      { ref: 'SQ-3', stem: 'Which compound is named correctly?', choices: ['FeCO₃, iron carbonate', 'K₂SO₃, potassium sulfite', 'Sr(NO₃)₂, strontium nitrite', 'Co₂(SO₄)₃, cobalt(II) sulfate'], answer: 'B',
+        clone: {
+          frame: 'Which compound is named correctly?',
+          slots: {
+            R: { pool: NAMES.correctMainOxo, choice: true, why: 'The right answer: a main-group metal (one charge, so no Roman numeral) with a polyatomic ion, named correctly, as K₂SO₃ is in the guide.' },
+            A: { pool: NAMES.noNumeral, choice: true, why: 'Wrong choice 1 in the guide: a metal with more than one charge named with no Roman numeral (iron carbonate).' },
+            C: { pool: NAMES.ateIteSwap, choice: true, why: 'Wrong choice 3 in the guide: a main-group metal with an -ate ion named with the -ite ion (strontium nitrite), or the reverse.' },
+            D: { pool: NAMES.wrongNumeralOxo, choice: true, why: 'Wrong choice 4 in the guide: a metal with more than one charge named with a Roman numeral that is not its charge (cobalt(II) for cobalt(III)).' },
+          },
+          guide: { R: 'K₂SO₃, potassium sulfite', A: 'FeCO₃, iron carbonate', C: 'Sr(NO₃)₂, strontium nitrite', D: 'Co₂(SO₄)₃, cobalt(II) sulfate' },
+          solve: (v) => {
+            const list = [v.R, v.A, v.C, v.D];
+            if (!distinctFormulas(list)) return null;
+            return {
+              right: v.R,
+              wrong: [
+                { value: v.A, error: 'no Roman numeral on a metal that has more than one charge' },
+                { value: v.C, error: '-ate and -ite swapped' },
+                { value: v.D, error: 'a Roman numeral that is not the metal\'s charge' },
+              ],
+              explanation: `Check each formula with charge balance.\n${checkLines(list)}\n\nSo only "${v.R}" is named correctly.`,
+            };
+          },
+        },
+        style: 'named-correctly',
         explanation: 'Check each formula with charge balance.\nFeCO₃: carbonate is CO₃²⁻, so iron is Fe²⁺; iron has more than one charge, so the name needs (II): iron(II) carbonate.\nK₂SO₃: potassium is always +1 and SO₃²⁻ is sulfite: potassium sulfite is correct.\nSr(NO₃)₂: NO₃⁻ is nitrate, not nitrite.\nCo₂(SO₄)₃: three sulfates = 6−, shared by two cobalts, so each is Co³⁺: cobalt(III) sulfate.' },
-      { ref: 'PQ-5', stem: 'What is the name of Ti₃(PO₄)₄?', choices: ['titanium phosphate', 'titanium(III) phosphate', 'titanium(IV) phosphate', 'titanium tetraphosphate'], answer: 'C', style: 'formula-name', p: { c: 'Ti', q: 4, a: 'phosphate' } },
-      { ref: 'PQ-6', stem: 'The formula of strontium hexafluorosilicate is SrSiF₆. What is the formula of aluminum hexafluorosilicate?', choices: ['AlSiF₆', 'Al₂(SiF₆)₃', 'Al₃SiF₆', 'Al₃(SiF₆)₂'], answer: 'B', style: 'analog-formula', p: { a: 'hexafluorosilicate', c1: 'strontium', c2: 'aluminum' } },
-      { ref: 'PQ-7', stem: 'Which is NOT named correctly?', choices: ['MnO₂, manganese(II) oxide', 'CuSO₄, copper(II) sulfate', 'Na₃PO₄, sodium phosphate', 'CaF₂, calcium fluoride'], answer: 'A', style: 'named-correctly',
+      { ref: 'PQ-5', stem: 'What is the name of Ti₃(PO₄)₄?', choices: ['titanium phosphate', 'titanium(III) phosphate', 'titanium(IV) phosphate', 'titanium tetraphosphate'], answer: 'C',
+        clone: {
+          frame: 'What is the name of {f}?',
+          slots: {
+            f: { pool: [...TI_FORMULAS.keys()], why: 'A variable-charge metal with a polyatomic ion, subscripts on both ions and the cation subscript different from the metal\'s charge, as Ti₃(PO₄)₄ is: the same charge-balance steps and the same traps (no numeral, the subscript as the numeral, a Greek prefix).' },
+          },
+          guide: { f: 'Ti₃(PO₄)₄' },
+          solve: (v, h) => {
+            const [c, a] = TI_FORMULAS.get(v.f);
+            return styleFormulaToName.gen(h, { c: c.f, q: c.q, a: a.name });
+          },
+        },
+        style: 'formula-name', p: { c: 'Ti', q: 4, a: 'phosphate' } },
+      { ref: 'PQ-6', stem: 'The formula of strontium hexafluorosilicate is SrSiF₆. What is the formula of aluminum hexafluorosilicate?', choices: ['AlSiF₆', 'Al₂(SiF₆)₃', 'Al₃SiF₆', 'Al₃(SiF₆)₂'], answer: 'B',
+        clone: {
+          frame: 'The formula of {c1} {a} is {ex}. What is the formula of {c2} {a}?',
+          slots: {
+            c1: { pool: ODD_CATS.map((c) => c.name), why: 'A metal with a fixed charge (group 1, 2 or aluminum) whose compound with the anion is given, as strontium is.' },
+            a: { pool: ODD_NAMES, why: 'An unfamiliar anion given only through the example formula: its charge must be worked out from the example, as with hexafluorosilicate.' },
+            ex: { from: (v) => sub(oddFormula(oddCat(v.c1), oddAnion(v.a))), why: 'The example formula for that metal and anion.' },
+            c2: { pool: ODD_CATS.map((c) => c.name), why: 'The metal to combine with the same anion; draws whose charge equals the example metal\'s are skipped, so the subscripts always change.' },
+          },
+          guide: { c1: 'strontium', a: 'hexafluorosilicate', ex: 'SrSiF₆', c2: 'aluminum' },
+          solve: (v, h) => {
+            const a = oddAnion(v.a), c1 = oddCat(v.c1), c2 = oddCat(v.c2);
+            const g = styleAnalog.gen(h, { a: v.a, c1: v.c1, c2: v.c2 });
+            if (!g) return null;
+            const gcd = (x, y) => (y ? gcd(y, x % y) : x);
+            const k1 = gcd(c1.q, -a.q), k2 = gcd(c2.q, -a.q);
+            const rc = [-a.q / k2, c2.q / k2];
+            const right = oddFormula(c2, a);
+            // The guide's three wrong choices for the guide values: the example's own subscripts, the cation charge as its subscript, the right counts swapped.
+            const pairs = [[-a.q / k1, c1.q / k1], [c2.q, 1], [rc[1], rc[0]], [1, c2.q], [c2.q, -a.q], [1, 1], [2, 1], [1, 2], [3, 2], [2, 3], [3, 1], [1, 3]];
+            const wrong = pairs.filter(([x, y]) => !(x === rc[0] && y === rc[1])).map(([x, y]) => `${cat(c2.f, x)}${grp(a.f, y)}`).filter((w) => w !== right).map(sub);
+            return { ...g, wrong };
+          },
+        },
+        style: 'analog-formula', p: { a: 'hexafluorosilicate', c1: 'strontium', c2: 'aluminum' } },
+      { ref: 'PQ-7', stem: 'Which is NOT named correctly?', choices: ['MnO₂, manganese(II) oxide', 'CuSO₄, copper(II) sulfate', 'Na₃PO₄, sodium phosphate', 'CaF₂, calcium fluoride'], answer: 'A',
+        clone: {
+          frame: 'Which is NOT named correctly?',
+          slots: {
+            W: { pool: NAMES.wrongNumeralAny, choice: true, why: 'The right answer: a metal with more than one charge named with a Roman numeral that is not its charge, as manganese(II) oxide is for MnO₂.' },
+            X1: { pool: NAMES.correctVarAny, choice: true, why: 'Choice 2 in the guide: a variable-charge metal named correctly with its Roman numeral (copper(II) sulfate).' },
+            X2: { pool: NAMES.correctMainPoly, choice: true, why: 'Choice 3 in the guide: a main-group metal with a polyatomic ion, named correctly with no numeral (sodium phosphate).' },
+            X3: { pool: NAMES.correctMainMono, choice: true, why: 'Choice 4 in the guide: a main-group metal with a monatomic ion, named correctly (calcium fluoride).' },
+          },
+          guide: { W: 'MnO₂, manganese(II) oxide', X1: 'CuSO₄, copper(II) sulfate', X2: 'Na₃PO₄, sodium phosphate', X3: 'CaF₂, calcium fluoride' },
+          solve: (v) => {
+            const list = [v.W, v.X1, v.X2, v.X3];
+            if (!distinctFormulas(list)) return null;
+            return {
+              right: v.W,
+              wrong: [
+                { value: v.X1, error: 'a correctly named compound' },
+                { value: v.X2, error: 'a correctly named compound' },
+                { value: v.X3, error: 'a correctly named compound' },
+              ],
+              explanation: `Work out each charge from the formula.\n${checkLines(list)}\n\nSo "${v.W}" is the one NOT named correctly.`,
+            };
+          },
+        },
+        style: 'named-correctly',
         explanation: 'MnO₂: two oxides = 4−, so manganese is Mn⁴⁺: the name should be manganese(IV) oxide, not (II).\nCuSO₄: sulfate is 2−, so Cu²⁺: copper(II) sulfate is right.\nNa₃PO₄: sodium phosphate is right (sodium has one charge, so no numeral).\nCaF₂: calcium fluoride is right.' },
     ],
   },
@@ -738,39 +1039,248 @@ export const TOPICS_T0 = [
     id: 't0-molecular-names', acs: 0, sq: 'SQ-4', title: 'Naming molecular (covalent) compounds', sections: ['2-7'],
     styles: [stylePrefixMeaning, styleMolName],
     items: [
-      { ref: 'SQ-4', stem: 'In the name arsenic trichloride, the tri- prefix specifies', choices: ['arsenic has an oxidation state of +3.', 'the geometry of the molecule is trigonal pyramidal.', 'arsenic is covalently bonded to three chlorine atoms.', 'arsenic(III) is ionically bonded to three chloride ions.'], answer: 'C', style: 'prefix-meaning',
+      { ref: 'SQ-4', stem: 'In the name arsenic trichloride, the tri- prefix specifies', choices: ['arsenic has an oxidation state of +3.', 'the geometry of the molecule is trigonal pyramidal.', 'arsenic is covalently bonded to three chlorine atoms.', 'arsenic(III) is ionically bonded to three chloride ions.'], answer: 'C',
+        clone: {
+          frame: 'In the name {name}, the {pre}- prefix specifies',
+          slots: {
+            name: { pool: ONE_CENTRAL.map(mname), why: 'A binary molecular compound of one central atom and two to seven identical atoms of a second nonmetal, as arsenic trichloride is: the same four statements apply (oxidation state, geometry, atoms covalently bonded, ionic).' },
+            pre: { from: (v) => { const m = NAME_TO_MOL.get(v.name); return PREFIX[m[3]]; }, why: 'The Greek prefix that the name carries on the second element.' },
+          },
+          guide: { name: 'arsenic trichloride', pre: 'tri' },
+          solve: (v) => {
+            const [a, , b, nb] = NAME_TO_MOL.get(v.name);
+            const A = el(a).name, B = el(b).name, N = WORD_NUM[nb];
+            return {
+              right: `${A} is covalently bonded to ${N} ${B} atoms.`,
+              wrong: [`${A} has an oxidation state of +${nb}.`, `the geometry of the molecule is ${GEOMETRY[nb]}.`, `${A}(${ROMAN[nb]}) is ionically bonded to ${N} ${ROOT_OF[b]} ions.`],
+              explanation: `${cap(v.name)} is a molecular compound of two nonmetals, named with Greek prefixes that count atoms: ${v.pre}- = ${nb}, so ${A} is covalently bonded to ${N} ${B} atoms.\nThe prefix is not an oxidation state (that would be a Roman numeral in an ionic name), it gives no structural information about shape, and the compound is not ionic.`,
+            };
+          },
+        },
+        style: 'prefix-meaning',
         explanation: 'Arsenic trichloride (AsCl₃) is a molecular compound of two nonmetals, named with Greek prefixes that count atoms: tri- = three chlorine atoms covalently bonded to the arsenic.\nThe prefix is not an oxidation state (that would be a Roman numeral in an ionic name), it gives no structural information about shape, and the compound is not ionic.' },
-      { ref: 'PQ-8', stem: 'What is the correct name for N₂O₅?', choices: ['nitrogen(II) oxide', 'nitrogen(V) oxide', 'dinitrogen oxide', 'dinitrogen pentoxide'], answer: 'D', style: 'molecular-name', p: { a: 'N', na: 2, b: 'O', nb: 5, dir: 'name' } },
-      { ref: 'PQ-9', stem: 'What is the formula of sulfur trioxide?', choices: ['SO₂', 'SO₃', 'SO₃²⁻', 'SO₄²⁻'], answer: 'B', style: 'molecular-name', p: { a: 'S', na: 1, b: 'O', nb: 3, dir: 'formula' } },
+      { ref: 'PQ-8', stem: 'What is the correct name for N₂O₅?', choices: ['nitrogen(II) oxide', 'nitrogen(V) oxide', 'dinitrogen oxide', 'dinitrogen pentoxide'], answer: 'D',
+        clone: {
+          frame: 'What is the correct name for {f}?',
+          slots: {
+            f: { pool: TWO_CENTRAL.map(mf), why: 'A binary molecular formula with two or more atoms of the first element and a different count of the second (N₂O₅ type): the same prefix rules, and the same three traps (Roman numeral from the first subscript, Roman numeral from the second, missing prefix on the second element).' },
+          },
+          guide: { f: 'N₂O₅' },
+          solve: (v) => {
+            const m = TWO_CENTRAL.find((x) => mf(x) === v.f);
+            const [a, na, b, nb] = m;
+            const A = el(a).name, name = mname(m);
+            return {
+              right: name,
+              wrong: [`${A}(${ROMAN[na]}) ${ROOT_OF[b]}`, `${A}(${ROMAN[nb]}) ${ROOT_OF[b]}`, `${PREFIX[na]}${A} ${ROOT_OF[b]}`],
+              explanation: `${v.f} is two nonmetals, so it is MOLECULAR and is named with Greek prefixes that count atoms: ${PREFIX[na]}- for ${na} ${A}, ${PREFIX[nb]}- for ${nb} ${el(b).name}: ${name}.\n\nRoman numerals are only for ionic compounds of metals with more than one charge, and leaving out a prefix loses the ratio.`,
+            };
+          },
+        },
+        style: 'molecular-name', p: { a: 'N', na: 2, b: 'O', nb: 5, dir: 'name' } },
+      { ref: 'PQ-9', stem: 'What is the formula of sulfur trioxide?', choices: ['SO₂', 'SO₃', 'SO₃²⁻', 'SO₄²⁻'], answer: 'B',
+        clone: {
+          frame: 'What is the formula of {name}?',
+          slots: {
+            name: { pool: FORMULA_NAMES, why: 'A binary oxide of one central atom (sulfur, nitrogen, chlorine) whose oxoanions have two near-identical formulas, as sulfur trioxide does: the same traps (one oxygen fewer, and the two ions that look like the molecule).' },
+          },
+          guide: { name: 'sulfur trioxide' },
+          solve: (v, h) => {
+            const [a, na, b, nb] = NAME_TO_MOL.get(v.name);
+            const g = styleMolName.gen(h, { a, na, b, nb, dir: 'formula' });
+            return { ...g, wrong: [mf([a, na, b, nb - 1]), ...ION_LIKE[`${a},${b}`]] };
+          },
+        },
+        style: 'molecular-name', p: { a: 'S', na: 1, b: 'O', nb: 3, dir: 'formula' } },
     ],
   },
   {
     id: 't0-acids', acs: 0, sq: 'SQ-5', title: 'Naming acids', sections: ['2-7'],
     styles: [styleAcid],
     items: [
-      { ref: 'SQ-5', stem: 'What is the formula of iodic acid?', choices: ['HIO', 'HIO₂', 'HIO₃', 'HIO₄'], answer: 'C', style: 'acid-name', p: { name: 'iodic acid', dir: 'formula', aq: false } },
-      { ref: 'PQ-10', stem: 'What is the name of HBrO₄(aq)?', choices: ['bromic acid', 'bromous acid', 'hydrobromic acid', 'perbromic acid'], answer: 'D', style: 'acid-name', p: { name: 'perbromic acid', dir: 'name', aq: true } },
-      { ref: 'PQ-11', stem: 'What is the formula of hydroiodic acid?', choices: ['HI(aq)', 'HIO(aq)', 'HIO₂(aq)', 'HIO₃(aq)'], answer: 'A', style: 'acid-name', p: { name: 'hydroiodic acid', dir: 'formula', aq: true } },
+      { ref: 'SQ-5', stem: 'What is the formula of iodic acid?', choices: ['HIO', 'HIO₂', 'HIO₃', 'HIO₄'], answer: 'C',
+        clone: {
+          frame: 'What is the formula of {name}?',
+          slots: {
+            name: { pool: HALO_OXO.map((a) => a.name), why: 'A chlorine, bromine or iodine oxoacid (hypo-ous, -ous, -ic or per-ic): the four choices are always that element\'s other three oxoacids and the right one, so the same count-the-oxygens step and trap.' },
+          },
+          guide: { name: 'iodic acid' },
+          solve: (v, h) => {
+            const a = acidByName(v.name);
+            const g = styleAcid.gen(h, { name: v.name, dir: 'formula', aq: false });
+            return { ...g, wrong: oxoSeries(a.x).filter((b) => b !== a).map((b) => sub(b.f)) };
+          },
+        },
+        style: 'acid-name', p: { name: 'iodic acid', dir: 'formula', aq: false } },
+      { ref: 'PQ-10', stem: 'What is the name of HBrO₄(aq)?', choices: ['bromic acid', 'bromous acid', 'hydrobromic acid', 'perbromic acid'], answer: 'D',
+        clone: {
+          frame: 'What is the name of {f}?',
+          slots: {
+            f: { pool: HALO_OXO.map((a) => `${sub(a.f)}(aq)`), why: 'A chlorine, bromine or iodine oxoacid formula: the same count-the-oxygens step; the wrong choices are the element\'s neighbouring oxoacid names, two nearest first, and the binary hydro- acid, as in the guide (bromic, bromous, hydrobromic for perbromic).' },
+          },
+          guide: { f: 'HBrO₄(aq)' },
+          solve: (v, h) => {
+            const a = acidByAqFormula(v.f);
+            const series = oxoSeries(a.x), i = series.indexOf(a);
+            const near = [series[i - 1], series[i - 2], series[i + 1], series[i + 2]].filter(Boolean).slice(0, 2);
+            const hydro = HALO_BINARY.find((b) => b.x === a.x);
+            const g = styleAcid.gen(h, { name: a.name, dir: 'name', aq: true });
+            return { ...g, wrong: [...near.map((b) => b.name), hydro.name] };
+          },
+        },
+        style: 'acid-name', p: { name: 'perbromic acid', dir: 'name', aq: true } },
+      { ref: 'PQ-11', stem: 'What is the formula of hydroiodic acid?', choices: ['HI(aq)', 'HIO(aq)', 'HIO₂(aq)', 'HIO₃(aq)'], answer: 'A',
+        clone: {
+          frame: 'What is the formula of {name}?',
+          slots: {
+            name: { pool: HALO_BINARY.map((a) => a.name), why: 'A binary hydrohalic acid (HCl, HBr, HI): the choices are always the binary acid and that element\'s first three oxoacids, all written (aq), as in the guide. Hydrofluoric acid is left out because fluorine has no oxoacids to offer.' },
+          },
+          guide: { name: 'hydroiodic acid' },
+          solve: (v, h) => {
+            const a = acidByName(v.name);
+            const g = styleAcid.gen(h, { name: v.name, dir: 'formula', aq: true });
+            return { ...g, wrong: oxoSeries(a.x).filter((b) => b.o <= 3).map((b) => `${sub(b.f)}(aq)`) };
+          },
+        },
+        style: 'acid-name', p: { name: 'hydroiodic acid', dir: 'formula', aq: true } },
     ],
   },
   {
     id: 't0-density', acs: 0, sq: 'SQ-6', title: 'Density', sections: ['1-7'],
     styles: [styleDisplacement, styleMassFromDensity, styleCompareDensity],
     items: [
-      { ref: 'SQ-6', stem: 'Twenty irregular pieces of an unknown metal have a collective mass of 28.225 g. When carefully placed in a graduated cylinder that originally contained 7.75 mL of water, the final volume read 11.70 mL. What is the density of the metal (in g·cm⁻³)?', choices: ['2.41 g·cm⁻³', '3.64 g·cm⁻³', '7.15 g·cm⁻³', '112 g·cm⁻³'], answer: 'C', style: 'displacement-density', p: { n: 'Twenty', mass: 28.225, v0: 7.75, v1: 11.70, what: 'an unknown metal' } },
-      { ref: 'PQ-12', stem: 'If a palladium nanoparticle has a density of 12.0 g·cm⁻³, what is the mass of a nanoparticle with a volume of 1.84×10⁻²¹ cm³?', choices: ['2.21×10⁻²⁰ g', '1.63×10⁻²⁰ g', '6.52×10⁻²¹ g', '1.53×10⁻²² g'], answer: 'A', style: 'mass-from-density', p: { name: 'palladium', v: 1.84 } },
-      { ref: 'PQ-13', stem: 'Which sample has the largest volume?\nDensities: aluminum, 2.7 g·cm⁻³; copper, 9.0 g·cm⁻³', choices: ['1.0 g aluminum', '5.0 g aluminum', '1.0 g copper', '5.0 g copper'], answer: 'B', style: 'compare-density', p: {} },
+      { ref: 'SQ-6', stem: 'Twenty irregular pieces of an unknown metal have a collective mass of 28.225 g. When carefully placed in a graduated cylinder that originally contained 7.75 mL of water, the final volume read 11.70 mL. What is the density of the metal (in g·cm⁻³)?', choices: ['2.41 g·cm⁻³', '3.64 g·cm⁻³', '7.15 g·cm⁻³', '112 g·cm⁻³'], answer: 'C',
+        clone: {
+          frame: '{n} irregular pieces of an unknown metal have a collective mass of {mass} g. When carefully placed in a graduated cylinder that originally contained {v0} mL of water, the final volume read {v1} mL. What is the density of the metal (in g·cm⁻³)?',
+          slots: {
+            n: { pool: ['Twenty', 'Twelve', 'Fifteen', 'Ten', 'Eight'], why: 'How many pieces is irrelevant to the method; the mass is the collective mass.' },
+            mass: { num: [10, 60, 3], why: 'A mass to three decimal places, as in the guide.' },
+            v0: { num: [5, 20, 2], why: 'The starting water volume, two decimals, as in the guide.' },
+            vol: { num: [1.5, 7.5, 2], choice: true, why: 'The volume the metal displaces, two decimals; draws whose density is outside 2-22 g·cm⁻³ (not a real metal) are skipped.' },
+            v1: { from: (v) => (Number(v.v0) + Number(v.vol)).toFixed(2), why: 'The final volume: the starting volume plus the displaced volume.' },
+          },
+          guide: { n: 'Twenty', mass: '28.225', v0: '7.75', vol: '3.95', v1: '11.70' },
+          solve: (v, h) => {
+            const d = Number(v.mass) / Number(v.vol);
+            if (d < 2 || d > 22) return null;
+            const g = styleDisplacement.gen(h, { n: v.n, mass: Number(v.mass), v0: Number(v.v0), v1: Number(v.v1), what: 'an unknown metal' });
+            // The guide's fourth choice, 112, is mass × volume (111.49) rounded to 111.5 first and then to three figures.
+            const product = `${sf(Number(sf(Number(v.mass) * (Number(v.v1) - Number(v.v0)), 4)), 3)} g·cm⁻³`;
+            return { ...g, wrong: [g.wrong[0], g.wrong[1], product, g.wrong[3]] };
+          },
+        },
+        style: 'displacement-density', p: { n: 'Twenty', mass: 28.225, v0: 7.75, v1: 11.70, what: 'an unknown metal' } },
+      { ref: 'PQ-12', stem: 'If a palladium nanoparticle has a density of 12.0 g·cm⁻³, what is the mass of a nanoparticle with a volume of 1.84×10⁻²¹ cm³?', choices: ['2.21×10⁻²⁰ g', '1.63×10⁻²⁰ g', '6.52×10⁻²¹ g', '1.53×10⁻²² g'], answer: 'A',
+        clone: {
+          frame: 'If {a} {name} nanoparticle has a density of {d} g·cm⁻³, what is the mass of a nanoparticle with a volume of {m}×10{e} cm³?',
+          slots: {
+            name: { pool: NANO.map((x) => x[0]), why: 'A metal or oxide with a real density, as palladium is: the same one-step m = d × V with a power of ten, and the same three slips.' },
+            a: { from: (v) => (/^[aeiou]/.test(v.name) ? 'an' : 'a'), why: 'Grammar only: an before a vowel.' },
+            d: { from: (v) => NANO_D[v.name], why: 'The density of that substance, three significant figures (12.0 for palladium).' },
+            m: { num: [1.1, 9.5, 2], why: 'A mantissa in the guide\'s range.' },
+            e: { pool: ['⁻²¹', '⁻²⁰', '⁻²²'], why: 'A nanoparticle volume of the guide\'s size, 10⁻²¹ cm³ give or take a power of ten.' },
+          },
+          guide: { name: 'palladium', a: 'a', d: '12.0', m: '1.84', e: '⁻²¹' },
+          ownDistractors: 'The guide\'s 1.63×10⁻²⁰ g follows no rule that carries to other densities (it matches neither d÷V, V÷d nor a power-of-ten slip); its other two are V÷d and d÷m·10ᵉ, which versions keep, and the third is a power-of-ten slip of 10².',
+          solve: (v) => {
+            const d = Number(v.d), mant = Number(v.m), e = supInt(v.e);
+            const V = mant * 10 ** e, right = d * V;
+            const f = (x) => { const [mm, ee] = (x * (1 + 1e-12)).toExponential(2).split('e'); return `${sci10(mm, Number(ee))} g`; };
+            return {
+              right: f(right),
+              wrong: [
+                { value: f(V / d), error: 'divided the volume by the density' },
+                { value: f((d / mant) * 10 ** e), error: 'divided the density by the mantissa of the volume' },
+                { value: f(right * 100), error: 'a power-of-ten slip of 10²' },
+              ],
+              explanation: `m = d × V = ${v.d} g·cm⁻³ × ${v.m}×10${v.e} cm³ = ${f(right)}.\n\nThe cm³ cancel and leave grams. Dividing V by d (or d by the mantissa) is the inverted form of the equation, and adding the exponents wrongly moves the decimal.`,
+            };
+          },
+        },
+        style: 'mass-from-density', p: { name: 'palladium', v: 1.84 } },
+      { ref: 'PQ-13', stem: 'Which sample has the largest volume?\nDensities: aluminum, 2.7 g·cm⁻³; copper, 9.0 g·cm⁻³', choices: ['1.0 g aluminum', '5.0 g aluminum', '1.0 g copper', '5.0 g copper'], answer: 'B',
+        clone: {
+          frame: 'Which sample has the largest volume?\nDensities: {a}, {da} g·cm⁻³; {b}, {db} g·cm⁻³',
+          slots: {
+            a: { pool: Object.keys(DENSITY_PAIRS), why: 'The LESS dense substance, listed first as in the guide, so the larger mass of it has the largest volume: the same V = m/d comparison.' },
+            da: { from: (v) => DENSITY_PAIRS[v.a].da, why: 'Its density.' },
+            b: { from: (v) => DENSITY_PAIRS[v.a].b, why: 'A clearly denser substance, so the choices are the four mass-and-substance combinations.' },
+            db: { from: (v) => DENSITY_PAIRS[v.a].db, why: 'Its density.' },
+            q: { pool: ['1.0/5.0', '2.0/4.0', '1.0/3.0', '2.0/10.0', '5.0/20.0', '1.5/6.0'], choice: true, why: 'The two masses offered of each substance (1.0 g and 5.0 g in the guide), small then large.' },
+          },
+          guide: { a: 'aluminum', da: '2.7', b: 'copper', db: '9.0', q: '1.0/5.0' },
+          solve: (v) => {
+            const [lo, hi] = v.q.split('/');
+            return {
+              right: `${hi} g ${v.a}`,
+              wrong: [`${lo} g ${v.a}`, `${lo} g ${v.b}`, `${hi} g ${v.b}`],
+              explanation: `V = m/d. ${hi} g of ${v.a} (${v.da} g·cm⁻³) takes up ${(Number(hi) / Number(v.da)).toPrecision(2)} cm³; ${hi} g of ${v.b} (${v.db} g·cm⁻³) takes up only ${(Number(hi) / Number(v.db)).toPrecision(2)} cm³.\nThe larger mass of the LESS dense substance gives the largest volume.\n\nA dense substance packs its mass into a small volume.`,
+            };
+          },
+        },
+        style: 'compare-density', p: {} },
     ],
   },
   {
     id: 't0-classify', acs: 0, sq: 'SQ-7', title: 'Classification of matter (particle pictures)', sections: ['1-3'],
     styles: [styleClassify3, styleWhichBox],
     items: [
-      { ref: 'SQ-7', stem: 'Three samples are shown as particle diagrams in the guide.\nI: pairs of identical atoms bonded together, all the same.\nII: single dark atoms and single light atoms scattered together, not bonded to each other.\nIII: identical particles, each one made of two different kinds of atoms bonded together.\nWhat are the correct classifications for I, II and III?', choices: ['element · compound · mixture', 'element · mixture · compound', 'compound · mixture · element', 'mixture · element · compound'], answer: 'B', style: 'classify-three',
+      { ref: 'SQ-7', stem: 'Three samples are shown as particle diagrams in the guide.\nI: pairs of identical atoms bonded together, all the same.\nII: single dark atoms and single light atoms scattered together, not bonded to each other.\nIII: identical particles, each one made of two different kinds of atoms bonded together.\nWhat are the correct classifications for I, II and III?', choices: ['element · compound · mixture', 'element · mixture · compound', 'compound · mixture · element', 'mixture · element · compound'], answer: 'B',
+        clone: {
+          frame: 'Three samples are shown as particle diagrams in the guide.\nI: {I}.\nII: {II}.\nIII: {III}.\nWhat are the correct classifications for I, II and III?',
+          slots: {
+            I: { pool: BOXES.element, why: 'An element drawn as separate atoms or as identical bonded atoms: still one kind of atom, so I stays an element.' },
+            II: { pool: BOXES.mixture, why: 'Two kinds of particles evenly mixed and not bonded to each other: II stays a mixture.' },
+            III: { pool: BOXES.compound, why: 'Identical particles each made of two or more kinds of atoms bonded together: III stays a compound. The order element, mixture, compound is the guide\'s, so its four choices and key still fit.' },
+          },
+          guide: { I: plain('element2'), II: plain('mixEl'), III: plain('compound') },
+          explain: (v) => `I: ${v.I} → element.\nII: ${v.II} → mixture.\nIII: ${v.III} → compound.\n\nAtoms of one kind, even bonded in groups, are an element; bonded atoms of DIFFERENT kinds in identical particles are a compound; different particles that are not bonded together are a mixture.`,
+        },
+        style: 'classify-three',
         explanation: 'I has only one kind of atom (bonded in pairs, a molecular element) → element.\nII has two kinds of atoms that are NOT bonded together → a mixture of two elements.\nIII has bonded atoms of two different kinds in identical particles → compound.' },
-      { ref: 'PQ-14', stem: 'Which sample represents a heterogeneous mixture? (The guide shows four particle diagrams; they are described in words here.)', choices: ['Separate single atoms, all of one kind', 'Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Single dark atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'C', style: 'which-box',
+      { ref: 'PQ-14', stem: 'Which diagram represents a heterogeneous mixture? (The guide shows four particle diagrams; they are described in words here.)', choices: ['Separate single atoms, all of one kind', 'Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Single dark atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'C',
+        clone: {
+          frame: 'Which diagram represents a heterogeneous mixture? (The guide shows four particle diagrams; they are described in words here.)',
+          slots: {
+            H: { pool: BOXES.hetero, choice: true, why: 'The right answer: a picture with regions that differ (a settled layer or a separate cluster), described in words.' },
+            E: { pool: BOXES.element.map(cap), choice: true, why: 'Wrong choice 1 in the guide: an element, as single atoms or bonded identical atoms.' },
+            C: { pool: BOXES.compound.map(cap), choice: true, why: 'Wrong choice 2 in the guide: a compound, identical particles of two or more bonded kinds of atoms.' },
+            M: { pool: BOXES.homogeneous, choice: true, why: 'Wrong choice 4 in the guide: an evenly mixed (homogeneous) mixture.' },
+          },
+          guide: { H: cap(plain('hetero')), E: cap(plain('element1')), C: cap(plain('compound')), M: cap(plain('mixElCmp')) },
+          solve: (v) => ({
+            right: v.H,
+            wrong: [
+              { value: v.E, error: 'an element is one kind of atom' },
+              { value: v.C, error: 'a compound is identical particles' },
+              { value: v.M, error: 'evenly mixed is homogeneous' },
+            ],
+            explanation: `A heterogeneous mixture has regions that differ. Only "${v.H}" is non-uniform.\nOne kind of atom is an element; identical two-element particles are a compound; evenly scattered particles are a homogeneous mixture.`,
+          }),
+        },
+        style: 'which-box',
         explanation: 'A heterogeneous mixture has regions that differ. Only the sample with a packed layer of one substance at the bottom and a different substance above it is non-uniform.\nSingle atoms of one kind = element; identical two-element particles = compound; evenly scattered atoms among molecules = a homogeneous mixture.' },
-      { ref: 'PQ-15', stem: 'Which microscopic representation best represents a solution? (The guide shows four particle diagrams; they are described in words here.)', choices: ['Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Separate single atoms, all of one kind', 'Light atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'D', style: 'which-box',
+      { ref: 'PQ-15', stem: 'Which microscopic representation best represents a solution? (The guide shows four particle diagrams; they are described in words here.)', choices: ['Identical particles, each one made of two different kinds of atoms bonded together', 'Molecules of one dark and one light atom moving freely above a packed layer of dark atoms sitting together at the bottom', 'Separate single atoms, all of one kind', 'Light atoms evenly scattered among molecules made of one dark and one light atom'], answer: 'D',
+        clone: {
+          frame: 'Which microscopic representation best represents a solution? (The guide shows four particle diagrams; they are described in words here.)',
+          slots: {
+            S: { pool: [GUIDE_LIGHT_SOLUTION, ...BOXES.homogeneous], choice: true, why: 'The right answer: two or more kinds of particles spread evenly, which is a solution (a homogeneous mixture).' },
+            C: { pool: BOXES.compound.map(cap), choice: true, why: 'Wrong choice 1 in the guide: a pure compound.' },
+            H: { pool: BOXES.hetero, choice: true, why: 'Wrong choice 2 in the guide: a picture with a separate layer or cluster (heterogeneous).' },
+            E: { pool: BOXES.element.map(cap), choice: true, why: 'Wrong choice 3 in the guide: an element.' },
+          },
+          guide: { S: GUIDE_LIGHT_SOLUTION, C: cap(plain('compound')), H: cap(plain('hetero')), E: cap(plain('element1')) },
+          solve: (v) => ({
+            right: v.S,
+            wrong: [
+              { value: v.C, error: 'a compound is one pure substance' },
+              { value: v.H, error: 'separate regions are heterogeneous' },
+              { value: v.E, error: 'an element is one kind of atom' },
+            ],
+            explanation: `A solution is a homogeneous mixture: two or more kinds of particles spread evenly. "${v.S}" fits.\nIdentical two-element particles are a compound (pure); a settled layer or cluster is heterogeneous; atoms of one kind are an element.`,
+          }),
+        },
+        style: 'which-box',
         explanation: 'A solution is a homogeneous mixture: two or more kinds of particles spread evenly.\nIdentical two-element particles = a compound (pure); a settled layer = heterogeneous; atoms of one kind = an element.' },
     ],
   },

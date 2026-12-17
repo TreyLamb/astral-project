@@ -1543,7 +1543,7 @@ export default function BashmonOverworld() {
           )}
           {loc.endOfPhase && (
             <div style={{
-              fontSize: '0.35rem', color: '#ff6b35', border: '1px solid rgba(255,107,53,0.4)',
+              fontSize: '0.475rem', color: '#ff6b35', border: '1px solid rgba(255,107,53,0.4)',
               borderRadius: 3, padding: '4px 6px', lineHeight: 1.8,
             }}>
               Phase 2

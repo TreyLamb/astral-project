@@ -260,6 +260,7 @@ function DrillRun({ deck, mode, form, scope }) {
       // fires number-key answers and restart into the drill behind it.
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'r' || e.key === 'R') { restart(); return; }
       if (run.done) return;
 

@@ -49,27 +49,27 @@
 @keyframes bm-enemy-idle  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes bm-player-idle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 
-.bm-mon-name-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #e0e0e0; margin-bottom: 3px; white-space: nowrap; }
-.bm-mon-level { color: #aaa; font-size: 11px; }
-.bm-hp-label { font-size: 11px; color: #aaa; margin-bottom: 2px; }
+.bm-mon-name-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #e0e0e0; margin-bottom: 3px; white-space: nowrap; }
+.bm-mon-level { color: #aaa; font-size: 13px; }
+.bm-hp-label { font-size: 13px; color: #aaa; margin-bottom: 2px; }
 .bm-hp-bar-track { background: #333; border-radius: 2px; height: 8px; width: 100%; overflow: hidden; }
 .bm-hp-bar-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease, background 0.3s; }
 .bm-hp-bar-fill.high { background: #4caf50; }
 .bm-hp-bar-fill.mid  { background: #ff9800; }
 .bm-hp-bar-fill.low  { background: #f44336; }
-.bm-hp-numbers { font-size: 11px; color: #ccc; text-align: right; margin-top: 2px; }
+.bm-hp-numbers { font-size: 13px; color: #ccc; text-align: right; margin-top: 2px; }
 .bm-xp-bar-track { background: #222; border-radius: 2px; height: 3px; width: 100%; margin-top: 3px; }
 .bm-xp-bar-fill  { height: 100%; background: #ff6b35; border-radius: 2px; transition: width 0.8s ease; }
 
 /* ── Battle text / menu ── */
-.bm-textbox { background: #0f0404; border-top: 2px solid rgba(255,107,53,0.2); min-height: 100px; padding: 20px 24px; font-size: 14px; color: #e8e8e8; line-height: 1.9; position: relative; }
+.bm-textbox { background: #0f0404; border-top: 2px solid rgba(255,107,53,0.2); min-height: 100px; padding: 20px 24px; font-size: 16px; color: #e8e8e8; line-height: 1.9; position: relative; }
 .bm-textbox-cursor { display: inline-block; animation: bm-blink 0.8s step-end infinite; }
 @keyframes bm-blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
 
 .bm-battle-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 24px; background: #0f0404; border-top: 2px solid rgba(255,107,53,0.2); }
 .bm-menu-btn {
   background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: 3px;
-  color: #e0e0e0; font-family: 'Press Start 2P', monospace; font-size: 14px;
+  color: #e0e0e0; font-family: 'Press Start 2P', monospace; font-size: 16px;
   padding: 12px 16px; cursor: pointer; text-align: left; transition: background 0.1s;
 }
 .bm-menu-btn::before { content: '▶ '; opacity: 0; transition: opacity 0.1s; }
@@ -77,21 +77,21 @@
 .bm-menu-btn:hover::before, .bm-menu-btn:focus::before { opacity: 1; }
 .bm-menu-btn.selected { background: rgba(255,107,53,0.2); border-color: rgba(255,107,53,0.6); color: #ff6b35; }
 .bm-menu-btn.selected::before { opacity: 1; }
-.bm-menu-key { font-size: 10px; color: rgba(255,255,255,0.35); margin-left: 4px; }
-.bm-kb-hint  { font-size: 10px; color: rgba(255,255,255,0.3); }
+.bm-menu-key { font-size: 12px; color: rgba(255,255,255,0.35); margin-left: 4px; }
+.bm-kb-hint  { font-size: 12px; color: rgba(255,255,255,0.3); }
 
 /* ── Command Panel ── */
 .bm-command-panel { background: #0a0303; border-top: 2px solid rgba(255,107,53,0.2); padding: 16px 24px; }
 .bm-moves-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 6px; }
-.bm-move-chip { font-size: 12px; color: #ff9900; background: rgba(255,153,0,0.08); border: 1px solid rgba(255,153,0,0.2); border-radius: 2px; padding: 6px 8px; line-height: 1.4; }
-.bm-move-chip .bm-move-hint { display: block; color: rgba(255,255,255,0.55); font-size: 11px; margin-top: 3px; }
+.bm-move-chip { font-size: 14px; color: #ff9900; background: rgba(255,153,0,0.08); border: 1px solid rgba(255,153,0,0.2); border-radius: 2px; padding: 6px 8px; line-height: 1.4; }
+.bm-move-chip .bm-move-hint { display: block; color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 3px; }
 .bm-move-chip.no-pp { color: #666; border-color: rgba(255,255,255,0.1); }
 
 .bm-terminal { display: flex; align-items: center; background: #000; border: 1px solid rgba(255,107,53,0.5); border-radius: 3px; padding: 5px 8px; gap: 6px; }
-.bm-terminal-prompt { color: #ff6b35; font-size: 14px; white-space: nowrap; }
-.bm-terminal-input { flex: 1; background: transparent; border: none; outline: none; color: #e8e8e8; font-family: 'Press Start 2P', monospace; font-size: 14px; caret-color: #ff6b35; }
-.bm-error-text { color: #f44336; font-size: 12px; margin-top: 4px; line-height: 1.5; }
-.bm-back-btn { background: transparent; border: none; color: rgba(255,255,255,0.4); font-family: 'Press Start 2P', monospace; font-size: 11px; cursor: pointer; margin-top: 8px; padding: 0; }
+.bm-terminal-prompt { color: #ff6b35; font-size: 16px; white-space: nowrap; }
+.bm-terminal-input { flex: 1; background: transparent; border: none; outline: none; color: #e8e8e8; font-family: 'Press Start 2P', monospace; font-size: 16px; caret-color: #ff6b35; }
+.bm-error-text { color: #f44336; font-size: 14px; margin-top: 4px; line-height: 1.5; }
+.bm-back-btn { background: transparent; border: none; color: rgba(255,255,255,0.4); font-family: 'Press Start 2P', monospace; font-size: 13px; cursor: pointer; margin-top: 8px; padding: 0; }
 .bm-back-btn:hover { color: #e0e0e0; }
 
 /* ── HOME SCREEN ── */
@@ -100,12 +100,12 @@
   min-height: calc(100vh - var(--nav-h, 70px)); padding: 32px 40px; gap: 16px;
   background: linear-gradient(180deg, #200606 0%, #140202 100%);
 }
-.bm-title { font-size: 36px; color: #ff6b35; text-shadow: 0 0 12px rgba(255,107,53,0.6), 2px 2px 0 #440a00; text-align: center; letter-spacing: 0.05em; line-height: 1.4; }
-.bm-subtitle { font-size: 13px; color: rgba(255,255,255,0.35); text-align: center; }
+.bm-title { font-size: 38px; color: #ff6b35; text-shadow: 0 0 12px rgba(255,107,53,0.6), 2px 2px 0 #440a00; text-align: center; letter-spacing: 0.05em; line-height: 1.4; }
+.bm-subtitle { font-size: 15px; color: rgba(255,255,255,0.35); text-align: center; }
 
 .bm-home-btn {
   background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.4); border-radius: 3px;
-  color: #ff6b35; font-family: 'Press Start 2P', monospace; font-size: 14px;
+  color: #ff6b35; font-family: 'Press Start 2P', monospace; font-size: 16px;
   padding: 14px 24px; cursor: pointer; transition: background 0.15s; width: 100%; text-align: left;
 }
 .bm-home-btn::before { content: '▶ '; }
@@ -116,30 +116,30 @@
 .bm-starter-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 12px 8px; cursor: pointer; text-align: center; transition: border-color 0.15s, background 0.15s; }
 .bm-starter-card:hover, .bm-starter-card.selected { border-color: #ff6b35; background: rgba(255,107,53,0.1); }
 .bm-starter-sprite { display: block; margin: 0 auto 6px; }
-.bm-starter-name   { font-size: 12px; color: #e0e0e0; }
-.bm-starter-type   { font-size: 11px; color: #888; margin-top: 2px; }
+.bm-starter-name   { font-size: 14px; color: #e0e0e0; }
+.bm-starter-type   { font-size: 13px; color: #888; margin-top: 2px; }
 
 /* ── OVERWORLD ── */
 .bm-overworld { display: flex; flex-direction: column; min-height: calc(100vh - var(--nav-h, 70px)); background: #140202; }
-.bm-ow-header { background: #0a0101; border-bottom: 1px solid rgba(255,107,53,0.15); padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.38rem; color: #aaa; }
+.bm-ow-header { background: #0a0101; border-bottom: 1px solid rgba(255,107,53,0.15); padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.505rem; color: #aaa; }
 .bm-ow-town   { color: #ff6b35; }
 /* Base map: used by SHOP / CENTER / GYM / PARTY / EVENT screens */
 .bm-ow-map    { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
-.bm-ow-desc   { font-size: 13px; color: #ccc; line-height: 1.8; margin-bottom: 6px; }
+.bm-ow-desc   { font-size: 15px; color: #ccc; line-height: 1.8; margin-bottom: 6px; }
 .bm-ow-actions { display: flex; flex-direction: column; gap: 4px; }
 .bm-ow-btn {
   background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 3px;
-  color: #e0e0e0; font-family: 'Press Start 2P', monospace; font-size: 0.4rem;
+  color: #e0e0e0; font-family: 'Press Start 2P', monospace; font-size: 0.525rem;
   padding: 8px 10px; cursor: pointer; text-align: left; transition: background 0.1s;
 }
 .bm-ow-btn::before { content: '▶ '; color: #ff6b35; }
 .bm-ow-btn:hover   { background: rgba(255,255,255,0.08); }
 .bm-ow-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.bm-ow-bottom { background: #0a0101; border-top: 1px solid rgba(255,107,53,0.15); padding: 5px 8px; display: flex; gap: 8px; font-size: 0.35rem; color: #777; }
+.bm-ow-bottom { background: #0a0101; border-top: 1px solid rgba(255,107,53,0.15); padding: 5px 8px; display: flex; gap: 8px; font-size: 0.475rem; color: #777; }
 .bm-ow-money  { color: #ffd700; }
-.bm-ow-log    { font-size: 13px; color: #ffd700; margin-top: 6px; line-height: 1.8; }
-.bm-qty-btn   { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #aaa; font-family: 'Press Start 2P',monospace; font-size: 11px; padding: 3px 8px; cursor: pointer; border-radius: 2px; }
-.bm-qty-val   { font-size: 11px; color: #e0e0e0; min-width: 14px; text-align: center; }
+.bm-ow-log    { font-size: 15px; color: #ffd700; margin-top: 6px; line-height: 1.8; }
+.bm-qty-btn   { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #aaa; font-family: 'Press Start 2P',monospace; font-size: 13px; padding: 3px 8px; cursor: pointer; border-radius: 2px; }
+.bm-qty-val   { font-size: 13px; color: #e0e0e0; min-width: 14px; text-align: center; }
 
 /* ── VISUAL MAP (TOWN screen only) ── */
 /* Override the base .bm-ow-map layout for the visual world view */
@@ -162,7 +162,7 @@
   color: #ffd700;
   padding: 4px 12px;
   border-radius: 12px;
-  font-size: 0.4rem;
+  font-size: 0.525rem;
   font-family: 'Press Start 2P', monospace;
   z-index: 20;
   pointer-events: none;
@@ -222,7 +222,7 @@
   color: white;
   border: 1px solid #555;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -247,7 +247,7 @@
   padding: 4px 12px;
   border-radius: 8px;
   font-family: 'Press Start 2P', monospace;
-  font-size: 0.38rem;
+  font-size: 0.505rem;
   z-index: 30;
   pointer-events: none;
   max-width: 80%;
@@ -265,7 +265,7 @@
   color: #ffd700;
   padding: 3px 8px;
   border-radius: 6px;
-  font-size: 0.35rem;
+  font-size: 0.475rem;
   z-index: 25;
   pointer-events: none;
   max-width: 50%;
@@ -285,7 +285,7 @@
 .bm-ow-cmd-prompt {
   color: #4caf50;
   font-family: 'Press Start 2P', monospace;
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   flex-shrink: 0;
 }
 .bm-ow-cmd-input {
@@ -295,13 +295,13 @@
   outline: none;
   color: #e0e0e0;
   font-family: 'Press Start 2P', monospace;
-  font-size: 0.4rem;
+  font-size: 0.525rem;
   caret-color: #4caf50;
   min-width: 0;
 }
 .bm-ow-cmd-input::placeholder { color: rgba(255,255,255,0.25); }
 .bm-ow-cmd-mon {
-  font-size: 0.32rem;
+  font-size: 0.445rem;
   color: #888;
   flex-shrink: 0;
   white-space: nowrap;
@@ -313,30 +313,30 @@
 .bm-party-slot.fainted { opacity: 0.4; }
 .bm-party-sprite { display: flex; align-items: center; }
 .bm-party-info   { flex: 1; }
-.bm-party-name   { font-size: 13px; color: #e0e0e0; }
-.bm-party-stats  { font-size: 11px; color: #888; margin-top: 2px; }
+.bm-party-name   { font-size: 15px; color: #e0e0e0; }
+.bm-party-stats  { font-size: 13px; color: #888; margin-top: 2px; }
 
 /* ── LEVEL UP ── */
 .bm-levelup { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - var(--nav-h, 70px)); gap: 8px; padding: 16px; background: radial-gradient(ellipse at center, #3a1010 0%, #140202 70%); }
 .bm-levelup-sprite { display: flex; align-items: center; justify-content: center; }
-.bm-levelup-text   { font-size: 20px; color: #ffd700; text-align: center; }
-.bm-levelup-sub    { font-size: 13px; color: #ccc; text-align: center; line-height: 1.8; }
+.bm-levelup-text   { font-size: 22px; color: #ffd700; text-align: center; }
+.bm-levelup-sub    { font-size: 15px; color: #ccc; text-align: center; line-height: 1.8; }
 
 /* ── EVOLVE ── */
 .bm-evolve { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - var(--nav-h, 70px)); gap: 12px; padding: 16px; animation: bm-flash 0.4s ease-in-out 3; }
 @keyframes bm-flash { 0%,100% { background: #140202; } 50% { background: #ffffff; } }
 .bm-evolve-row   { display: flex; align-items: center; gap: 16px; }
-.bm-evolve-arrow { font-size: 1.5rem; color: #ff6b35; }
-.bm-evolve-text  { font-size: 0.5rem; color: #e0e0e0; text-align: center; }
+.bm-evolve-arrow { font-size: 1.625rem; color: #ff6b35; }
+.bm-evolve-text  { font-size: 0.625rem; color: #e0e0e0; text-align: center; }
 
 /* ── Type badges ── */
-.bm-type { font-size: 0.35rem; border-radius: 2px; padding: 1px 4px; }
+.bm-type { font-size: 0.475rem; border-radius: 2px; padding: 1px 4px; }
 .bm-type-FILE    { background: #5d8a5e; color: #e0f0e0; }
 .bm-type-PROCESS { background: #7c5cbf; color: #f0e0ff; }
 .bm-type-NETWORK { background: #1a6091; color: #d0e8ff; }
 .bm-type-SYSTEM  { background: #8a1a1a; color: #ffe0e0; }
 
-.bm-press-a { font-size: 14px; color: rgba(255,255,255,0.4); animation: bm-blink 1s step-end infinite; margin-top: 4px; }
+.bm-press-a { font-size: 16px; color: rgba(255,255,255,0.4); animation: bm-blink 1s step-end infinite; margin-top: 4px; }
 
 /* ── MAP TRANSITION FADE ── */
 .bm-ow-map--visual {
@@ -353,7 +353,7 @@
   color: #ccc;
   border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 3px 8px;
-  font-size: 0.45rem;
+  font-size: 0.575rem;
   font-family: 'Press Start 2P', monospace;
   pointer-events: auto;
   cursor: pointer;
@@ -388,7 +388,7 @@
   border: 1px solid #555;
   color: #ccc;
   padding: 4px 10px;
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   font-family: 'Press Start 2P', monospace;
   cursor: pointer;
   border-radius: 2px;

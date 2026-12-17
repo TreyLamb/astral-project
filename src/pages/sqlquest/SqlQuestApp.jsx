@@ -865,7 +865,7 @@ function CampaignMenu({ onStart, onBack }) {
     <div className="sq-menu">
       <div className="sq-tut-header">
         <button className="sq-back-btn" onClick={onBack}>← Home</button>
-        <div style={{ fontWeight: 700, fontSize: '1.1rem', color: '#c8d8f0' }}>Campaign Mode</div>
+        <div style={{ fontWeight: 700, fontSize: '1.225rem', color: '#c8d8f0' }}>Campaign Mode</div>
         <div />
       </div>
 

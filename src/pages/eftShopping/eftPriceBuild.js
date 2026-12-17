@@ -87,7 +87,9 @@ export function buildPriceSnapshot({ mode, overview, assort, traderName, log = (
     const id = item.tarkovId;
     if (!id) continue;
 
-    const sample = item.latestPriceSample || item.lastValid30dPriceSample;
+    // The latest sample can be an empty pass (0 offers, no price) while the one before it saw offers: 1,317 of
+    // 4,050 items at once on 2026-12-16, a can of herring dropping from ~50k to its trader price.
+    const sample = [item.latestPriceSample, item.lastValid30dPriceSample].find((s) => s?.robustAvgPrice > 0);
     if (sample?.robustAvgPrice > 0) {
       // A weapon's flea listings are overwhelmingly modded builds, so its average is not the
       // price of the bare item a craft produces. Matched on the exact root: "Weapon parts &

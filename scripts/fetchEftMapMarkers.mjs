@@ -53,6 +53,45 @@ const ICON_WOFF = 'https://mapgenie.io/game-icons/tarkov/icons.woff?v=3';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Since 2026-12-16 mapgenie.io answers a bare script with a "Client Challenge" page (a JavaScript bot check), on the
+// data API and, after a few requests, on the map pages too. A real headless Chromium runs the check the way Trey's
+// browser does (about 3 s), and every mapgenie.io request then goes out from inside that page with its cookies.
+// The tile server (tiles.mapgenie.io) is not challenged and stays on plain fetch.
+let browser = null;
+let mgPage = null;
+const viaBrowser = (url) => url.startsWith('https://mapgenie.io/');
+
+async function mapgeniePage() {
+  if (mgPage) return mgPage;
+  const { chromium } = await import('playwright');
+  browser = await chromium.launch({ headless: true });
+  mgPage = await (await browser.newContext({ userAgent: UA })).newPage();
+  await mgPage.goto('https://mapgenie.io/tarkov/maps/customs', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await mgPage.waitForFunction(() => !!window.mapData, null, { timeout: 60000 });
+  return mgPage;
+}
+
+async function browserFetch(url, { binary = false } = {}) {
+  const page = await mapgeniePage();
+  return page.evaluate(async ({ url, binary }) => {
+    const r = await fetch(url, { credentials: 'include' });
+    const out = { ok: r.ok, status: r.status, url: r.url };
+    if (binary) {
+      const b = new Uint8Array(await r.arrayBuffer());
+      let s = '';
+      for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+      out.body = btoa(s);
+    } else out.body = await r.text();
+    return out;
+  }, { url, binary });
+}
+
+async function closeBrowser() {
+  if (browser) await browser.close();
+  browser = null;
+  mgPage = null;
+}
+
 // Pulling every map back to back trips mapgenie's rate limiter, and it fails in
 // two different ways: a bare 429, or a 200 serving the generic landing page with
 // no payload in it. The second is the nastier one — without `soft`, that reads
@@ -60,8 +99,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getText(url, { soft = null, tries = 5 } = {}) {
   let wait = 4000;
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Referer: 'https://mapgenie.io/tarkov' } });
-    const body = res.ok ? await res.text() : '';
+    const res = viaBrowser(url) ? await browserFetch(url)
+      : await fetch(url, { headers: { 'User-Agent': UA, Referer: 'https://mapgenie.io/tarkov' } });
+    const body = res.ok ? (typeof res.body === 'string' ? res.body : await res.text()) : '';
     if (res.ok && (!soft || soft(body))) return body;
     if (attempt >= tries) {
       throw new Error(res.ok ? `${url} kept returning a throttled page` : `${res.status} ${url}`);
@@ -73,6 +113,11 @@ async function getText(url, { soft = null, tries = 5 } = {}) {
 }
 
 async function getBinary(url) {
+  if (viaBrowser(url)) {
+    const r = await browserFetch(url, { binary: true });
+    if (!r.ok) throw new Error(`${r.status} ${url}`);
+    return Buffer.from(r.body, 'base64');
+  }
   const res = await fetch(url, { headers: { 'User-Agent': UA, Referer: 'https://mapgenie.io/tarkov' } });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return Buffer.from(await res.arrayBuffer());
@@ -139,14 +184,10 @@ async function fetchOpenTaxonomy(slug) {
   // what keeps the retry loop below meaning "throttled" and only "throttled";
   // without it, every Pro map burns the full backoff before giving up.
   const url = `https://mapgenie.io/tarkov/maps/${slug}`;
-  const probe = await fetch(url, {
-    method: 'HEAD',
-    redirect: 'manual',
-    headers: { 'User-Agent': UA, Referer: 'https://mapgenie.io/tarkov' },
-  });
-  if (/\/upgrade/.test(probe.headers.get('location') || '')) throw new Error('pro map');
+  const probe = await browserFetch(url);
+  if (/\/upgrade/.test(probe.url || '')) throw new Error('pro map');
 
-  const html = await getText(url, {
+  const html = probe.ok && probe.body.includes('mapData =') ? probe.body : await getText(url, {
     soft: (body) => body.includes('mapData ='),
   });
   const mapData = inlineLiteral(html, 'mapData');
@@ -432,6 +473,7 @@ async function writeSharedAssets(positions, spriteUrl, assetDir = INCOMING_ASSET
   let sheetHeight = prior.sheetHeight ?? null;
   if (spriteUrl) {
     const png = await getBinary(spriteUrl);
+    if (png.subarray(1, 4).toString('latin1') !== 'PNG') throw new Error('the sprite sheet is not a PNG (a challenge page?)');
     fs.writeFileSync(path.join(assetDir, 'markers.png'), png);
     // IHDR is always the first chunk, so the dimensions sit at a fixed offset.
     sheetWidth = png.readUInt32BE(16);
@@ -447,6 +489,8 @@ async function writeSharedAssets(positions, spriteUrl, assetDir = INCOMING_ASSET
       glyphs[m[1]] = m[2];
     }
     const woff = await getBinary(ICON_WOFF);
+    // The 2026-12-16 run without a browser saved mapgenie's 3 KB bot-check page here as if it were the font.
+    if (woff.subarray(0, 4).toString('latin1') !== 'wOFF') throw new Error('icons.woff is not a WOFF font (a challenge page?)');
     fs.writeFileSync(path.join(assetDir, 'icons.woff'), woff);
     written.push(`icons.woff ${(woff.length / 1024).toFixed(0)} KB, ${Object.keys(glyphs).length} glyphs`);
   } catch (err) {
@@ -605,4 +649,4 @@ async function main() {
   process.exitCode = failures ? 1 : 0;
 }
 
-main().catch((err) => { console.error(err); process.exit(1); });
+main().then(closeBrowser, async (err) => { console.error(err); await closeBrowser(); process.exit(1); });

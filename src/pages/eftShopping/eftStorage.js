@@ -67,6 +67,8 @@ export const DEFAULTS = {
     // Cards folded to a one-line strip at the bottom of the grid, by hand.
     // Persisted on purpose: a station you have parked stays parked next visit.
     minimizedStations: [],
+    // Stations you tagged "later" (their goal defaults to max, see withLaterDefaults in eftHideoutLogic.js).
+    laterStations: [],
     // Drops item rows already collected (have >= need) from every station card.
     hideDoneItems: false,
     hideOwned: false,
@@ -82,6 +84,9 @@ export const DEFAULTS = {
     // How the hideout list is ordered — see sortShoppingRows. 'level' (lowest
     // station level first) replaced the old rare/common-only `raritySort`.
     listSort: 'level',
+    // Shopping-list panels minimized by hand ('ongoing', 'raid', 'value', 'hideout'). Persisted, like
+    // minimizedStations: a panel you closed stays closed next visit.
+    listClosed: [],
   },
   watchlist: SEED_WATCHLIST,
   raidKits: SEED_RAID_KITS,

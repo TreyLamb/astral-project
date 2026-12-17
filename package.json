@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/exportSchedule.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/exportSchedule.mjs",
+    "prebuild": "node scripts/exportSchedule.mjs && npm run chem:acs-proof",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -33,6 +33,7 @@
     "chem:coverage": "node src/pages/theknowledgebase/courses/chem/engine/coverage.mjs",
     "chem:tag-sections": "node scripts/chemTagSections.mjs",
     "chem:check": "npm run chem:selftest && npm run chem:coverage",
+    "chem:acs-proof": "vitest run src/pages/theknowledgebase/courses/chem/acsFinal",
     "courses:scan": "node scripts/courseSourceScan.mjs",
     "canvas": "node scripts/canvasFetch.mjs",
     "canvas:import-zip": "node scripts/importCanvasZip.mjs",

@@ -1,29 +1,29 @@
 .orb-dt { display: flex; flex-direction: column; gap: 26px; }
 
 .orb-dt-head { display: flex; flex-direction: column; gap: 4px; }
-.orb-dt-h2 { margin: 0; font-size: 1.25rem; }
-.orb-dt-sub { margin: 0; color: var(--orb-muted); font-size: 0.85rem; line-height: 1.5; }
+.orb-dt-h2 { margin: 0; font-size: 1.375rem; }
+.orb-dt-sub { margin: 0; color: var(--orb-muted); font-size: 0.975rem; line-height: 1.5; }
 .orb-dt-legend-ready { color: var(--orb-accent); font-weight: 600; }
 .orb-dt-legend-blocked { color: var(--orb-warn); font-weight: 600; }
 
 .orb-dt-group { display: flex; flex-direction: column; gap: 12px; }
-.orb-dt-group-title { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--orb-muted); }
+.orb-dt-group-title { margin: 0; font-size: 1.025rem; font-weight: 700; color: var(--orb-muted); }
 
 .orb-dt-parent {
   display: flex; align-items: center; gap: 10px;
   background: var(--orb-panel-2); border: 1px solid var(--orb-border); border-radius: 12px;
   padding: 10px 14px;
 }
-.orb-dt-parent-icon { font-size: 1rem; color: var(--orb-accent); flex: none; }
+.orb-dt-parent-icon { font-size: 1.125rem; color: var(--orb-accent); flex: none; }
 .orb-dt-parent-done .orb-dt-parent-icon { color: var(--orb-muted); }
-.orb-dt-parent-title { font-weight: 700; font-size: 0.95rem; }
+.orb-dt-parent-title { font-weight: 700; font-size: 1.075rem; }
 .orb-dt-parent-done .orb-dt-parent-title { color: var(--orb-muted); text-decoration: line-through; }
-.orb-dt-parent-count { margin-left: auto; font-size: 0.76rem; color: var(--orb-muted); font-variant-numeric: tabular-nums; }
+.orb-dt-parent-count { margin-left: auto; font-size: 0.885rem; color: var(--orb-muted); font-variant-numeric: tabular-nums; }
 
 .orb-dt-chain { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
 .orb-dt-chain-step { display: flex; align-items: center; gap: 10px; }
 .orb-dt-chain-col { display: flex; flex-direction: column; gap: 8px; }
-.orb-dt-arrow { color: var(--orb-muted); font-size: 1.1rem; flex: none; }
+.orb-dt-arrow { color: var(--orb-muted); font-size: 1.225rem; flex: none; }
 
 .orb-dt-standalone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 
@@ -41,7 +41,7 @@
 
 .orb-dt-check {
   flex: none; width: 26px; height: 26px; border-radius: 8px; margin-top: 1px;
-  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center; font-size: 0.975rem;
   background: var(--orb-panel-2); border: 1px solid var(--orb-border); color: var(--orb-text);
   cursor: pointer;
 }
@@ -52,12 +52,12 @@
 .orb-dt-node-killed .orb-dt-check { color: var(--orb-muted); }
 
 .orb-dt-node-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.orb-dt-node-title { font-size: 0.86rem; font-weight: 600; overflow-wrap: anywhere; }
+.orb-dt-node-title { font-size: 0.985rem; font-weight: 600; overflow-wrap: anywhere; }
 .orb-dt-node-done .orb-dt-node-title,
 .orb-dt-node-killed .orb-dt-node-title { text-decoration: line-through; color: var(--orb-muted); }
 
 .orb-dt-node-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.orb-dt-state-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--orb-muted); }
+.orb-dt-state-label { font-size: 0.805rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--orb-muted); }
 .orb-dt-state-label.orb-flag-warn { border: none; background: none; padding: 0; }
 .orb-dt-state-ready { color: var(--orb-accent); }
 

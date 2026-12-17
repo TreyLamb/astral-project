@@ -489,12 +489,70 @@ function mo(n, mixed) {
   }
   return { bo: (b - a) / 2, unp };
 }
-const DIAT = [['H₂', 2, 0], ['H₂⁺', 1, 0], ['He₂', 4, 0], ['He₂⁺', 3, 0], ['He₂²⁺', 2, 0], ['Li₂', 6, 2], ['B₂', 10, 2], ['C₂', 12, 2], ['N₂', 14, 2], ['N₂⁻', 15, 2], ['N₂⁺', 13, 2], ['O₂', 16, 2], ['O₂⁺', 15, 2], ['O₂⁻', 17, 2], ['O₂²⁻', 18, 2], ['F₂', 18, 2], ['Ne₂', 20, 2]];
+const DIAT = [['H₂', 2, 0], ['H₂⁺', 1, 0], ['He₂', 4, 0], ['He₂⁺', 3, 0], ['He₂²⁺', 2, 0], ['Li₂', 6, 2], ['B₂', 10, 2], ['C₂', 12, 2], ['N₂', 14, 2], ['N₂⁻', 15, 2], ['N₂⁺', 13, 2], ['O₂', 16, 2], ['O₂⁺', 15, 2], ['O₂⁻', 17, 2], ['O₂²⁻', 18, 2], ['F₂', 18, 2], ['Ne₂', 20, 2], ['C₂⁻', 13, 2], ['C₂²⁻', 14, 2], ['B₂⁻', 11, 2]];
 function diatomic([f, n, core]) {
   if (core === 0) { const b = Math.min(n, 2), a = Math.max(0, n - 2); return { bo: (b - a) / 2, unp: n % 2 }; }
-  return mo(n - 4, ['Li₂', 'B₂', 'C₂', 'N₂', 'N₂⁻', 'N₂⁺'].includes(f));
+  return mo(n - 4, ['Li₂', 'B₂', 'C₂', 'N₂', 'N₂⁻', 'N₂⁺', 'C₂⁻', 'C₂²⁻', 'B₂⁻'].includes(f));
 }
+const diatOf = (f) => diatomic(DIAT.find((d) => d[0] === f));
+
+// SQ-11: [C₁ bonds, C₁ hybridization, C₂ bonds, C₂ hybridization]; the two always differ.
+const TWO_C = {
+  'H₂N–C₁H₂–C₂≡N:': ['four single bonds', 'sp³', 'one single bond and one triple bond', 'sp'],
+  'H₃C₁–C₂≡N:': ['four single bonds', 'sp³', 'one single bond and one triple bond', 'sp'],
+  'H₃C₁–C₂H=O': ['four single bonds', 'sp³', 'two single bonds and one double bond', 'sp²'],
+  'H₃C₁–C₂H=CH₂': ['four single bonds', 'sp³', 'two single bonds and one double bond', 'sp²'],
+  'H₂C₁=C₂=CH₂': ['two single bonds and one double bond', 'sp²', 'two double bonds', 'sp'],
+  'H₂C₁=C₂=O': ['two single bonds and one double bond', 'sp²', 'two double bonds', 'sp'],
+};
+const LOWER = { 'sp³': 'sp²', 'sp²': 'sp', sp: 'sp³' };
+// PQ-26: [the structure as drawn, electron groups on the central atom]. The guide draws GeCl₂ as Cl–Ge=Cl.
+const CENTRAL = {
+  'GeCl₂': ['Cl–Ge=Cl (one single and one double bond), with one lone pair on Ge', 3],
+  'SnCl₂': ['Cl–Sn=Cl (one single and one double bond), with one lone pair on Sn', 3],
+  'BeCl₂': ['Cl–Be–Cl (two single bonds), with no lone pairs on Be', 2],
+  'BCl₃': ['B with three single bonds to Cl and no lone pairs', 3],
+  'AlCl₃': ['Al with three single bonds to Cl and no lone pairs', 3],
+  'PCl₃': ['P with three single bonds to Cl and one lone pair', 4],
+  'NF₃': ['N with three single bonds to F and one lone pair', 4],
+  'SCl₂': ['Cl–S–Cl (two single bonds), with two lone pairs on S', 4],
+  'OF₂': ['F–O–F (two single bonds), with two lone pairs on O', 4],
+  'SiCl₄': ['Si with four single bonds to Cl and no lone pairs', 4],
+  'CCl₄': ['C with four single bonds to Cl and no lone pairs', 4],
+  'PCl₅': ['P with five single bonds to Cl and no lone pairs', 5],
+  'SF₄': ['S with four single bonds to F and one lone pair', 5],
+  'XeF₂': ['F–Xe–F (two single bonds), with three lone pairs on Xe', 5],
+  'ClF₃': ['Cl with three single bonds to F and two lone pairs', 5],
+};
+// PQ-11: [what the drawings show, the bonded atoms, number of drawings, forms, bond name, molecule or ion].
+const RES_MEANING = {
+  benzene: ['two drawings with the three double bonds in alternate positions', 'carbons', 'two', 'forms I and II', 'carbon-carbon', 'molecule'],
+  ozone: ['two drawings with the double bond on either oxygen', 'oxygens', 'two', 'forms I and II', 'oxygen-oxygen', 'molecule'],
+  'sulfur dioxide': ['two drawings with the double bond on either oxygen', 'sulfur and oxygen', 'two', 'forms I and II', 'sulfur-oxygen', 'molecule'],
+  nitrite: ['two drawings with the double bond on either oxygen', 'nitrogen and oxygen', 'two', 'forms I and II', 'nitrogen-oxygen', 'ion'],
+  formate: ['two drawings with the C=O double bond on either oxygen', 'carbon and oxygen', 'two', 'forms I and II', 'carbon-oxygen', 'ion'],
+  nitrate: ['three drawings with the double bond on each oxygen in turn', 'nitrogen and oxygen', 'three', 'forms I, II and III', 'nitrogen-oxygen', 'ion'],
+  carbonate: ['three drawings with the double bond on each oxygen in turn', 'carbon and oxygen', 'three', 'forms I, II and III', 'carbon-oxygen', 'ion'],
+};
+// PQ-12: the bond, the species as the guide names it, and the bond order.
+const RES_ORDER = {
+  'the acetate ion, CH₃COO⁻': ['C–O', '1.5'],
+  'the formate ion, HCOO⁻': ['C–O', '1.5'],
+  'the nitrite ion, NO₂⁻': ['N–O', '1.5'],
+  'the ozone molecule, O₃': ['O–O', '1.5'],
+  'the nitrate ion, NO₃⁻': ['N–O', '4/3'],
+  'the carbonate ion, CO₃²⁻': ['C–O', '4/3'],
+  'the benzene molecule, C₆H₆': ['C–C', '1.5'],
+  'the sulfur dioxide molecule, SO₂': ['S–O', '1.5'],
+};
+// 1s-only species for SQ-13: [bonding, antibonding] electrons and the guide's way of describing each diagram.
+const ONE_S = { 'H₂⁺': [1, 0], 'H₂': [2, 0], 'He₂²⁺': [2, 0], 'He₂⁺': [2, 1], 'He₂': [2, 2], 'H₂⁻': [2, 1] };
+const WORD = ['zero', 'one', 'two'];
 const fmtBO = (x) => (Number.isInteger(x) ? String(x) : String(x));
+// No diagram is printed with these stems, so the stem must state the one fact the diagram would show:
+// which of the 2p bonding sets sits lower. Guide item PQ-30 says it the same way.
+const moOrderNote = (f) => (/^(O₂|F₂|Ne₂)/.test(f) ? ' (σ2p below π2p, as for O₂)'
+  : /^(Li₂|B₂|C₂|N₂)/.test(f) ? ' (π2p below σ2p, as for N₂)' : '');
 const styleMO = {
   id: 'mo', title: 'Molecular orbital theory: bond order and magnetism',
   ladder: [
@@ -523,7 +581,7 @@ const styleMO = {
       return { stem: `According to MO theory, ${d[0]} would`, right, wrong: [f(r.bo, r.unp ? 'diamagnetic' : 'paramagnetic'), f(other, mag), f(other, r.unp ? 'diamagnetic' : 'paramagnetic')], explanation: `${d[0]}: bond order ${fmtBO(r.bo)}, ${r.unp} unpaired electron${r.unp === 1 ? '' : 's'} → ${mag}.` };
     }
     const opts = ['0', '0.5', '1', '1.5', '2', '2.5', '3'].filter((x) => x !== fmtBO(r.bo));
-    return { stem: `Using a molecular orbital diagram, what is the bond order for ${d[0]}?`, right: fmtBO(r.bo), wrong: pickN(h, opts.filter((x) => Math.abs(Number(x) - r.bo) <= 1.5), 3), explanation: `${d[0]} has ${d[1]} electrons in MOs${d[2] ? ` (count the valence electrons; the 1s electrons cancel)` : ''}. Bond order = ½(bonding − antibonding) = ${fmtBO(r.bo)}.` };
+    return { stem: `Using a molecular orbital diagram${moOrderNote(d[0])}, what is the bond order for ${d[0]}?`, right: fmtBO(r.bo), wrong: pickN(h, opts.filter((x) => Math.abs(Number(x) - r.bo) <= 1.5), 3), explanation: `${d[0]} has ${d[1]} electrons in MOs${d[2] ? ` (count the valence electrons; the 1s electrons cancel)` : ''}. Bond order = ½(bonding − antibonding) = ${fmtBO(r.bo)}.` };
   },
 };
 
@@ -570,7 +628,7 @@ export const TOPICS_T7 = [
     styles: [styleFormalCharge],
     items: [
       { ref: 'SQ-3', stem: 'What is the formal charge on the nitrogen atom in nitric acid, HNO₃?', choices: ['−1', '0', '+1', '+5'], answer: 'C', style: 'formal-charge', p: { mode: 'value', k: 0 } },
-      { ref: 'PQ-5', stem: 'What is the formal charge on the phosphorus atom in the phosphate ion as shown? (The guide draws P with one P=O double bond and three P–O⁻ single bonds.)', choices: ['−3', '−1', '0', '+5'], answer: 'C', style: 'formal-charge', explanation: 'P: 5 valence electrons, no lone pairs, 4 bonds (one double counts 2, three single count 1 each, total 5 bond lines... count bonds as 5 shared pairs). Formal charge = 5 − 0 − 5 = 0. The −3 charge sits on the three single-bonded oxygens; +5 is the oxidation number.' },
+      { ref: 'PQ-5', stem: 'What is the formal charge on the phosphorus atom in the phosphate ion as shown? (The figure shows P with one P=O double bond and three P–O⁻ single bonds.)', choices: ['−3', '−1', '0', '+5'], answer: 'C', style: 'formal-charge', explanation: 'P: 5 valence electrons, no lone pairs, 4 bonds (one double counts 2, three single count 1 each, total 5 bond lines... count bonds as 5 shared pairs). Formal charge = 5 − 0 − 5 = 0. The −3 charge sits on the three single-bonded oxygens; +5 is the oxidation number.' },
       { ref: 'PQ-6', stem: 'Which molecule contains carbon with a negative formal charge?', choices: ['CO', 'CO₂', 'H₂CO', 'CH₄'], answer: 'A', style: 'formal-charge', p: { mode: 'which', neg: true } },
     ],
   },
@@ -580,18 +638,48 @@ export const TOPICS_T7 = [
     items: [
       { ref: 'SQ-4', stem: 'How many lone pairs are on the central atom of ClF₃?', choices: ['0', '1', '2', '3'], answer: 'C', style: 'lewis', p: { mode: 'lone-pairs', f: 'ClF₃' } },
       { ref: 'PQ-7', stem: 'How many valence electrons are in the carbonate ion, CO₃²⁻?', choices: ['20', '22', '24', '32'], answer: 'C', style: 'lewis', explanation: 'C 4 + 3 O × 6 = 22, plus 2 for the 2− charge = 24.' },
-      { ref: 'PQ-8', stem: 'Which is the best Lewis structure for nitrogen monoxide, NO? (The guide draws four structures; here they are in words.)', choices: ['N≡O triple bond with one lone pair on each atom (10 electrons)', 'N≡O triple bond with a lone pair on N and a single unpaired electron on O', 'N=O double bond with one lone pair and one unpaired electron on N, two lone pairs on O', 'N=O double bond with only one unpaired electron on N and two lone pairs on O'], answer: 'C', style: 'lewis', explanation: 'NO has 11 valence electrons (5 + 6), so one electron is unpaired. Placing it on N with an N=O double bond gives O an octet and both formal charges 0. The triple-bond structures misplace charge (or have only 10 electrons); the last one has only 9.' },
+      { ref: 'PQ-8', stem: 'Which is the best Lewis structure for nitrogen monoxide, NO? (The figure shows four structures; here they are in words.)', choices: ['N≡O triple bond with one lone pair on each atom (10 electrons)', 'N≡O triple bond with one lone pair and one unpaired electron on N, and one unpaired electron on O', 'N=O double bond with one lone pair and one unpaired electron on N, two lone pairs on O', 'N=O double bond with one lone pair and one unpaired electron on N, and one lone pair and one unpaired electron on O'], answer: 'C', style: 'lewis', explanation: 'NO has 11 valence electrons (5 + 6), so one electron is unpaired. C places it on N with an N=O double bond: 11 electrons, an octet on O, and both formal charges 0.\nA has only 10 electrons; B and D also have only 10, with two unpaired electrons.' },
       { ref: 'PQ-9', stem: 'The best Lewis structure of N₂H₂ shows', choices: ['a nitrogen-nitrogen triple bond.', 'a nitrogen-nitrogen single bond.', 'each nitrogen with one nonbonding electron pair.', 'each nitrogen with two nonbonding electron pairs.'], answer: 'C', style: 'lewis', explanation: 'N₂H₂ has 12 valence electrons: H–N=N–H with one lone pair on each N completes every octet.' },
-      { ref: 'PQ-10', stem: 'What is the correct Lewis structure for PF₃? (Described in words.)', choices: ['P bonded to three F by single bonds, three lone pairs on each F, no lone pair on P', 'P bonded to three F by single bonds, three lone pairs on each F, one lone pair on P', 'P with one P=F double bond and two P–F single bonds, one F missing a lone pair', 'P with one P=F double bond and two P–F single bonds, all F with full lone pairs'], answer: 'B', style: 'lewis', explanation: 'PF₃ has 26 valence electrons: three P–F bonds (6) and three lone pairs on each F (18) leave 2 for one lone pair on P. Every atom has an octet and formal charges are 0.' },
+      { ref: 'PQ-10', stem: 'What is the correct Lewis structure for PF₃? (Described in words.)', choices: ['P bonded to three F by single bonds, three lone pairs on each F, no lone pair on P', 'P bonded to three F by single bonds, three lone pairs on each F, one lone pair on P', 'P with one P=F double bond and two P–F single bonds, two lone pairs on the double-bonded F, no lone pair on P', 'P with one P=F double bond and two P–F single bonds, three lone pairs on every F, one lone pair on P'], answer: 'B', style: 'lewis', explanation: 'PF₃ has 26 valence electrons: three P–F bonds (6) and three lone pairs on each F (18) leave 2 for one lone pair on P. Every atom has an octet and formal charges are 0.' },
     ],
   },
   {
     id: 't7-resonance', acs: 7, sq: 'SQ-5', title: 'Resonance and bond order', sections: ['7-6'],
     styles: [styleResonanceFrame],
     items: [
-      { ref: 'SQ-5', stem: 'What is a resonance structure for the molecule shown? (The guide shows O₂N–N=C=O: N bonded to two O atoms, one by a double bond and one by a single bond, then N–N=C=O.)', choices: ['the same atoms, but with N=N and both O on the first N single-bonded', 'the same connections, but with an N–N≡C triple bond and a ring of O–O', 'C and N swapped: O₂C–N=N=O', 'the same atoms in the same places, with the N=O double bond moved to the other oxygen'], answer: 'D', style: 'resonance', explanation: 'Resonance structures keep every atom in the same place and move only electrons. Moving the N=O double bond to the other oxygen (and its lone pairs with it) is a valid resonance structure. Swapping atoms or changing which atoms are bonded makes a different molecule.' },
-      { ref: 'PQ-11', stem: 'The resonance structures for benzene (two drawings with the three double bonds in alternate positions) indicate that the', choices: ['bonds between carbons in benzene are identical.', 'benzene molecule exists as two unique structures.', 'benzene molecule alternates between forms I and II.', 'carbon-carbon single bonds are longer than the double bonds.'], answer: 'A', style: 'resonance', explanation: 'The real molecule is a single hybrid: all six C–C bonds are identical (bond order 1.5). It does not exist as, or flip between, the two drawings, and it has no separate single and double bonds.' },
-      { ref: 'PQ-12', stem: 'What is the bond order of the C–O bond in the acetate ion, CH₃COO⁻?', choices: ['1', '1.5', '2', 'switches between 1 and 2'], answer: 'B', style: 'resonance', explanation: 'Acetate has two resonance structures with the C=O double bond on either oxygen, so each C–O bond has order 1.5.' },
+      { ref: 'SQ-5', stem: 'What is a resonance structure for the molecule shown?\nFigure: the first N has a double bond to one O and a single bond to the other O; it is single-bonded to a second N (which carries a lone pair), and that N is double-bonded to C, which is double-bonded to O: O₂N–N=C=O.', choices: ['one O double-bonded and one O single-bonded to the first N, then N=N=C=O', 'the double bond on the other O of the first N, then N–N≡C=O', 'C in place of the first N: O₂C–N=N=O', 'both O single-bonded to the first N, then N=N=C=O'], answer: 'D', style: 'resonance', explanation: 'Resonance structures keep every atom in place and move only electrons. D moves the lone pair on the second N into an N=N double bond and turns the N=O into N–O: every atom still has an octet.\nA gives the first N five bonds; B gives C five bonds (N≡C and C=O); C moves atoms (C and N swapped), so it is a different molecule.',
+        clone: null, cloneWhy: 'The guide shows one drawn molecule and four specific redrawings of it; another molecule would need four new redrawings the guide never printed.' },
+      { ref: 'PQ-11', stem: 'The resonance structures for benzene (two drawings with the three double bonds in alternate positions) indicate that the', choices: ['bonds between carbons in benzene are identical.', 'benzene molecule exists as two unique structures.', 'benzene molecule alternates between forms I and II.', 'carbon-carbon single bonds are longer than the double bonds.'], answer: 'A', style: 'resonance', explanation: 'The real molecule is a single hybrid: all six C–C bonds are identical (bond order 1.5). It does not exist as, or flip between, the two drawings, and it has no separate single and double bonds.',
+        clone: {
+          frame: 'The resonance structures for {sp} ({drawings}) indicate that the',
+          slots: {
+            sp: { pool: Object.keys(RES_MEANING), why: 'A molecule or ion with equivalent resonance drawings, like benzene: the same point that the real species is one hybrid with identical bonds.' },
+            drawings: { from: (v) => RES_MEANING[v.sp][0], why: 'The drawings written out in words, as in the guide.' },
+          },
+          guide: { sp: 'benzene', drawings: 'two drawings with the three double bonds in alternate positions' },
+          solve: (v) => {
+            const [, atoms, n, forms, bond, kind] = RES_MEANING[v.sp];
+            return {
+              right: `bonds between ${atoms} in ${v.sp} are identical.`,
+              wrong: [`${v.sp} ${kind} exists as ${n} unique structures.`, `${v.sp} ${kind} alternates between ${forms}.`, `${bond} single bonds are longer than the double bonds.`],
+              explanation: `The real ${kind} is a single hybrid: its equivalent ${bond} bonds are all identical. It does not exist as, or flip between, the drawings, and it has no separate single and double bonds.`,
+            };
+          },
+        } },
+      { ref: 'PQ-12', stem: 'What is the bond order of the C–O bond in the acetate ion, CH₃COO⁻?', choices: ['1', '1.5', '2', 'switches between 1 and 2'], answer: 'B', style: 'resonance', explanation: 'Acetate has two resonance structures with the C=O double bond on either oxygen, so each C–O bond has order 1.5.',
+        clone: {
+          frame: 'What is the bond order of the {bond} bond in {sp}?',
+          slots: {
+            sp: { pool: Object.keys(RES_ORDER), why: 'A species with one double bond shared by resonance over two or three equivalent positions, like acetate.' },
+            bond: { from: (v) => RES_ORDER[v.sp][0], why: 'The bond that resonance spreads, named as in the guide.' },
+          },
+          guide: { bond: 'C–O', sp: 'the acetate ion, CH₃COO⁻' },
+          solve: (v) => {
+            const [bond, order] = RES_ORDER[v.sp];
+            const n = order === '1.5' ? 'two' : 'three';
+            return { right: order, wrong: ['1', '2', 'switches between 1 and 2'], explanation: `The double bond is shared over ${n} equivalent ${bond} positions, so each ${bond} bond has order ${order}. It does not switch between 1 and 2.` };
+          },
+        } },
     ],
   },
   {
@@ -600,7 +688,7 @@ export const TOPICS_T7 = [
     items: [
       { ref: 'SQ-6', stem: 'Using the bond energies, what is ΔH_rxn for the reaction F–F + F₂C=CF₂ → F₃C–CF₃?\nBond energy / kJ·mol⁻¹: C–C 347 · C=C 614 · C–F 485 · F–F 154', choices: ['−856 kJ', '−816 kJ', '−549 kJ', '−64 kJ'], answer: 'C', style: 'bond-enthalpy', explanation: 'Broken: F–F (154) + C=C (614) = 768 kJ. Formed: C–C (347) + 2 C–F (970) = 1317 kJ. ΔH = 768 − 1317 = −549 kJ (the four C–F bonds already in C₂F₄ are unchanged).' },
       { ref: 'PQ-13', stem: 'The Lewis structure of ethanol is H₃C–CH₂–O–H. Estimate the enthalpy of combustion of ethanol (C₂H₅OH) using the bond enthalpies in the table.\nC₂H₅OH + 3O₂ → 2CO₂ + 3H₂O\nBond enthalpy / kJ·mol⁻¹: C–H 413 · C–C 348 · C–O 358 · C=O 799 · O–H 463 · O=O 495', choices: ['+1255 kJ·mol⁻¹', '−1255 kJ·mol⁻¹', '−1509 kJ·mol⁻¹', '−2044 kJ·mol⁻¹'], answer: 'B', style: 'bond-enthalpy', p: { i: 11 } },
-      { ref: 'PQ-14', stem: 'For the nitrate ion, NO₃⁻ (three resonance structures, each with one N=O and two N–O bonds), predict the bond energy between nitrogen and a given oxygen.\nBond enthalpy / kJ·mol⁻¹: N–O 222 · N=O 590', choices: ['222 kJ·mol⁻¹', '345 kJ·mol⁻¹', '590 kJ·mol⁻¹', '812 kJ·mol⁻¹'], answer: 'B', style: 'resonance', explanation: 'Each N–O bond has bond order 4/3, one-third of the way from a single to a double bond: 222 + (590 − 222)/3 ≈ 345 kJ·mol⁻¹.' },
+      { ref: 'PQ-14', stem: 'For the nitrate ion, NO₃⁻, predict the bond energy between nitrogen and the oxygen labeled "A".\nFigure: three resonance structures of NO₃⁻; oxygen A is double-bonded to N in the first and single-bonded to N in the other two.\nBond enthalpy / kJ·mol⁻¹: N–O 222 · N=O 590', choices: ['222 kJ·mol⁻¹', '345 kJ·mol⁻¹', '590 kJ·mol⁻¹', '812 kJ·mol⁻¹'], answer: 'B', style: 'resonance', explanation: 'Each N–O bond has bond order 4/3, one-third of the way from a single to a double bond: 222 + (590 − 222)/3 ≈ 345 kJ·mol⁻¹.' },
     ],
   },
   {
@@ -609,7 +697,7 @@ export const TOPICS_T7 = [
     items: [
       { ref: 'SQ-7', stem: 'An O=O bond is ____ than an O–O bond.', choices: ['longer and stronger', 'longer and weaker', 'shorter and stronger', 'shorter and weaker'], answer: 'C', style: 'bond-strength', explanation: 'A double bond shares two electron pairs: it holds the atoms closer (shorter) and more tightly (stronger) than a single bond.' },
       { ref: 'PQ-15', stem: 'Which molecule has the strongest nitrogen-nitrogen bond?\nI: N₂ (N≡N)   II: H₃C–N=N–CH₃   III: (H₃C)₂N–N(CH₃)₂', choices: ['I', 'II', 'III', 'all are the same'], answer: 'A', style: 'bond-strength', explanation: 'N₂ has a triple bond (bond order 3), II a double bond, III a single bond. The triple bond is strongest.' },
-      { ref: 'PQ-16', stem: 'In ethinyl estradiol, arrows point to four carbon-carbon bonds: (A) a C–C bond in the aromatic ring, (B) a C–C single bond next to the ring, (C) a C–C single bond in the five-membered ring, (D) the C≡C triple bond of the ethynyl group. Which arrow points to the shortest carbon-carbon bond?', choices: ['A (aromatic ring bond)', 'B (single bond)', 'C (single bond)', 'D (triple bond)'], answer: 'D', style: 'bond-strength', explanation: 'Highest bond order = shortest bond. The C≡C triple bond (order 3) is shorter than the aromatic bond (1.5) and the single bonds (1).' },
+      { ref: 'PQ-16', stem: 'Ethinyl estradiol (EE) is widely used in oral contraceptive pills. Which arrow points to the shortest carbon-carbon bond in EE?\nFigure: arrow A points to a C–C bond in the aromatic ring; arrow B to a C–C single bond beside the ring; arrow C to the C–C single bond joining a CH₃ group to the ring; arrow D to the C≡C triple bond of the ethynyl group.', choices: ['arrow A', 'arrow B', 'arrow C', 'arrow D'], answer: 'D', style: 'bond-strength', explanation: 'Highest bond order = shortest bond. The C≡C triple bond (order 3) is shorter than the aromatic bond (1.5) and the single bonds (1).' },
     ],
   },
   {
@@ -626,7 +714,7 @@ export const TOPICS_T7 = [
     styles: [styleAngles],
     items: [
       { ref: 'SQ-9', stem: 'Which species contains a bond angle less than 120°?', choices: ['BF₃', 'NO₃⁻', 'I₃⁻', 'H₂S'], answer: 'D', style: 'angles', explanation: 'BF₃ and NO₃⁻ are trigonal planar (120°); I₃⁻ is linear (180°); H₂S has four electron groups with two lone pairs (bent, below 109.5°).' },
-      { ref: 'PQ-19', stem: 'According to VSEPR, what are the approximate values of the bond angles X and Y in acetaldehyde, CH₃–CHO?\nX: an H–C–H angle at the CH₃ carbon\nY: the H–C=O angle at the C=O carbon', choices: ['X is 90° and Y is 180°', 'X is 90° and Y is 120°', 'X is 109.5° and Y is 180°', 'X is 109.5° and Y is 120°'], answer: 'D', style: 'angles', explanation: 'X: the CH₃ carbon has four single bonds (tetrahedral, 109.5°). Y: the C=O carbon has three electron groups (trigonal planar, 120°).' },
+      { ref: 'PQ-19', stem: 'According to VSEPR, what are the approximate values of the bond angles X and Y?\nFigure: acetaldehyde, CH₃–CHO. X is an H–C–H angle at the CH₃ carbon; Y is the C–C–H angle at the C=O carbon.', choices: ['X is 90° and Y is 180°', 'X is 90° and Y is 120°', 'X is 109.5° and Y is 180°', 'X is 109.5° and Y is 120°'], answer: 'D', style: 'angles', explanation: 'X: the CH₃ carbon has four single bonds (tetrahedral, 109.5°). Y: the C=O carbon has three electron groups (trigonal planar, 120°).' },
       { ref: 'PQ-20', stem: 'Which molecule has a 120° bond angle?', choices: ['CO₂', 'NH₃', 'IF₃', 'SO₃'], answer: 'D', style: 'angles', explanation: 'SO₃ is trigonal planar (120°). CO₂ is linear (180°), NH₃ trigonal pyramidal (~107°), IF₃ T-shaped (~90°).' },
     ],
   },
@@ -644,10 +732,43 @@ export const TOPICS_T7 = [
     id: 't7-hybridization', acs: 7, sq: 'SQ-11', title: 'Hybridization and pi bonds', sections: ['8-4'],
     styles: [styleHybrid],
     items: [
-      { ref: 'SQ-11', stem: 'What is the hybridization of the two labeled carbon atoms in H₂N–C₁H₂–C₂≡N:?\nC₁: four single bonds\nC₂: one single bond and one triple bond', choices: ['C₁ sp; C₂ sp³', 'C₁ sp²; C₂ sp', 'C₁ sp³; C₂ sp', 'C₁ sp³; C₂ sp³'], answer: 'C', style: 'hybridization', explanation: 'C₁ has four σ bonds (four electron groups) → sp³. C₂ has two σ bonds (the triple bond counts once) → sp; its two π bonds use unhybridized p orbitals.' },
-      { ref: 'PQ-24', stem: 'Which description illustrates a pi (π) bond? (The guide shows four orbital drawings.)', choices: ['two orbitals on neighboring carbon atoms overlapping head-on along the bond axis', 'a carbon hybrid orbital overlapping head-on with a hydrogen 1s orbital', 'two hydrogen 1s orbitals overlapping head-on', 'two parallel p orbitals on neighboring atoms overlapping side by side, above and below the bond axis'], answer: 'D', style: 'hybridization', p: { mode: 'pi' } },
-      { ref: 'PQ-25', stem: 'In a six-membered ring, nitrogen A forms one double bond to carbon and one single bond (with one lone pair), and nitrogen B forms three single bonds (to two carbons and an H, with one lone pair). What is the hybridization of the indicated nitrogen atoms?', choices: ['A is sp; B is sp²', 'A is sp²; B is sp³', 'A is sp²; B is sp²', 'A is sp³; B is sp³'], answer: 'B', style: 'hybridization', explanation: 'A: two bonded atoms + one lone pair = three groups → sp². B: three bonded atoms + one lone pair = four groups → sp³.' },
-      { ref: 'PQ-26', stem: 'What is the hybridization on the central atom in the molecule GeCl₂ (Ge with two bonds to Cl and one lone pair)?', choices: ['sp', 'sp²', 'sp³', 'sp³d'], answer: 'B', style: 'hybridization', p: { mode: 'central', f: 'GeCl₂' } },
+      { ref: 'SQ-11', stem: 'What is the hybridization of the two labeled carbon atoms in H₂N–C₁H₂–C₂≡N:?\nC₁: four single bonds\nC₂: one single bond and one triple bond', choices: ['C₁ sp; C₂ sp³', 'C₁ sp²; C₂ sp', 'C₁ sp³; C₂ sp', 'C₁ sp³; C₂ sp³'], answer: 'C', style: 'hybridization', explanation: 'C₁ has four σ bonds (four electron groups) → sp³. C₂ has two σ bonds (the triple bond counts once) → sp; its two π bonds use unhybridized p orbitals.',
+        clone: {
+          frame: 'What is the hybridization of the two labeled carbon atoms in {mol}?\nC₁: {d1}\nC₂: {d2}',
+          slots: {
+            mol: { pool: Object.keys(TWO_C), why: 'A small molecule with two labeled carbons of DIFFERENT hybridization, each described by its bonds as in the guide, so the swapped-label mistake stays a wrong choice.' },
+            d1: { from: (v) => TWO_C[v.mol][0], why: 'The bonds of C₁, written as the guide writes them.' },
+            d2: { from: (v) => TWO_C[v.mol][2], why: 'The bonds of C₂, written as the guide writes them.' },
+          },
+          guide: { mol: 'H₂N–C₁H₂–C₂≡N:', d1: 'four single bonds', d2: 'one single bond and one triple bond' },
+          solve: (v) => {
+            const [, h1, , h2] = TWO_C[v.mol];
+            const row = (a, b) => `C₁ ${a}; C₂ ${b}`;
+            return {
+              right: row(h1, h2),
+              wrong: [row(h2, h1), row(LOWER[h1], h2), row('sp³', 'sp³')],
+              explanation: `Count σ bonds plus lone pairs; a double or triple bond counts once. C₁ (${TWO_C[v.mol][0]}) → ${h1}. C₂ (${TWO_C[v.mol][2]}) → ${h2}. The wrong choices swap the labels, drop C₁ one step, or treat both carbons as four groups.`,
+            };
+          },
+        } },
+      { ref: 'PQ-24', stem: 'Which description illustrates a pi (π) bond? (The guide shows four orbital drawings.)', choices: ['two orbitals on neighboring carbon atoms overlapping head-on along the bond axis', 'a carbon hybrid orbital overlapping head-on with a hydrogen 1s orbital', 'two hydrogen 1s orbitals overlapping head-on', 'two parallel p orbitals on neighboring atoms overlapping side by side, above and below the bond axis'], answer: 'D', style: 'hybridization', p: { mode: 'pi' },
+        clone: null, cloneWhy: 'The guide asks which of four fixed orbital drawings is a π bond. The only substitute, asking for a σ bond, changes what is being identified.' },
+      { ref: 'PQ-25', stem: 'In a six-membered ring, nitrogen A forms one double bond to carbon and one single bond (with one lone pair), and nitrogen B forms three single bonds (to two carbons and an H, with one lone pair). What is the hybridization of the indicated nitrogen atoms?', choices: ['A is sp; B is sp²', 'A is sp²; B is sp³', 'A is sp²; B is sp²', 'A is sp³; B is sp³'], answer: 'B', style: 'hybridization', explanation: 'A: two bonded atoms + one lone pair = three groups → sp². B: three bonded atoms + one lone pair = four groups → sp³.',
+        clone: null, cloneWhy: 'The guide\'s question is one drawn ring with two specific nitrogens; relabeling them or inventing another ring would not be the guide\'s molecule.' },
+      { ref: 'PQ-26', stem: 'What is the hybridization on the central atom in the molecule GeCl₂?\nFigure: Cl–Ge=Cl (one single and one double bond), with one lone pair on Ge.', choices: ['sp', 'sp²', 'sp³', 'sp³d'], answer: 'B', style: 'hybridization', p: { mode: 'central', f: 'GeCl₂' },
+        clone: {
+          frame: 'What is the hybridization on the central atom in the molecule {f}?\nFigure: {desc}.',
+          slots: {
+            f: { pool: Object.keys(CENTRAL), why: 'A molecule whose central atom has 2 to 5 electron groups, so the answer is one of the guide\'s four choices.' },
+            desc: { from: (v) => CENTRAL[v.f]?.[0], why: 'The drawn structure written out, as the guide\'s drawing of GeCl₂ is.' },
+          },
+          guide: { f: 'GeCl₂', desc: 'Cl–Ge=Cl (one single and one double bond), with one lone pair on Ge' },
+          solve: (v) => {
+            const [desc, groups] = CENTRAL[v.f];
+            const right = ['sp', 'sp²', 'sp³', 'sp³d'][groups - 2];
+            return { right, wrong: ['sp', 'sp²', 'sp³', 'sp³d'].filter((x) => x !== right), explanation: `${desc}: ${groups} electron groups (each bond counts once, double or single, plus each lone pair) → ${right}.` };
+          },
+        } },
     ],
   },
   {
@@ -663,9 +784,498 @@ export const TOPICS_T7 = [
     id: 't7-mo', acs: 7, sq: 'SQ-13', title: 'Molecular orbital theory', sections: ['8-5'],
     styles: [styleMO],
     items: [
-      { ref: 'SQ-13', stem: 'The molecular orbital diagrams for He₂²⁺ (two electrons in σ1s) and He₂ (two in σ1s and two in σ*1s) are given. What are the bond orders of He₂²⁺ and He₂?', choices: ['He₂²⁺: 2; He₂: 4', 'He₂²⁺: 1; He₂: 2', 'He₂²⁺: 2; He₂: 0', 'He₂²⁺: 1; He₂: 0'], answer: 'D', style: 'mo', explanation: 'Bond order = ½(bonding − antibonding). He₂²⁺: ½(2 − 0) = 1. He₂: ½(2 − 2) = 0.' },
-      { ref: 'PQ-29', stem: 'According to MO theory, F₂ would', choices: ['have a bond order of 1 and be diamagnetic.', 'have a bond order of 1 and be paramagnetic.', 'have a bond order of 2 and be diamagnetic.', 'have a bond order of 2 and be paramagnetic.'], answer: 'A', style: 'mo', p: { mode: 'both', f: 'F₂' } },
-      { ref: 'PQ-30', stem: 'Using an MO diagram (π2p below σ2p, as for N₂), what is the bond order for [N₂]⁻?', choices: ['1.5', '2', '2.5', '3'], answer: 'C', style: 'mo', p: { mode: 'bo', f: 'N₂⁻' } },
+      { ref: 'SQ-13', stem: 'The molecular orbital diagrams for He₂²⁺ (two electrons in σ1s) and He₂ (two in σ1s and two in σ*1s) are given. What are the bond orders of He₂²⁺ and He₂?', choices: ['He₂²⁺: 2; He₂: 4', 'He₂²⁺: 1; He₂: 2', 'He₂²⁺: 2; He₂: 0', 'He₂²⁺: 1; He₂: 0'], answer: 'D', style: 'mo', explanation: 'Bond order = ½(bonding − antibonding). He₂²⁺: ½(2 − 0) = 1. He₂: ½(2 − 2) = 0.',
+        clone: {
+          frame: 'The molecular orbital diagrams for {A} ({descA}) and {B} ({descB}) are given. What are the bond orders of {A} and {B}?',
+          slots: {
+            A: { pool: ['H₂⁺', 'H₂', 'He₂²⁺'], why: 'A 1s-only species with no antibonding electrons, like He₂²⁺.' },
+            B: { pool: ['He₂⁺', 'He₂', 'H₂⁻'], why: 'A 1s-only species with antibonding electrons, like He₂: the subtraction is the point.' },
+            descA: { from: (v) => `${WORD[ONE_S[v.A][0]]} electron${ONE_S[v.A][0] === 1 ? '' : 's'} in σ1s`, why: 'The diagram written out in the guide\'s words.' },
+            descB: { from: (v) => `${WORD[ONE_S[v.B][0]]} in σ1s and ${WORD[ONE_S[v.B][1]]} in σ*1s`, why: 'The diagram written out in the guide\'s words.' },
+          },
+          guide: { A: 'He₂²⁺', descA: 'two electrons in σ1s', B: 'He₂', descB: 'two in σ1s and two in σ*1s' },
+          solve: (v) => {
+            const [ba, aa] = ONE_S[v.A], [bb, ab] = ONE_S[v.B];
+            const row = (x, y) => `${v.A}: ${x}; ${v.B}: ${y}`;
+            return {
+              right: row((ba - aa) / 2, (bb - ab) / 2),
+              wrong: [row(ba + aa, bb + ab), row((ba - aa) / 2, (bb + ab) / 2), row(ba - aa, (bb - ab) / 2)],
+              explanation: `Bond order = ½(bonding − antibonding). ${v.A}: ½(${ba} − ${aa}) = ${(ba - aa) / 2}. ${v.B}: ½(${bb} − ${ab}) = ${(bb - ab) / 2}. The wrong choices count electrons instead of pairs, add the antibonding electrons, or forget to halve.`,
+            };
+          },
+        } },
+      { ref: 'PQ-29', stem: 'According to MO theory, F₂ would', choices: ['have a bond order of 1 and be diamagnetic.', 'have a bond order of 1 and be paramagnetic.', 'have a bond order of 2 and be diamagnetic.', 'have a bond order of 2 and be paramagnetic.'], answer: 'A', style: 'mo', p: { mode: 'both', f: 'F₂' },
+        clone: {
+          frame: 'According to MO theory, {species} would',
+          slots: { species: { pool: ['F₂', 'O₂', 'O₂²⁻', 'O₂⁻', 'O₂⁺', 'N₂', 'Li₂'], why: 'Period-2 diatomics whose bond order and magnetism come out the same with either 2p ordering, because the guide states no ordering here.' } },
+          guide: { species: 'F₂' },
+          solve: (v, h) => styleMO.gen(h, { mode: 'both', f: v.species }),
+        } },
+      { ref: 'PQ-30', stem: 'Using an MO diagram (π2p below σ2p, as for N₂), what is the bond order for [N₂]⁻?', choices: ['1.5', '2', '2.5', '3'], answer: 'C', style: 'mo', p: { mode: 'bo', f: 'N₂⁻' },
+        clone: {
+          frame: 'Using an MO diagram (π2p below σ2p, as for N₂), what is the bond order for {species}?',
+          slots: { species: { pool: ['[N₂]⁻', '[N₂]⁺', '[C₂]⁻', '[C₂]²⁻', '[B₂]⁻'], why: 'Ions of the π2p-below-σ2p diatomics (B₂, C₂, N₂), so the ordering the guide states still applies; the charge changes the electron count, as in the guide.' } },
+          guide: { species: '[N₂]⁻' },
+          solve: (v) => {
+            const f = v.species.replace(/[[\]]/g, '');
+            const { bo } = diatOf(f);
+            return {
+              right: String(bo),
+              wrong: [bo - 1, bo - 0.5, bo + 0.5].filter((x) => x >= 0).map(String),
+              explanation: `${v.species} has ${DIAT.find((d) => d[0] === f)[1] - 4} valence electrons (the 1s electrons cancel). Filling σ2s, σ*2s, π2p, σ2p, then π*2p: bond order = ½(bonding − antibonding) = ${bo}.`,
+            };
+          },
+        } },
     ],
   },
 ];
+
+// ------------------------------------------------------------------------------------------------
+// Real guide items rebuilt as versions (ACS-FOUNDATION-PLAN.md): each frame is the guide's own stem with only the
+// marked values replaced, and `solve` reproduces the guide's four choices from the guide's own values (or says why not).
+
+const four = (right, wrong, explanation) => (new Set([right, ...wrong]).size === 4 ? { right, wrong, explanation } : null);
+const sig = (x, n = 3) => { const t = Math.abs(x).toPrecision(n); return t.includes('e') ? String(Number(t)) : t; };
+const art = (w) => (/^[aeiou]/i.test(w) ? 'an' : 'a');
+const kjm = (x) => `${x < 0 ? '−' : ''}${Math.abs(Math.round(x))} kJ`;
+
+// Lattice energies by charge tier (product of the ion charges), largest tier first.
+const LAT_TIERS = [['ScN', 'Al₂O₃'], ['MgO', 'CaO', 'SrO', 'BaO'], ['MgCl₂', 'CaCl₂', 'BaCl₂', 'MgF₂', 'CaF₂'], ['LiF', 'NaF', 'NaCl', 'NaBr', 'NaI', 'KF', 'KCl', 'KBr', 'KI', 'RbBr', 'CsBr', 'CsCl', 'LiCl']];
+const CHARGES = { ScN: '3+, 3−', 'Al₂O₃': '3+, 2−', MgO: '2+, 2−', CaO: '2+, 2−', SrO: '2+, 2−', BaO: '2+, 2−', 'MgCl₂': '2+, 1−', 'CaCl₂': '2+, 1−', 'BaCl₂': '2+, 1−', 'MgF₂': '2+, 1−', 'CaF₂': '2+, 1−' };
+// [cation size rank, anion size rank] for the 1+/1− compounds (Li < Na < K < Rb < Cs; F < Cl < Br < I)
+const MONO = { LiF: [0, 0], LiCl: [0, 1], NaF: [1, 0], NaCl: [1, 1], NaBr: [1, 2], NaI: [1, 3], KF: [2, 0], KCl: [2, 1], KBr: [2, 2], KI: [2, 3], RbBr: [3, 2], CsCl: [4, 1], CsBr: [4, 2] };
+const bigger = (a, b) => (MONO[a][0] >= MONO[b][0] && MONO[a][1] >= MONO[b][1] ? 1 : MONO[a][0] <= MONO[b][0] && MONO[a][1] <= MONO[b][1] ? -1 : 0);
+const LATV = Object.fromEntries(LAT);
+
+// Ionic compounds with a halide: [metal, halogen atom, anion]
+const IONIC_PAIRS = { 'lithium fluoride': ['lithium', 'fluorine', 'fluoride'], 'sodium chloride': ['sodium', 'chlorine', 'chloride'], 'potassium bromide': ['potassium', 'bromine', 'bromide'], 'sodium fluoride': ['sodium', 'fluorine', 'fluoride'], 'lithium chloride': ['lithium', 'chlorine', 'chloride'], 'potassium chloride': ['potassium', 'chlorine', 'chloride'], 'sodium bromide': ['sodium', 'bromine', 'bromide'], 'cesium chloride': ['cesium', 'chlorine', 'chloride'], 'potassium iodide': ['potassium', 'iodine', 'iodide'], 'rubidium bromide': ['rubidium', 'bromine', 'bromide'] };
+const EN_NONMETALS = ['H', 'B', 'C', 'Si', 'N', 'P', 'O', 'S', 'F', 'Cl', 'Br'];
+const NITROGEN_FC = ['nitric acid, HNO₃', 'the nitrate ion, NO₃⁻', 'the nitronium ion, NO₂⁺', 'nitryl chloride, NO₂Cl', 'nitryl fluoride, NO₂F', 'methyl nitrate, CH₃ONO₂', 'ethyl nitrate, C₂H₅ONO₂', 'dinitrogen pentoxide, N₂O₅'];
+// Oxoanions drawn with expanded octets (one or two X=O and the rest X–O⁻): [element, ion name, charge, oxidation number, double bonds, single bonds]
+const OXO_FC = { phosphate: ['P', 3, 5, 'one', 'three', 'phosphorus'], arsenate: ['As', 3, 5, 'one', 'three', 'arsenic'], sulfate: ['S', 2, 6, 'two', 'two', 'sulfur'], selenate: ['Se', 2, 6, 'two', 'two', 'selenium'], chromate: ['Cr', 2, 6, 'two', 'two', 'chromium'], molybdate: ['Mo', 2, 6, 'two', 'two', 'molybdenum'], vanadate: ['V', 3, 5, 'one', 'three', 'vanadium'] };
+const NEG_C = ['CO', 'CH₃NC', 'C₂H₅NC', 'C₃H₇NC', 'C₄H₉NC', 'C₆H₅NC', 'C₆H₁₁NC', 'HNC'];
+const ZERO_C = ['CO₂', 'H₂CO', 'CH₄', 'C₂H₆', 'HCN', 'CH₃OH', 'CH₃CN', 'CCl₄', 'CH₂Cl₂', 'CH₃Cl', 'C₂H₄'];
+// Oxoanion valence electron counts: [name, formula, electrons from the atoms, atoms, charge]
+const OXOANIONS = { carbonate: ['CO₃²⁻', 22, 4, 2], nitrate: ['NO₃⁻', 23, 4, 1], sulfate: ['SO₄²⁻', 30, 5, 2], phosphate: ['PO₄³⁻', 29, 5, 3], chlorate: ['ClO₃⁻', 25, 4, 1], perchlorate: ['ClO₄⁻', 31, 5, 1], sulfite: ['SO₃²⁻', 24, 4, 2], nitrite: ['NO₂⁻', 17, 3, 1] };
+// [element, valence electrons, drawing]
+const X2H2 = { 'N₂H₂': ['nitrogen', 12, 'H–N=N–H'], 'N₂F₂': ['nitrogen', 24, 'F–N=N–F'], 'C₂H₂': ['carbon', 10, 'H–C≡C–H'], 'C₂F₂': ['carbon', 22, 'F–C≡C–F'], 'C₂Cl₂': ['carbon', 22, 'Cl–C≡C–Cl'] };
+const AX3 = ['PF₃', 'PCl₃', 'PBr₃', 'NF₃', 'NCl₃', 'AsF₃', 'AsCl₃'];
+const NH4_COV = { 'NH₄Cl': '4', 'NH₄Br': '4', NaOH: '1', KOH: '1', 'NaBH₄': '4', 'LiAlH₄': '4', 'Na₂O₂': '1' };
+
+// Bond energies in kJ·mol⁻¹ from the same table as the guide's: [C–X, X–X]
+const HALOGEN_BE = { F: ['485', '154'], Cl: ['339', '239'], Br: ['276', '193'], I: ['240', '149'] };
+// [Lewis structure, formula, combustion equation, bonds in the molecule, mol O₂, mol CO₂, mol H₂O]
+const FUEL_BE = {
+  ethanol: ['H₃C–CH₂–O–H', 'C₂H₅OH', 'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O', { 'C–H': 5, 'C–C': 1, 'C–O': 1, 'O–H': 1 }, 3, 2, 3],
+  methane: ['H₃C–H', 'CH₄', 'CH₄ + 2O₂ → CO₂ + 2H₂O', { 'C–H': 4 }, 2, 1, 2],
+  propane: ['H₃C–CH₂–CH₃', 'C₃H₈', 'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O', { 'C–H': 8, 'C–C': 2 }, 5, 3, 4],
+  'acetic acid': ['H₃C–C(=O)–O–H', 'CH₃COOH', 'CH₃COOH + 2O₂ → 2CO₂ + 2H₂O', { 'C–H': 3, 'C–C': 1, 'C=O': 1, 'C–O': 1, 'O–H': 1 }, 2, 2, 2],
+  formaldehyde: ['H₂C=O', 'CH₂O', 'CH₂O + O₂ → CO₂ + H₂O', { 'C–H': 2, 'C=O': 1 }, 1, 1, 1],
+  'dimethyl ether': ['H₃C–O–CH₃', 'C₂H₆O', 'C₂H₆O + 3O₂ → 2CO₂ + 3H₂O', { 'C–H': 6, 'C–O': 2 }, 3, 2, 3],
+};
+// [element name, formula, structures drawn, which structures show the single bond, N–O style single, double, element symbol]
+const RES_BE = {
+  'the nitrate ion, NO₃⁻': ['nitrogen', 'NO₃⁻', 'three', 'other two', '222', '590', 'N'],
+  'the carbonate ion, CO₃²⁻': ['carbon', 'CO₃²⁻', 'three', 'other two', '358', '799', 'C'],
+  'the nitrite ion, NO₂⁻': ['nitrogen', 'NO₂⁻', 'two', 'other', '222', '590', 'N'],
+};
+const BOND_SETS = { nitrogen: ['N₂ (N≡N)', 'H₃C–N=N–CH₃', '(H₃C)₂N–N(CH₃)₂'], carbon: ['C₂H₂ (HC≡CH)', 'C₂H₄ (H₂C=CH₂)', 'C₂H₆ (H₃C–CH₃)'] };
+const BOND_PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+const AMINES = { 'H₂N–CH₂–COOH': 'CH₂', 'H₂N–CH₃': 'CH₃', 'H₂N–CH₂–CH₃': 'CH₂', 'H₂N–CH(CH₃)–COOH': 'CH', 'H₂N–CH₂–CH₂–OH': 'CH₂', 'H₂N–CH₂–CH₂–COOH': 'CH₂' };
+// [formula, σ bonds, π bonds] with every multiple bond a double bond
+const SIGPI = { 'benzoic acid': ['C₆H₅COOH', 15, 4], benzaldehyde: ['C₆H₅CHO', 14, 4], phenol: ['C₆H₅OH', 13, 3], aniline: ['C₆H₅NH₂', 14, 3], toluene: ['C₆H₅CH₃', 15, 3], benzene: ['C₆H₆', 12, 3], naphthalene: ['C₁₀H₈', 19, 5], 'acetic acid': ['CH₃COOH', 7, 1], acetone: ['(CH₃)₂CO', 9, 1], acetaldehyde: ['CH₃CHO', 6, 1], ethylene: ['C₂H₄', 5, 1], 'formic acid': ['HCOOH', 4, 1], formaldehyde: ['H₂CO', 3, 1] };
+// [formula, σ bonds, π bonds, number of C=C written out]
+const RING_SIGPI = { benzene: ['C₆H₆', 12, 3, 'three'], naphthalene: ['C₁₀H₈', 19, 5, 'five'], '1,3-butadiene': ['C₄H₆', 9, 2, 'two'], ethylene: ['C₂H₄', 5, 1, 'one'], cyclohexene: ['C₆H₁₀', 16, 1, 'one'], '1,3-cyclohexadiene': ['C₆H₈', 14, 2, 'two'] };
+
+const CLONES_T7 = {
+  't7-lattice/SQ-1': { clone: {
+    frame: 'What is the order of {c1}, {c2}, {c3}, and {c4} in order of increasing magnitude of lattice energy?',
+    slots: {
+      c1: { pool: LAT_TIERS[0], why: 'A compound of the highest charge tier (a 3+ ion), as ScN is; charge alone separates the four compounds, so size never has to break a tie.' },
+      c2: { pool: LAT_TIERS[1], why: 'A 2+/2− oxide, as MgO is: the second tier, always above the 2+/1− compounds and below the 3+ ones in the table.' },
+      c3: { pool: LAT_TIERS[2], why: 'A 2+/1− halide, as CaCl₂ is: the third tier.' },
+      c4: { pool: LAT_TIERS[3], why: 'A 1+/1− halide, as NaBr is: the lowest tier.' },
+    },
+    guide: { c1: 'ScN', c2: 'MgO', c3: 'CaCl₂', c4: 'NaBr' },
+    solve: (v) => {
+      const o = (...xs) => xs.join(' < ');
+      return four(o(v.c4, v.c3, v.c2, v.c1), [o(v.c3, v.c4, v.c1, v.c2), o(v.c3, v.c4, v.c2, v.c1), o(v.c4, v.c3, v.c1, v.c2)],
+        `Charge products: ${[v.c1, v.c2, v.c3, v.c4].map((c) => `${c} (${CHARGES[c] ?? '1+, 1−'})`).join(' > ')}. So ${o(v.c4, v.c3, v.c2, v.c1)}. The wrong choices swap the lowest two, the highest two, or both pairs.`);
+    },
+  } },
+  't7-lattice/PQ-1': { clone: {
+    frame: 'Arrange {a}, {b}, and {c} in increasing magnitude of lattice energy.',
+    slots: {
+      a: { pool: Object.keys(MONO), why: 'A 1+/1− halide: all three have the same charges, so ion size alone decides, as in the guide.' },
+      b: { pool: Object.keys(MONO), why: 'A second 1+/1− halide, different from the first.' },
+      c: { pool: Object.keys(MONO), why: 'A third 1+/1− halide, different from the others; the three are only dealt when their ion sizes put them in one clear order.' },
+    },
+    guide: { a: 'CsBr', b: 'NaCl', c: 'RbBr' },
+    solve: (v) => {
+      const t = [v.a, v.b, v.c];
+      if (new Set(t).size < 3 || bigger(t[0], t[1]) === 0 || bigger(t[0], t[2]) === 0 || bigger(t[1], t[2]) === 0) return null;
+      const s = [...t].sort((x, y) => -bigger(x, y));
+      if (s.some((x, i) => i && LATV[x] - LATV[s[i - 1]] < 25)) return null;
+      const o = (xs) => xs.join(' < ');
+      return four(o(s), [o([s[0], s[2], s[1]]), o([...s].reverse()), o([s[1], s[0], s[2]])],
+        `All are 1+/1−, so size decides: larger ions give a smaller lattice energy. In order of increasing lattice energy (largest ions first): ${o(s)}.`);
+    },
+  } },
+  't7-lattice/PQ-2': { clone: {
+    frame: 'Which ionic compound has the largest magnitude lattice energy?',
+    slots: {
+      r: { choice: true, pool: ['MgO', 'CaO', 'SrO'], why: 'A 2+/2− oxide that is the smallest-ion member of its pair with another 2+/2− oxide, as MgO is.' },
+    },
+    guide: { r: 'MgO' },
+    ownDistractors: 'The guide offers two 2+/2− oxides (CaO, MgO) and two 1+/1− halides; versions keep that shape (the other 2+/2− oxide is a larger-ion oxide, the two halides are 1+/1−) with a different smallest-ion oxide as the answer.',
+    solve: (v, h) => {
+      const oxides = ['MgO', 'CaO', 'SrO', 'BaO'], i = oxides.indexOf(v.r);
+      const other = h.pick(oxides.slice(i + 1));
+      const halides = pickN(h, ['LiF', 'NaF', 'NaCl', 'KBr', 'KCl', 'CsBr', 'RbBr'], 2);
+      return four(v.r, [other, ...halides],
+        `${v.r} and ${other} have 2+/2− ions, which beat the 1+/1− halides (${halides.join(', ')}). Of the two oxides ${v.r} has the smaller cation, so its lattice energy is the largest.`);
+    },
+  } },
+
+  't7-bond-type/SQ-2': { clone: {
+    frame: 'The electronegativity of {a} is {ea} and that of {b} is {eb}. What is the best description of a chemical bond between these two elements?',
+    slots: {
+      a: { pool: EN_NONMETALS, why: 'A nonmetal or metalloid: the pair is only dealt when its electronegativity difference falls in the polar covalent range, as C and F (1.5) do.' },
+      b: { pool: EN_NONMETALS, why: 'A second nonmetal or metalloid, different from the first.' },
+      ea: { from: (v) => EN[v.a].toFixed(1), why: 'The first element\'s electronegativity, one decimal.' },
+      eb: { from: (v) => EN[v.b].toFixed(1), why: 'The second element\'s electronegativity, one decimal.' },
+    },
+    guide: { a: 'C', b: 'F', ea: '2.5', eb: '4.0' },
+    solve: (v) => {
+      const d = Math.abs(EN[v.a] - EN[v.b]);
+      if (v.a === v.b || d < 0.9 || d > 1.7) return null;
+      return four('polar covalent bond', ['ionic bond', 'metallic bond', 'nonpolar covalent bond'],
+        `ΔEN = ${Math.max(EN[v.a], EN[v.b]).toFixed(1)} − ${Math.min(EN[v.a], EN[v.b]).toFixed(1)} = ${d.toFixed(1)}: too small for ionic (about 2 or more) and too large for nonpolar covalent (under 0.4), so polar covalent. Metallic bonding is between metals.`);
+    },
+  } },
+  't7-bond-type/PQ-3': { clone: {
+    frame: 'How many covalent bonds are represented in the formula {f}?',
+    slots: { f: { pool: Object.keys(NH4_COV), why: 'An ionic compound with a polyatomic ion whose bonds are covalent (the guide counts the four N–H bonds in NH₄⁺ and not the ionic attraction); each answer is one of the guide\'s four choices.' } },
+    guide: { f: 'NH₄Cl' },
+    solve: (v) => {
+      const why = COVALENT_COUNT.find((x) => x[0] === v.f)[2];
+      return four(NH4_COV[v.f], ['5', '4', '1', '0'].filter((x) => x !== NH4_COV[v.f]), `${v.f}: ${why}. Covalent bonds are shared electron pairs between nonmetal atoms, including those inside a polyatomic ion; the attraction between ions is ionic, not covalent.`);
+    },
+  } },
+  't7-bond-type/PQ-4': { clone: {
+    frame: 'Which statement best describes ionic bonding in {c}?',
+    slots: { c: { pool: Object.keys(IONIC_PAIRS), why: 'A 1+/1− ionic halide, as lithium fluoride is, so the four statements keep their meaning.' } },
+    guide: { c: 'lithium fluoride' },
+    solve: (v) => {
+      const [m, x, an] = IONIC_PAIRS[v.c];
+      return four(`An electrostatic attraction exists between ${m} ions and ${an} ions.`, ['The positive and negative charges of the ions cancel out.', `${cap(art(m))} ${m} atom shares one electron with ${art(x)} ${x} atom.`, `An electron is transferred from ${art(m)} ${m} atom to ${art(x)} ${x} atom.`],
+        `The ionic bond IS the electrostatic attraction between ${m} ions and ${an} ions. Electron transfer is how the ions form; sharing is covalent; charges cancelling describes the formula.`);
+    },
+  } },
+
+  't7-formal-charge/SQ-3': { clone: {
+    frame: 'What is the formal charge on the nitrogen atom in {sp}?',
+    slots: { sp: { pool: NITROGEN_FC, why: 'A nitrogen species whose best structure has N with four bonds and no lone pair, as nitric acid does (+1; its oxidation number +5 stays the guide\'s trap).' } },
+    guide: { sp: 'nitric acid, HNO₃' },
+    solve: (v) => four('+1', ['−1', '0', '+5'], `In the best structure of ${v.sp} N has four bonds (one double, two single, or equivalent) and no lone pair: 5 − 0 − 4 = +1. +5 is the oxidation number, not the formal charge.`),
+  } },
+  't7-formal-charge/PQ-5': { clone: {
+    frame: 'What is the formal charge on the {elname} atom in the {ion} ion as shown? (The figure shows {el} with {dbl} {el}=O double bond{s} and {sgl} {el}–O⁻ single bonds.)',
+    slots: {
+      ion: { pool: Object.keys(OXO_FC), why: 'An oxoanion drawn with expanded octets and every other oxygen singly bonded as O⁻, as phosphate is; the central atom ends at formal charge 0.' },
+      elname: { from: (v) => OXO_FC[v.ion][5], why: 'The name of the central atom of that oxoanion.' },
+      el: { from: (v) => OXO_FC[v.ion][0], why: 'The symbol of that central atom, used in the drawing description.' },
+      dbl: { from: (v) => OXO_FC[v.ion][3], why: 'The number of double bonds in the drawing, which follows the ion.' },
+      s: { from: (v) => (OXO_FC[v.ion][3] === 'one' ? '' : 's'), why: 'Singular or plural of "double bond", following the count.' },
+      sgl: { from: (v) => OXO_FC[v.ion][4], why: 'The number of single bonds in the drawing, which follows the ion.' },
+    },
+    guide: { ion: 'phosphate', elname: 'phosphorus', el: 'P', dbl: 'one', s: '', sgl: 'three' },
+    solve: (v) => {
+      const [el, z, ox] = OXO_FC[v.ion];
+      const f = (n) => (n > 0 ? `+${n}` : n === 0 ? '0' : `−${-n}`);
+      return four('0', [f(-z), '−1', f(ox)], `${el} has no lone pairs and shares ${ox === 6 ? 'six' : 'five'} bond pairs in the drawing (${ox === 6 ? 'two double bonds count 4, two single bonds count 2' : 'one double bond counts 2, three single bonds count 3'}). Formal charge = ${ox === 5 ? 5 : 6} − 0 − ${ox === 5 ? 5 : 6} = 0. The ion charge sits on the singly bonded oxygens; ${f(ox)} is the oxidation number.`);
+    },
+  } },
+  't7-formal-charge/PQ-6': { clone: {
+    frame: 'Which molecule contains carbon with a negative formal charge?',
+    slots: { r: { choice: true, pool: NEG_C, why: 'A molecule with a C≡N–R or C≡O-type carbon carrying a lone pair and three bonds (formal charge −1), as CO is.' } },
+    guide: { r: 'CO' },
+    ownDistractors: 'The guide\'s wrong choices (CO₂, H₂CO, CH₄) are all molecules whose carbon has formal charge 0; versions draw three such molecules from a longer list, with an isocyanide as the one carbon-negative answer.',
+    solve: (v, h) => {
+      const w = pickN(h, ZERO_C, 3);
+      return four(v.r, w, `In ${v.r} the carbon has a lone pair and three bonds: 4 − 2 − 3 = −1. In ${w.join(', ')} carbon has four bonds and no lone pair, so its formal charge is 0.`);
+    },
+  } },
+
+  't7-lewis/SQ-4': { clone: {
+    frame: 'How many lone pairs are on the central atom of {f}?',
+    slots: { f: { pool: poly.filter((m) => m.lp <= 3).map((m) => m.f), why: 'A molecule or ion with a central atom and 0 to 3 lone pairs on it, as ClF₃ has two; the guide\'s four choices are 0 to 3.' } },
+    guide: { f: 'ClF₃' },
+    solve: (v) => {
+      const m = molOf(v.f);
+      return four(String(m.lp), ['0', '1', '2', '3'].filter((x) => x !== String(m.lp)), `${m.f}: ${m.ve} valence electrons. ${m.b} bonds to the outer atoms and full octets on them use ${m.ve - 2 * m.lp} electrons; the remaining ${2 * m.lp} sit on the central atom as ${m.lp} lone pair${m.lp === 1 ? '' : 's'}.`);
+    },
+  } },
+  't7-lewis/PQ-7': { clone: {
+    frame: 'How many valence electrons are in the {name} ion, {f}?',
+    slots: {
+      name: { pool: Object.keys(OXOANIONS), why: 'An oxoanion whose electron count adds the charge to the atoms\' valence electrons, as carbonate does.' },
+      f: { from: (v) => OXOANIONS[v.name][0], why: 'The formula of that oxoanion.' },
+    },
+    guide: { name: 'carbonate', f: 'CO₃²⁻' },
+    solve: (v) => {
+      const [, atoms, n, z] = OXOANIONS[v.name];
+      return four(String(atoms + z), [String(atoms), String(atoms - z), String(8 * n)], `Add the valence electrons of the atoms (${atoms}) and one more for each unit of negative charge (${z}): ${atoms + z}. Leaving out the charge gives ${atoms}; subtracting it gives ${atoms - z}; ${8 * n} is eight electrons for each of the ${n} atoms.`);
+    },
+  } },
+  't7-lewis/PQ-8': { clone: null, cloneWhy: 'The guide asks for the best of four drawn Lewis structures of the odd-electron molecule NO. Another odd-electron molecule (NO₂, ClO₂) has different candidate structures the guide never printed, so the guide question stays as the only one.' },
+  't7-lewis/PQ-9': { clone: {
+    frame: 'The best Lewis structure of {f} shows',
+    slots: { f: { pool: Object.keys(X2H2), why: 'A two-atom-bridge molecule X₂Y₂ with one unambiguous answer among the guide\'s four statements, as N₂H₂ has (one lone pair on each N); the acetylene-type ones answer with the triple bond.' } },
+    guide: { f: 'N₂H₂' },
+    solve: (v) => {
+      const [el, ve, draw] = X2H2[v.f];
+      const choices = [`${art(el)} ${el}-${el} triple bond.`, `${art(el)} ${el}-${el} single bond.`, `each ${el} with one nonbonding electron pair.`, `each ${el} with two nonbonding electron pairs.`];
+      const right = el === 'nitrogen' ? choices[2] : choices[0];
+      const ex = el === 'nitrogen' ? `${v.f} has ${ve} valence electrons: ${draw} with one lone pair on each N completes every octet.` : `${v.f} has ${ve} valence electrons: ${draw} gives each C an octet with no lone pairs on carbon.`;
+      return four(right, choices.filter((c) => c !== right), ex);
+    },
+  } },
+  't7-lewis/PQ-10': { clone: {
+    frame: 'What is the correct Lewis structure for {f}? (Described in words.)',
+    slots: {
+      f: { pool: AX3, why: 'A group 15 trihalide AX₃ (26 valence electrons) like PF₃: three single bonds and one lone pair on the central atom.' },
+      A: { choice: true, from: (v) => v.f.match(/^[A-Z][a-z]?/)[0], why: 'The central atom, taken from the formula; used only to write the choices.' },
+      X: { choice: true, from: (v) => v.f.slice(v.f.match(/^[A-Z][a-z]?/)[0].length, -1), why: 'The halogen, taken from the formula; used only to write the choices.' },
+    },
+    guide: { f: 'PF₃', A: 'P', X: 'F' },
+    solve: (v) => {
+      const { A, X } = v;
+      return four(`${A} bonded to three ${X} by single bonds, three lone pairs on each ${X}, one lone pair on ${A}`,
+        [`${A} bonded to three ${X} by single bonds, three lone pairs on each ${X}, no lone pair on ${A}`, `${A} with one ${A}=${X} double bond and two ${A}–${X} single bonds, two lone pairs on the double-bonded ${X}, no lone pair on ${A}`, `${A} with one ${A}=${X} double bond and two ${A}–${X} single bonds, three lone pairs on every ${X}, one lone pair on ${A}`],
+        `${v.f} has 26 valence electrons: three ${A}–${X} bonds (6) and three lone pairs on each ${X} (18) leave 2 for one lone pair on ${A}. Every atom has an octet and formal charges are 0.`);
+    },
+  } },
+
+  't7-bond-enthalpy/SQ-6': { clone: {
+    frame: 'Using the bond energies, what is ΔH_rxn for the reaction {x}–{x} + {r}₂C=C{r}₂ → {prod}?\nBond energy / kJ·mol⁻¹: C–C 347 · C=C 614 · C–{x} {cx} · {x}–{x} {xx}',
+    slots: {
+      x: { pool: Object.keys(HALOGEN_BE), why: 'A halogen added across the C=C bond, as fluorine is; the bonds broken and formed are the same kinds.' },
+      r: { pool: ['F', 'H', 'Cl'], why: 'The groups on the alkene carbons, as F in F₂C=CF₂; their bonds (C–F, C–H, C–Cl) are unchanged, so they are left out of the table as the guide leaves out the four C–F bonds.' },
+      prod: { from: (v) => (v.x === v.r ? `${v.x}₃C–C${v.x}₃` : `${v.x}${v.r}₂C–C${v.r}₂${v.x}`), why: 'The addition product, written from the halogen and the alkene groups.' },
+      cx: { from: (v) => HALOGEN_BE[v.x][0], why: 'The carbon-halogen bond energy (one source\'s table values, the guide\'s 485 for fluorine).' },
+      xx: { from: (v) => HALOGEN_BE[v.x][1], why: 'The halogen-halogen bond energy (the guide\'s 154 for fluorine).' },
+    },
+    guide: { x: 'F', r: 'F', prod: 'F₃C–CF₃', cx: '485', xx: '154' },
+    ownDistractors: 'The guide\'s choice −856 follows no rule found from its bond energies; versions use the sign-flipped answer beside the guide\'s two rule-based mistakes (the new C–X bonds counted without C=C and C–C; only one C–X bond counted).',
+    solve: (v) => {
+      const cx = Number(v.cx), xx = Number(v.xx), brk = xx + 614, frm = 347 + 2 * cx, dH = brk - frm;
+      return four(kjm(dH), [kjm(-dH), kjm(xx - 2 * cx), kjm(brk - 347 - cx)],
+        `Broken: ${v.x}–${v.x} (${xx}) + C=C (614) = ${brk} kJ. Formed: C–C (347) + 2 C–${v.x} (${2 * cx}) = ${frm} kJ. ΔH = ${brk} − ${frm} = ${kjm(dH)} (the four ${v.r === 'H' ? 'C–H' : `C–${v.r}`} bonds already in the alkene are unchanged).\n${kjm(-dH)} is formed minus broken; ${kjm(xx - 2 * cx)} leaves out C=C and C–C; ${kjm(brk - 347 - cx)} counts only one C–${v.x} bond.`);
+    },
+  } },
+  't7-bond-enthalpy/PQ-13': { clone: {
+    frame: 'The Lewis structure of {name} is {lew}. Estimate the enthalpy of combustion of {name} ({f}) using the bond enthalpies in the table.\n{eq}\nBond enthalpy / kJ·mol⁻¹: C–H 413 · C–C 348 · C–O 358 · C=O 799 · O–H 463 · O=O 495',
+    slots: {
+      name: { pool: Object.keys(FUEL_BE), why: 'A fuel built only from C–H, C–C, C–O, C=O and O–H bonds, so the guide\'s bond table serves unchanged.' },
+      lew: { from: (v) => FUEL_BE[v.name][0], why: 'The Lewis structure of that fuel, written as the guide writes ethanol\'s.' },
+      f: { from: (v) => FUEL_BE[v.name][1], why: 'The molecular formula.' },
+      eq: { from: (v) => FUEL_BE[v.name][2], why: 'The balanced combustion with 1 mol of the fuel.' },
+    },
+    guide: { name: 'ethanol', lew: 'H₃C–CH₂–O–H', f: 'C₂H₅OH', eq: 'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O' },
+    ownDistractors: 'The guide\'s choices −1509 and −2044 follow no rule found from its bond enthalpies; versions use the sign-flipped answer, each kind of bond counted once, and the O=O bonds left out, as named mistakes.',
+    solve: (v) => {
+      const [, , , bonds, nO2, nCO2, nH2O] = FUEL_BE[v.name];
+      const BEV = { 'C–H': 413, 'C–C': 348, 'C–O': 358, 'C=O': 799, 'O–H': 463, 'O=O': 495 };
+      const brk = Object.entries(bonds).reduce((s, [b, n]) => s + n * BEV[b], 0) + nO2 * 495, frm = 2 * nCO2 * 799 + 2 * nH2O * 463;
+      const dH = brk - frm, once = Object.keys(bonds).reduce((s, b) => s + BEV[b], 0) + 495 - (799 + 463);
+      const f = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x)} kJ·mol⁻¹`;
+      return four(f(dH), [f(-dH), f(once), f(brk - nO2 * 495 - frm)],
+        `Broken: ${Object.entries(bonds).map(([b, n]) => `${n} ${b} (${n * BEV[b]})`).join(' + ')} + ${nO2} O=O (${nO2 * 495}) = ${brk} kJ. Formed: ${2 * nCO2} C=O (${2 * nCO2 * 799}) + ${2 * nH2O} O–H (${2 * nH2O * 463}) = ${frm} kJ. ΔH = ${brk} − ${frm} = ${f(dH)}.
+${f(-dH)} is formed minus broken; ${f(once)} counts each kind of bond once; ${f(brk - nO2 * 495 - frm)} leaves out the O=O bonds.`);
+    },
+  } },
+  't7-bond-enthalpy/PQ-14': { clone: {
+    frame: 'For {ion}, predict the bond energy between {elname} and the oxygen labeled "A".\nFigure: {n} resonance structures of {f}; oxygen A is double-bonded to {el} in the first and single-bonded to {el} in the {rest}.\nBond enthalpy / kJ·mol⁻¹: {el}–O {s} · {el}=O {d}',
+    slots: {
+      ion: { pool: Object.keys(RES_BE), why: 'A resonance-stabilised oxoanion with one double bond shared over equivalent oxygens, as nitrate is.' },
+      elname: { from: (v) => RES_BE[v.ion][0], why: 'The name of the central atom.' },
+      n: { from: (v) => RES_BE[v.ion][2], why: 'The number of resonance structures drawn (a count that follows the ion).' },
+      f: { from: (v) => RES_BE[v.ion][1], why: 'The ion\'s formula.' },
+      el: { from: (v) => RES_BE[v.ion][6], why: 'The central atom\'s symbol.' },
+      rest: { from: (v) => RES_BE[v.ion][3], why: 'Which structures show the single bond (follows the count).' },
+      s: { from: (v) => RES_BE[v.ion][4], why: 'The single-bond energy from the same table as the guide\'s 222.' },
+      d: { from: (v) => RES_BE[v.ion][5], why: 'The double-bond energy from the same table as the guide\'s 590.' },
+    },
+    guide: { ion: 'the nitrate ion, NO₃⁻', elname: 'nitrogen', n: 'three', f: 'NO₃⁻', el: 'N', rest: 'other two', s: '222', d: '590' },
+    solve: (v) => {
+      const s = Number(v.s), d = Number(v.d), k = v.n === 'three' ? 3 : 2, mean = s + (d - s) / k, u = (x) => `${Math.round(x)} kJ·mol⁻¹`;
+      return four(u(mean), [u(s), u(d), u(s + d)],
+        `Each ${v.el}–O bond has bond order ${v.n === 'three' ? '4/3' : '3/2'}, ${v.n === 'three' ? 'one-third' : 'halfway'} of the way from a single to a double bond: ${s} + (${d} − ${s})/${k} ≈ ${u(mean)}.`);
+    },
+  } },
+
+  't7-bond-strength/SQ-7': { clone: {
+    frame: '{A} {b1} bond is ____ than {a} {b2} bond.',
+    slots: {
+      x: { choice: true, pool: ['O', 'N', 'C'], why: 'An element that forms single, double and (for N and C) triple bonds with itself, as oxygen forms O=O and O–O.' },
+      p: { choice: true, pool: ['1', '2', '3'], why: 'Which pair of bond orders is compared (double and single, triple and double, or triple and single); the first bond always has the higher order.' },
+      A: { from: (v) => (v.x === 'C' ? 'A' : 'An'), why: 'The article before the element letter, as "An O=O".' },
+      a: { from: (v) => (v.x === 'C' ? 'a' : 'an'), why: 'The article before the second bond.' },
+      b1: { from: (v) => `${v.x}${['=', '≡', '≡'][Number(v.p) - 1]}${v.x}`, why: 'The higher-order bond.' },
+      b2: { from: (v) => `${v.x}${['–', '=', '–'][Number(v.p) - 1]}${v.x}`, why: 'The lower-order bond.' },
+    },
+    guide: { x: 'O', p: '1', A: 'An', a: 'an', b1: 'O=O', b2: 'O–O' },
+    solve: (v) => {
+      if (v.x === 'O' && v.p !== '1') return null;
+      return four('shorter and stronger', ['longer and stronger', 'longer and weaker', 'shorter and weaker'], `${v.b1} shares more electron pairs than ${v.b2}: it holds the atoms closer (shorter) and more tightly (stronger).`);
+    },
+  } },
+  't7-bond-strength/PQ-15': { clone: {
+    frame: 'Which molecule has the strongest {el}-{el} bond?\nI: {m1}   II: {m2}   III: {m3}',
+    slots: {
+      el: { pool: ['nitrogen', 'carbon'], why: 'An element with a triple, a double and a single bond to itself in familiar molecules, as nitrogen in N₂, an azo compound and a hydrazine.' },
+      k: { choice: true, pool: ['0', '1', '2', '3', '4', '5'], why: 'Which of the six orders the three molecules are listed in; the triple-bonded one is the answer wherever it sits.' },
+      m1: { from: (v) => BOND_SETS[v.el][BOND_PERMS[Number(v.k)][0]], why: 'The first listed molecule.' },
+      m2: { from: (v) => BOND_SETS[v.el][BOND_PERMS[Number(v.k)][1]], why: 'The second listed molecule.' },
+      m3: { from: (v) => BOND_SETS[v.el][BOND_PERMS[Number(v.k)][2]], why: 'The third listed molecule.' },
+    },
+    guide: { el: 'nitrogen', k: '0', m1: 'N₂ (N≡N)', m2: 'H₃C–N=N–CH₃', m3: '(H₃C)₂N–N(CH₃)₂' },
+    solve: (v) => {
+      const right = ['I', 'II', 'III'][BOND_PERMS[Number(v.k)].indexOf(0)];
+      return four(right, ['I', 'II', 'III', 'all are the same'].filter((x) => x !== right), `The ${v.el}-${v.el} bond order is 3 in ${BOND_SETS[v.el][0]}, 2 in ${BOND_SETS[v.el][1]} and 1 in ${BOND_SETS[v.el][2]}. The triple bond is strongest: ${right}.`);
+    },
+  } },
+  't7-bond-strength/PQ-16': { clone: null, cloneWhy: 'The question points at arrows on a drawn structure of ethinyl estradiol and asks which arrow is the shortest carbon-carbon bond; the answer is the one arrow on the C≡C triple bond. Another molecule would need a new drawing with its own arrows, so the guide question stays as the only one.' },
+
+  't7-geometry/SQ-8': { clone: {
+    frame: 'What is the molecular geometry of {f}?',
+    slots: { f: { pool: poly.map((m) => m.f), why: 'A molecule or ion with a central atom and a standard VSEPR shape, as CO₃²⁻ is trigonal planar.' } },
+    guide: { f: 'CO₃²⁻' },
+    ownDistractors: 'The guide\'s three wrong shapes (bent, T-shaped, trigonal bipyramidal) are not tied to the ion by any rule; versions draw three other shapes from the same list of VSEPR shapes.',
+    solve: (v, h) => {
+      const m = molOf(v.f);
+      return four(m.geo, pickN(h, GEO.filter((g) => g !== m.geo), 3), `${m.f}: ${m.ve} valence electrons; the central atom has ${m.b} bonded atoms and ${m.lp} lone pair${m.lp === 1 ? '' : 's'}, ${m.b + m.lp} electron groups. Shape: ${m.geo}.`);
+    },
+  } },
+  't7-geometry/PQ-17': { clone: {
+    frame: 'What is the molecular geometry around the N atom in the molecule depicted? ({lew}: the N has single bonds to two H and to the {c} carbon.)',
+    slots: {
+      lew: { pool: Object.keys(AMINES), why: 'A primary amine drawn as a structure: its N always has two H and one carbon, so the shape is the same, as in glycine.' },
+      c: { from: (v) => AMINES[v.lew], why: 'The carbon the N is bonded to, as the structure shows it (CH₂ in glycine).' },
+    },
+    guide: { lew: 'H₂N–CH₂–COOH', c: 'CH₂' },
+    explain: () => 'N has three single bonds and one lone pair: four electron groups (tetrahedral arrangement) with one lone pair → trigonal pyramidal.',
+  } },
+  't7-geometry/PQ-18': { clone: {
+    frame: 'A central atom has {lp} and {b} single bonds. What is the molecular geometry?',
+    slots: {
+      lp: { pool: ['two lone pairs', 'one lone pair', 'no lone pairs'], why: 'The number of lone pairs, as in the guide\'s two; only counts whose shape is among the guide\'s four choices are dealt.' },
+      b: { pool: ['three', 'four'], why: 'The number of single bonds, as in the guide\'s three.' },
+    },
+    guide: { lp: 'two lone pairs', b: 'three' },
+    solve: (v) => {
+      const lp = { 'two lone pairs': 2, 'one lone pair': 1, 'no lone pairs': 0 }[v.lp], b = { three: 3, four: 4 }[v.b], right = geoOf(b, lp);
+      if (!['T-shaped', 'tetrahedral', 'trigonal planar', 'trigonal pyramidal'].includes(right)) return null;
+      return four(right, ['T-shaped', 'tetrahedral', 'trigonal planar', 'trigonal pyramidal'].filter((g) => g !== right), `${b + lp} electron groups → ${{ 3: 'trigonal planar', 4: 'tetrahedral', 5: 'trigonal bipyramidal' }[b + lp]} electron geometry. With ${lp} lone pair${lp === 1 ? '' : 's'}, the atoms form a ${right} shape.`);
+    },
+  } },
+
+  't7-angles/SQ-9': { clone: {
+    frame: 'Which species contains a bond angle less than 120°?',
+    slots: { r: { choice: true, pool: poly.filter((m) => m.ang < 120 && m.ang !== 90).map((m) => m.f), why: 'A species whose central atom has a lone pair or four groups (bond angle below 120°), as H₂S is.' } },
+    guide: { r: 'H₂S' },
+    ownDistractors: 'The guide\'s wrong species (BF₃, NO₃⁻ at 120°; I₃⁻ at 180°) are not tied to H₂S; versions draw three species whose angles are 120° or 180° and so are not less than 120°.',
+    solve: (v, h) => {
+      const m = molOf(v.r), no = poly.filter((x) => (x.ang === 120 || x.ang === 180) && x.f !== 'H₂CO');
+      const w = pickN(h, no, 3);
+      return four(m.f, w.map((x) => x.f), `${m.f}: ${m.b + m.lp} electron groups, ${m.geo}, angle about ${m.ang}°.\n${w.map((x) => `${x.f}: ${x.geo}, ${x.ang}°`).join('; ')}.`);
+    },
+  } },
+  't7-angles/PQ-19': { clone: null, cloneWhy: 'The question asks for two bond angles X and Y marked on a drawing of acetaldehyde, and its four choices pair those two angles. Another molecule needs its own drawing with differently placed angles and its own pairings, so the guide question stays as the only one.' },
+  't7-angles/PQ-20': { clone: {
+    frame: 'Which molecule has a 120° bond angle?',
+    slots: { r: { choice: true, pool: ['SO₃', 'BF₃', 'BCl₃', 'BBr₃', 'AlCl₃'], why: 'A trigonal planar molecule with three identical atoms on the central atom, as SO₃ is.' } },
+    guide: { r: 'SO₃' },
+    ownDistractors: 'The guide\'s wrong molecules (CO₂ 180°, NH₃ about 107°, IF₃ T-shaped) come from different shapes; versions draw three molecules with other shapes whose angles are not 120°.',
+    solve: (v, h) => {
+      const no = poly.filter((m) => m.polar !== null && ['linear', 'trigonal pyramidal', 'tetrahedral', 'T-shaped', 'square planar', 'octahedral', 'square pyramidal'].includes(m.geo));
+      const w = pickN(h, no, 3);
+      return four(v.r, w.map((m) => m.f), `${v.r} is trigonal planar: three electron groups, no lone pairs, 120°.\n${w.map((m) => `${m.f}: ${m.geo}`).join('; ')}.`);
+    },
+  } },
+
+  't7-polarity/SQ-10': { clone: {
+    frame: 'Which molecule is nonpolar but contains polar bonds?',
+    slots: { r: { choice: true, pool: poly.filter((m) => m.polar === false && m.polarBonds).map((m) => m.f), why: 'A symmetric molecule whose polar bonds cancel, as CO₂ does.' } },
+    guide: { r: 'CO₂' },
+    ownDistractors: 'The guide\'s wrong choices are a bent polar molecule (SO₂), a homonuclear diatomic with a nonpolar bond (O₂) and a polar tetrahedral molecule (CH₂Cl₂); versions use two polar molecules and one homonuclear diatomic.',
+    solve: (v, h) => {
+      const m = molOf(v.r);
+      const polar = pickN(h, poly.filter((x) => x.polar === true && x.polarBonds), 2);
+      const dia = h.pick(['O₂', 'N₂', 'Cl₂', 'H₂']);
+      return four(m.f, [...polar.map((x) => x.f), dia], `${m.f}: polar bonds arranged ${m.geo}, so the dipoles cancel and the molecule is nonpolar.\n${polar.map((x) => `${x.f} is polar (${x.geo})`).join('; ')}; ${dia} has a nonpolar bond.`);
+    },
+  } },
+  't7-polarity/PQ-21': { clone: {
+    frame: '{f} has ______ bonds and overall the molecule is ______.',
+    slots: { f: { pool: poly.filter((m) => m.polar !== null && m.polarBonds).map((m) => m.f), why: 'A molecule whose bonds are polar and whose overall polarity depends on its shape, as SCl₂ is (polar bonds, polar molecule).' } },
+    guide: { f: 'SCl₂' },
+    solve: (v) => {
+      const m = molOf(v.f), right = `polar, ${polarWord(m)}`;
+      return four(right, ['polar, polar', 'polar, nonpolar', 'nonpolar, polar', 'nonpolar, nonpolar'].filter((x) => x !== right), `${m.f}: the bonds join atoms of different electronegativity (polar); the shape is ${m.geo}, so the molecule is ${polarWord(m)}.`);
+    },
+  } },
+  't7-polarity/PQ-22': { clone: {
+    frame: 'What are the polarities of {a} and {b}?',
+    slots: {
+      a: { pool: poly.filter((m) => m.polar !== null && m.lp > 0).map((m) => m.f), why: 'A molecule with lone pairs on the central atom, as XeF₂ has three: polar or nonpolar depends on whether they cancel. At least one of the two is XeF₂ or XeF₄, whose symmetric lone pairs make them nonpolar, so the guide\'s trap stays.' },
+      b: { pool: poly.filter((m) => m.polar !== null && m.lp > 0).map((m) => m.f), why: 'A second molecule with lone pairs on the central atom, different from the first.' },
+    },
+    guide: { a: 'XeF₂', b: 'XeF₄' },
+    solve: (v) => {
+      if (v.a === v.b || !(['XeF₂', 'XeF₄'].includes(v.a) || ['XeF₂', 'XeF₄'].includes(v.b))) return null;
+      const a = molOf(v.a), b = molOf(v.b), row = (pa, pb) => `${a.f}: ${pa ? 'polar' : 'nonpolar'}; ${b.f}: ${pb ? 'polar' : 'nonpolar'}`;
+      return four(row(a.polar, b.polar), [[true, true], [true, false], [false, true], [false, false]].map(([x, y]) => row(x, y)).filter((x) => x !== row(a.polar, b.polar)), `${a.f} is ${a.geo} (${polarWord(a)}); ${b.f} is ${b.geo} (${polarWord(b)}).`);
+    },
+  } },
+  't7-polarity/PQ-23': { clone: {
+    frame: 'Which molecule is polar?',
+    slots: { r: { choice: true, pool: poly.filter((m) => m.polar === true).map((m) => m.f), why: 'A molecule with a lone pair or unlike outer atoms whose dipoles do not cancel, as PH₃ is.' } },
+    guide: { r: 'PH₃' },
+    ownDistractors: 'The guide\'s wrong choices (CCl₄, CS₂, PF₅) are symmetric nonpolar molecules; versions draw three symmetric nonpolar molecules from the same kind of list.',
+    solve: (v, h) => {
+      const m = molOf(v.r), w = pickN(h, poly.filter((x) => x.polar === false && x.polarBonds), 3);
+      return four(m.f, w.map((x) => x.f), `${m.f} is ${m.geo}: the bond dipoles do not cancel.\n${w.map((x) => `${x.f}: ${x.geo}, nonpolar`).join('; ')}.`);
+    },
+  } },
+
+  't7-sigma-pi/SQ-12': { clone: {
+    frame: 'How many sigma (σ) and pi (π) bonds are in one molecule of {name}, {f}?',
+    slots: {
+      name: { pool: Object.keys(SIGPI), why: 'A molecule whose multiple bonds are all double bonds, as benzoic acid\'s four are, so "single bonds only" and "two π per double bond" stay the guide\'s two mistakes.' },
+      f: { from: (v) => SIGPI[v.name][0], why: 'The condensed formula of that molecule.' },
+    },
+    guide: { name: 'benzoic acid', f: 'C₆H₅COOH' },
+    solve: (v) => {
+      const [, s, p] = SIGPI[v.name], t = (a, b) => `${a} σ, ${b} π`;
+      return four(t(s, p), [t(s - p, p), t(s, 2 * p), t(s - p, 2 * p)], `${s - p} single bonds (${s - p} σ) and ${p} double bonds (${p} σ + ${p} π): ${s} σ and ${p} π. ${s - p} σ leaves out the σ part of the double bonds; ${2 * p} π counts each double bond as two π.`);
+    },
+  } },
+  't7-sigma-pi/PQ-27': { clone: {
+    frame: 'How many σ and π bonds are shown in {name}, {f} (drawn with {n} C=C double bond{s})?',
+    slots: {
+      name: { pool: Object.keys(RING_SIGPI), why: 'A hydrocarbon drawn with only C–C, C=C and C–H bonds, as benzene is.' },
+      f: { from: (v) => RING_SIGPI[v.name][0], why: 'The formula.' },
+      n: { from: (v) => RING_SIGPI[v.name][3], why: 'The number of C=C double bonds drawn, which follows the molecule.' },
+      s: { from: (v) => (RING_SIGPI[v.name][3] === 'one' ? '' : 's'), why: 'Singular or plural of "bond", following the count.' },
+    },
+    guide: { name: 'benzene', f: 'C₆H₆', n: 'three', s: 's' },
+    solve: (v) => {
+      const [, s, p] = RING_SIGPI[v.name], t = (a, b) => `${a} σ and ${b} π`;
+      return four(t(s, p), [t(p, s), t(s - p, 2 * p), t(2 * p, s - p)], `${s - p} single bonds and ${p} double bonds give ${s} σ bonds (every bond has one) and ${p} π bonds (one per double bond).`);
+    },
+  } },
+  't7-sigma-pi/PQ-28': { clone: null, cloneWhy: 'The molecule is a drawn benzene ring carrying a vinyl group, an ethynyl group and a methyl group, and the answer comes from counting every bond in that one drawing. A different molecule needs a different drawing and count, so the guide question stays as the only one.' },
+};
+for (const t of TOPICS_T7) for (const it of t.items) Object.assign(it, CLONES_T7[`${t.id}/${it.ref}`] ?? {});

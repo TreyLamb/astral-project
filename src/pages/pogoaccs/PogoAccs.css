@@ -128,7 +128,7 @@
 }
 
 .pgoa-title {
-  font-size: 3rem;
+  font-size: 3.125rem;
   font-weight: 300;
   letter-spacing: 4px;
   background: var(--pgoa-irid);
@@ -140,7 +140,7 @@
 }
 
 .pgoa-subtitle {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: var(--pgoa-text-dim);
   letter-spacing: 1px;
   margin-bottom: 1.5rem;
@@ -160,7 +160,7 @@
   background: rgba(255, 255, 255, 0.05);
   color: var(--pgoa-text-dimmer);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   letter-spacing: 0.5px;
   border-radius: 8px;
   border: 1px solid var(--pgoa-panel-border);
@@ -191,7 +191,7 @@
 
 /* Section label */
 .pgoa-section-label {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   letter-spacing: 2px;
   color: rgba(0, 255, 255, 0.7);
   margin-bottom: 1.5rem;
@@ -252,7 +252,7 @@
 
 .pgoa-account-name,
 .pgoa-card-title {
-  font-size: 1.2rem;
+  font-size: 1.325rem;
   font-weight: 500;
   margin-bottom: 0.75rem;
   color: var(--pgoa-text);
@@ -266,7 +266,7 @@
 }
 
 .pgoa-account-stats {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: var(--pgoa-text-dim);
   line-height: 1.6;
   display: flex;
@@ -313,7 +313,7 @@
 .pgoa-table th {
   padding: 1rem;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: rgba(0, 255, 255, 0.8);
   font-weight: 500;
   letter-spacing: 0.5px;
@@ -323,7 +323,7 @@
 .pgoa-table td {
   padding: 1rem;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: var(--pgoa-text-dim);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -344,7 +344,7 @@
   background: rgba(0, 255, 255, 0.15);
   border: 1px solid rgba(0, 255, 255, 0.3);
   border-radius: 12px;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: var(--pgoa-cyan);
 }
 
@@ -355,7 +355,7 @@
   background: rgba(255, 255, 255, 0.05);
   color: var(--pgoa-text-dim);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   border-radius: 8px;
   border: 1px solid var(--pgoa-panel-border);
   transition: all 0.3s ease;
@@ -389,7 +389,7 @@
   color: var(--pgoa-text);
   border: 1px solid var(--pgoa-panel-border);
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   backdrop-filter: blur(var(--pgoa-blur-sm));
   font-family: inherit;
   transition: all 0.3s ease;
@@ -427,7 +427,7 @@
 }
 
 .pgoa-gauge-label {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-weight: 600;
   color: var(--pgoa-cyan);
   letter-spacing: 1px;
@@ -491,7 +491,7 @@
   text-align: center;
   padding: 3rem 1rem;
   color: var(--pgoa-text-dim);
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .pgoa-loading {
@@ -517,13 +517,13 @@
 /* Quick-add (Pokébox) */
 .pgoa-parse-error {
   color: var(--pgoa-pink);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   margin-top: 0.5rem;
 }
 
 .pgoa-confirm-flash {
   color: var(--pgoa-cyan);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   margin-top: 0.5rem;
 }
 
@@ -534,12 +534,12 @@
   }
 
   .pgoa-title {
-    font-size: 2rem;
+    font-size: 2.125rem;
     letter-spacing: 2px;
   }
 
   .pgoa-subtitle {
-    font-size: 0.85rem;
+    font-size: 0.975rem;
     margin-bottom: 1rem;
   }
 
@@ -549,7 +549,7 @@
 
   .pgoa-tab {
     padding: 0.6rem 1rem;
-    font-size: 0.85rem;
+    font-size: 0.975rem;
   }
 
   .pgoa-header {
@@ -558,7 +558,7 @@
   }
 
   .pgoa-section-label {
-    font-size: 0.85rem;
+    font-size: 0.975rem;
     margin-bottom: 1rem;
   }
 
@@ -577,17 +577,17 @@
   .pgoa-table th,
   .pgoa-table td {
     padding: 0.75rem;
-    font-size: 0.85rem;
+    font-size: 0.975rem;
   }
 
   .pgoa-badge {
     padding: 0.3rem 0.6rem;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .pgoa-btn {
     padding: 0.6rem 1rem;
-    font-size: 0.85rem;
+    font-size: 0.975rem;
   }
 
   .pgoa-gauge {
@@ -596,7 +596,7 @@
   }
 
   .pgoa-gauge-label {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -615,7 +615,7 @@
   border: 1px solid var(--pgoa-panel-border);
   border-radius: 8px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   font-family: inherit;
   letter-spacing: 0.3px;
   transition: all 0.3s ease;
@@ -656,7 +656,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   color: var(--pgoa-text-dim);
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -706,7 +706,7 @@
   align-items: center;
   gap: 0.6rem;
   color: var(--pgoa-text-dim);
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   cursor: pointer;
 }
 
@@ -747,16 +747,16 @@
 
 .pgoa-dropzone p {
   margin-bottom: 0.75rem;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
 }
 
 .pgoa-dropzone input[type='file'] {
   color: var(--pgoa-text-dim);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 
 .pgoa-row-line {
   color: var(--pgoa-text-dimmer);
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   max-width: 18rem;
 }

@@ -12,7 +12,7 @@
   background: #0b1220;
   color: #e5ecf6;
   font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
-  font-size: clamp(11px, 3.2vmin + 4px, 22px);
+  font-size: calc(clamp(11px, 3.2vmin + 4px, 22px) + 2px);
   line-height: 1.2;
 }
 

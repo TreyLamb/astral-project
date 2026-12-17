@@ -38,7 +38,7 @@
   overflow: hidden;
   background: var(--tt-ink);
   color: var(--tt-text);
-  font-size: 15px;
+  font-size: 17px;
   display: flex;
   flex-direction: column;
 }
@@ -60,14 +60,14 @@
 .tt-site-home { color: var(--tt-accent); }
 
 .tt-brand h1 {
-  font-size: 1.05rem;
+  font-size: 1.175rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.2;
 }
 .tt-brand-sub {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--tt-dim);
   letter-spacing: 0.04em;
 }
@@ -90,19 +90,19 @@
   min-width: 118px;
 }
 .tt-read-label {
-  font-size: 0.62rem;
+  font-size: 0.745rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--tt-dim);
 }
 .tt-read-value {
-  font-size: 1.7rem;
+  font-size: 1.825rem;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .tt-read-foot {
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   color: var(--tt-dim);
   font-variant-numeric: tabular-nums;
 }
@@ -119,7 +119,7 @@
   border-radius: 8px;
   border: 1px solid transparent;
   color: var(--tt-dim);
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -154,7 +154,7 @@
 }
 .tt-read-credits.active .tt-read-value { color: var(--tt-ok); }
 
-.tt-read-arrow { color: var(--tt-dim); font-size: 1.1rem; }
+.tt-read-arrow { color: var(--tt-dim); font-size: 1.225rem; }
 .tt-read-arrow.up { color: var(--tt-good); }
 .tt-read-arrow.down { color: var(--tt-fail); }
 
@@ -166,7 +166,7 @@
   background: rgba(226, 88, 106, 0.12);
   border: 1px solid rgba(226, 88, 106, 0.4);
   color: #f3b6bf;
-  font-size: 0.83rem;
+  font-size: 0.955rem;
 }
 
 /* ---------- controls ---------- */
@@ -192,7 +192,7 @@
 .tt-ctl-row-thin { gap: 9px; }
 .tt-ctl-spacer { flex: 1 1 auto; }
 .tt-ctl-label {
-  font-size: 0.66rem;
+  font-size: 0.785rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--tt-dim);
@@ -202,7 +202,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--tt-dim);
@@ -210,7 +210,7 @@
 .tt-field select,
 .tt-field input {
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   text-transform: none;
   letter-spacing: 0;
   color: var(--tt-text);
@@ -231,7 +231,7 @@
 .tt-chips { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .tt-chip {
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 0.885rem;
   white-space: nowrap;
   color: var(--tt-dim);
   background: var(--tt-panel);
@@ -253,7 +253,7 @@
 .tt-bulk { display: flex; gap: 6px; flex-wrap: wrap; }
 .tt-btn {
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: var(--tt-text);
   background: var(--tt-panel-2);
   border: 1px solid var(--tt-line);
@@ -315,7 +315,7 @@
   gap: 16px;
   flex-wrap: wrap;
   padding: 9px 14px;
-  font-size: 0.76rem;
+  font-size: 0.885rem;
   color: var(--tt-dim);
   border-bottom: 1px solid var(--tt-line);
 }
@@ -335,7 +335,7 @@
 }
 .tt-chip-sm {
   padding: 2px 8px;
-  font-size: 0.7rem;
+  font-size: 0.825rem;
 }
 .tt-chip-pros {
   color: var(--tt-pros);
@@ -386,12 +386,12 @@
 .tt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.84rem;
+  font-size: 0.965rem;
 }
 .tt-table thead th {
   background: var(--tt-panel-2);
   text-align: left;
-  font-size: 0.66rem;
+  font-size: 0.785rem;
   text-transform: uppercase;
   letter-spacing: 0.11em;
   color: var(--tt-dim);
@@ -425,7 +425,7 @@
   width: 100%;
   margin-top: 3px;
   font: inherit;
-  font-size: 0.62rem;
+  font-size: 0.745rem;
   letter-spacing: 0.04em;
   text-transform: none;
   white-space: nowrap;
@@ -483,7 +483,7 @@
   width: 100%;
   min-width: 58px;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   text-transform: none;
   letter-spacing: 0;
   color: var(--tt-text);
@@ -506,7 +506,7 @@ select.tt-f:not([value='']) { border-color: #3d587a; }
 }
 .tt-table tbody tr:hover { background: rgba(255, 255, 255, 0.028); }
 .tt-c-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tt-c-term { color: var(--tt-dim); white-space: nowrap; font-size: 0.78rem; }
+.tt-c-term { color: var(--tt-dim); white-space: nowrap; font-size: 0.905rem; }
 .tt-c-code { white-space: nowrap; font-weight: 600; }
 .tt-c-title { min-width: 210px; }
 
@@ -573,7 +573,7 @@ select.tt-f:not([value='']) { border-color: #3d587a; }
   );
 }
 .tt-break-tag {
-  font-size: 0.64rem;
+  font-size: 0.765rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -605,7 +605,7 @@ select.tt-f:not([value='']) { border-color: #3d587a; }
 
 .tt-attr {
   margin-left: 7px;
-  font-size: 0.62rem;
+  font-size: 0.745rem;
   letter-spacing: 0.08em;
   color: var(--tt-dim);
   border: 1px solid var(--tt-line);
@@ -614,7 +614,7 @@ select.tt-f:not([value='']) { border-color: #3d587a; }
 }
 .tt-flag {
   margin-left: 7px;
-  font-size: 0.6rem;
+  font-size: 0.725rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border-radius: 3px;
@@ -674,7 +674,7 @@ select.tt-f:not([value='']) { border-color: #3d587a; }
 
 .tt-sel {
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   font-weight: 700;
   background: var(--tt-panel-2);
   border: 1px solid var(--tt-line);
@@ -688,7 +688,7 @@ select.tt-f:not([value='']) { border-color: #3d587a; }
 .tt-undo {
   margin-left: 5px;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   line-height: 1;
   color: var(--tt-dim);
   background: none;
@@ -719,7 +719,7 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
   padding: 13px 14px;
 }
 .tt-card h2 {
-  font-size: 0.66rem;
+  font-size: 0.785rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--tt-dim);
@@ -730,19 +730,19 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
 .tt-card .tt-field select,
 .tt-card .tt-field input { flex: 1; min-width: 0; }
 
-.tt-stats { display: grid; gap: 5px; font-size: 0.82rem; }
+.tt-stats { display: grid; gap: 5px; font-size: 0.945rem; }
 .tt-stats > div { display: flex; justify-content: space-between; gap: 10px; }
 .tt-stats dt { color: var(--tt-dim); }
 .tt-stats dd { font-variant-numeric: tabular-nums; }
 .tt-stats em { font-style: normal; color: var(--tt-accent); }
-.tt-stat-big { font-size: 1.05rem; font-weight: 700; }
+.tt-stat-big { font-size: 1.175rem; font-weight: 700; }
 
-.tt-check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.82rem; cursor: pointer; }
+.tt-check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.945rem; cursor: pointer; }
 .tt-check input { margin-top: 4px; accent-color: var(--tt-accent); }
-.tt-check em { display: block; font-style: normal; font-size: 0.72rem; color: var(--tt-dim); }
+.tt-check em { display: block; font-style: normal; font-size: 0.845rem; color: var(--tt-dim); }
 
-.tt-note { font-size: 0.71rem; color: var(--tt-dim); margin-top: 8px; line-height: 1.5; }
-.tt-solve { font-size: 0.84rem; }
+.tt-note { font-size: 0.835rem; color: var(--tt-dim); margin-top: 8px; line-height: 1.5; }
+.tt-solve { font-size: 0.965rem; }
 .tt-solve strong { color: var(--tt-accent); }
 
 /* Prospective classes already added, listed under the button that adds them. */
@@ -752,7 +752,7 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
   grid-template-columns: auto 1fr auto auto auto;
   gap: 7px;
   align-items: center;
-  font-size: 0.76rem;
+  font-size: 0.885rem;
   padding: 4px 6px;
   border-radius: 5px;
   background: rgba(69, 211, 255, 0.07);
@@ -769,13 +769,13 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
 .tt-proslist-cr { color: var(--tt-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .tt-dist { display: grid; gap: 5px; }
-.tt-dist li { display: grid; grid-template-columns: 16px 1fr 34px; gap: 8px; align-items: center; font-size: 0.78rem; }
+.tt-dist li { display: grid; grid-template-columns: 16px 1fr 34px; gap: 8px; align-items: center; font-size: 0.905rem; }
 .tt-dist-label { font-weight: 700; }
 .tt-dist-bar { height: 8px; background: var(--tt-panel-2); border-radius: 999px; overflow: hidden; }
 .tt-dist-bar i { display: block; height: 100%; border-radius: 999px; }
 .tt-dist-num { text-align: right; color: var(--tt-dim); font-variant-numeric: tabular-nums; }
 
-.tt-terms { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.tt-terms { width: 100%; border-collapse: collapse; font-size: 0.865rem; }
 .tt-terms th {
   text-align: left;
   color: var(--tt-dim);
@@ -809,12 +809,12 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
   border-radius: 12px;
   padding: 18px;
 }
-.tt-modal h2 { font-size: 1rem; margin-bottom: 6px; }
-.tt-modal-hint { font-size: 0.78rem; color: var(--tt-dim); margin-bottom: 10px; line-height: 1.55; }
+.tt-modal h2 { font-size: 1.125rem; margin-bottom: 6px; }
+.tt-modal-hint { font-size: 0.905rem; color: var(--tt-dim); margin-bottom: 10px; line-height: 1.55; }
 .tt-modal textarea {
   width: 100%;
   font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: var(--tt-text);
   background: var(--tt-ink);
   border: 1px solid var(--tt-line);
@@ -858,7 +858,7 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
   .tt-f-year, .tt-f-term { grid-column: span 3; }
 }
 
-.tt-modal-err { color: #f0a3af; font-size: 0.8rem; margin-top: 8px; }
+.tt-modal-err { color: #f0a3af; font-size: 0.925rem; margin-top: 8px; }
 .tt-modal-actions { display: flex; gap: 7px; margin-top: 12px; align-items: center; }
 
 .tt-toast {
@@ -870,7 +870,7 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
   background: var(--tt-panel-2);
   border: 1px solid var(--tt-accent);
   color: var(--tt-text);
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   padding: 9px 16px;
   border-radius: 8px;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
@@ -906,8 +906,8 @@ td.tt-empty { padding: 26px; color: var(--tt-dim); text-align: center; }
   .tt-bar { flex-wrap: wrap; gap: 10px 14px; padding: 9px 12px; }
   .tt-readout { margin-left: 0; width: 100%; justify-content: space-between; gap: 8px; }
   .tt-read { flex: 1; min-width: 0; padding: 4px 8px; }
-  .tt-read-value { font-size: 1.35rem; }
-  .tt-read-foot, .tt-read-label { font-size: 0.6rem; }
+  .tt-read-value { font-size: 1.475rem; }
+  .tt-read-foot, .tt-read-label { font-size: 0.725rem; }
   .tt-read-credits { margin-left: 0; padding-left: 10px; min-width: 0; }
   .tt-main { padding-left: 12px; }
   .tt-side { margin-right: 12px; }

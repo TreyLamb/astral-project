@@ -91,7 +91,7 @@ function HUD({ save, score, combo, overdrive, overdriveLeft, wpm }) {
         <div className="sl-energy-bar-track">
           <div className="sl-energy-bar-fill" style={{ width: `${energyPct}%` }} />
         </div>
-        <span className="sl-hud-value" style={{ fontSize: '0.65rem' }}>
+        <span className="sl-hud-value" style={{ fontSize: '0.775rem' }}>
           {Math.floor(save.energy)}/100
         </span>
       </div>
@@ -101,7 +101,7 @@ function HUD({ save, score, combo, overdrive, overdriveLeft, wpm }) {
         <div className="sl-signal-bar-track">
           <div className="sl-signal-bar-fill" style={{ width: `${signalPct}%` }} />
         </div>
-        <span className="sl-hud-value" style={{ fontSize: '0.65rem' }}>
+        <span className="sl-hud-value" style={{ fontSize: '0.775rem' }}>
           {save.totalSignal} / {save.signalToNext}
         </span>
       </div>
@@ -787,7 +787,7 @@ export default function SignalLostGame() {
           spellCheck={false}
           disabled={!!story || paused}
         />
-        <span style={{ fontSize: '0.65rem', color: '#224433' }}>ESC=PAUSE</span>
+        <span style={{ fontSize: '0.775rem', color: '#224433' }}>ESC=PAUSE</span>
       </div>
 
       <SkillBar save={save} activeEffects={activeEffects} onSkill={activateSkill} />

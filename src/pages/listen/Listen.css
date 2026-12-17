@@ -9,7 +9,7 @@
   min-height: 100dvh;
   background: var(--lsn-bg);
   color: var(--lsn-text);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.5;
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
@@ -25,15 +25,15 @@
   background: var(--lsn-bg);
   border-bottom: 1px solid var(--lsn-line);
 }
-.lsn-bar h1 { flex: 1; margin: 0; font-size: 18px; font-weight: 600; }
-.lsn-hub { color: var(--lsn-dim); text-decoration: none; font-size: 14px; }
+.lsn-bar h1 { flex: 1; margin: 0; font-size: 20px; font-weight: 600; }
+.lsn-hub { color: var(--lsn-dim); text-decoration: none; font-size: 16px; }
 .lsn-icon {
   background: var(--lsn-panel);
   color: var(--lsn-text);
   border: 1px solid var(--lsn-line);
   border-radius: 8px;
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: 16px;
   min-height: 40px;
 }
 
@@ -44,11 +44,11 @@
   border: 1px solid var(--lsn-line);
   border-radius: 12px;
 }
-.lsn-panel h2 { font-size: 16px; margin: 6px 0; }
+.lsn-panel h2 { font-size: 18px; margin: 6px 0; }
 .lsn-panel ol { padding-left: 22px; margin: 6px 0 10px; }
 .lsn-panel li { margin: 4px 0; }
-.lsn-panel code { font-size: 13px; word-break: break-all; color: var(--lsn-accent); }
-.lsn-dim { color: var(--lsn-dim); font-size: 14px; }
+.lsn-panel code { font-size: 15px; word-break: break-all; color: var(--lsn-accent); }
+.lsn-dim { color: var(--lsn-dim); font-size: 16px; }
 
 .lsn-seg, .lsn-speeds { display: flex; gap: 6px; flex-wrap: wrap; }
 .lsn-seg button, .lsn-speeds button {
@@ -58,7 +58,7 @@
   color: var(--lsn-text);
   border: 1px solid var(--lsn-line);
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 17px;
 }
 .lsn-seg .lsn-pick, .lsn-speeds .lsn-pick {
   background: var(--lsn-accent);
@@ -66,10 +66,10 @@
   color: #06121f;
   font-weight: 600;
 }
-.lsn-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--lsn-dim); }
+.lsn-field { display: flex; flex-direction: column; gap: 6px; font-size: 16px; color: var(--lsn-dim); }
 .lsn-field select {
   min-height: 44px;
-  font-size: 16px;
+  font-size: 18px;
   background: var(--lsn-bg);
   color: var(--lsn-text);
   border: 1px solid var(--lsn-line);
@@ -81,19 +81,19 @@
 
 .lsn-paste {
   min-height: 64px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   border-radius: 14px;
   border: none;
   background: var(--lsn-accent);
   color: #06121f;
 }
-.lsn-note { margin: 0; color: #ffb86b; font-size: 15px; }
+.lsn-note { margin: 0; color: #ffb86b; font-size: 17px; }
 
 .lsn-text {
   width: 100%;
   box-sizing: border-box;
-  font-size: 16px;
+  font-size: 18px;
   background: var(--lsn-panel);
   color: var(--lsn-text);
   border: 1px solid var(--lsn-line);
@@ -105,7 +105,7 @@
 .lsn-controls button {
   min-height: 56px;
   min-width: 64px;
-  font-size: 20px;
+  font-size: 22px;
   background: var(--lsn-panel);
   color: var(--lsn-text);
   border: 1px solid var(--lsn-line);
@@ -113,7 +113,7 @@
 }
 .lsn-controls .lsn-play { flex: 1; font-weight: 600; }
 
-.lsn-status { margin: 0; color: var(--lsn-dim); font-size: 14px; min-height: 21px; }
+.lsn-status { margin: 0; color: var(--lsn-dim); font-size: 16px; min-height: 21px; }
 
 .lsn-wav, .lsn-link {
   background: none;
@@ -121,12 +121,12 @@
   color: var(--lsn-accent);
   border-radius: 10px;
   min-height: 44px;
-  font-size: 15px;
+  font-size: 17px;
 }
 .lsn-link { align-self: flex-start; border: none; padding: 0; min-height: 32px; }
 .lsn-wavbox { display: flex; flex-direction: column; gap: 6px; }
 .lsn-wavbox audio { width: 100%; }
-.lsn-wavbox a { color: var(--lsn-accent); font-size: 15px; }
+.lsn-wavbox a { color: var(--lsn-accent); font-size: 17px; }
 
 .lsn-read p { margin: 0 0 14px; }
 .lsn-read span { cursor: pointer; border-radius: 4px; transition: background 0.2s; }

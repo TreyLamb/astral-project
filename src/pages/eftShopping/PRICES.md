@@ -74,6 +74,10 @@ prices — that was checked and is a dead end for pricing.
 - `latestPriceSample` — `robustAvgPrice`, `minPrice`, `maxPrice`, `listingCount`, `volumeUnits`,
   `sampleTimeEpoch`
 - `lastValid30dPriceSample` — same shape, the last sample considered valid in 30 days
+- (2026-12-16) **Use the newest sample that has a price, not just the newest sample.** The latest pass can come back
+  empty (0 listings, no price) while the one before it saw offers: 1,317 of 4,050 PVE items at once, a can of herring
+  dropping from ~50k to its 8,643 trader price (Trey: *"that cant be right"*). `eftPriceBuild.js` and the scanner's
+  `prices.py` both fall back to `lastValid30dPriceSample`, which keeps its own time so the age shown stays honest.
 - `sparkLine` — 12 points of % change plus `totalChange`, for a trend arrow
 - `traderPrices[]` — per trader, per loyalty level, with currency
 

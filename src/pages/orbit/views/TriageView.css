@@ -4,22 +4,22 @@
 .orb-triage { display: flex; flex-direction: column; gap: 14px; }
 
 .orb-triage-toggle { display: flex; gap: 6px; }
-.orb-triage-intro { font-size: 0.82rem; color: var(--orb-muted); line-height: 1.5; margin: 0; }
+.orb-triage-intro { font-size: 0.945rem; color: var(--orb-muted); line-height: 1.5; margin: 0; }
 .orb-triage-intro strong { color: var(--orb-text); font-weight: 700; }
 .orb-triage-calcheck {
   display: flex; align-items: center; gap: 10px; cursor: pointer;
   padding: 10px 12px; border: 1px solid var(--orb-border); border-radius: 9px;
-  background: var(--orb-panel-2); color: var(--orb-text); font-size: 0.86rem; font-weight: 600;
+  background: var(--orb-panel-2); color: var(--orb-text); font-size: 0.985rem; font-weight: 600;
 }
 .orb-triage-calcheck:hover { border-color: var(--orb-accent); }
 .orb-triage-calcheck input { width: 18px; height: 18px; flex: none; accent-color: var(--orb-accent); cursor: pointer; }
 
 /* ---- AI cleanup (feature #5) ---- */
 .orb-triage-ai-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.orb-triage-ai-btn { font-size: 0.82rem; }
+.orb-triage-ai-btn { font-size: 0.945rem; }
 .orb-triage-ai-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .orb-triage-ai-btn:disabled:hover { border-color: var(--orb-border); color: var(--orb-text); }
-.orb-triage-ai-result { font-size: 0.8rem; color: var(--orb-muted); }
+.orb-triage-ai-result { font-size: 0.925rem; color: var(--orb-muted); }
 .orb-triage-ai-result-success { color: var(--orb-accent); }
 .orb-triage-ai-result-error { color: var(--orb-warn); }
 
@@ -28,9 +28,9 @@
 
 .orb-triage-card { display: flex; flex-direction: column; gap: 14px; touch-action: pan-y; }
 
-.orb-triage-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--orb-muted); }
+.orb-triage-meta { display: flex; justify-content: space-between; font-size: 0.885rem; color: var(--orb-muted); }
 
-.orb-triage-text { font-size: 1.15rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.orb-triage-text { font-size: 1.275rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 
 .orb-triage-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .orb-triage-actions .orb-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; }
@@ -38,19 +38,19 @@
 .orb-triage-actions kbd,
 .orb-triage-undo kbd,
 .orb-triage-legend kbd {
-  font-size: 0.7rem; font-weight: 700; border: 1px solid currentColor; border-radius: 4px;
+  font-size: 0.825rem; font-weight: 700; border: 1px solid currentColor; border-radius: 4px;
   padding: 0 4px; opacity: 0.7;
 }
 
-.orb-triage-note { font-size: 0.74rem; color: var(--orb-muted); opacity: 0.8; }
+.orb-triage-note { font-size: 0.865rem; color: var(--orb-muted); opacity: 0.8; }
 
 /* ---- inline task/project form ---- */
 .orb-triage-form { display: flex; flex-direction: column; gap: 10px; }
-.orb-triage-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--orb-muted); font-weight: 600; }
+.orb-triage-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.945rem; color: var(--orb-muted); font-weight: 600; }
 .orb-triage-field select,
 .orb-triage-field input {
   background: var(--orb-panel-2); border: 1px solid var(--orb-border); border-radius: 8px;
-  padding: 9px 10px; color: var(--orb-text); font: inherit; font-size: 0.9rem;
+  padding: 9px 10px; color: var(--orb-text); font: inherit; font-size: 1.025rem;
 }
 .orb-triage-field select:disabled { opacity: 0.5; }
 .orb-triage-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
@@ -58,14 +58,14 @@
 /* ---- footer: undo + discard + legend ---- */
 .orb-triage-footer { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .orb-triage-footer-row { display: flex; gap: 8px; }
-.orb-triage-legend { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.74rem; color: var(--orb-muted); text-align: center; }
+.orb-triage-legend { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.865rem; color: var(--orb-muted); text-align: center; }
 
 /* Discard is a small, de-emphasized side action now — not one of several
    equal-weight primary choices — so it's styled like Undo, not orb-btn-primary. */
 .orb-triage-discard {
   display: flex; align-items: center; gap: 6px;
   background: transparent; border: 1px solid var(--orb-border); border-radius: 8px;
-  padding: 7px 12px; color: var(--orb-muted); font: inherit; font-size: 0.8rem; font-weight: 600;
+  padding: 7px 12px; color: var(--orb-muted); font: inherit; font-size: 0.925rem; font-weight: 600;
   cursor: pointer;
 }
 .orb-triage-discard:hover { color: var(--orb-warn); border-color: var(--orb-warn); }
@@ -73,11 +73,11 @@
 /* ---- queue clear ---- */
 .orb-triage-zero {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  min-height: 260px; color: var(--orb-muted); font-size: 1rem;
+  min-height: 260px; color: var(--orb-muted); font-size: 1.125rem;
 }
 .orb-triage-zero-icon {
   width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: rgba(126, 200, 227, 0.14); color: var(--orb-accent); font-size: 1.6rem; font-weight: 700;
+  background: rgba(126, 200, 227, 0.14); color: var(--orb-accent); font-size: 1.725rem; font-weight: 700;
 }
 
 /* ---- all tasks ---- */
@@ -92,7 +92,7 @@
 .orb-triage-status-filter .orb-status-chip.active { background: rgba(126, 200, 227, 0.14); border-color: var(--orb-accent); color: var(--orb-accent); }
 
 .orb-triage-list { display: flex; flex-direction: column; gap: 8px; }
-.orb-triage-empty { color: var(--orb-muted); font-size: 0.9rem; padding: 24px; text-align: center; }
+.orb-triage-empty { color: var(--orb-muted); font-size: 1.025rem; padding: 24px; text-align: center; }
 
 @media (min-width: 560px) {
   .orb-triage-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }

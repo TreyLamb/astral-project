@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-10-04T17:27:13.200Z",
+ "generatedAt": "2026-12-17T02:51:02.110Z",
  "source": "mapgenie locked_door markers (npm run eft:markers) joined to itemNames.json (npm run eft:items)",
  "sourceNote": "Where a key is USED, not where it spawns. Re-run after either input is refreshed.",
- "lockCount": 258,
- "identifiedKeyCount": 193,
+ "lockCount": 259,
+ "identifiedKeyCount": 205,
  "maps": {
   "customs": [
    {
@@ -385,7 +385,7 @@
     "raw": "**Key:** Marked Key (Random - Jackets/Scavs)",
     "itemId": "5780cf7f2459777de4559322",
     "itemName": "Dorm room 314 marked key",
-    "itemShort": "Dorm mrk.",
+    "itemShort": "Dorm 314",
     "matchVia": "exact",
     "matchScore": 1,
     "code": "Mark."
@@ -733,7 +733,7 @@
    {
     "id": 43359,
     "cat": 957,
-    "title": "ZB-013 Gate (Factory)",
+    "title": "ZB-013 Gate",
     "room": "ZB-013 Gate",
     "lat": 1.0437540715107,
     "lng": -0.60317981870256,
@@ -745,11 +745,11 @@
     "lead": "",
     "notes": [
      {
-      "label": "Key Locations",
-      "text": "Factory Exit Key • Factory Exit Key"
+      "label": "ZB-013 Key",
+      "text": "randomly appears in jackets / on scavs."
      }
     ],
-    "raw": "**Key Locations:** \n- [Factory Exit Key](https://mapgenie.io/tarkov/maps/customs?locationIds=30090) \n- [Factory Exit Key](https://mapgenie.io/tarkov/maps/customs?locationIds=30122)",
+    "raw": "**ZB-013 Key** - randomly appears in jackets / on scavs.",
     "itemId": null,
     "itemName": null,
     "itemShort": null,
@@ -851,12 +851,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Reshala's Bunkhouse Key (on Reshala)\n\n**Behind the Lock:** \n- Valuables\n- Loose Loot",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Reshala's Bunkh…"
+    "itemId": "68e95f4fa4a577e907015787",
+    "itemName": "Reshala's bunkhouse key",
+    "itemShort": "Reshala",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "Reshala"
    },
    {
     "id": 500345,
@@ -1283,12 +1283,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Compartment C-3 Key Card  \nObtained from BTR driver during the Boreas story chapter  \n**Behind the Lock:** ??",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Compartment C-3…"
+    "itemId": "69bb3f7df94327bc0f0230c9",
+    "itemName": "Compartment C-3 keycard",
+    "itemShort": "C-3",
+    "matchVia": "fuzzy",
+    "matchScore": 1,
+    "code": "C-3"
    },
    {
     "id": 931913,
@@ -1305,12 +1305,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** [Boreas Engine Room Keycard](https://mapgenie.io/tarkov/maps/icebreaker?locationIds=932418)  \n**Behind the Lock:** ??",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Boreas Engine R…"
+    "itemId": "69bb3e54d6c67f6265004ab9",
+    "itemName": "Boreas engine room keycard",
+    "itemShort": "ER",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "ER"
    },
    {
     "id": 932093,
@@ -1591,12 +1591,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** [Compartment C-1 Keycard](https://mapgenie.io/tarkov/maps/icebreaker?locationIds=932122)  \n**Behind the Lock:** ??",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Compartment C-1…"
+    "itemId": "69bb3f278af9f360ee010a7a",
+    "itemName": "Compartment C-1 keycard",
+    "itemShort": "С-1",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "С-1"
    },
    {
     "id": 932122,
@@ -1987,8 +1987,8 @@
     "cat": 957,
     "title": "Unknown Keycard Scanner ??",
     "room": "Unknown Keycard Scanner ??",
-    "lat": 0.91515762280582,
-    "lng": -0.44531643390874,
+    "lat": 0.91515762280348,
+    "lng": -0.44531643390528,
     "keyName": "",
     "keyHint": "",
     "mechanism": "There is a key card scanner on the wall next to a blast door",
@@ -2182,12 +2182,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Shared bedroom marked key (Jackets/Drawers/Scavs)",
-    "itemId": "62987dfc402c7f69bf010923",
-    "itemName": "Shared bedroom marked key",
-    "itemShort": "Bedroom",
-    "matchVia": "exact",
-    "matchScore": 1,
-    "code": "Bedroom"
+    "itemId": null,
+    "itemName": null,
+    "itemShort": null,
+    "matchVia": "none",
+    "matchScore": 0,
+    "code": "Shared bedroom…"
    },
    {
     "id": 193360,
@@ -2525,7 +2525,7 @@
     "raw": "**Key Required:** RB-VO Key (Jackets/Scavs)",
     "itemId": "5d80c62a86f7744036212b3f",
     "itemName": "RB-VO marked key",
-    "itemShort": "RB-VO mrk.",
+    "itemShort": "RB-VO",
     "matchVia": "fuzzy",
     "matchScore": 0.917,
     "code": "RB-VO"
@@ -2905,11 +2905,11 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** RB-PKPTS Key    \n**Behind the Lock:**\n- High Tech Spawns (Virtex, VPX, Military cables)\n- Valuables",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
+    "itemId": "68e9654d72488961110dbf69",
+    "itemName": "RB-PKPTS key",
+    "itemShort": "RB-PKPTS",
+    "matchVia": "exact",
+    "matchScore": 1,
     "code": "RB-PKPTS"
    },
    {
@@ -2973,7 +2973,7 @@
     "raw": "**Key Required:** RB-BK Key (10 uses) (Jackets/Scavs)",
     "itemId": "5d80c60f86f77440373c4ece",
     "itemName": "RB-BK marked key",
-    "itemShort": "RB-BK mrk.",
+    "itemShort": "RB-BK",
     "matchVia": "fuzzy",
     "matchScore": 0.917,
     "code": "RB-BK"
@@ -3899,12 +3899,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Knossos LLC Facility key  \n**Behind the Lock:** Transition to The Labyrinth Map",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Knossos LLC Fac…"
+    "itemId": "679b9716597ba2ed120c3d3f",
+    "itemName": "Knossos LLC facility key",
+    "itemShort": "Knossos",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "Knossos"
    },
    {
     "id": 497943,
@@ -4003,10 +4003,10 @@
     "raw": "**Key Required:** Chekannaya 15 Apartment Key (Jackets/Drawers/Scavs)\n\n**Behind the Lock:** \n- Loose Valuables (GPUS, Bitcoins, Gold chains)",
     "itemId": "63a39fc0af870e651d58e6ae",
     "itemName": "Chekannaya 15 apartment key",
-    "itemShort": "Chek 15",
+    "itemShort": "Chek. 15",
     "matchVia": "exact",
     "matchScore": 1,
-    "code": "Chek 15"
+    "code": "Chek. 15"
    },
    {
     "id": 249455,
@@ -4640,10 +4640,10 @@
     "raw": "**Key Required:** Chekannaya 15 apartment key (Jackets/Drawers/Scavs)  \n**Behind the Lock:** Electronics, Valuables, Stims",
     "itemId": "63a39fc0af870e651d58e6ae",
     "itemName": "Chekannaya 15 apartment key",
-    "itemShort": "Chek 15",
+    "itemShort": "Chek. 15",
     "matchVia": "exact",
     "matchScore": 1,
-    "code": "Chek 15"
+    "code": "Chek. 15"
    },
    {
     "id": 272178,
@@ -5256,12 +5256,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Cardinal Apartment Key      \n**Behind the Lock:** Valuables, loose loot, toolboxes, dufflebags, PC, safe (locked), safe (Terragroup Labs keycard (black)),",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Cardinal Apartm…"
+    "itemId": "68c165f1903341d88b092b2a",
+    "itemName": "Cardinal apartment key",
+    "itemShort": "Cardinal",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "Cardinal"
    }
   ],
   "the-lab": [
@@ -5510,7 +5510,7 @@
    {
     "id": 31827,
     "cat": 957,
-    "title": "Manager's Office (Lk.MO)",
+    "title": "Manager's Office (TGL MO)",
     "room": "Manager's Office",
     "lat": 0.6568158098645,
     "lng": -0.22534265252784,
@@ -5527,7 +5527,7 @@
     "itemShort": "TGL MO",
     "matchVia": "fuzzy",
     "matchScore": 0.9,
-    "code": "Lk.MO"
+    "code": "TGL MO"
    },
    {
     "id": 31828,
@@ -5675,6 +5675,28 @@
     "matchVia": "none",
     "matchScore": 0,
     "code": ""
+   },
+   {
+    "id": 939364,
+    "cat": 957,
+    "title": "Black Division Armory",
+    "room": "Black Division Armory",
+    "lat": 0.59802524305962,
+    "lng": -0.70139292123554,
+    "keyName": "",
+    "keyHint": "",
+    "mechanism": "??",
+    "kind": "unknown",
+    "behind": [],
+    "lead": "",
+    "notes": [],
+    "raw": "**Key Required:** ??  \n**Behind the Lock:** ??",
+    "itemId": null,
+    "itemName": null,
+    "itemShort": null,
+    "matchVia": "none",
+    "matchScore": 0,
+    "code": ""
    }
   ],
   "the-labyrinth": [
@@ -5695,11 +5717,11 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Key 01  \n**Behind the Lock:** [Toxic Pool Drainage Button](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=463985)",
-    "itemId": null,
-    "itemName": null,
+    "itemId": "679baa2c61f588ae2b062a24",
+    "itemName": "Key 01",
     "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
+    "matchVia": "exact",
+    "matchScore": 1,
     "code": "Key 01"
    },
    {
@@ -5717,11 +5739,11 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Key 04:\n- [Key 04](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=466068)\n- [Key 04](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=466069)\n- [Key 04](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=466070)\n- [Key 04](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=466071)\n- [Key 04](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=466072)\n- [Key 04 ](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=466073)  \n  \n**Behind the Lock:** ??",
-    "itemId": null,
-    "itemName": null,
+    "itemId": "679baa9091966fe40408f149",
+    "itemName": "Key 04",
     "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
+    "matchVia": "exact",
+    "matchScore": 1,
     "code": "Key 04"
    },
    {
@@ -5761,12 +5783,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Corpse Room Key - 6 Possible Spawns:\n- [Corpse Room Key](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=463977)\n- [Corpse Room Key](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=465102)\n- [Corpse Room Key](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=465105)\n- [Corpse Room Key](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=465107)\n- [Corpse Room Key](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=465113)  \n- [Corpse Room Key](https://mapgenie.io/tarkov/maps/labyrinth?locationIds=465115)  \n\n**Behind the Lock:** ??",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Corpse Room"
+    "itemId": "679bab714e9ca6b3d80586b4",
+    "itemName": "Corpse room key",
+    "itemShort": "Corpses",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "Corpses"
    },
    {
     "id": 464004,
@@ -5805,11 +5827,11 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Key 03 (4 possible spawns)  \n**Behind the Lock:** ??",
-    "itemId": null,
-    "itemName": null,
+    "itemId": "679baa5a59b8961f370dd685",
+    "itemName": "Key 03",
     "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
+    "matchVia": "exact",
+    "matchScore": 1,
     "code": "Key 03"
    },
    {
@@ -5851,12 +5873,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Observation room key (Found in Dead Scientists hands)\n\n**Behind the Lock:** Valuables",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Observation room"
+    "itemId": "679baace4e9ca6b3d80586b2",
+    "itemName": "Observation room key",
+    "itemShort": "Observe",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "Observe"
    }
   ],
   "woods": [
@@ -5977,12 +5999,12 @@
     "lead": "",
     "notes": [],
     "raw": "**Key Required:** Old House Toilet Key\n  \n**Behind the Lock:** \n- 6-STEN-140-M Tank Battery spawn beside toilet\n- ??",
-    "itemId": null,
-    "itemName": null,
-    "itemShort": null,
-    "matchVia": "none",
-    "matchScore": 0,
-    "code": "Old House Toilet"
+    "itemId": "6939948dc2ceb9acd7082eb2",
+    "itemName": "Old house toilet key",
+    "itemShort": "Depot T.",
+    "matchVia": "exact",
+    "matchScore": 1,
+    "code": "Depot T."
    }
   ]
  }

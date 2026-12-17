@@ -2,7 +2,7 @@
 
 For Claude. Windows changes Trey made on purpose that a Windows update can quietly undo.
 
-**Last checked:** 2026-10-23
+**Last checked:** 2026-10-23 on the laptop (`T10544790`); 2026-12-15 on the desktop (`DESKTOP-69IQP9J`)
 
 ## How to use this file
 
@@ -16,9 +16,9 @@ For Claude. Windows changes Trey made on purpose that a Windows update can quiet
 - **Adding a setting:** give it a heading with the date, plus **Check**, **Fix** and **Revert**
   blocks. All of them should run from a plain, non-admin PowerShell where possible.
 
-Machine these were set on: ASUS Vivobook 16 M1607KA (`T10544790`), Windows 11 Home 26200.
-If `$env:COMPUTERNAME` is different, the settings may never have been applied on this machine.
-Ask before applying them there; don't treat it as drift.
+Two machines: the laptop, ASUS Vivobook 16 M1607KA (`T10544790`), and the desktop, Lenovo 90S1000CUS
+(`DESKTOP-69IQP9J`). Each section says which machine(s) it was applied on. On a machine it was never applied
+to, ask before applying it; don't treat it as drift. (2026-12-15: sections 1 and 2 are NOT on the desktop.)
 
 ---
 
@@ -83,4 +83,53 @@ foreach ($g in '5ca83367-6e45-459f-a27b-476b1d01c936','7648efa3-dd9c-4e3e-b566-5
   powercfg /setacvalueindex SCHEME_CURRENT $B $g 1; powercfg /setdcvalueindex SCHEME_CURRENT $B $g 1 }
 powercfg /change hibernate-timeout-ac 0; powercfg /change hibernate-timeout-dc 0
 powercfg /setactive SCHEME_CURRENT
+```
+
+---
+
+## 3. Copilot removed and kept off — set 2026-12-15 on the desktop (`DESKTOP-69IQP9J`)
+
+Trey never uses it and it was running 10 background processes (started with `--no-startup-window`).
+Removed: the Copilot app (a desktop install in `C:\Program Files (x86)\Microsoft\Copilot`) and the
+"Microsoft 365 Copilot" app (`Microsoft.MicrosoftOfficeHub`; Word, Excel etc. do not need it). Policies set:
+Windows Copilot off, remove-the-Copilot-app, Recall off (`DisableAIDataAnalysis`), Edge's Copilot sidebar off.
+Not this: `copilot-runtime.exe` under VS Code is GitHub Copilot inside the editor; leave it alone.
+Gotcha: even `HKCU:\Software\Policies` refuses writes from a non-admin shell, so the policies need the UAC prompt.
+Watch: on 2026-12-15 `RemoveMicrosoftCopilotApp` and Edge `HubsSidebarEnabled` were gone minutes after being written
+(cause not found); rewritten, they held. If this check keeps failing on those two, something is deleting them.
+
+**Check**: passes if this prints `True`:
+```powershell
+$p = 'HKLM:\Software\Policies\Microsoft\Windows'
+-not (Test-Path 'C:\Program Files (x86)\Microsoft\Copilot\Application') -and
+-not (Get-AppxPackage Microsoft.Copilot) -and -not (Get-AppxPackage Microsoft.MicrosoftOfficeHub) -and
+((Get-ItemProperty "$p\WindowsCopilot" -EA 0).TurnOffWindowsCopilot -eq 1) -and
+((Get-ItemProperty "$p\WindowsAI" -EA 0).RemoveMicrosoftCopilotApp -eq 1)
+```
+
+**Fix**: the first block is silent. The second shows a Windows admin (UAC) prompt, so ask first:
+```powershell
+Get-CimInstance Win32_Process | ? { $_.ExecutablePath -like 'C:\Program Files (x86)\Microsoft\Copilot\*' } | % { Stop-Process -Id $_.ProcessId -Force }
+Get-AppxPackage Microsoft.Copilot, Microsoft.MicrosoftOfficeHub | Remove-AppxPackage
+```
+```powershell
+$setup = Get-ChildItem 'C:\Program Files (x86)\Microsoft\Copilot\Application\*\Installer\copilot_setup.exe' -EA 0 | Select -First 1 -Expand FullName
+if ($setup) { Start-Process $setup '--uninstall --mscopilot --channel=stable --system-level --force-uninstall' -Verb RunAs -Wait }
+$cmd = @'
+foreach ($s in @(@('HKLM:\Software\Policies\Microsoft\Windows\WindowsCopilot','TurnOffWindowsCopilot',1),
+  @('HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot','TurnOffWindowsCopilot',1),
+  @('HKLM:\Software\Policies\Microsoft\Windows\WindowsAI','RemoveMicrosoftCopilotApp',1),
+  @('HKLM:\Software\Policies\Microsoft\Windows\WindowsAI','DisableAIDataAnalysis',1),
+  @('HKLM:\Software\Policies\Microsoft\Edge','HubsSidebarEnabled',0),
+  @('HKLM:\Software\Policies\Microsoft\Edge','CopilotPageContext',0))) {
+  New-Item $s[0] -Force | Out-Null; New-ItemProperty $s[0] -Name $s[1] -Value $s[2] -PropertyType DWord -Force | Out-Null }
+'@
+Start-Process pwsh '-NoProfile', '-Command', $cmd -Verb RunAs -Wait -WindowStyle Hidden
+```
+
+**Revert**: delete the policy values (admin), then reinstall Copilot from the Microsoft Store if wanted:
+```powershell
+Remove-ItemProperty 'HKLM:\Software\Policies\Microsoft\Windows\WindowsCopilot','HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot' TurnOffWindowsCopilot
+Remove-ItemProperty 'HKLM:\Software\Policies\Microsoft\Windows\WindowsAI' RemoveMicrosoftCopilotApp, DisableAIDataAnalysis
+Remove-ItemProperty 'HKLM:\Software\Policies\Microsoft\Edge' HubsSidebarEnabled, CopilotPageContext
 ```

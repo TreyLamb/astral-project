@@ -27,7 +27,7 @@
   border: none;
   border-radius: 8px;
   padding: 12px 24px;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 700;
   cursor: pointer;
   transition: opacity 0.12s, transform 0.1s;
@@ -45,7 +45,7 @@
 .sq-btn-start {
   background: linear-gradient(135deg, #00d4ff 0%, #9b5de5 100%);
   color: #fff;
-  font-size: 1.05rem;
+  font-size: 1.175rem;
   padding: 14px 36px;
   border-radius: 10px;
   width: 100%;
@@ -57,7 +57,7 @@
   border: none;
   color: #4a6a8a;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   padding: 4px 0;
   transition: color 0.15s;
   font-family: inherit;
@@ -70,7 +70,7 @@
   border-radius: 6px;
   color: #4a6a8a;
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   padding: 4px 10px;
   transition: color 0.15s, border-color 0.15s;
   font-family: inherit;
@@ -91,7 +91,7 @@
 }
 
 .sq-home-title {
-  font-size: 3.6rem;
+  font-size: 3.725rem;
   font-weight: 900;
   color: #00d4ff;
   letter-spacing: -0.04em;
@@ -105,7 +105,7 @@
 }
 
 .sq-home-sub {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: #4a6a8a;
   margin-top: 8px;
   font-family: 'Fira Code', monospace;
@@ -128,7 +128,7 @@
 }
 
 .sq-player-level {
-  font-size: 2rem;
+  font-size: 2.125rem;
   font-weight: 900;
   color: #ffd700;
   text-shadow: 0 0 20px rgba(255,215,0,0.4);
@@ -138,19 +138,19 @@
 .sq-player-info { flex: 1; }
 
 .sq-player-rank {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 700;
   color: #c8d8f0;
 }
 
 .sq-player-xp {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: #4a6a8a;
   margin-top: 2px;
 }
 
 .sq-player-floors {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: #4a6a8a;
   text-align: right;
 }
@@ -163,7 +163,7 @@
 }
 
 .sq-ach-badge {
-  font-size: 1.2rem;
+  font-size: 1.325rem;
   cursor: help;
   transition: transform 0.15s;
 }
@@ -189,7 +189,7 @@
 .sq-xp-bar-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: #4a6a8a;
   margin-top: 4px;
 }
@@ -216,7 +216,7 @@
 }
 
 .sq-hp-label {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 700;
   font-family: 'Fira Code', monospace;
   min-width: 70px;
@@ -248,16 +248,16 @@
 .sq-mode-dungeon:hover  { border-color: #ff4455; }
 .sq-mode-campaign:hover { border-color: #9b5de5; }
 
-.sq-mode-big-icon { font-size: 1.8rem; margin-bottom: 8px; }
-.sq-mode-big-name { font-size: 1.1rem; font-weight: 700; color: #e8f0ff; margin-bottom: 4px; }
-.sq-mode-big-desc { font-size: 0.82rem; color: #4a6a8a; line-height: 1.5; }
-.sq-mode-big-sub  { font-size: 0.78rem; color: #2a5a8a; margin-top: 4px; }
+.sq-mode-big-icon { font-size: 1.925rem; margin-bottom: 8px; }
+.sq-mode-big-name { font-size: 1.225rem; font-weight: 700; color: #e8f0ff; margin-bottom: 4px; }
+.sq-mode-big-desc { font-size: 0.945rem; color: #4a6a8a; line-height: 1.5; }
+.sq-mode-big-sub  { font-size: 0.905rem; color: #2a5a8a; margin-top: 4px; }
 
 .sq-mode-rec {
   position: absolute;
   top: 12px;
   right: 16px;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: #00d4ff;
   font-weight: 700;
 }
@@ -292,14 +292,14 @@
 }
 
 .sq-levelup-burst {
-  font-size: 2rem;
+  font-size: 2.125rem;
   margin-bottom: 12px;
   animation: sq-spin 1s linear infinite;
   display: inline-block;
 }
 
 .sq-levelup-title {
-  font-size: 2.4rem;
+  font-size: 2.525rem;
   font-weight: 900;
   color: #ffd700;
   text-shadow: 0 0 30px rgba(255,215,0,0.6);
@@ -308,7 +308,7 @@
 }
 
 .sq-levelup-levels {
-  font-size: 1.8rem;
+  font-size: 1.925rem;
   font-weight: 700;
   color: #8aa8c8;
   margin-bottom: 12px;
@@ -318,12 +318,12 @@
 
 .sq-levelup-new {
   color: #ffd700;
-  font-size: 2.4rem;
+  font-size: 2.525rem;
   text-shadow: 0 0 20px rgba(255,215,0,0.8);
 }
 
 .sq-levelup-unlock {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: #00d4ff;
   background: #0a1a2a;
   border: 1px solid #1e3a5f;
@@ -354,7 +354,7 @@
 }
 
 .sq-tut-progress-label {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #4a6a8a;
 }
 
@@ -386,7 +386,7 @@
 }
 
 .sq-tut-concept {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -395,21 +395,21 @@
 }
 
 .sq-tut-title {
-  font-size: 1.6rem;
+  font-size: 1.725rem;
   font-weight: 700;
   color: #e8f0ff;
   margin: 0 0 14px;
 }
 
 .sq-tut-story {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: #8aa8c8;
   line-height: 1.7;
   margin: 0 0 24px;
 }
 
 .sq-tut-mission-badge {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -418,7 +418,7 @@
 }
 
 .sq-tut-wall {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: #4a6a8a;
   font-style: italic;
   margin-top: 8px;
@@ -435,20 +435,20 @@
 }
 
 .sq-tut-complete-icon {
-  font-size: 3rem;
+  font-size: 3.125rem;
   color: #00ff88;
   margin-bottom: 8px;
 }
 
 .sq-tut-complete-xp {
-  font-size: 1.4rem;
+  font-size: 1.525rem;
   font-weight: 700;
   color: #ffd700;
   margin-bottom: 16px;
 }
 
 .sq-tut-completion {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: #8aa8c8;
   line-height: 1.7;
   margin: 0 0 24px;
@@ -470,7 +470,7 @@
   color: #00d4ff;
   cursor: pointer;
   font-family: 'Fira Code', 'Courier New', monospace;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   padding: 4px 10px;
   transition: background 0.12s, border-color 0.12s;
 }
@@ -486,13 +486,13 @@
 }
 
 .sq-dungeon-title {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   font-weight: 700;
   color: #c8d8f0;
 }
 
 .sq-dungeon-map-sub {
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   color: #4a6a8a;
   margin: 8px 0 24px;
 }
@@ -518,18 +518,18 @@
 .sq-floor-card.cleared { border-color: #00ff8830; }
 .sq-floor-card.locked  { opacity: 0.5; }
 
-.sq-floor-emoji { font-size: 2.4rem; margin-bottom: 8px; }
-.sq-floor-name  { font-size: 1rem; font-weight: 700; color: #e8f0ff; margin-bottom: 4px; }
-.sq-floor-theme { font-size: 0.78rem; color: #4a6a8a; margin-bottom: 10px; }
+.sq-floor-emoji { font-size: 2.525rem; margin-bottom: 8px; }
+.sq-floor-name  { font-size: 1.125rem; font-weight: 700; color: #e8f0ff; margin-bottom: 4px; }
+.sq-floor-theme { font-size: 0.905rem; color: #4a6a8a; margin-bottom: 10px; }
 
-.sq-floor-status        { font-size: 0.78rem; color: #4a6a8a; margin-bottom: 12px; }
+.sq-floor-status        { font-size: 0.905rem; color: #4a6a8a; margin-bottom: 12px; }
 .sq-floor-status.cleared { color: #00ff88; }
-.sq-floor-lock          { font-size: 0.78rem; color: #ff4455; margin-bottom: 12px; }
+.sq-floor-lock          { font-size: 0.905rem; color: #ff4455; margin-bottom: 12px; }
 
 .sq-floor-enter {
   width: 100%;
   padding: 10px;
-  font-size: 0.88rem;
+  font-size: 1.005rem;
 }
 
 /* Floor intro */
@@ -540,15 +540,15 @@
   text-align: center;
 }
 
-.sq-dungeon-intro-emoji { font-size: 4rem; margin-bottom: 16px; }
-.sq-dungeon-intro-name  { font-size: 1.8rem; font-weight: 700; color: #e8f0ff; margin: 0 0 12px; }
-.sq-dungeon-intro-text  { font-size: 0.95rem; color: #8aa8c8; line-height: 1.7; margin: 0 0 24px; }
+.sq-dungeon-intro-emoji { font-size: 4.125rem; margin-bottom: 16px; }
+.sq-dungeon-intro-name  { font-size: 1.925rem; font-weight: 700; color: #e8f0ff; margin: 0 0 12px; }
+.sq-dungeon-intro-text  { font-size: 1.075rem; color: #8aa8c8; line-height: 1.7; margin: 0 0 24px; }
 
 .sq-dungeon-intro-rules {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #4a6a8a;
   background: #0a1020;
   border: 1px solid #1e3a5f;
@@ -575,7 +575,7 @@
 }
 
 .sq-combat-floor-name {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #4a6a8a;
 }
 
@@ -593,7 +593,7 @@
 .sq-player-hp-section { flex: 1; }
 
 .sq-hp-title {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: #4a6a8a;
   font-weight: 700;
   text-transform: uppercase;
@@ -610,12 +610,12 @@
 }
 
 .sq-combat-enemy-count {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: #4a6a8a;
 }
 
 .sq-combat-session-xp {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-weight: 700;
   color: #ffd700;
 }
@@ -644,7 +644,7 @@
 }
 
 .sq-monster-emoji {
-  font-size: 3rem;
+  font-size: 3.125rem;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -652,14 +652,14 @@
 .sq-monster-info { flex: 1; }
 
 .sq-monster-name {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   font-weight: 700;
   color: #e8f0ff;
   margin-bottom: 2px;
 }
 
 .sq-monster-title {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -689,7 +689,7 @@
 }
 
 .sq-monster-hp-label {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #ff6688;
   font-family: 'Fira Code', monospace;
   min-width: 60px;
@@ -697,7 +697,7 @@
 }
 
 .sq-monster-dialogue {
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   color: #8a6a9a;
   font-style: italic;
   border-top: 1px solid #2a1a3a;
@@ -714,26 +714,26 @@
 }
 
 .sq-dungeon-result-icon {
-  font-size: 5rem;
+  font-size: 5.125rem;
   margin-bottom: 16px;
 }
 
 .sq-dungeon-result-title {
-  font-size: 1.8rem;
+  font-size: 1.925rem;
   font-weight: 700;
   color: #e8f0ff;
   margin: 0 0 12px;
 }
 
 .sq-dungeon-result-text {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: #8aa8c8;
   line-height: 1.7;
   margin: 0 0 20px;
 }
 
 .sq-dungeon-result-xp {
-  font-size: 1.3rem;
+  font-size: 1.425rem;
   font-weight: 700;
   color: #ffd700;
   margin-bottom: 8px;
@@ -750,7 +750,7 @@
 .sq-menu-section { margin-bottom: 28px; }
 
 .sq-section-label {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -778,9 +778,9 @@
 .sq-diff-card:hover { border-color: #3a6a9f; transform: translateY(-2px); }
 .sq-diff-card.selected { box-shadow: 0 0 16px rgba(0,212,255,0.1); }
 
-.sq-diff-emoji { font-size: 1.6rem; margin-bottom: 8px; }
-.sq-diff-label { font-size: 0.95rem; font-weight: 700; color: #c8d8f0; margin-bottom: 4px; }
-.sq-diff-hints { font-size: 0.74rem; color: #4a6a8a; }
+.sq-diff-emoji { font-size: 1.725rem; margin-bottom: 8px; }
+.sq-diff-label { font-size: 1.075rem; font-weight: 700; color: #c8d8f0; margin-bottom: 4px; }
+.sq-diff-hints { font-size: 0.865rem; color: #4a6a8a; }
 
 .sq-mode-grid {
   display: grid;
@@ -801,16 +801,16 @@
 .sq-mode-card:hover   { border-color: #3a6a9f; transform: translateY(-2px); }
 .sq-mode-card.selected { border-color: #00d4ff; background: #0d1e3a; }
 
-.sq-mode-icon { font-size: 1.6rem; margin-bottom: 8px; }
-.sq-mode-name { font-size: 0.95rem; font-weight: 700; color: #c8d8f0; margin-bottom: 4px; }
-.sq-mode-desc { font-size: 0.78rem; color: #4a6a8a; line-height: 1.5; }
+.sq-mode-icon { font-size: 1.725rem; margin-bottom: 8px; }
+.sq-mode-name { font-size: 1.075rem; font-weight: 700; color: #c8d8f0; margin-bottom: 4px; }
+.sq-mode-desc { font-size: 0.905rem; color: #4a6a8a; line-height: 1.5; }
 
 .sq-ref-toggle {
   background: none;
   border: none;
   color: #4a6a8a;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   padding: 4px 0;
   width: 100%;
   text-align: center;
@@ -835,7 +835,7 @@
 .sq-ref-col { flex: 1; min-width: 200px; }
 
 .sq-ref-heading {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -846,7 +846,7 @@
 .sq-ref-row {
   display: flex;
   gap: 10px;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   margin-bottom: 5px;
   font-family: 'Fira Code', 'Courier New', monospace;
 }
@@ -855,7 +855,7 @@
 .sq-ref-cols  { color: #8aa8c8; }
 
 .sq-ref-kw {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   font-family: 'Fira Code', 'Courier New', monospace;
   color: #8aa8c8;
   margin-bottom: 4px;
@@ -885,7 +885,7 @@
   border: none;
   color: #2a4a6a;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   padding: 0;
   margin-right: 4px;
   transition: color 0.15s;
@@ -894,8 +894,8 @@
 .sq-give-up-btn:hover { color: #8aa8c8; }
 
 .sq-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.sq-stat-val { font-size: 0.95rem; font-weight: 700; line-height: 1; }
-.sq-stat-lbl { font-size: 0.68rem; color: #4a6a8a; text-transform: uppercase; letter-spacing: 0.05em; }
+.sq-stat-val { font-size: 1.075rem; font-weight: 700; line-height: 1; }
+.sq-stat-lbl { font-size: 0.805rem; color: #4a6a8a; text-transform: uppercase; letter-spacing: 0.05em; }
 
 .sq-timer-stat { min-width: 90px; }
 
@@ -925,7 +925,7 @@
 }
 
 .sq-card-type {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -934,14 +934,14 @@
 }
 
 .sq-card-title {
-  font-size: 1.3rem;
+  font-size: 1.425rem;
   font-weight: 700;
   color: #e8f0ff;
   margin: 0 0 8px;
 }
 
 .sq-card-prompt {
-  font-size: 0.92rem;
+  font-size: 1.045rem;
   color: #8aa8c8;
   line-height: 1.6;
   margin: 0 0 16px;
@@ -952,7 +952,7 @@
 /* Fill-blank */
 .sq-fill-template {
   font-family: 'Fira Code', 'Courier New', monospace;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: #c8d8f0;
   background: #050a12;
   border: 1px solid #1e3a5f;
@@ -973,7 +973,7 @@
   border-radius: 6px;
   color: #00ff88;
   font-family: 'Fira Code', 'Courier New', monospace;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   padding: 4px 10px;
   outline: none;
   min-width: 80px;
@@ -985,7 +985,7 @@
 
 /* Write-query / fix-bug */
 .sq-bug-label {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: #ffd700;
   font-weight: 600;
 }
@@ -997,7 +997,7 @@
   border-radius: 8px;
   color: #00ff88;
   font-family: 'Fira Code', 'Courier New', monospace;
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   padding: 14px;
   resize: vertical;
   outline: none;
@@ -1008,7 +1008,7 @@
 .sq-write-input:focus   { border-color: #00d4ff; box-shadow: 0 0 10px rgba(0,212,255,0.15); }
 .sq-write-input:disabled { opacity: 0.6; }
 
-.sq-ctrl-hint { font-size: 0.72rem; color: #2a4a6a; }
+.sq-ctrl-hint { font-size: 0.845rem; color: #2a4a6a; }
 
 /* Multiple choice */
 .sq-mc-grid {
@@ -1028,7 +1028,7 @@
   color: #8aa8c8;
   font-family: inherit;
 }
-.sq-mc-opt code { font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.83rem; color: inherit; }
+.sq-mc-opt code { font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.955rem; color: inherit; }
 .sq-mc-opt:hover:not(:disabled) { border-color: #00d4ff; background: #0d1e3a; color: #c8d8f0; }
 .sq-mc-opt:disabled { cursor: default; }
 .sq-mc-opt.correct { border-color: #00ff88; background: #041a0f; color: #00ff88; }
@@ -1041,7 +1041,7 @@
   border-radius: 8px;
   padding: 14px;
   font-family: 'Fira Code', 'Courier New', monospace;
-  font-size: 0.83rem;
+  font-size: 0.955rem;
   color: #00d4ff;
   white-space: pre-wrap;
   margin: 0 0 10px;
@@ -1062,7 +1062,7 @@
   border-radius: 6px;
   color: #4a6a8a;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   padding: 8px 14px;
   text-align: left;
   transition: color 0.15s, border-color 0.15s;
@@ -1071,7 +1071,7 @@
 .sq-hint-btn:hover { color: #ffd700; border-color: #ffd700; }
 
 .sq-hint-text {
-  font-size: 0.84rem;
+  font-size: 0.965rem;
   color: #ffd700;
   padding: 8px 12px;
   background: #150f00;
@@ -1081,7 +1081,7 @@
 }
 
 .sq-hint-reveal {
-  font-size: 0.84rem;
+  font-size: 0.965rem;
   color: #ff9900;
   padding: 8px 12px;
   background: #150800;
@@ -1100,20 +1100,20 @@
 .sq-feedback.correct { background: #041a0f; border: 1px solid #00ff88; }
 .sq-feedback.wrong   { background: #1a0408; border: 1px solid #ff3355; }
 
-.sq-fb-icon { font-size: 1rem; margin-right: 8px; }
-.sq-fb-msg  { font-weight: 700; font-size: 0.92rem; }
+.sq-fb-icon { font-size: 1.125rem; margin-right: 8px; }
+.sq-fb-msg  { font-weight: 700; font-size: 1.045rem; }
 .sq-feedback.correct .sq-fb-msg { color: #00ff88; }
 .sq-feedback.wrong   .sq-fb-msg { color: #ff3355; }
 
 .sq-fb-answer {
   margin-top: 8px;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: #8aa8c8;
 }
 .sq-fb-answer code {
   font-family: 'Fira Code', 'Courier New', monospace;
   color: #ffd700;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
 }
 
 @keyframes sq-pop {
@@ -1130,8 +1130,8 @@
   z-index: 10;
   pointer-events: none;
 }
-.sq-city-skyline { font-size: 1.7rem; letter-spacing: 2px; padding: 0 16px; display: block; line-height: 1; white-space: nowrap; overflow: hidden; }
-.sq-city-skyline.large { font-size: 2.2rem; }
+.sq-city-skyline { font-size: 1.825rem; letter-spacing: 2px; padding: 0 16px; display: block; line-height: 1; white-space: nowrap; overflow: hidden; }
+.sq-city-skyline.large { font-size: 2.325rem; }
 .sq-city-ground { height: 3px; background: linear-gradient(90deg, #00d4ff 0%, #9b5de5 100%); opacity: 0.5; }
 
 /* Results */
@@ -1143,7 +1143,7 @@
 }
 
 .sq-results-grade {
-  font-size: 7rem;
+  font-size: 7.125rem;
   font-weight: 900;
   line-height: 1;
   text-shadow: 0 0 40px currentColor;
@@ -1151,7 +1151,7 @@
 }
 
 .sq-results-pct {
-  font-size: 2rem;
+  font-size: 2.125rem;
   font-weight: 700;
   color: #c8d8f0;
   margin-bottom: 24px;
@@ -1161,7 +1161,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: #8aa8c8;
   margin-bottom: 28px;
 }

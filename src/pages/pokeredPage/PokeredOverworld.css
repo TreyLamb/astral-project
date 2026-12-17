@@ -38,7 +38,7 @@
   background: rgba(0,0,0,0.75);
   color: #c8c8a0;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1px;
   padding: 3px 8px;
   border-radius: 2px;
@@ -55,7 +55,7 @@
   background: rgba(0,0,0,0.9);
   color: #ff6666;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   padding: 10px 16px;
   border-radius: 4px;
   text-align: center;
@@ -75,7 +75,7 @@
 
 .pkr-enc-msg {
   color: #e0e0b0;
-  font-size: 11px;
+  font-size: 13px;
   margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -92,7 +92,7 @@
   border: 1px solid #5050a0;
   padding: 4px 12px;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   border-radius: 2px;
   letter-spacing: 0.5px;
@@ -114,7 +114,7 @@
 .pkr-dialogue-text {
   color: #d0d0b0;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   min-height: 28px;
@@ -124,7 +124,7 @@
   display: block;
   text-align: right;
   color: #666;
-  font-size: 10px;
+  font-size: 12px;
   animation: blink 0.8s infinite;
 }
 @keyframes blink {
@@ -146,7 +146,7 @@
 .pkr-yesno-opt {
   color: #d0d0b0;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   padding: 4px 12px;
@@ -171,7 +171,7 @@
 .pkr-heal-box {
   color: #88ccff;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.5px;
   text-align: center;
   text-transform: uppercase;
@@ -200,7 +200,7 @@
 .pkr-menu-title {
   color: #ffd700;
   font-family: monospace;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 3px;
   text-align: center;
   margin-bottom: 4px;
@@ -209,7 +209,7 @@
 .pkr-menu-extra-badge {
   color: #888;
   font-family: monospace;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 1px;
   text-align: center;
   text-transform: uppercase;
@@ -221,7 +221,7 @@
   border: 1px solid #4a4a6a;
   color: #b0b0d0;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 1px;
   padding: 7px 12px;
   cursor: pointer;
@@ -250,7 +250,7 @@
   align-items: center;
   color: #ffd700;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -261,7 +261,7 @@
   border: none;
   color: #888;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   padding: 0;
 }
@@ -270,7 +270,7 @@
 .pkr-menu-empty {
   color: #555;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   padding: 6px 0;
 }
 
@@ -280,15 +280,15 @@
 }
 .pkr-menu-mon-name {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: #c0c0e0;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
-.pkr-menu-mon-lv { color: #888; font-size: 10px; }
+.pkr-menu-mon-lv { color: #888; font-size: 12px; }
 .pkr-menu-status {
   display: inline-block;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 0.5px;
   margin-left: 6px;
@@ -308,7 +308,7 @@
   align-items: center;
   gap: 6px;
 }
-.pkr-menu-hplabel { font-family: monospace; font-size: 9px; color: #888; width: 16px; }
+.pkr-menu-hplabel { font-family: monospace; font-size: 11px; color: #888; width: 16px; }
 .pkr-menu-hptrack {
   flex: 1;
   height: 6px;
@@ -316,11 +316,11 @@
   border: 1px solid #333;
   overflow: hidden;
 }
-.pkr-menu-hpnum { font-family: monospace; font-size: 9px; color: #888; min-width: 44px; text-align: right; }
+.pkr-menu-hpnum { font-family: monospace; font-size: 11px; color: #888; min-width: 44px; text-align: right; }
 
 .pkr-menu-item {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: #c0c0e0;
   text-transform: uppercase;
   padding: 5px 0;
@@ -334,7 +334,7 @@
   border: 1px solid #4a9a4a;
   color: #c0ffc0;
   font-family: monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
   padding: 2px 8px;
   cursor: pointer;
@@ -347,7 +347,7 @@
   grid-template-columns: 1fr auto;
   gap: 3px 8px;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: #b0b0d0;
   text-transform: uppercase;
   margin: 6px 0;
@@ -362,7 +362,7 @@
   display: flex;
   justify-content: space-between;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: #c0c0e0;
   text-transform: uppercase;
   padding: 5px 0;
@@ -378,7 +378,7 @@
   align-items: center;
   gap: 6px;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: #555;
   padding: 3px 0;
@@ -387,7 +387,7 @@
 .pkr-badge-icon { color: #444; width: 10px; }
 .pkr-badge-owned .pkr-badge-icon { color: #ffd700; }
 .pkr-badge-name { width: 110px; flex-shrink: 0; }
-.pkr-badge-from { color: #888; font-size: 9px; }
+.pkr-badge-from { color: #888; font-size: 11px; }
 .pkr-badge-owned .pkr-badge-from { color: #7ec8e3; }
 
 .pkr-teach-grid {
@@ -410,7 +410,7 @@
   cursor: pointer;
   text-align: left;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: #b0b0d0;
   text-transform: uppercase;
   width: 100%;
@@ -419,7 +419,7 @@
 .pkr-teach-entry:hover { background: #1a1a3e; }
 .pkr-teach-entry.pkr-menu-selected { background: #1a1a3e; }
 
-.pkr-teach-id   { color: #5a5aaa; font-size: 9px; min-width: 28px; flex-shrink: 0; }
+.pkr-teach-id   { color: #5a5aaa; font-size: 11px; min-width: 28px; flex-shrink: 0; }
 .pkr-teach-move { color: #c0c0e0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .pkr-dex-list {
@@ -441,7 +441,7 @@
   cursor: pointer;
   text-align: left;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: #b0b0d0;
   text-transform: uppercase;
   width: 100%;
@@ -457,7 +457,7 @@
 .pkr-dex-kind {
   color: #888;
   font-family: monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
   margin-bottom: 2px;
@@ -466,7 +466,7 @@
 .pkr-dex-text {
   color: #c0c0e0;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   white-space: pre-line;
   margin-top: 4px;
@@ -475,7 +475,7 @@
 /* "New move to learn" label on the slot-replace page */
 .pkr-teach-new-move {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13px;
   color: #ffd700;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -489,7 +489,7 @@
   margin-top: 12px;
   color: #5a5a7a;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
   display: flex;
   gap: 20px;

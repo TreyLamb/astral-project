@@ -1,4 +1,6 @@
 """Run: python test_pricing.py"""
+import json
+
 import prices
 import scanner
 
@@ -44,6 +46,22 @@ def test_depth_moves_the_estimate_toward_the_lowest_listing():
     assert d3 == 12222 and d8 == 15500, (d3, d8)
 
 
+def test_a_garbled_price_cache_is_downloaded_again_not_a_crash():
+    import pathlib
+    import tempfile
+    real_path, real_fetch = prices._path, prices._fetch
+    p = pathlib.Path(tempfile.mkdtemp()) / "prices_pve.json"
+    p.write_text('{"v": 12, "items": {}}}', encoding="utf8")      # the stray "}" two writers left, 2026-12-16
+    prices._path = lambda mode: p
+    prices._fetch = lambda mode: {"v": prices.SCHEMA, "fetchedAt": 1.0, "mode": mode, "items": {"x": {}}}
+    try:
+        assert prices.load("pve")["items"] == {"x": {}}
+        assert json.loads(p.read_text(encoding="utf8"))["items"] == {"x": {}}, "the good copy replaced the bad one"
+        assert not list(p.parent.glob("*.tmp")), "no temp file left behind"
+    finally:
+        prices._path, prices._fetch = real_path, real_fetch
+
+
 def test_pick_flea_follows_the_setting():
     rec = {"flea": 169000, "low": 35000, "est": 52000}
     assert scanner.pick_flea(rec, "smart") == 52000
@@ -51,6 +69,16 @@ def test_pick_flea_follows_the_setting():
     assert scanner.pick_flea(rec, "avg") == 169000
     assert scanner.pick_flea(rec, "mid") == 102000
     assert scanner.pick_flea({"flea": 169000, "low": 35000}, "smart") == 169000   # old cache without an estimate
+
+
+def test_an_empty_latest_sample_falls_back_to_the_last_one_with_offers():
+    # 2026-12-16, herring at its 8,643 trader price instead of ~50k: the latest pass saw 0 offers.
+    empty = {"robustAvgPrice": None, "minPrice": None, "listingCount": 0, "sampleTimeEpoch": 1000}
+    seen = {"robustAvgPrice": 80079.8, "minPrice": 47777, "listingCount": 16, "sampleTimeEpoch": 900}
+    assert prices._priced_sample({"latestPriceSample": empty, "lastValid30dPriceSample": seen}) is seen
+    assert prices._priced_sample({"latestPriceSample": seen, "lastValid30dPriceSample": empty}) is seen
+    assert prices._priced_sample({"latestPriceSample": empty}) is empty
+    assert prices._priced_sample({}) == {}
 
 
 if __name__ == "__main__":

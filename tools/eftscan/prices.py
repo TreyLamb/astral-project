@@ -1,6 +1,7 @@
 """Live flea + trader prices for the scanner. Same public upstream the site's Refresh button
 uses (src/pages/eftShopping/PRICES.md); only the two numbers a scan needs are kept."""
 import json
+import os
 import pathlib
 import re
 import time
@@ -11,7 +12,10 @@ HERE = pathlib.Path(__file__).parent
 BASE = "https://publicfleaapi.asoloproject.xyz/api/v2/flea-advanced"
 GAME_TYPE = {"pve": "pve", "regular": "eft", "pvp": "eft"}
 MAX_AGE_S = 5 * 60   # the upstream republishes about every 5 minutes (its own s-maxage); never sit on it longer
-SCHEMA = 9  # bump when the cached shape changes so an old cache is not trusted
+SCHEMA = 12  # bump when the cached shape changes so an old cache is not trusted
+# The feed's own handbook categories for the things you WEAR to carry loot (not loot themselves). Only the
+# container is hidden: what is inside it is scanned as separate items and still shows.
+CARRY_HANDBOOK = {"Backpacks", "Tactical rigs", "Secure containers"}
 # Money is not in the price feed at all. Its value is its count times a derived exchange rate;
 # the site's own price snapshot already carries the rates it derived from live trader offers.
 MONEY = {"5449016a4bdc2d6f028b456f": "RUB", "5696686a4bdc2da3298b456a": "USD", "569668774bdc2da2298b4568": "EUR"}
@@ -53,13 +57,25 @@ def _path(mode):
     return HERE / "cache" / f"prices_{mode}.json"
 
 
+def _priced_sample(it):
+    """The newest flea sample that SAW a price. The feed's latest sample can be an empty pass (0 offers, no price)
+    while the one before it, hours old, saw 16 offers: 1,317 of 4,050 items at once on 2026-12-16, a can of
+    herring among them, which then showed only its 8,643 trader price instead of ~50k (Trey: "that cant be right").
+    The older sample keeps its own time, so the row still says how old the price is."""
+    for key in ("latestPriceSample", "lastValid30dPriceSample"):
+        s = it.get(key) or {}
+        if (s.get("robustAvgPrice") or 0) > 0:
+            return s
+    return it.get("latestPriceSample") or {}
+
+
 def _fetch(mode):
     r = requests.get(f"{BASE}/{GAME_TYPE[mode]}/items-overview", headers=UA, timeout=60)
     r.raise_for_status()
     out = {}
     for it in r.json().get("items", []):
         names = [h.get("name") for h in it.get("handbook") or []]
-        sample = it.get("latestPriceSample") or it.get("lastValid30dPriceSample") or {}
+        sample = _priced_sample(it)
         best = None
         for tp in it.get("traderPrices") or []:
             for lo in tp.get("loyalties") or []:
@@ -81,6 +97,10 @@ def _fetch(mode):
             "trader": best[0] if best else None,
             "traderName": best[1] if best else None,
             "stack": False,
+            # Bags, rigs and secure containers: left out of the list and the screenshot when "Hide bags and rigs" is on.
+            "carry": bool(len(names) > 1 and names[1] in CARRY_HANDBOOK),
+            # Loose rounds, ammo packs and grenade rounds: left out when "Hide ammo" is on (the default).
+            "ammo": bool(names and names[0] == "Ammo"),
             # FIREARMS only - grenades and knives are in the same root but have no mods to resize them
             "weapon": bool(names and names[0] == "Weapons" and (len(names) < 2 or names[1] not in (
                 "Melee weapons", "Throwables", "Special weapons"))),
@@ -116,14 +136,21 @@ def load(mode="pve", force=False):
     timer. A failed refresh falls back to whatever is on disk."""
     p = _path(mode)
     p.parent.mkdir(parents=True, exist_ok=True)
-    cached = json.loads(p.read_text(encoding="utf8")) if p.exists() else None
+    try:
+        cached = json.loads(p.read_text(encoding="utf8")) if p.exists() else None
+    except ValueError:
+        cached = None      # a garbled copy is just a stale cache: download again
     if cached and cached.get("v") != SCHEMA:
         cached = None
     if cached and not force and time.time() - cached["fetchedAt"] < MAX_AGE_S:
         return cached
     try:
         fresh = _fetch(mode)
-        p.write_text(json.dumps(fresh), encoding="utf8")
+        # Written whole, then swapped in: two programs refreshing at once (the scanner and a test run, 2026-12-16)
+        # wrote over each other and left a file ending in a stray "}" that crashed every scan after it.
+        tmp = p.with_name(f"{p.stem}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(fresh), encoding="utf8")
+        os.replace(tmp, p)
         return fresh
     except Exception as e:  # noqa: BLE001 - offline must not kill a scan
         if cached:

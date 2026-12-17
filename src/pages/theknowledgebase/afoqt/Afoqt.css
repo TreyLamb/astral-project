@@ -30,11 +30,11 @@
 .afq-wrap-row { flex-wrap: wrap; }
 /* Body-copy floor per webdesign.md #1c - this is read, not glanced at, in dozens of places
    (diagnostic framing, chapter descriptions, dashboard context lines). */
-.afq-note { color: var(--tkb-ink-soft); font-size: 1.05rem; margin: .4rem 0 0; }
+.afq-note { color: var(--tkb-ink-soft); font-size: 1.175rem; margin: .4rem 0 0; }
 
 /* --- config --- */
 .afq-config section { margin-bottom: 1.25rem; }
-.afq-config h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); margin: 0 0 .5rem; }
+.afq-config h3 { font-size: 0.925rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); margin: 0 0 .5rem; }
 .afq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .5rem; }
 
 /* The subtest picker is a FIXED 4-wide grid, not an auto-fill one. There are 11 drillable
@@ -65,11 +65,11 @@
   background: color-mix(in srgb, var(--tkb-accent) 7%, var(--tkb-surface));
 }
 .afq-chosen-id { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-.afq-chosen-name { font-size: 1.15rem; }
-.afq-chosen-meta { color: var(--tkb-ink-soft); font-size: .8rem; }
+.afq-chosen-name { font-size: 1.275rem; }
+.afq-chosen-meta { color: var(--tkb-ink-soft); font-size: 0.925rem; }
 .afq-tile.empty { opacity: .55; }
-.afq-tile small { color: var(--tkb-ink-soft); font-size: .75rem; }
-.afq-reach { text-transform: uppercase; letter-spacing: .04em; font-size: .7rem; }
+.afq-tile small { color: var(--tkb-ink-soft); font-size: 0.875rem; }
+.afq-reach { text-transform: uppercase; letter-spacing: .04em; font-size: 0.825rem; }
 .afq-start { margin-top: .5rem; }
 
 /* --- custom drill by TYPE (2026-09-22) ------------------------------------ */
@@ -78,7 +78,7 @@
   border-radius: 8px; background: var(--tkb-surface);
 }
 .afq-typebuilder-search {
-  width: 100%; margin: .5rem 0 .6rem; padding: .5rem .65rem; font: inherit; font-size: .95rem;
+  width: 100%; margin: .5rem 0 .6rem; padding: .5rem .65rem; font: inherit; font-size: 1.075rem;
   border: 1px solid var(--tkb-border); border-radius: 6px; background: var(--tkb-canvas); color: var(--tkb-ink);
 }
 .afq-typebuilder-list {
@@ -92,14 +92,14 @@
 .afq-typebuilder-row.afq-typebuilder-on { background: color-mix(in srgb, var(--tkb-accent) 10%, transparent); }
 .afq-typebuilder-name {
   flex: 1 1 auto; display: flex; align-items: center; gap: .5rem; text-align: left;
-  font: inherit; font-size: .92rem; color: var(--tkb-ink); background: none; border: none;
+  font: inherit; font-size: 1.045rem; color: var(--tkb-ink); background: none; border: none;
   cursor: pointer; padding: .1rem 0;
 }
-.afq-typebuilder-name small { color: var(--tkb-ink-soft); font-size: .72rem; margin-left: auto; padding-right: .4rem; }
+.afq-typebuilder-name small { color: var(--tkb-ink-soft); font-size: 0.845rem; margin-left: auto; padding-right: .4rem; }
 .afq-typebuilder-check {
   flex: 0 0 auto; width: 1.3rem; height: 1.3rem; display: inline-flex; align-items: center;
   justify-content: center; border: 1px solid var(--tkb-border); border-radius: 5px;
-  color: var(--tkb-ink-soft); font-size: .8rem;
+  color: var(--tkb-ink-soft); font-size: 0.925rem;
 }
 .afq-typebuilder-check.on { background: var(--tkb-accent); color: #fff; border-color: var(--tkb-accent); }
 .afq-typebuilder-count {
@@ -122,31 +122,31 @@
    is harder to scan than one at a normal measure. */
 .afq-runner-wide .afq-stem, .afq-runner-wide .afq-choices, .afq-runner-wide .afq-hint { max-width: 620px; }
 .afq-runner-top { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-.afq-pill { background: var(--tkb-surface); border: 1px solid var(--tkb-border); border-radius: 999px; padding: .15rem .6rem; font-size: .8rem; }
-.afq-progress { color: var(--tkb-ink-soft); font-size: .85rem; }
-.afq-clock { font-variant-numeric: tabular-nums; font-size: 1.3rem; font-weight: 600; }
+.afq-pill { background: var(--tkb-surface); border: 1px solid var(--tkb-border); border-radius: 999px; padding: .15rem .6rem; font-size: 0.925rem; }
+.afq-progress { color: var(--tkb-ink-soft); font-size: 0.975rem; }
+.afq-clock { font-variant-numeric: tabular-nums; font-size: 1.425rem; font-weight: 600; }
 .afq-clock.low { color: var(--tkb-wrong); }
 
 /* Ahead/behind marker. A bare countdown does not teach pace; this does. */
-.afq-pace { font-size: .8rem; padding: .1rem .5rem; border-radius: 999px; }
+.afq-pace { font-size: 0.925rem; padding: .1rem .5rem; border-radius: 999px; }
 .afq-pace-on { color: var(--tkb-ink-soft); }
 .afq-pace-ahead { color: var(--tkb-correct); background: color-mix(in srgb, var(--tkb-correct) 12%, transparent); }
 .afq-pace-behind { color: var(--tkb-wrong); background: color-mix(in srgb, var(--tkb-wrong) 12%, transparent); }
 
 .afq-bar { height: 4px; background: var(--tkb-border); border-radius: 2px; overflow: hidden; }
 .afq-bar-fill { height: 100%; background: var(--tkb-accent); transition: width .2s linear; }
-.afq-alert { background: color-mix(in srgb, var(--tkb-wrong) 12%, transparent); color: var(--tkb-wrong); padding: .5rem .7rem; border-radius: 6px; font-size: 1.05rem; }
+.afq-alert { background: color-mix(in srgb, var(--tkb-wrong) 12%, transparent); color: var(--tkb-wrong); padding: .5rem .7rem; border-radius: 6px; font-size: 1.175rem; }
 .afq-alert-strong { background: color-mix(in srgb, var(--tkb-accent) 12%, transparent); color: var(--tkb-accent); }
 .afq-alert-weak { background: color-mix(in srgb, var(--tkb-unsure) 12%, transparent); color: var(--tkb-unsure); }
 .afq-alert-neutral { background: var(--tkb-surface); color: var(--tkb-ink-soft); border: 1px solid var(--tkb-border); }
-.afq-alert small { display: block; margin-top: .3rem; color: inherit; opacity: .8; font-size: .78rem; }
+.afq-alert small { display: block; margin-top: .3rem; color: inherit; opacity: .8; font-size: 0.905rem; }
 .afq-personalize-banner {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
   background: var(--tkb-surface); color: var(--tkb-ink-soft); border: 1px solid var(--tkb-border);
 }
 
 .afq-card { background: var(--tkb-surface); border: 1px solid var(--tkb-border); border-radius: 10px; padding: 1.1rem; }
-.afq-stem { font-size: 1.3rem; margin: 0 0 1rem; line-height: 1.5; }
+.afq-stem { font-size: 1.425rem; margin: 0 0 1rem; line-height: 1.5; }
 .afq-choices { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
 .afq-choice {
   width: 100%; text-align: left; font: inherit; cursor: pointer;
@@ -169,7 +169,7 @@
 .afq-runner .afq-card { position: relative; }
 .afq-nudge {
   position: absolute; top: .5rem; right: .5rem; margin: 0; z-index: 2;
-  color: var(--tkb-unsure); font-size: .78rem; pointer-events: none;
+  color: var(--tkb-unsure); font-size: 0.905rem; pointer-events: none;
   background: color-mix(in srgb, var(--tkb-unsure) 16%, var(--tkb-canvas));
   padding: .25rem .55rem; border-radius: 999px;
 }
@@ -178,14 +178,14 @@
   z-index: 400; max-width: min(92vw, 480px); width: max-content;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
 }
-.afq-hint { color: var(--tkb-ink-soft); font-size: .9rem; margin: 0; }
+.afq-hint { color: var(--tkb-ink-soft); font-size: 1.025rem; margin: 0; }
 
 /* --- summary --- */
-.afq-summary h2 { font-size: 2.2rem; margin: 0; }
+.afq-summary h2 { font-size: 2.325rem; margin: 0; }
 .afq-summary-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
 .afq-summary-grid div { display: flex; flex-direction: column; }
-.afq-summary-grid span { font-size: 1.4rem; font-weight: 600; }
-.afq-summary-grid label { font-size: .75rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+.afq-summary-grid span { font-size: 1.525rem; font-weight: 600; }
+.afq-summary-grid label { font-size: 0.875rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; }
 .afq-warn { color: var(--tkb-wrong); }
 
 /* --- dashboard --- */
@@ -193,8 +193,8 @@
 .afq-dash-head h2 { margin: 0; }
 .afq-empty { padding: 1rem; border: 1px dashed var(--tkb-border); border-radius: 8px; color: var(--tkb-ink-soft); }
 .afq-empty button { margin-top: .6rem; }
-.afq-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-.afq-table th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tkb-ink-soft); border-bottom: 1px solid var(--tkb-border); padding: .35rem .5rem; }
+.afq-table { width: 100%; border-collapse: collapse; font-size: 1.025rem; }
+.afq-table th { text-align: left; font-size: 0.845rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tkb-ink-soft); border-bottom: 1px solid var(--tkb-border); padding: .35rem .5rem; }
 .afq-table td { padding: .35rem .5rem; border-bottom: 1px solid var(--tkb-border); }
 .afq-table tr.afq-dim { opacity: .5; }
 
@@ -215,7 +215,7 @@
 
 .afq-hidden-list { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .6rem 0 0; }
 .afq-hidden-chip {
-  cursor: pointer; font: inherit; font-size: .85rem; padding: .2rem .55rem; border-radius: 999px;
+  cursor: pointer; font: inherit; font-size: 0.975rem; padding: .2rem .55rem; border-radius: 999px;
   border: 1px dashed var(--tkb-border); background: none; color: var(--tkb-ink-soft);
 }
 .afq-hidden-chip:hover { border-style: solid; border-color: var(--tkb-accent); color: var(--tkb-ink); }
@@ -256,23 +256,23 @@
    AfoqtDashboard.jsx). Tinted row rather than green text alone, because the point is that the
    row stops competing for attention with the ones still needing work. */
 .afq-subtest-table tr.afq-solved td { background: color-mix(in oklab, var(--tkb-surface), var(--tkb-correct) 12%); }
-.afq-solved-tag { color: var(--tkb-correct); letter-spacing: .06em; font-size: .78rem; }
+.afq-solved-tag { color: var(--tkb-correct); letter-spacing: .06em; font-size: 0.905rem; }
 
-.afq-composite-gap { color: var(--tkb-ink-soft); font-size: .72rem; }
+.afq-composite-gap { color: var(--tkb-ink-soft); font-size: 0.845rem; }
 
 .afq-composites { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; }
 .afq-composites li { border: 1px solid var(--tkb-border); border-radius: 8px; padding: .5rem .7rem; display: flex; flex-direction: column; gap: .1rem; }
-.afq-composites span { font-size: .8rem; color: var(--tkb-ink-soft); }
-.afq-composites small { font-size: .72rem; color: var(--tkb-ink-soft); }
+.afq-composites span { font-size: 0.925rem; color: var(--tkb-ink-soft); }
+.afq-composites small { font-size: 0.845rem; color: var(--tkb-ink-soft); }
 /* The computed practice-accuracy number is the one new piece of data on this card, and the
    official-percentile-minimum note directly below it is deliberately styled as clearly NOT the
    same kind of number - see engine/scoring.js's header for why conflating the two is dangerous. */
-.afq-composite-acc { font-size: .85rem; font-weight: 600; color: var(--tkb-ink); }
+.afq-composite-acc { font-size: 0.975rem; font-weight: 600; color: var(--tkb-ink); }
 .afq-score-disclaimer { font-style: italic; }
 
 @media (max-width: 640px) {
   .afq-summary-grid { gap: 1rem; }
-  .afq-table { font-size: .8rem; }
+  .afq-table { font-size: 0.925rem; }
 }
 
 /* A data table cannot shrink past its own min-content, so `width: 100%` loses and the table
@@ -321,16 +321,16 @@
 /* Band chips for the whole-bank deck. A row of filters, not a second nav - they stay visually
    quieter than the deck buttons above them so the deck choice still reads as the primary one. */
 .afq-cards-bands { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; }
-.afq-cards-bands-label { font-size: .85rem; color: var(--tkb-ink-soft); margin-right: .2rem; }
+.afq-cards-bands-label { font-size: 0.975rem; color: var(--tkb-ink-soft); margin-right: .2rem; }
 .afq-cards-band {
-  font: inherit; font-size: .78rem; cursor: pointer;
+  font: inherit; font-size: 0.905rem; cursor: pointer;
   padding: .2rem .6rem; border-radius: 999px;
   border: 1px solid var(--tkb-border); background: transparent; color: var(--tkb-ink-soft);
 }
 .afq-cards-band:hover { border-color: var(--tkb-accent); color: var(--tkb-ink); }
 .afq-cards-band.afq-on { background: var(--tkb-accent); border-color: var(--tkb-accent); color: #fff; }
-.afq-cards-phase { color: var(--tkb-ink-soft); font-size: .85rem; margin-left: auto; }
-.afq-cards-count { font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--tkb-ink-soft); }
+.afq-cards-phase { color: var(--tkb-ink-soft); font-size: 0.975rem; margin-left: auto; }
+.afq-cards-count { font-variant-numeric: tabular-nums; font-size: 0.975rem; color: var(--tkb-ink-soft); }
 .afq-cards-bar { height: 3px; background: var(--tkb-border); border-radius: 999px; overflow: hidden; }
 .afq-cards-bar-fill { height: 100%; background: var(--tkb-accent); transition: width .15s ease; }
 
@@ -344,28 +344,28 @@
 .afq-card:hover { border-color: var(--tkb-accent); }
 .afq-card-open { justify-content: flex-start; }
 .afq-card-word {
-  font-size: clamp(1.9rem, 7vw, 3rem); font-weight: 700; letter-spacing: .02em; line-height: 1.1;
+  font-size: calc(clamp(1.9rem, 7vw, 3rem) + 2px); font-weight: 700; letter-spacing: .02em; line-height: 1.1;
 }
-.afq-card-open .afq-card-word { font-size: clamp(1.4rem, 5vw, 2rem); color: var(--tkb-accent); }
-.afq-card-hint { font-size: .8rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .08em; }
+.afq-card-open .afq-card-word { font-size: calc(clamp(1.4rem, 5vw, 2rem) + 2px); color: var(--tkb-accent); }
+.afq-card-hint { font-size: 0.925rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .08em; }
 .afq-card-back { display: flex; flex-direction: column; gap: .7rem; max-width: 34rem; }
-.afq-card-pos { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
-.afq-card-gloss { font-size: clamp(1.05rem, 3.4vw, 1.3rem); line-height: 1.45; }
+.afq-card-pos { font-size: 0.875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
+.afq-card-gloss { font-size: calc(clamp(1.05rem, 3.4vw, 1.3rem) + 2px); line-height: 1.45; }
 .afq-card-sentence { font-style: italic; color: var(--tkb-ink-soft); line-height: 1.45; }
 .afq-card-root, .afq-card-confusable {
-  font-size: .85rem; color: var(--tkb-ink-soft); line-height: 1.4;
+  font-size: 0.975rem; color: var(--tkb-ink-soft); line-height: 1.4;
   border-top: 1px solid var(--tkb-border); padding-top: .55rem;
 }
 .afq-card-root { display: flex; flex-direction: column; gap: .2rem; }
 .afq-card-root-lang {
-  font-size: .68rem; text-transform: uppercase; letter-spacing: .05em;
+  font-size: 0.805rem; text-transform: uppercase; letter-spacing: .05em;
   color: var(--tkb-accent); font-weight: 600;
 }
-.afq-card-root-examples { font-size: .78rem; font-style: italic; }
+.afq-card-root-examples { font-size: 0.905rem; font-style: italic; }
 /* The disambiguation tip. A left accent bar rather than a top border, so it visually reads as a
    margin note next to the card's main column instead of another stacked footnote line. */
 .afq-card-note {
-  font-size: .85rem; color: var(--tkb-ink-soft); line-height: 1.45; text-align: left;
+  font-size: 0.975rem; color: var(--tkb-ink-soft); line-height: 1.45; text-align: left;
   border-left: 3px solid color-mix(in srgb, var(--tkb-accent) 45%, var(--tkb-border));
   padding: .1rem 0 .1rem .65rem;
 }
@@ -380,7 +380,7 @@
    used for pace and miss-review elsewhere in this file (webdesign.md: no new palette). */
 .afq-card-relations { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
 .afq-card-rel {
-  font-size: .78rem; line-height: 1.3; padding: .15rem .55rem; border-radius: 999px;
+  font-size: 0.905rem; line-height: 1.3; padding: .15rem .55rem; border-radius: 999px;
   border: 1px solid var(--tkb-border); color: var(--tkb-ink-soft); background: var(--tkb-canvas);
 }
 .afq-card-rel b { font-weight: 700; margin-right: .2rem; }
@@ -402,13 +402,13 @@
   display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 1.1rem;
 }
 .afq-card-band {
-  font-size: .72rem; color: var(--tkb-ink-soft); border: 1px solid var(--tkb-border);
+  font-size: 0.845rem; color: var(--tkb-ink-soft); border: 1px solid var(--tkb-border);
   border-radius: 999px; padding: .1rem .5rem; letter-spacing: .03em;
 }
 
 .afq-cards-nav { display: flex; gap: .6rem; }
 .afq-cards-move {
-  flex: 1; font: inherit; font-size: 1.05rem; font-weight: 600;
+  flex: 1; font: inherit; font-size: 1.175rem; font-weight: 600;
   padding: 1rem .8rem; border-radius: 12px; cursor: pointer;
   border: 1px solid var(--tkb-border); background: var(--tkb-surface); color: var(--tkb-ink);
 }
@@ -419,22 +419,22 @@
 
 .afq-cards-foot { display: flex; flex-direction: column; gap: .5rem; margin-top: .4rem; }
 .afq-cards-stat {
-  font-size: .78rem; color: var(--tkb-ink-soft);
+  font-size: 0.905rem; color: var(--tkb-ink-soft);
   padding: .15rem .55rem; border: 1px solid var(--tkb-border); border-radius: 999px;
 }
 .afq-cards-add { align-items: center; }
-.afq-cards-addlabel { display: inline-flex; align-items: center; gap: .4rem; font-size: .88rem; }
+.afq-cards-addlabel { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.005rem; }
 .afq-cards-addlabel input {
   width: 4rem; font: inherit; padding: .35rem .4rem; text-align: center;
   border: 1px solid var(--tkb-border); border-radius: 6px;
   background: var(--tkb-canvas); color: var(--tkb-ink);
 }
-.afq-cards-addnote { font-size: .78rem; margin: 0; }
+.afq-cards-addnote { font-size: 0.905rem; margin: 0; }
 
 @media (max-width: 760px) {
   .afq-cards-phase { margin-left: 0; flex-basis: 100%; order: 3; }
   .afq-card { min-height: calc(100dvh - 19rem); }
-  .afq-cards-move { padding: 1.15rem .8rem; font-size: 1.1rem; }
+  .afq-cards-move { padding: 1.15rem .8rem; font-size: 1.225rem; }
 }
 
 /* --- study priority + the OTS job list (2026-09-04) -----------------------
@@ -454,9 +454,9 @@
   display: inline-flex; align-items: baseline; gap: .2rem;
   margin: .1rem .25rem .1rem 0; padding: .1rem .4rem;
   border: 1px solid var(--tkb-border); border-radius: 999px;
-  font-size: .78rem; font-weight: 600; white-space: nowrap;
+  font-size: 0.905rem; font-weight: 600; white-space: nowrap;
 }
-.afq-prio-chip small { font-size: .68rem; opacity: .75; font-variant-numeric: tabular-nums; }
+.afq-prio-chip small { font-size: 0.805rem; opacity: .75; font-variant-numeric: tabular-nums; }
 
 .afq-career-table td { vertical-align: top; }
 /* The one rated job on the list, and the sole reason four subtests are on his plan at all. */
@@ -464,7 +464,7 @@
 .afq-career-tag {
   margin-left: .4rem; padding: .05rem .35rem; border-radius: 999px;
   border: 1px solid var(--tkb-accent); color: var(--tkb-accent);
-  font-size: .65rem; text-transform: uppercase; letter-spacing: .04em;
+  font-size: 0.775rem; text-transform: uppercase; letter-spacing: .04em;
 }
 
 /* --- results & analytics (PART 30) ---------------------------------------
@@ -474,19 +474,19 @@
    recessive baseline, one accent color throughout (never a rainbow for one series). */
 .afq-stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: .6rem 0 1.2rem; }
 .afq-stat-tile { padding: .7rem .85rem; border: 1px solid var(--tkb-border); border-radius: 8px; background: var(--tkb-surface); }
-.afq-stat-tile span { display: block; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
-.afq-stat-tile label { font-size: .72rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+.afq-stat-tile span { display: block; font-size: 1.725rem; font-weight: 600; line-height: 1.1; }
+.afq-stat-tile label { font-size: 0.845rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; }
 
 .afq-spark { display: flex; align-items: flex-end; gap: 3px; height: 90px; padding: 0 0 1px; border-bottom: 1px solid var(--tkb-border); }
 .afq-spark-col { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
 .afq-spark-track { width: 100%; max-width: 22px; height: 100%; display: flex; align-items: flex-end; background: color-mix(in srgb, var(--tkb-border) 55%, transparent); border-radius: 4px 4px 0 0; overflow: hidden; }
 .afq-spark-bar { width: 100%; background: var(--tkb-accent); border-radius: 4px 4px 0 0; min-height: 2px; }
 .afq-spark-labels { display: flex; gap: 3px; margin-top: .3rem; }
-.afq-spark-labels span { flex: 1 1 0; text-align: center; font-size: .65rem; color: var(--tkb-ink-soft); min-width: 0; }
+.afq-spark-labels span { flex: 1 1 0; text-align: center; font-size: 0.775rem; color: var(--tkb-ink-soft); min-width: 0; }
 
 /* --- full-length exam (PART 28) ------------------------------------------ */
 .afq-exam-steps { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; max-width: 520px; }
-.afq-exam-step { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem .65rem; border-radius: 6px; background: var(--tkb-surface); border: 1px solid var(--tkb-border); font-size: .88rem; }
+.afq-exam-step { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem .65rem; border-radius: 6px; background: var(--tkb-surface); border: 1px solid var(--tkb-border); font-size: 1.005rem; }
 .afq-exam-step-label { font-weight: 500; }
 .afq-exam-step-break { opacity: .7; font-style: italic; }
 .afq-exam-step-sdi { border-left: 3px solid var(--tkb-unsure); }
@@ -494,7 +494,7 @@
    to read closely, so it earns more whitespace than a normal .afq-card. */
 .afq-exam-banner { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; padding: 2.2rem 1.5rem; }
 .afq-exam-banner h2 { margin: 0; }
-.afq-exam-banner .afq-clock { font-size: 2rem; }
+.afq-exam-banner .afq-clock { font-size: 2.125rem; }
 
 /* --- curriculum map ------------------------------------------------------ */
 .afq-curriculum { display: flex; flex-direction: column; gap: 2rem; }
@@ -507,9 +507,9 @@
 .afq-track-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
 .afq-track-head h2 { margin: 0; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .afq-track-stat { display: flex; flex-direction: column; align-items: flex-end; }
-.afq-track-stat span { font-size: 1.6rem; font-weight: 600; line-height: 1; }
-.afq-track-stat label { font-size: .72rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; }
-.afq-track-stat small { color: var(--tkb-ink-soft); font-size: .78rem; }
+.afq-track-stat span { font-size: 1.725rem; font-weight: 600; line-height: 1; }
+.afq-track-stat label { font-size: 0.845rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+.afq-track-stat small { color: var(--tkb-ink-soft); font-size: 0.905rem; }
 .afq-track-meta { display: flex; gap: .5rem; align-items: center; margin: .6rem 0 .9rem; flex-wrap: wrap; }
 
 .afq-chapters { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
@@ -524,21 +524,21 @@
 .afq-chapter-num {
   flex: 0 0 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%;
   background: var(--tkb-canvas); border: 1px solid var(--tkb-border);
-  font-size: .8rem; font-weight: 600; color: var(--tkb-ink-soft);
+  font-size: 0.925rem; font-weight: 600; color: var(--tkb-ink-soft);
 }
 .afq-chapter.done .afq-chapter-num { background: var(--tkb-correct); border-color: var(--tkb-correct); color: #fff; }
 .afq-chapter-body { display: flex; flex-direction: column; gap: .25rem; flex: 1; min-width: 0; }
-.afq-chapter-body small { color: var(--tkb-ink-soft); font-size: .8rem; line-height: 1.35; }
+.afq-chapter-body small { color: var(--tkb-ink-soft); font-size: 0.925rem; line-height: 1.35; }
 .afq-chapter-tags { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .15rem; }
 .afq-chip {
   /* .75rem is the floor for a badge/tag per webdesign.md #1c - this was below it. */
-  font-size: .78rem; padding: .1rem .45rem; border-radius: 999px;
+  font-size: 0.905rem; padding: .1rem .45rem; border-radius: 999px;
   background: var(--tkb-canvas); border: 1px solid var(--tkb-border); color: var(--tkb-ink-soft);
 }
 .afq-chip-warn { color: var(--tkb-unsure); border-color: color-mix(in srgb, var(--tkb-unsure) 40%, transparent); }
 .afq-chip-fast { color: var(--tkb-accent); border-color: color-mix(in srgb, var(--tkb-accent) 40%, transparent); }
 .afq-locked-note { color: var(--tkb-unsure) !important; }
-.afq-chapter-state { font-size: .72rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.afq-chapter-state { font-size: 0.845rem; color: var(--tkb-ink-soft); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
 .afq-footnote { max-width: 62ch; }
 
 /* --- one chapter --------------------------------------------------------- */
@@ -549,7 +549,7 @@
 .afq-chapter-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
 .afq-chapter-head h2 { margin: .35rem 0 0; }
 .afq-badge {
-  padding: .25rem .7rem; border-radius: 999px; font-size: .75rem; font-weight: 600;
+  padding: .25rem .7rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600;
   background: color-mix(in srgb, var(--tkb-correct) 15%, transparent); color: var(--tkb-correct);
 }
 .afq-badge-fast { background: color-mix(in srgb, var(--tkb-accent) 15%, transparent); color: var(--tkb-accent); }
@@ -560,8 +560,8 @@
   display: flex; flex-direction: column; gap: .5rem; align-items: flex-start;
   padding: .8rem; border: 1px solid var(--tkb-border); border-radius: 8px; background: var(--tkb-surface);
 }
-.afq-step h3 { margin: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
-.afq-step p { margin: 0; font-size: 1.05rem; line-height: 1.5; flex: 1; }
+.afq-step h3 { margin: 0; font-size: 0.975rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.afq-step p { margin: 0; font-size: 1.175rem; line-height: 1.5; flex: 1; }
 .afq-step-done { border-left: 3px solid var(--tkb-correct); }
 
 /* Lesson prose. Comfortable measure on purpose - this is the one place in the tool that is
@@ -577,7 +577,7 @@
   background: var(--tkb-canvas); border: 1px solid var(--tkb-border); border-radius: 10px;
 }
 .afq-geo-figure svg { display: block; }
-.afq-geo-figure figcaption { font-size: 1.02rem; color: var(--tkb-ink-soft); text-align: left; max-width: 54ch; line-height: 1.55; }
+.afq-geo-figure figcaption { font-size: 1.145rem; color: var(--tkb-ink-soft); text-align: left; max-width: 54ch; line-height: 1.55; }
 .afq-geo-figure figcaption strong { color: var(--tkb-ink); }
 
 /* An interactive figure owns its controls, so the figure inside it drops the panel and the
@@ -589,14 +589,14 @@
 }
 .afq-fig-interactive .afq-geo-figure { margin: 0; padding: 0; background: none; border: none; }
 
-.afq-fig-slider { display: flex; align-items: center; gap: .6rem; font-size: .95rem; color: var(--tkb-ink-soft); flex-wrap: wrap; justify-content: center; }
+.afq-fig-slider { display: flex; align-items: center; gap: .6rem; font-size: 1.075rem; color: var(--tkb-ink-soft); flex-wrap: wrap; justify-content: center; }
 .afq-fig-slider input { accent-color: var(--tkb-accent); width: min(220px, 55vw); }
 .afq-fig-slider output { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--tkb-ink); min-width: 3.4ch; }
 
 .afq-fig-chips { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
 .afq-fig-chip {
   display: inline-flex; align-items: baseline; gap: .35rem; cursor: pointer;
-  padding: .3rem .6rem; font: inherit; font-size: .9rem; color: var(--tkb-ink);
+  padding: .3rem .6rem; font: inherit; font-size: 1.025rem; color: var(--tkb-ink);
   background: var(--tkb-surface); border: 1px solid var(--tkb-border); border-radius: 999px;
 }
 .afq-fig-chip em { font-style: normal; font-size: .82em; color: var(--tkb-ink-soft); }
@@ -616,22 +616,22 @@
   padding: clamp(.85rem, 2.2vw, 1.75rem);
   border: 1px solid var(--tkb-border); border-radius: 10px; background: var(--tkb-surface);
 }
-.afq-lesson h1 { font-size: 1.7rem; margin: 0 0 1rem; }
-.afq-lesson h2 { font-size: 1.3rem; margin: 1.8rem 0 .6rem; padding-top: .9rem; border-top: 1px solid var(--tkb-border); }
-.afq-lesson h3 { font-size: 1.15rem; margin: 1.2rem 0 .4rem; }
-.afq-lesson p, .afq-lesson li { font-size: 1.1rem; }
+.afq-lesson h1 { font-size: 1.825rem; margin: 0 0 1rem; }
+.afq-lesson h2 { font-size: 1.425rem; margin: 1.8rem 0 .6rem; padding-top: .9rem; border-top: 1px solid var(--tkb-border); }
+.afq-lesson h3 { font-size: 1.275rem; margin: 1.2rem 0 .4rem; }
+.afq-lesson p, .afq-lesson li { font-size: 1.225rem; }
 .afq-lesson code { background: var(--tkb-canvas); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
 .afq-lesson blockquote {
   margin: 1rem 0; padding: .6rem .9rem; border-left: 3px solid var(--tkb-unsure);
   background: color-mix(in srgb, var(--tkb-unsure) 8%, transparent); border-radius: 0 6px 6px 0;
 }
 .afq-lesson blockquote p { margin: .3rem 0; }
-.afq-lesson table { border-collapse: collapse; width: 100%; margin: .9rem 0; font-size: 1rem; }
+.afq-lesson table { border-collapse: collapse; width: 100%; margin: .9rem 0; font-size: 1.125rem; }
 .afq-lesson th, .afq-lesson td { border: 1px solid var(--tkb-border); padding: .35rem .55rem; text-align: left; }
 .afq-lesson th { background: var(--tkb-canvas); }
 .afq-lesson hr { border: none; border-top: 1px solid var(--tkb-border); margin: 1.5rem 0; }
 
-.afq-concepts { font-size: 1rem; color: var(--tkb-ink-soft); }
+.afq-concepts { font-size: 1.125rem; color: var(--tkb-ink-soft); }
 .afq-concepts summary { cursor: pointer; }
 .afq-concept-list { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .3rem; }
 .afq-concept-list li { display: flex; justify-content: space-between; gap: .5rem; padding: .25rem .5rem; background: var(--tkb-surface); border-radius: 4px; }
@@ -640,12 +640,12 @@
 .afq-verdict { font-weight: 600; }
 .afq-verdict.afq-pass { color: var(--tkb-correct); }
 .afq-misses { display: flex; flex-direction: column; gap: .7rem; margin: .5rem 0 1rem; }
-.afq-misses h3 { margin: 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
+.afq-misses h3 { margin: 0; font-size: 0.925rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
 .afq-miss { padding: .7rem .85rem; border: 1px solid var(--tkb-border); border-left: 3px solid var(--tkb-wrong); border-radius: 0 8px 8px 0; background: var(--tkb-surface); }
 .afq-miss-stem { margin: 0 0 .4rem; font-weight: 500; }
 .afq-miss-headrow { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; }
 .afq-miss-headrow .afq-miss-stem { margin: 0; }
-.afq-miss-line { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 0 0 .4rem; font-size: 1rem; }
+.afq-miss-line { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 0 0 .4rem; font-size: 1.125rem; }
 /* A blank reads as its own state, not as a miss: same cost on a rights-only test, different fix
    (pace, not understanding). Amber rather than red keeps that distinction visible at a glance. */
 .afq-blank { border-left-color: var(--tkb-unsure); }
@@ -655,18 +655,18 @@
 /* The explanation. This is the single most-read piece of text in the whole tool - see
    webdesign.md #1c, raised specifically because this text had shipped too small to read
    comfortably at length. */
-.afq-miss-why { margin: 0; font-size: 1.1rem; color: var(--tkb-ink-soft); line-height: 1.6; }
+.afq-miss-why { margin: 0; font-size: 1.225rem; color: var(--tkb-ink-soft); line-height: 1.6; }
 
 /* Results review: misses by default, whole run on demand. */
 .afq-review-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .afq-review-toggle {
-  flex: none; font: inherit; font-size: .75rem; letter-spacing: .02em; cursor: pointer;
+  flex: none; font: inherit; font-size: 0.875rem; letter-spacing: .02em; cursor: pointer;
   padding: .25rem .65rem; border-radius: 999px;
   border: 1px solid var(--tkb-border); background: none; color: var(--tkb-ink-soft);
 }
 .afq-review-toggle:hover { color: var(--tkb-ink); border-color: var(--tkb-accent); }
 .afq-review-toggle[aria-pressed="true"] { color: var(--tkb-accent); border-color: var(--tkb-accent); }
-.afq-miss-n { display: inline-block; min-width: 1.7em; font-size: .8rem; font-weight: 600; color: var(--tkb-ink-soft); }
+.afq-miss-n { display: inline-block; min-width: 1.7em; font-size: 0.925rem; font-weight: 600; color: var(--tkb-ink-soft); }
 .afq-hit { border-left-color: var(--tkb-correct); opacity: .78; }
 .afq-hit:hover { opacity: 1; }
 
@@ -674,8 +674,8 @@
   display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
   padding: .9rem 1rem; border: 1px solid var(--tkb-border); border-radius: 10px; background: var(--tkb-surface);
 }
-.afq-next h3 { margin: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
-.afq-next-title { margin: .4rem 0 0; font-size: 1.05rem; }
+.afq-next h3 { margin: 0; font-size: 0.975rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
+.afq-next-title { margin: .4rem 0 0; font-size: 1.175rem; }
 .afq-next-primary { border: 1px solid var(--tkb-accent); background: color-mix(in srgb, var(--tkb-accent) 6%, transparent); }
 .afq-next-primary h3 { color: var(--tkb-accent); }
 .afq-misspool { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
@@ -697,7 +697,7 @@
    digits. Spacing does the aligning instead, exactly as the printed form does. */
 .afq-tg {
   border-collapse: collapse; margin: 0 auto;
-  font: 500 clamp(9px, 0.78vw, 13px)/1.32 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font: 500 calc(clamp(9px, 0.78vw, 13px) + 2px)/1.32 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   /* No dragging a selection along a row: on paper the directions forbid a straight edge, and
      a highlighted text selection is the same crutch by another name. */
@@ -723,12 +723,12 @@
 .afq-tg tbody th:last-child { border-left: 1px solid var(--tkb-border); }
 .afq-tg-corner { background: none; }
 
-.afq-toggle { display: flex; gap: .5rem; align-items: flex-start; margin: .6rem 0 0; cursor: pointer; font-size: 1rem; }
+.afq-toggle { display: flex; gap: .5rem; align-items: flex-start; margin: .6rem 0 0; cursor: pointer; font-size: 1.125rem; }
 .afq-toggle input { margin-top: .25rem; accent-color: var(--tkb-accent); }
-.afq-toggle small { display: block; color: var(--tkb-ink-soft); font-size: .85rem; line-height: 1.4; }
+.afq-toggle small { display: block; color: var(--tkb-ink-soft); font-size: 0.975rem; line-height: 1.4; }
 
 .afq-tg-frame { display: flex; align-items: center; gap: .35rem; min-width: 0; }
-.afq-tg-axis-name { font-weight: 700; font-size: .95rem; color: var(--tkb-ink); text-align: center; }
+.afq-tg-axis-name { font-weight: 700; font-size: 1.075rem; color: var(--tkb-ink); text-align: center; }
 .afq-tg-x { padding: .1rem 0; }
 .afq-tg-y { flex: none; }
 .afq-tg-axis-lit { background: color-mix(in srgb, var(--tkb-accent) 28%, var(--tkb-canvas)) !important; color: var(--tkb-ink) !important; }
@@ -740,7 +740,7 @@
 .afq-tg-from { background: color-mix(in srgb, var(--tkb-accent) 25%, transparent); }
 .afq-table-legend {
   display: flex; align-items: center; gap: .4rem 1rem; flex-wrap: wrap;
-  margin: .45rem 0 0; font-size: .75rem; color: var(--tkb-ink-soft);
+  margin: .45rem 0 0; font-size: 0.875rem; color: var(--tkb-ink-soft);
 }
 .afq-tg-key { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .25rem; vertical-align: -1px; }
 
@@ -756,14 +756,14 @@
    DiagnosticRunner), wide enough that a 12-20 word authored line fits on ONE row instead of
    wrapping to two, and the page scrolls once, normally, the way every other subtest's card does. */
 .afq-rc-fig { max-width: 1040px; margin: 0 auto 1.1rem; }
-.afq-rc-text { font-size: 1.05rem; line-height: 1.45; color: var(--tkb-ink); }
+.afq-rc-text { font-size: 1.175rem; line-height: 1.45; color: var(--tkb-ink); }
 .afq-rc-numbered { display: flex; flex-direction: column; }
 .afq-rc-line { display: flex; gap: .6rem; }
 /* A blank authored entry is still a counted line (RC-AUTHORING-SPEC.md §3) but only needs to
    read as a paragraph break, not another full row. */
 .afq-rc-line-blank { min-height: .5em; }
 .afq-rc-lineno {
-  flex: 0 0 1.6rem; text-align: right; color: var(--tkb-ink-soft); font-size: .7rem;
+  flex: 0 0 1.6rem; text-align: right; color: var(--tkb-ink-soft); font-size: 0.825rem;
   font-variant-numeric: tabular-nums; user-select: none; padding-top: .1rem;
 }
 .afq-rc-linetext { flex: 1 1 auto; }
@@ -774,11 +774,11 @@
   padding: .8rem 1rem; border: 1px solid var(--tkb-border); border-left: 3px solid var(--tkb-unsure);
   border-radius: 0 8px 8px 0; background: var(--tkb-surface);
 }
-.afq-modes h3 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
+.afq-modes h3 { margin: 0 0 .5rem; font-size: 0.925rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); }
 .afq-modes ul { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
-.afq-modes li { display: flex; gap: .6rem; align-items: baseline; font-size: 1.05rem; }
+.afq-modes li { display: flex; gap: .6rem; align-items: baseline; font-size: 1.175rem; }
 .afq-mode-n { font-weight: 700; color: var(--tkb-wrong); min-width: 2rem; }
-.afq-miss-mode { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 600; color: var(--tkb-wrong); }
+.afq-miss-mode { margin: 0 0 .35rem; font-size: 1.175rem; font-weight: 600; color: var(--tkb-wrong); }
 
 /* Short options next to a figure: one row, like the answer sheet. Keeps option E on screen. */
 .afq-choices-row { flex-direction: row; flex-wrap: wrap; gap: .5rem; }
@@ -794,12 +794,12 @@
    short window the grid gets DENSER rather than taller - the values stay legible, the row
    pitch tightens, and the whole figure keeps its shape. */
 @media (max-height: 900px) {
-  .afq-tg { font-size: 10px; line-height: 1.05; }
+  .afq-tg { font-size: 12px; line-height: 1.05; }
   .afq-tg td, .afq-tg th { padding: 0 2px; }
-  .afq-tg-corner { font-size: 8px; }
+  .afq-tg-corner { font-size: 10px; }
 }
 @media (max-height: 780px) {
-  .afq-tg { font-size: 9.5px; }
+  .afq-tg { font-size: 11.5px; }
   .afq-choices-row .afq-choice { padding: .4rem .75rem; }
 }
 
@@ -823,12 +823,12 @@
 .afq-dial-needle polygon { fill: var(--tkb-ink); }
 .afq-dial-needle line { stroke: var(--tkb-ink); stroke-width: 2.5; }
 .afq-dial-hub { fill: var(--tkb-ink); }
-.afq-dial-cardinal { font-size: 11px; font-weight: 700; text-anchor: middle; fill: var(--tkb-ink); }
+.afq-dial-cardinal { font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--tkb-ink); }
 /* Captions sit OUTSIDE the dial. Drawn inside the SVG they were clipped by the rim and lost
    against the ground shading at steep bank angles. */
 .afq-dial-wrap { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
 .afq-dial-wrap figcaption {
-  font-size: .75rem; letter-spacing: .1em; font-weight: 600;
+  font-size: 0.875rem; letter-spacing: .1em; font-weight: 600;
   color: var(--tkb-ink-soft); text-transform: uppercase;
 }
 
@@ -856,7 +856,7 @@
 }
 .afq-block-label {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
+  font-size: 21px;
   fill: var(--tkb-ink);
 }
 /* The block actually being asked about. Every numbered block stays legible - the real figure
@@ -865,7 +865,7 @@
 .afq-block-label-on {
   font-weight: 700;
   fill: var(--tkb-accent);
-  font-size: 22px;
+  font-size: 24px;
 }
 
 /* Provenance on a missed question. Trey needs to read a hard run as either "this is the real
@@ -876,10 +876,10 @@
   display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap;
   margin: .5rem 0 0; padding-top: .45rem;
   border-top: 1px dashed var(--tkb-border);
-  font-size: .75rem; color: var(--tkb-ink-soft);
+  font-size: 0.875rem; color: var(--tkb-ink-soft);
 }
 .afq-src-tag {
-  font-weight: 600; letter-spacing: .03em; text-transform: uppercase; font-size: .75rem;
+  font-weight: 600; letter-spacing: .03em; text-transform: uppercase; font-size: 0.875rem;
   padding: .1rem .4rem; border-radius: 4px;
   border: 1px solid var(--tkb-border); background: var(--tkb-bg);
 }
@@ -909,11 +909,11 @@
   padding: .7rem .9rem; display: flex; flex-direction: column; gap: .35rem; color: inherit; font: inherit;
 }
 .afq-word-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-.afq-word-head strong { font-size: 1.05rem; letter-spacing: .02em; }
-.afq-word-hint { font-size: .95rem; color: var(--tkb-ink-soft); font-style: italic; }
-.afq-word-gloss { font-size: 1.1rem; line-height: 1.55; }
-.afq-word-root { display: block; margin-top: .2rem; color: var(--tkb-ink-soft); font-size: 1rem; }
-.afq-word-remove { flex: none; align-self: center; margin-right: .6rem; font-size: .78rem; }
+.afq-word-head strong { font-size: 1.175rem; letter-spacing: .02em; }
+.afq-word-hint { font-size: 1.075rem; color: var(--tkb-ink-soft); font-style: italic; }
+.afq-word-gloss { font-size: 1.225rem; line-height: 1.55; }
+.afq-word-root { display: block; margin-top: .2rem; color: var(--tkb-ink-soft); font-size: 1.125rem; }
+.afq-word-remove { flex: none; align-self: center; margin-right: .6rem; font-size: 0.905rem; }
 .afq-flagged-actions { display: flex; flex-direction: column; gap: .4rem; padding: .7rem .9rem 0 0; align-items: stretch; }
 .afq-flagged-actions .afq-btn { white-space: nowrap; }
 
@@ -928,34 +928,34 @@
    lets you notice "I keep missing THIS shape" mid-run, then go build a custom-by-type drill for
    it from DrillConfig afterward. */
 .afq-type-tag {
-  margin: .3rem 0 0; font-size: .72rem; color: var(--tkb-ink-soft); opacity: .65;
+  margin: .3rem 0 0; font-size: 0.845rem; color: var(--tkb-ink-soft); opacity: .65;
   text-align: right; font-style: italic;
 }
 
 .afq-runner-flags { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
 .afq-flag-btn {
-  font: inherit; font-size: .9rem; padding: .3rem .7rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 1.025rem; padding: .3rem .7rem; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--tkb-border); background: var(--tkb-surface); color: var(--tkb-ink-soft);
 }
 .afq-flag-btn.afq-flagged { color: var(--tkb-accent); border-color: var(--tkb-accent); background: color-mix(in srgb, var(--tkb-accent) 10%, transparent); }
 .afq-copy-btn { white-space: nowrap; }
-.afq-copy-btn-sm { font-size: .75rem; padding: .15rem .5rem; flex-shrink: 0; }
-.afq-reveal-def { font-size: .95rem; color: var(--tkb-ink-soft); padding: .3rem .3rem; }
+.afq-copy-btn-sm { font-size: 0.875rem; padding: .15rem .5rem; flex-shrink: 0; }
+.afq-reveal-def { font-size: 1.075rem; color: var(--tkb-ink-soft); padding: .3rem .3rem; }
 .afq-reveal-toggle.afq-reveal-on { color: var(--tkb-accent); }
 .afq-choice-picked { border-color: var(--tkb-accent) !important; background: color-mix(in srgb, var(--tkb-accent) 8%, var(--tkb-canvas)); }
 
 .afq-question-rail { flex: 1 1 200px; max-width: 260px; position: sticky; top: 1rem; }
 .afq-rail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.3rem, 1fr)); gap: .35rem; }
 .afq-rail-item {
-  position: relative; aspect-ratio: 1; font: inherit; font-weight: 600; font-size: .9rem;
+  position: relative; aspect-ratio: 1; font: inherit; font-weight: 600; font-size: 1.025rem;
   border-radius: 6px; cursor: pointer; display: grid; place-items: center;
   border: 1px solid var(--tkb-border); background: var(--tkb-surface); color: var(--tkb-ink-soft);
 }
 .afq-rail-current { border-color: var(--tkb-accent); border-width: 2px; color: var(--tkb-ink); }
 .afq-rail-correct { background: color-mix(in srgb, var(--tkb-correct) 18%, var(--tkb-surface)); color: var(--tkb-correct); border-color: color-mix(in srgb, var(--tkb-correct) 45%, transparent); }
 .afq-rail-wrong { background: color-mix(in srgb, var(--tkb-wrong) 18%, var(--tkb-surface)); color: var(--tkb-wrong); border-color: color-mix(in srgb, var(--tkb-wrong) 45%, transparent); }
-.afq-rail-flag { position: absolute; top: -6px; right: -6px; font-size: .8rem; line-height: 1; }
-.afq-rail-legend { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; margin: .6rem 0 0; font-size: .8rem; color: var(--tkb-ink-soft); }
+.afq-rail-flag { position: absolute; top: -6px; right: -6px; font-size: 0.925rem; line-height: 1; }
+.afq-rail-legend { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; margin: .6rem 0 0; font-size: 0.925rem; color: var(--tkb-ink-soft); }
 .afq-rail-key { display: inline-block; width: .75rem; height: .75rem; border-radius: 4px; margin: 0 .35rem 0 .7rem; border: 1px solid var(--tkb-border); }
 .afq-rail-key:first-child { margin-left: 0; }
 .afq-rail-key.afq-rail-correct { background: color-mix(in srgb, var(--tkb-correct) 30%, var(--tkb-surface)); }
@@ -978,7 +978,7 @@
   background: var(--tkb-surface); border-bottom: 1px solid var(--tkb-border); padding: .5rem .7rem;
 }
 .afq-day-check { margin: 0; }
-.afq-study-table { font-size: .88rem; }
+.afq-study-table { font-size: 1.005rem; }
 .afq-study-table td { vertical-align: top; line-height: 1.5; }
 .afq-study-table th:first-child, .afq-study-table td:first-child { white-space: nowrap; }
 /* A finished day stays readable but stops competing for attention with the ones still to do. */
@@ -986,7 +986,7 @@
 .afq-day-done .afq-day-head { background: color-mix(in oklab, var(--tkb-surface), var(--tkb-correct) 14%); }
 .afq-study-gap {
   border-left: 3px solid var(--tkb-unsure); background: color-mix(in oklab, var(--tkb-surface), var(--tkb-unsure) 8%);
-  padding: .7rem .9rem; border-radius: 0 6px 6px 0; margin: 0 0 1.2rem; font-size: .9rem;
+  padding: .7rem .9rem; border-radius: 0 6px 6px 0; margin: 0 0 1.2rem; font-size: 1.025rem;
 }
 
 /* --- voice: read-aloud and answer-out-loud -------------------------------
@@ -1000,7 +1000,7 @@
 }
 .afq-voice-toggle, .afq-voice-btn, .afq-voice-gear {
   display: inline-flex; align-items: center; gap: .35rem;
-  font: inherit; font-size: .85rem; cursor: pointer;
+  font: inherit; font-size: 0.975rem; cursor: pointer;
   padding: .3rem .65rem; border-radius: 999px;
   border: 1px solid var(--tkb-border); background: var(--tkb-surface); color: var(--tkb-ink);
 }
@@ -1008,19 +1008,19 @@
 .afq-voice-on { border-color: var(--tkb-accent); background: color-mix(in srgb, var(--tkb-accent) 12%, var(--tkb-surface)); }
 .afq-voice-gear { padding: .3rem .5rem; }
 .afq-voice-unsupported { margin: .2rem 0; }
-.afq-voice-err { font-size: .8rem; color: var(--tkb-wrong); }
+.afq-voice-err { font-size: 0.925rem; color: var(--tkb-wrong); }
 
 /* The mic indicator. A voice interface with no visible state is indistinguishable from a broken
    one - "it is listening and did not understand" and "it is not listening" need to look
    different, and only one of them is worth repeating yourself over. */
-.afq-mic { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; color: var(--tkb-ink-soft); }
+.afq-mic { display: inline-flex; align-items: center; gap: .35rem; font-size: 0.905rem; color: var(--tkb-ink-soft); }
 .afq-mic-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--tkb-border); }
 .afq-mic-live .afq-mic-dot { background: var(--tkb-correct); animation: afq-mic-pulse 1.6s ease-in-out infinite; }
 @keyframes afq-mic-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .afq-mic-live .afq-mic-dot { animation: none; } }
 
 .afq-heard {
-  font-size: .8rem; color: var(--tkb-ink-soft); font-style: italic;
+  font-size: 0.925rem; color: var(--tkb-ink-soft); font-style: italic;
   max-width: 26rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .afq-heard-armed { color: var(--tkb-ink); font-style: normal; }
@@ -1031,9 +1031,9 @@
   border: 1px solid var(--tkb-border); border-radius: 8px; background: var(--tkb-surface);
 }
 .afq-voice-field { display: flex; flex-direction: column; gap: .35rem; }
-.afq-voice-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tkb-ink-soft); }
+.afq-voice-label { font-size: 0.845rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tkb-ink-soft); }
 .afq-voice-select {
-  font: inherit; font-size: .85rem; padding: .35rem .5rem; max-width: 24rem;
+  font: inherit; font-size: 0.975rem; padding: .35rem .5rem; max-width: 24rem;
   border: 1px solid var(--tkb-border); border-radius: 6px;
   background: var(--tkb-canvas); color: var(--tkb-ink);
 }
@@ -1062,7 +1062,7 @@
   .afq-stage .afq-question-rail { display: none; }
   .afq-stage .afq-hint { display: none; }
   .afq-stage .afq-runner-flags { margin-bottom: .3rem; }
-  .afq-stage .afq-runner-flags .afq-flag-btn { font-size: .72rem; padding: .2rem .45rem; }
+  .afq-stage .afq-runner-flags .afq-flag-btn { font-size: 0.845rem; padding: .2rem .45rem; }
 
   .afq-stage .afq-card {
     display: flex; flex-direction: column;
@@ -1073,18 +1073,18 @@
   }
   .afq-stage .afq-stem {
     flex: 0 1 auto; max-height: 12vh; overflow-y: auto;
-    font-size: .95rem; line-height: 1.35; margin-bottom: .5rem;
+    font-size: 1.075rem; line-height: 1.35; margin-bottom: .5rem;
   }
   .afq-stage .afq-choices { flex: 1 1 auto; gap: .45rem; }
   .afq-stage .afq-choices li { flex: 1 1 0; display: flex; }
   .afq-stage .afq-choices .afq-choice {
     flex: 1; display: flex; align-items: center; gap: .5rem;
-    font-size: 1.05rem; padding: .5rem .8rem;
+    font-size: 1.175rem; padding: .5rem .8rem;
   }
   /* A figure subtest opts out of the whole thing - Table Reading's grid IS the question, and
      squeezing it into 12vh to make room for five buttons makes the item unanswerable. */
   .afq-stage.afq-runner-wide .afq-card { min-height: 0; display: block; }
-  .afq-stage.afq-runner-wide .afq-stem { max-height: none; font-size: 1.15rem; }
+  .afq-stage.afq-runner-wide .afq-stem { max-height: none; font-size: 1.275rem; }
   .afq-stage.afq-runner-wide .afq-choices li { flex: 0 0 auto; }
 
   .afq-voicebar { gap: .35rem; }
@@ -1095,7 +1095,7 @@
    back to the browser voice when a neural model cannot load - and a bad-sounding run that is
    ambiguous between "this engine is bad" and "you are not on that engine" is unfixable. */
 .afq-voice-active {
-  font-size: .72rem; color: var(--tkb-ink-soft);
+  font-size: 0.845rem; color: var(--tkb-ink-soft);
   padding: .15rem .5rem; border-radius: 999px;
   border: 1px dashed var(--tkb-border);
   max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -1103,9 +1103,9 @@
 
 /* "synthesising…" - a neural model takes a second or two on a question it has not seen. Named
    rather than left as silence, which is what makes a slow voice feel broken instead of slow. */
-.afq-voice-prep { font-size: .75rem; color: var(--tkb-accent); font-style: italic; }
+.afq-voice-prep { font-size: 0.875rem; color: var(--tkb-accent); font-style: italic; }
 .afq-voice-clear {
-  align-self: flex-start; font-size: .72rem; color: var(--tkb-ink-soft);
+  align-self: flex-start; font-size: 0.845rem; color: var(--tkb-ink-soft);
 }
 
 /* ==== Subtest hub + the restructured dashboard ==============================================
@@ -1135,7 +1135,7 @@
 
 /* --- the compact "everything else" strip --------------------------------------------------- */
 .afq-side { margin-top: 1.6rem; }
-.afq-side > h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); margin: 0 0 .6rem; }
+.afq-side > h3 { font-size: 0.975rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); margin: 0 0 .6rem; }
 .afq-side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .7rem; }
 .afq-side-card {
   display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; text-align: left;
@@ -1143,14 +1143,14 @@
   background: var(--tkb-surface); color: inherit; font: inherit; cursor: pointer;
 }
 .afq-side-card:hover { border-color: var(--tkb-accent); }
-.afq-side-card strong { font-size: .95rem; display: flex; align-items: center; gap: .4rem; }
-.afq-side-card span { font-size: .8rem; color: var(--tkb-ink-soft); line-height: 1.4; }
-.afq-side-card small { font-size: .78rem; color: var(--tkb-accent); }
+.afq-side-card strong { font-size: 1.075rem; display: flex; align-items: center; gap: .4rem; }
+.afq-side-card span { font-size: 0.925rem; color: var(--tkb-ink-soft); line-height: 1.4; }
+.afq-side-card small { font-size: 0.905rem; color: var(--tkb-accent); }
 .afq-side-static { cursor: default; }
 .afq-side-static:hover { border-color: var(--tkb-border); }
 .afq-side-static .afq-btn { margin-top: .35rem; }
 .afq-side-tag {
-  font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+  font-style: normal; font-size: 0.805rem; font-weight: 700; letter-spacing: .04em;
   padding: .1rem .4rem; border-radius: 999px;
   background: color-mix(in srgb, var(--tkb-accent) 18%, transparent); color: var(--tkb-accent);
 }
@@ -1159,14 +1159,14 @@
 .afq-hub { display: flex; flex-direction: column; gap: 1.4rem; }
 .afq-hub-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
 .afq-hub-head h2 { margin: .35rem 0 .2rem; display: flex; align-items: baseline; gap: .55rem; }
-.afq-hub-back { padding: .15rem .4rem; font-size: .78rem; }
+.afq-hub-back { padding: .15rem .4rem; font-size: 0.905rem; }
 .afq-hub-code {
-  font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+  font-size: 0.905rem; font-weight: 700; letter-spacing: .08em;
   padding: .15rem .45rem; border-radius: 6px;
   background: color-mix(in srgb, var(--tkb-accent) 16%, transparent); color: var(--tkb-accent);
 }
 .afq-hub-go { white-space: nowrap; }
-.afq-hub h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); margin: 0 0 .6rem; }
+.afq-hub h3 { font-size: 0.975rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tkb-ink-soft); margin: 0 0 .6rem; }
 
 /* The figures panel. Every number on it is computed from the template registry at render time -
    it is the standing answer to "how much is actually in here", put where it can be re-read
@@ -1177,10 +1177,10 @@
 .afq-hub-inv { border-color: color-mix(in srgb, var(--tkb-accent) 35%, var(--tkb-border)); }
 .afq-hub-figs { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
 .afq-hub-fig { display: flex; flex-direction: column; gap: .1rem; cursor: help; }
-.afq-hub-fig strong { font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.afq-hub-fig span { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tkb-ink-soft); }
-.afq-hub-depth { margin: .8rem 0 0; font-size: .9rem; }
-.afq-hub-src { margin: .4rem 0 0; font-size: .75rem; }
+.afq-hub-fig strong { font-size: 1.625rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.afq-hub-fig span { font-size: 0.845rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tkb-ink-soft); }
+.afq-hub-depth { margin: .8rem 0 0; font-size: 1.025rem; }
+.afq-hub-src { margin: .4rem 0 0; font-size: 0.875rem; }
 
 /* --- study options ------------------------------------------------------------------------- */
 .afq-hub-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .7rem; }
@@ -1190,11 +1190,11 @@
   background: var(--tkb-surface); color: inherit; font: inherit; cursor: pointer;
 }
 .afq-hub-opt:hover { border-color: var(--tkb-accent); }
-.afq-hub-opt strong { font-size: 1rem; display: flex; align-items: center; gap: .4rem; }
-.afq-hub-opt span { font-size: .8rem; color: var(--tkb-ink-soft); line-height: 1.45; }
+.afq-hub-opt strong { font-size: 1.125rem; display: flex; align-items: center; gap: .4rem; }
+.afq-hub-opt span { font-size: 0.925rem; color: var(--tkb-ink-soft); line-height: 1.45; }
 .afq-hub-opt-primary { border-color: var(--tkb-accent); background: color-mix(in srgb, var(--tkb-accent) 7%, var(--tkb-surface)); }
 .afq-hub-badge {
-  font-style: normal; font-size: .68rem; font-weight: 700;
+  font-style: normal; font-size: 0.805rem; font-weight: 700;
   padding: .1rem .4rem; border-radius: 999px;
   background: color-mix(in srgb, var(--tkb-accent) 18%, transparent); color: var(--tkb-accent);
 }
@@ -1207,9 +1207,9 @@
   background: var(--tkb-surface); color: inherit; font: inherit; cursor: pointer;
 }
 .afq-hub-chapter:hover { border-color: var(--tkb-accent); }
-.afq-hub-chapter strong { font-size: .95rem; }
-.afq-hub-chapter span { font-size: .8rem; color: var(--tkb-ink-soft); line-height: 1.4; }
-.afq-hub-chapter small { font-size: .72rem; color: var(--tkb-ink-soft); opacity: .8; }
+.afq-hub-chapter strong { font-size: 1.075rem; }
+.afq-hub-chapter span { font-size: 0.925rem; color: var(--tkb-ink-soft); line-height: 1.4; }
+.afq-hub-chapter small { font-size: 0.845rem; color: var(--tkb-ink-soft); opacity: .8; }
 .afq-hub-chapter-done { background: color-mix(in oklab, var(--tkb-surface), var(--tkb-correct) 10%); }
 
 .afq-hub-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -1217,7 +1217,7 @@
 
 @media (max-width: 640px) {
   .afq-hub-figs { gap: .5rem 1.2rem; }
-  .afq-hub-fig strong { font-size: 1.25rem; }
+  .afq-hub-fig strong { font-size: 1.375rem; }
   .afq-hub-head { flex-direction: column; align-items: stretch; }
   .afq-hub-go { width: 100%; }
 }

@@ -170,7 +170,8 @@ export function styleVariants(q, count, seed = Date.now()) {
 export function buildPracticeExam({ seed = Date.now(), only = null, chapters = null } = {}) {
   const styles = STYLES.filter((s) => (!only || s.asked.some((a) => a.startsWith(`${only}:`)))
     && (!chapters || chapters.includes(chapterOf(s))));
-  return shuffle(styles.flatMap((s, i) => styleTriple(s, i + 1, (seed + i * 104729) >>> 0)), mulberry32((seed * 13 + 7) >>> 0));
+  const triples = styles.map((s, i) => styleTriple(s, i + 1, (seed + i * 104729) >>> 0));
+  return shuffle(triples, mulberry32((seed * 13 + 7) >>> 0)).flat();
 }
 
 export const practiceExamCounts = () => {

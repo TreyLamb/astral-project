@@ -1483,7 +1483,7 @@ export default function PokeredApp() {
 
   if (screen === 'loading') {
     return (
-      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', background:'#0a0a1a', color:'#444', fontFamily:'monospace', fontSize:'12px', letterSpacing:'2px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', background:'#0a0a1a', color:'#444', fontFamily:'monospace', fontSize:'14px', letterSpacing:'2px' }}>
         LOADING...
       </div>
     );
@@ -1491,7 +1491,7 @@ export default function PokeredApp() {
 
   if (screen === 'error') {
     return (
-      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', background:'#0a0a1a', color:'#f66', fontFamily:'monospace', fontSize:'12px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', background:'#0a0a1a', color:'#f66', fontFamily:'monospace', fontSize:'14px' }}>
         Failed to load pokemonData.json — run: node tools/extract-pokered.cjs
       </div>
     );
@@ -1507,14 +1507,14 @@ export default function PokeredApp() {
     const pcMons = gameState.pcMons ?? [];
     const party = gameState.party ?? [];
     const rows = getPcRows();
-    const s = { background:'#0a0a1a', fontFamily:'monospace', color:'#c0c0e0', fontSize:'11px', letterSpacing:'1px', textTransform:'uppercase' };
+    const s = { background:'#0a0a1a', fontFamily:'monospace', color:'#c0c0e0', fontSize:'13px', letterSpacing:'1px', textTransform:'uppercase' };
     const rowStyle = (active) => ({ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'5px 6px', margin:'0 -6px', borderBottom:'1px solid #1a1a2e', background: active ? '#20204a' : 'transparent' });
-    const tabStyle = (active) => ({ flex:1, textAlign:'center', padding:'6px', cursor:'pointer', fontSize:'10px', letterSpacing:'2px', background: active ? '#1a1a2e' : 'transparent', color: active ? '#ffd700' : '#666', border:'1px solid #3a3a5a', borderBottom: active ? '1px solid #1a1a2e' : '1px solid #3a3a5a' });
+    const tabStyle = (active) => ({ flex:1, textAlign:'center', padding:'6px', cursor:'pointer', fontSize:'12px', letterSpacing:'2px', background: active ? '#1a1a2e' : 'transparent', color: active ? '#ffd700' : '#666', border:'1px solid #3a3a5a', borderBottom: active ? '1px solid #1a1a2e' : '1px solid #3a3a5a' });
     let rowIdx = 0;
     return (
       <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', ...s }}>
         <div style={{ background:'#0d0d1a', border:'2px solid #5a5aaa', padding:'24px 32px', minWidth:'340px', maxHeight:'80vh', overflowY:'auto' }}>
-          <div style={{ color:'#ffd700', fontSize:'13px', letterSpacing:'3px', textAlign:'center', marginBottom:'16px' }}>YOUR PC</div>
+          <div style={{ color:'#ffd700', fontSize:'15px', letterSpacing:'3px', textAlign:'center', marginBottom:'16px' }}>YOUR PC</div>
 
           <div style={{ display:'flex', marginBottom:'14px' }}>
             <div style={tabStyle(pcTab === 'ITEM')} onClick={() => { setPcTab('ITEM'); setPcCursor(0); }}>ITEM STORAGE</div>
@@ -1523,7 +1523,7 @@ export default function PokeredApp() {
 
           {pcTab === 'ITEM' ? (
             <>
-              <div style={{ color:'#888', fontSize:'9px', letterSpacing:'2px', marginBottom:'8px' }}>━ ITEM STORAGE ━</div>
+              <div style={{ color:'#888', fontSize:'11px', letterSpacing:'2px', marginBottom:'8px' }}>━ ITEM STORAGE ━</div>
               {pcBox.length === 0
                 ? <div style={{ color:'#555', padding:'6px 0', marginBottom:'8px' }}>EMPTY</div>
                 : pcBox.map((item, i) => {
@@ -1531,7 +1531,7 @@ export default function PokeredApp() {
                   return (
                     <div key={i} style={rowStyle(active)}>
                       <span>{item.name.replace(/_/g,' ')} <span style={{ color:'#888' }}>×{item.count}</span></span>
-                      <button onClick={() => handlePCWithdraw(item.name)} style={{ background:'#1a1a2e', border:'1px solid #5050a0', color:'#c0c0e0', fontFamily:'monospace', fontSize:'9px', padding:'3px 10px', cursor:'pointer', letterSpacing:'1px' }}>TAKE</button>
+                      <button onClick={() => handlePCWithdraw(item.name)} style={{ background:'#1a1a2e', border:'1px solid #5050a0', color:'#c0c0e0', fontFamily:'monospace', fontSize:'11px', padding:'3px 10px', cursor:'pointer', letterSpacing:'1px' }}>TAKE</button>
                     </div>
                   );
                 })
@@ -1539,13 +1539,13 @@ export default function PokeredApp() {
 
               {bagItems.length > 0 && (
                 <>
-                  <div style={{ color:'#888', fontSize:'9px', letterSpacing:'2px', margin:'14px 0 8px' }}>━ DEPOSIT FROM BAG ━</div>
+                  <div style={{ color:'#888', fontSize:'11px', letterSpacing:'2px', margin:'14px 0 8px' }}>━ DEPOSIT FROM BAG ━</div>
                   {bagItems.map((item, i) => {
                     const active = rowIdx++ === pcCursor;
                     return (
                       <div key={i} style={rowStyle(active)}>
                         <span>{item.name.replace(/_/g,' ')} <span style={{ color:'#888' }}>×{item.count}</span></span>
-                        <button onClick={() => handlePCDeposit(item.name)} style={{ background:'#1a1a2e', border:'1px solid #4a4a6a', color:'#9090b0', fontFamily:'monospace', fontSize:'9px', padding:'3px 10px', cursor:'pointer', letterSpacing:'1px' }}>STORE</button>
+                        <button onClick={() => handlePCDeposit(item.name)} style={{ background:'#1a1a2e', border:'1px solid #4a4a6a', color:'#9090b0', fontFamily:'monospace', fontSize:'11px', padding:'3px 10px', cursor:'pointer', letterSpacing:'1px' }}>STORE</button>
                       </div>
                     );
                   })}
@@ -1554,7 +1554,7 @@ export default function PokeredApp() {
             </>
           ) : (
             <>
-              <div style={{ color:'#888', fontSize:'9px', letterSpacing:'2px', marginBottom:'8px' }}>━ STORED POKéMON ━</div>
+              <div style={{ color:'#888', fontSize:'11px', letterSpacing:'2px', marginBottom:'8px' }}>━ STORED POKéMON ━</div>
               {pcMons.length === 0
                 ? <div style={{ color:'#555', padding:'6px 0', marginBottom:'8px' }}>EMPTY</div>
                 : pcMons.map((mon, i) => {
@@ -1564,13 +1564,13 @@ export default function PokeredApp() {
                     <div key={i} style={rowStyle(active)}>
                       <span>{mon.species.replace(/_/g,' ')} <span style={{ color:'#888' }}>LV{mon.level}</span></span>
                       <button onClick={() => handlePCWithdrawMon(i)} disabled={full}
-                        style={{ background: full ? '#151520' : '#1a1a2e', border:`1px solid ${full ? '#333' : '#5050a0'}`, color: full ? '#555' : '#c0c0e0', fontFamily:'monospace', fontSize:'9px', padding:'3px 10px', cursor: full ? 'default' : 'pointer', letterSpacing:'1px' }}>WITHDRAW</button>
+                        style={{ background: full ? '#151520' : '#1a1a2e', border:`1px solid ${full ? '#333' : '#5050a0'}`, color: full ? '#555' : '#c0c0e0', fontFamily:'monospace', fontSize:'11px', padding:'3px 10px', cursor: full ? 'default' : 'pointer', letterSpacing:'1px' }}>WITHDRAW</button>
                     </div>
                   );
                 })
               }
 
-              <div style={{ color:'#888', fontSize:'9px', letterSpacing:'2px', margin:'14px 0 8px' }}>━ YOUR PARTY ━</div>
+              <div style={{ color:'#888', fontSize:'11px', letterSpacing:'2px', margin:'14px 0 8px' }}>━ YOUR PARTY ━</div>
               {party.map((mon, i) => {
                 const active = rowIdx++ === pcCursor;
                 const last = party.length <= 1;
@@ -1578,17 +1578,17 @@ export default function PokeredApp() {
                   <div key={i} style={rowStyle(active)}>
                     <span>{mon.species.replace(/_/g,' ')} <span style={{ color:'#888' }}>LV{mon.level}</span></span>
                     <button onClick={() => handlePCDepositMon(i)} disabled={last}
-                      style={{ background: last ? '#151520' : '#1a1a2e', border:`1px solid ${last ? '#333' : '#4a4a6a'}`, color: last ? '#555' : '#9090b0', fontFamily:'monospace', fontSize:'9px', padding:'3px 10px', cursor: last ? 'default' : 'pointer', letterSpacing:'1px' }}>DEPOSIT</button>
+                      style={{ background: last ? '#151520' : '#1a1a2e', border:`1px solid ${last ? '#333' : '#4a4a6a'}`, color: last ? '#555' : '#9090b0', fontFamily:'monospace', fontSize:'11px', padding:'3px 10px', cursor: last ? 'default' : 'pointer', letterSpacing:'1px' }}>DEPOSIT</button>
                   </div>
                 );
               })}
             </>
           )}
 
-          <button onClick={handlePCClose} style={{ display:'block', width:'100%', marginTop:'20px', background:'transparent', border:'1px solid #3a3a5a', color:'#5a5a7a', fontFamily:'monospace', fontSize:'10px', padding:'7px', cursor:'pointer', letterSpacing:'2px', textTransform:'uppercase' }}>
+          <button onClick={handlePCClose} style={{ display:'block', width:'100%', marginTop:'20px', background:'transparent', border:'1px solid #3a3a5a', color:'#5a5a7a', fontFamily:'monospace', fontSize:'12px', padding:'7px', cursor:'pointer', letterSpacing:'2px', textTransform:'uppercase' }}>
             LOG OFF
           </button>
-          <div style={{ textAlign:'center', color:'#3a3a5a', fontSize:'8px', marginTop:'8px', letterSpacing:'1px' }}>Tab = switch · ↑↓ = select · Z = use · X = log off</div>
+          <div style={{ textAlign:'center', color:'#3a3a5a', fontSize:'10px', marginTop:'8px', letterSpacing:'1px' }}>Tab = switch · ↑↓ = select · Z = use · X = log off</div>
         </div>
       </div>
     );
@@ -1603,11 +1603,11 @@ export default function PokeredApp() {
     const money = gameState.money ?? 0;
     const rowStyle = (selected) => ({ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'5px 6px', borderBottom:'1px solid #1a1a2e', background: selected ? '#1a1a3a' : 'transparent', cursor:'pointer' });
     return (
-      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', background:'#0a0a1a', fontFamily:'monospace', color:'#c0c0e0', fontSize:'11px', letterSpacing:'1px', textTransform:'uppercase' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'100vh', background:'#0a0a1a', fontFamily:'monospace', color:'#c0c0e0', fontSize:'13px', letterSpacing:'1px', textTransform:'uppercase' }}>
         <div style={{ background:'#0d0d1a', border:'2px solid #5a5aaa', padding:'24px 32px', minWidth:'360px', maxHeight:'80vh', overflowY:'auto' }}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'baseline', marginBottom:'16px' }}>
-            <span style={{ color:'#ffd700', fontSize:'13px', letterSpacing:'3px' }}>MART</span>
-            <span style={{ color:'#888', fontSize:'10px' }}>₽{money}</span>
+            <span style={{ color:'#ffd700', fontSize:'15px', letterSpacing:'3px' }}>MART</span>
+            <span style={{ color:'#888', fontSize:'12px' }}>₽{money}</span>
           </div>
 
           {shopMode === 'choice' && (
@@ -1623,7 +1623,7 @@ export default function PokeredApp() {
 
           {shopMode === 'buy' && (
             <>
-              <div style={{ color:'#888', fontSize:'9px', letterSpacing:'2px', marginBottom:'8px' }}>━ FOR SALE ━</div>
+              <div style={{ color:'#888', fontSize:'11px', letterSpacing:'2px', marginBottom:'8px' }}>━ FOR SALE ━</div>
               {buyList.length === 0
                 ? <div style={{ color:'#555', padding:'6px 0', marginBottom:'8px' }}>NOTHING FOR SALE</div>
                 : buyList.map((itemName, i) => {
@@ -1635,13 +1635,13 @@ export default function PokeredApp() {
                       <button
                         onClick={(e) => { e.stopPropagation(); handleShopBuy(itemName); }}
                         disabled={!canAfford}
-                        style={{ background: canAfford ? '#1a1a2e' : '#151520', border: `1px solid ${canAfford ? '#5050a0' : '#333'}`, color: canAfford ? '#c0c0e0' : '#555', fontFamily:'monospace', fontSize:'9px', padding:'3px 10px', cursor: canAfford ? 'pointer' : 'default', letterSpacing:'1px' }}
+                        style={{ background: canAfford ? '#1a1a2e' : '#151520', border: `1px solid ${canAfford ? '#5050a0' : '#333'}`, color: canAfford ? '#c0c0e0' : '#555', fontFamily:'monospace', fontSize:'11px', padding:'3px 10px', cursor: canAfford ? 'pointer' : 'default', letterSpacing:'1px' }}
                       >BUY</button>
                     </div>
                   );
                 })
               }
-              <button onClick={() => { setShopMode('choice'); setShopCursor(0); }} style={{ display:'block', width:'100%', marginTop:'20px', background:'transparent', border:'1px solid #3a3a5a', color:'#5a5a7a', fontFamily:'monospace', fontSize:'10px', padding:'7px', cursor:'pointer', letterSpacing:'2px', textTransform:'uppercase' }}>
+              <button onClick={() => { setShopMode('choice'); setShopCursor(0); }} style={{ display:'block', width:'100%', marginTop:'20px', background:'transparent', border:'1px solid #3a3a5a', color:'#5a5a7a', fontFamily:'monospace', fontSize:'12px', padding:'7px', cursor:'pointer', letterSpacing:'2px', textTransform:'uppercase' }}>
                 ◀ BACK
               </button>
             </>
@@ -1649,7 +1649,7 @@ export default function PokeredApp() {
 
           {shopMode === 'sell' && (
             <>
-              <div style={{ color:'#888', fontSize:'9px', letterSpacing:'2px', marginBottom:'8px' }}>━ SELL FROM BAG ━</div>
+              <div style={{ color:'#888', fontSize:'11px', letterSpacing:'2px', marginBottom:'8px' }}>━ SELL FROM BAG ━</div>
               {bagItems.length === 0
                 ? <div style={{ color:'#555', padding:'6px 0' }}>BAG IS EMPTY</div>
                 : bagItems.map((item, i) => {
@@ -1661,13 +1661,13 @@ export default function PokeredApp() {
                       <button
                         onClick={(e) => { e.stopPropagation(); handleShopSell(item.name); }}
                         disabled={!sellable}
-                        style={{ background: sellable ? '#1a1a2e' : '#151520', border: `1px solid ${sellable ? '#4a4a6a' : '#333'}`, color: sellable ? '#9090b0' : '#555', fontFamily:'monospace', fontSize:'9px', padding:'3px 10px', cursor: sellable ? 'pointer' : 'default', letterSpacing:'1px' }}
+                        style={{ background: sellable ? '#1a1a2e' : '#151520', border: `1px solid ${sellable ? '#4a4a6a' : '#333'}`, color: sellable ? '#9090b0' : '#555', fontFamily:'monospace', fontSize:'11px', padding:'3px 10px', cursor: sellable ? 'pointer' : 'default', letterSpacing:'1px' }}
                       >SELL</button>
                     </div>
                   );
                 })
               }
-              <button onClick={() => { setShopMode('choice'); setShopCursor(0); }} style={{ display:'block', width:'100%', marginTop:'20px', background:'transparent', border:'1px solid #3a3a5a', color:'#5a5a7a', fontFamily:'monospace', fontSize:'10px', padding:'7px', cursor:'pointer', letterSpacing:'2px', textTransform:'uppercase' }}>
+              <button onClick={() => { setShopMode('choice'); setShopCursor(0); }} style={{ display:'block', width:'100%', marginTop:'20px', background:'transparent', border:'1px solid #3a3a5a', color:'#5a5a7a', fontFamily:'monospace', fontSize:'12px', padding:'7px', cursor:'pointer', letterSpacing:'2px', textTransform:'uppercase' }}>
                 ◀ BACK
               </button>
             </>
@@ -1682,18 +1682,18 @@ export default function PokeredApp() {
     return (
       <div style={{ display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',minHeight:'100vh',background:'#0a0a1a',fontFamily:'monospace' }}>
         <div style={{ background:'#0d0d1a',border:'2px solid #5a5aaa',padding:'28px 36px',maxWidth:'440px',width:'100%' }}>
-          <div style={{ color:'#ffd700',fontSize:'13px',letterSpacing:'3px',textAlign:'center',marginBottom:'6px' }}>PROFESSOR OAK</div>
-          <div style={{ color:'#888',fontSize:'9px',letterSpacing:'2px',textAlign:'center',marginBottom:'18px',textTransform:'uppercase' }}>Choose your first POKÉMON</div>
+          <div style={{ color:'#ffd700',fontSize:'15px',letterSpacing:'3px',textAlign:'center',marginBottom:'6px' }}>PROFESSOR OAK</div>
+          <div style={{ color:'#888',fontSize:'11px',letterSpacing:'2px',textAlign:'center',marginBottom:'18px',textTransform:'uppercase' }}>Choose your first POKÉMON</div>
           {starters.map(s => {
             const base = pokemonData?.pokemon[s];
             return (
-              <button key={s} onClick={() => handleChooseStarter(s)} style={{ display:'block',width:'100%',marginBottom:'10px',background:'#1a1a2e',border:'1px solid #4a4a6a',color:'#c0c0e0',fontFamily:'monospace',fontSize:'12px',letterSpacing:'1px',padding:'10px 14px',cursor:'pointer',textAlign:'left',textTransform:'uppercase' }}>
+              <button key={s} onClick={() => handleChooseStarter(s)} style={{ display:'block',width:'100%',marginBottom:'10px',background:'#1a1a2e',border:'1px solid #4a4a6a',color:'#c0c0e0',fontFamily:'monospace',fontSize:'14px',letterSpacing:'1px',padding:'10px 14px',cursor:'pointer',textAlign:'left',textTransform:'uppercase' }}>
                 <span style={{ color:'#ffd700' }}>{s.replace(/_/g,' ')}</span>
-                {base && <span style={{ color:'#666',fontSize:'10px',marginLeft:'12px' }}>{base.type1} · HP {base.hp} ATK {base.atk}</span>}
+                {base && <span style={{ color:'#666',fontSize:'12px',marginLeft:'12px' }}>{base.type1} · HP {base.hp} ATK {base.atk}</span>}
               </button>
             );
           })}
-          <button onClick={() => setScreen('overworld')} style={{ background:'transparent',border:'1px solid #3a3a5a',color:'#5a5a7a',fontFamily:'monospace',fontSize:'10px',padding:'6px 12px',cursor:'pointer',marginTop:'4px',textTransform:'uppercase' }}>◀ Not yet</button>
+          <button onClick={() => setScreen('overworld')} style={{ background:'transparent',border:'1px solid #3a3a5a',color:'#5a5a7a',fontFamily:'monospace',fontSize:'12px',padding:'6px 12px',cursor:'pointer',marginTop:'4px',textTransform:'uppercase' }}>◀ Not yet</button>
         </div>
       </div>
     );

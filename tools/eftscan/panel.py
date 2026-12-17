@@ -34,12 +34,15 @@ PRICE_REASONS = {
     "barter": ("Barter item - worth more because of what it trades for", "barter", True, "Trades for (optional)"),
 }
 # (title, width, anchor, stretches)
-COLUMNS = {"no": ("#", 44, "center", False), "item": ("Item", 280, "w", True), "qty": ("Qty", 80, "e", False),
+COLUMNS = {"no": ("#", 44, "center", False), "item": ("Item", 280, "w", True),
+           "rank": ("Rank", 84, "center", False), "qty": ("Qty", 80, "e", False),
            "slot": ("Per slot", 100, "e", False), "value": ("Value", 100, "e", False),
            "total": ("Total", 104, "e", False)}
+TOTAL_ROW = "__total__"   # the scan table's last row: not an item, so it is never renamed or priced
 # The order of COLUMNS is the order a row's values are written in; these are the orders they are SHOWN in.
-ITEM_COLUMNS = ("no", "item", "slot", "value")                     # the default view: per slot first
-BAG_COLUMNS = ("no", "item", "qty", "slot", "value", "total")      # bag mode
+# Per slot is always the RIGHTMOST column (Trey, 2026-12-16: "the per slot value column never got moved to the right side").
+ITEM_COLUMNS = ("no", "item", "rank", "value", "slot")                     # the default view
+BAG_COLUMNS = ("no", "item", "rank", "qty", "value", "total", "slot")      # bag mode
 KEYSYMS = {"Return": "enter", "KP_Enter": "enter", "space": "space", "Tab": "tab", "ISO_Left_Tab": "tab",
            "Home": "home", "End": "end", "Prior": "pageup", "Next": "pagedown", "Delete": "delete",
            "Insert": "insert", "Up": "up", "Down": "down", "Left": "left", "Right": "right",
@@ -239,6 +242,7 @@ class Panel:
             self.tree.column(c, width=width, minwidth=40, anchor=anchor, stretch=stretch)
         self._set_columns()
         self.tree.tag_configure("unsure", foreground=BAD, font=("Segoe UI", 11, "bold"))
+        self.tree.tag_configure("sum", foreground=GOLD, background=PANEL, font=("Segoe UI", 11, "bold"))
         sb = ttk.Scrollbar(holder, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=sb.set)
         sb.pack(side="right", fill="y")
@@ -255,6 +259,7 @@ class Panel:
     def _paint_tier_tags(self):
         for i, t in enumerate(self.cfg["tiers"]):
             self.tree.tag_configure(f"t{i}", background=render.blend(t["color"], PANEL, 0.38))
+        self.tree.tag_configure("trader", foreground=render.TRADER_COLOR)
 
     # --- settings tab ---------------------------------------------------------------------------
 
@@ -263,6 +268,18 @@ class Panel:
         pad = {"padx": 12}
 
         self._label(f, "What the list shows", GOLD, 11, True).pack(anchor="w", pady=(10, 2), **pad)
+        self.hide_carry_var = tk.BooleanVar(value=bool(self.cfg.get("hide_carry", True)))
+        tk.Checkbutton(f, text="Hide bags, rigs and secure containers from the list and the screenshot (their contents still show)",
+                       variable=self.hide_carry_var, bg=BG, fg=TEXT, selectcolor=PANEL, activebackground=BG,
+                       activeforeground=GOLD, font=("Segoe UI", 10)).pack(anchor="w", **pad)
+        self.hide_ammo_var = tk.BooleanVar(value=bool(self.cfg.get("hide_ammo", True)))
+        tk.Checkbutton(f, text="Hide ammo (loose rounds, ammo packs and grenade rounds) from the list and the screenshot",
+                       variable=self.hide_ammo_var, bg=BG, fg=TEXT, selectcolor=PANEL, activebackground=BG,
+                       activeforeground=GOLD, font=("Segoe UI", 10)).pack(anchor="w", **pad)
+        self.rank_all_var = tk.BooleanVar(value=bool(self.cfg.get("show_rank_all", False)))
+        tk.Checkbutton(f, text="Also show each mod's rank against ALL guns (the normal rank is for the guns it fits)",
+                       variable=self.rank_all_var, bg=BG, fg=TEXT, selectcolor=PANEL, activebackground=BG,
+                       activeforeground=GOLD, font=("Segoe UI", 10)).pack(anchor="w", **pad)
         self.bag_var = tk.BooleanVar(value=bool(self.cfg["bag_mode"]))
         tk.Checkbutton(f, text="Bag mode - also show how many of each, the slots they take, and a bag total",
                        variable=self.bag_var, bg=BG, fg=TEXT, selectcolor=PANEL, activebackground=BG,
@@ -497,10 +514,14 @@ class Panel:
             return False
         stale = int(self.stale_var.get())
         revalue = (abs(sure - self.cfg["sure_score"]) > 1e-9 or self.bag_var.get() != self.cfg["bag_mode"]
+                   or self.hide_carry_var.get() != self.cfg.get("hide_carry", True)
+                   or self.hide_ammo_var.get() != self.cfg.get("hide_ammo", True)
+                   or self.rank_all_var.get() != self.cfg.get("show_rank_all", False)
                    or basis != self.cfg["flea_basis"] or depth != self.cfg["smart_depth"]
                    or stale != self.cfg["stale_minutes"])
         self.cfg.update(area_hotkey=new_hk["area_hotkey"], hotkey=new_hk["hotkey"], tiers=tiers, grade_by=by,
                         show_numbers=self.show_num_var.get(), sure_score=sure, bag_mode=self.bag_var.get(),
+                        hide_carry=self.hide_carry_var.get(), hide_ammo=self.hide_ammo_var.get(), show_rank_all=self.rank_all_var.get(),
                         flea_basis=basis, smart_depth=depth, stale_minutes=stale)
         scanner.save_config(self.cfg)
         self._paint_tier_tags()
@@ -568,9 +589,9 @@ class Panel:
     def _capture(self, kind):
         try:
             screen = scanner.grab_screen(self.cfg["monitor"])
-            boxes = None
+            boxes, add = None, False
             if kind == "area":
-                box = scanner.pick_area(screen, parent=self.root)
+                box, add = scanner.pick_area(screen, parent=self.root)
                 if not box:
                     self._finish("Cancelled.")
                     return
@@ -578,21 +599,27 @@ class Panel:
             if self.tally_on:
                 self._add_shot(screen, boxes)
                 return
+            prev = self.last if add and self.last and not self.last.get("learned") else None
             self.root.attributes("-alpha", 1.0)
-            self._set_status("Scanning ...")
-            threading.Thread(target=self._work, args=(screen, boxes), daemon=True).start()
+            self._set_status(f"Adding picture {len(prev['shots']) + 1} to the last scan ..." if prev else
+                             "Nothing to add to yet - scanning it as a new scan ..." if add else "Scanning ...")
+            threading.Thread(target=self._work, args=(screen, boxes, prev), daemon=True).start()
         except Exception as e:  # noqa: BLE001
             self._finish(f"Scan failed: {e}")
 
-    def _work(self, screen, boxes):
+    def _work(self, screen, boxes, prev=None):
         try:
             res = scanner.run_scan(screen, self.cfg, self.catalog, boxes)
             if "error" not in res:
-                res["screen"] = screen
+                res["shots"] = [{"screen": screen, "items": res["items"], "boxes": res["boxes"]}]
                 scanner.save_scan(screen, res, self.cfg)
+                if prev and not res.get("learned"):
+                    res = scanner.add_picture(prev, res, self.cfg)
             else:   # keep the screenshot anyway: "nothing recognised" is exactly when you want to see what it saw
                 scanner.SCANS.mkdir(parents=True, exist_ok=True)
                 cv2.imwrite(str(scanner.SCANS / (time.strftime("%Y%m%d-%H%M%S") + "-unrecognised.png")), screen)
+                if prev:
+                    res["error"] += " The list still shows the last scan, unchanged."
             self.events.put(("result", res))
         except Exception as e:  # noqa: BLE001
             self.events.put(("result", {"error": f"Scan failed: {e}"}))
@@ -625,8 +652,9 @@ class Panel:
         ages = sorted(r["age"] for r in res["rows"] if r.get("age") is not None and r["basis"] == "flea")
         data = (f"flea samples {self._ago(ages[len(ages) // 2])} old (median), oldest {self._ago(ages[-1])}"
                 if ages else "no flea samples used")
-        self._set_status(f"Scanned in {res['took']:.1f}s at {time.strftime('%H:%M:%S')}  -  "
-                         f"{self.cfg['mode'].upper()} prices - {data}")
+        n = len(res["shots"])
+        self._set_status((f"Picture {n} added in {res['took']:.1f}s" if n > 1 else f"Scanned in {res['took']:.1f}s")
+                         + f" at {time.strftime('%H:%M:%S')}  -  {self.cfg['mode'].upper()} prices - {data}")
         self.nb.select(self.tab_scan)
 
     def _fill(self):
@@ -638,15 +666,15 @@ class Panel:
         for r in rows:
             qty = f"{r['qty']:,}"
             if r["kind"] == "unsure":
-                vals = (r["label"], self._shown(r), qty, "UNSURE", "", "")
+                vals = (r["label"], self._shown(r), tally.rank_text(r), qty, "UNSURE", "", "")
                 tags = ("unsure",)
             elif r["kind"] == "ammo":
                 prov = "" if r["basis"] == "ammo-manual" else " *"
-                vals = (r["label"], self._shown(r), qty, f"Tier {r['ammoTier']}{prov}", "", "")
+                vals = (r["label"], self._shown(r), "", qty, f"Tier {r['ammoTier']}{prov}", "", "")
                 tags = (f"t{r['tier']}",)
             else:
-                note = {"manual": "your price", "trader": "trader price", "money": "", None: "no price"}.get(
-                    r["basis"], "")
+                note = {"manual": "your price", "trader": "trader price", "money": "", None: "no price",
+                        "dogtag": "Therapist pays by level"}.get(r["basis"], "")
                 if r["basis"] == "manual" and r["reason"] in PRICE_REASONS:
                     tag = PRICE_REASONS[r["reason"]][1]
                     note = f"your price - {tag}" + (f": {r['reasonNote']}" if r["reasonNote"] else "")
@@ -662,13 +690,24 @@ class Panel:
                     stale = self.cfg["stale_minutes"]
                     if r.get("age") is not None and r["age"] > stale:
                         note = (note + f" - price {self._ago(r['age'])} old").strip(" -")
-                    if r.get("listings") is not None and r["listings"] < 12:
+                    if r.get("thin"):
+                        note = (note + f" - ~ cheapest listing, only {r['listings']} offers seen").strip(" -")
+                    elif r.get("listings") is not None and r["listings"] < 12:
                         note = (note + f" - only {r['listings']} offers seen").strip(" -")
                 name = self._shown(r) + (f"   ({note})" if note else "")
-                vals = (r["label"], name, qty, scanner.fmt(r["perSlot"]), scanner.fmt(r["value"]),
-                        scanner.fmt(r["total"]))
-                tags = (f"t{r['tier']}",)
+                vals = (r["label"], name, tally.rank_text(r), qty, scanner.fmt_row(r, "perSlot"), scanner.fmt_row(r, "value"),
+                        scanner.fmt_row(r, "total"))
+                tags = (f"t{r['tier']}",) + (("trader",) if r.get("traderBeats") else ())
             self.tree.insert("", "end", iid=r["id"], values=vals, tags=tags)
+        if tot["items"]:
+            # Every piece counted: in the one-of-each view a stack of 3 still adds 3, so the row says so when the
+            # Value column alone would add up to less (Trey, 2026-12-16: "add a total sum to the bottom").
+            shown = sum(r["value"] or 0 for r in rows if r["kind"] == "item")
+            name = (f"TOTAL  -  {tot['items']} items" + (", every piece counted" if shown != tot["total"] else "")
+                    + (", ammo not counted" if tot["ammoRows"] else ""))   # Trey: "have it ignore ammo"
+            vals = ("", name, "", "", f"{tot['perSlot']:,}" if bag else "", "" if bag else f"{tot['total']:,}",
+                    f"{tot['total']:,}" if bag else "")
+            self.tree.insert("", "end", iid=TOTAL_ROW, values=vals, tags=("sum",))
 
         if bag:
             self.total.configure(text=f"{tot['total']:,} RUB   |   {tot['items']} items   |   {tot['slots']} slots   "
@@ -680,6 +719,8 @@ class Panel:
             extra.append(f"{tot['ammoRows']} ammo row(s) ranked by tier, not priced")
         if tot["unsureRows"]:
             extra.append(f"{tot['unsureRows']} UNSURE row(s) left out")
+        if len(res.get("shots", ())) > 1:
+            extra.append(f"{len(res['shots'])} pictures in this scan (an item showing in two of them counts twice)")
         self.note.configure(text="; ".join(extra) + ("." if extra else "") +
                             f"  Flea sampled {res['scanned']}.  Click a name to nickname it; double-click a number to set your own price"
                             f"{' or ammo tier' if tot['ammoRows'] else ''}.  "
@@ -691,10 +732,9 @@ class Panel:
 
     def _render_shot(self):
         res = self.last
-        if not res or "screen" not in res:
+        if not res or "shots" not in res:
             return
-        self.shot_bgr = render.numbered_screenshot(res["screen"], res["items"], res["rows"], res["boxes"],
-                                                   self.cfg["show_numbers"])
+        self.shot_bgr = render.numbered_pictures(res["shots"], res["rows"], self.cfg["show_numbers"])
         self._draw_shot()
 
     def _draw_shot(self):
@@ -1014,6 +1054,7 @@ class Panel:
                                command=(lambda k=c: self._tally_sort_by(k)) if c in tally.SORTABLE else "")
             self.ttree.column(c, width=width, minwidth=40, anchor=anchor, stretch=stretch)
         self.ttree.tag_configure("unsure", foreground=BAD, font=("Segoe UI", 11, "bold"))
+        self.ttree.tag_configure("trader", foreground=render.TRADER_COLOR)
         self.ttree.tag_configure("hl", background="#0f7f8c", foreground="#ffffff", font=("Segoe UI", 11, "bold"))
         sb = ttk.Scrollbar(holder, orient="vertical", command=self.ttree.yview)
         self.ttree.configure(yscrollcommand=sb.set)
@@ -1146,11 +1187,12 @@ class Panel:
         for n, r in enumerate(shown, 1):
             priced = r["kind"] == "item"
             qty = f"{r['qty']:,}" + (" stk" if r["kind"] == "ammo" else "")
-            vals = (n, tally.shown_name(r), qty,
-                    scanner.fmt(r["unit"]) if priced else "", scanner.fmt(r["total"]) if priced else "",
-                    scanner.fmt(r["perSlot"]) if priced else "", r.get("slots") or "",
+            vals = (n, tally.shown_name(r), tally.rank_text(r), qty,
+                    scanner.fmt_row(r, "unit") if priced else "", scanner.fmt_row(r, "perSlot") if priced else "",
+                    scanner.fmt_row(r, "total") if priced else "", r.get("slots") or "",
                     ", ".join(str(x) for x in r["shots"]), tally.price_note(r))
-            tags = ("hl",) if r["id"] in hl else ("unsure",) if r["kind"] == "unsure" else ()
+            tags = (("hl",) if r["id"] in hl else ("unsure",) if r["kind"] == "unsure"
+                    else ("trader",) if r.get("traderBeats") else ())
             self.ttree.insert("", "end", iid=r["id"], values=vals, tags=tags)
         sk, desc = self.tally_sort
         for c, (title, *_rest) in tally.COLUMNS.items():

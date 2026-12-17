@@ -5,7 +5,7 @@
 
 .orb-task-expand {
   flex: none; background: transparent; border: 1px solid transparent; border-radius: 8px;
-  width: 28px; height: 34px; color: var(--orb-muted); font-size: 0.85rem; cursor: pointer;
+  width: 28px; height: 34px; color: var(--orb-muted); font-size: 0.975rem; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
 .orb-task-expand:hover { background: var(--orb-panel-2); color: var(--orb-text); }

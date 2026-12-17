@@ -34,20 +34,20 @@
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   padding-right: 14px; border-right: 1px solid var(--ft-border);
 }
-.ft-brand { font-size: 1.15rem; font-weight: 700; color: var(--ft-accent); display: flex; align-items: center; gap: 8px; }
+.ft-brand { font-size: 1.275rem; font-weight: 700; color: var(--ft-accent); display: flex; align-items: center; gap: 8px; }
 .ft-topnav { display: flex; gap: 4px; }
 .ft-tab {
   padding: 8px 16px; border-radius: 9px; text-decoration: none;
-  color: var(--ft-muted); font-weight: 600; font-size: 0.92rem;
+  color: var(--ft-muted); font-weight: 600; font-size: 1.045rem;
 }
 .ft-tab:hover { background: var(--ft-panel-2); color: var(--ft-text); }
 .ft-tab.active { background: rgba(163, 230, 53, 0.14); color: var(--ft-accent); }
 /* flex-wrap so this nested row can break instead of overflowing the screen
    edge — .ft-topbar itself wraps, but that doesn't help its children. */
 .ft-topbar-right { margin-left: auto; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
-.ft-sync { font-size: 0.8rem; color: var(--ft-muted); white-space: nowrap; }
+.ft-sync { font-size: 0.925rem; color: var(--ft-muted); white-space: nowrap; }
 .ft-sync-cloud { color: #67e8f9; }
-.ft-log-btn { font-size: 0.95rem; }
+.ft-log-btn { font-size: 1.075rem; }
 
 /* max-width was a flat 1080px — capped the whole shell (calendar included) at
    the same width on a 1920px monitor as on a 1100px laptop, which read as
@@ -61,7 +61,7 @@
 /* ---- buttons ---- */
 .ft-btn-primary, .ft-btn-ghost, .ft-btn-danger {
   border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700;
-  font-size: 0.9rem; cursor: pointer; font-family: inherit;
+  font-size: 1.025rem; cursor: pointer; font-family: inherit;
 }
 .ft-btn-primary { background: var(--ft-accent); color: #0a0e12; }
 .ft-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -128,33 +128,33 @@
   display: grid; grid-template-columns: repeat(3, auto); grid-auto-flow: row;
   column-gap: 14px; row-gap: 1px; color: var(--ft-muted); font-weight: 500;
   line-height: 1.2; align-content: center; justify-content: center;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
 }
 .ft-pfra-item { white-space: nowrap; }
 .ft-pfra-item b { color: var(--ft-text); font-weight: 600; }
-[data-view="month"] .ft-pfra-strip { font-size: 0.78rem; column-gap: 11px; }
-[data-view="month"] .ft-cal-title { font-size: 1.05rem; }
-[data-view="month"] .ft-nav-btn { min-width: 32px; height: 32px; font-size: 1rem; }
-[data-view="month"] .ft-view-btn { padding: 6px 0; font-size: 0.85rem; }
-[data-view="month"] .ft-toggle-btn { font-size: 0.7rem; padding: 4px 9px; }
+[data-view="month"] .ft-pfra-strip { font-size: 0.905rem; column-gap: 11px; }
+[data-view="month"] .ft-cal-title { font-size: 1.175rem; }
+[data-view="month"] .ft-nav-btn { min-width: 32px; height: 32px; font-size: 1.125rem; }
+[data-view="month"] .ft-view-btn { padding: 6px 0; font-size: 0.975rem; }
+[data-view="month"] .ft-toggle-btn { font-size: 0.825rem; padding: 4px 9px; }
 .ft-cal-nav { display: flex; align-items: center; gap: 8px; }
 .ft-nav-btn {
   background: var(--ft-panel); color: var(--ft-text); border: 1px solid var(--ft-border);
-  border-radius: 9px; min-width: 34px; height: 34px; font-size: 1.05rem; cursor: pointer; font-family: inherit;
+  border-radius: 9px; min-width: 34px; height: 34px; font-size: 1.175rem; cursor: pointer; font-family: inherit;
 }
-.ft-today-btn { font-size: 0.85rem; padding: 0 14px; }
-.ft-cal-title { font-size: 1.15rem; margin: 0 0 0 6px; }
+.ft-today-btn { font-size: 0.975rem; padding: 0 14px; }
+.ft-cal-title { font-size: 1.275rem; margin: 0 0 0 6px; }
 .ft-view-toggle { display: flex; background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 10px; overflow: hidden; }
 /* Fixed width: Month view shrinks the font (below), and a narrower "Month" than "Week"
    moved the whole toggle. Width is the same in every view now; only the text scales. */
-.ft-view-btn { background: transparent; color: var(--ft-muted); border: none; padding: 7px 0; width: 64px; text-align: center; font-size: 0.88rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+.ft-view-btn { background: transparent; color: var(--ft-muted); border: none; padding: 7px 0; width: 64px; text-align: center; font-size: 1.005rem; font-weight: 600; cursor: pointer; font-family: inherit; }
 .ft-view-btn.active { background: rgba(163, 230, 53, 0.16); color: var(--ft-accent); }
-.ft-weekcount { display: inline-flex; align-items: center; gap: 6px; color: var(--ft-muted); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.ft-weekcount { display: inline-flex; align-items: center; gap: 6px; color: var(--ft-muted); font-size: 0.925rem; font-weight: 600; white-space: nowrap; }
 .ft-weekcount input { width: 46px; padding: 6px 8px; background: var(--ft-panel); color: var(--ft-text); border: 1px solid var(--ft-border); border-radius: 8px; font-family: inherit; font-weight: 600; text-align: center; }
 
 /* ---- month grid ---- */
 .ft-weekhead { flex: none; display: flex; gap: 4px; margin-bottom: 4px; }
-.ft-weekhead-cell { flex: 1; text-align: center; font-size: 0.78rem; color: var(--ft-muted); font-weight: 600; }
+.ft-weekhead-cell { flex: 1; text-align: center; font-size: 0.905rem; color: var(--ft-muted); font-weight: 600; }
 .ft-month-grid { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .ft-week { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 
@@ -194,14 +194,14 @@
   padding: 12px 14px;
 }
 .ft-day-rail-title {
-  margin: 10px 0 4px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em;
+  margin: 10px 0 4px; font-size: 0.825rem; font-weight: 700; letter-spacing: 0.09em;
   text-transform: uppercase; color: var(--ft-muted);
 }
 .ft-day-rail-title:first-child { margin-top: 0; }
 .ft-day-stats { display: flex; flex-direction: column; }
 .ft-day-stat {
   display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
-  padding: 5px 0; border-bottom: 1px solid var(--ft-border); font-size: 0.85rem;
+  padding: 5px 0; border-bottom: 1px solid var(--ft-border); font-size: 0.975rem;
 }
 .ft-day-stat:last-child { border-bottom: none; }
 .ft-day-stat-k { color: var(--ft-muted); }
@@ -210,13 +210,13 @@
 .ft-day-where {
   text-align: left; background: var(--ft-panel-2); border: 1px solid var(--ft-border);
   border-radius: 8px; padding: 8px 10px; color: var(--ft-text); font-family: inherit;
-  font-size: 0.82rem; cursor: pointer;
+  font-size: 0.945rem; cursor: pointer;
 }
 .ft-day-where:hover { border-color: #67e8f9; }
 .ft-day-todos { display: flex; flex-direction: column; gap: 4px; }
 .ft-day-todo {
   text-align: left; background: none; border: none; padding: 4px 2px;
-  font-family: inherit; font-size: 0.84rem; cursor: pointer;
+  font-family: inherit; font-size: 0.965rem; cursor: pointer;
 }
 .ft-day-todo:hover { background: rgba(255, 255, 255, 0.06); border-radius: 4px; }
 
@@ -243,7 +243,7 @@
    straight through it. Border/pill removed too, per the de-cluttering pass. */
 .ft-cell-energy {
   flex: none; margin-top: auto; align-self: flex-end;
-  font-size: 0.58rem; font-weight: 800; line-height: 1;
+  font-size: 0.705rem; font-weight: 800; line-height: 1;
   color: #7ec8e3;
   padding: 3px 2px 0; pointer-events: none; letter-spacing: 0.02em;
 }
@@ -256,15 +256,15 @@
 .ft-cell-today .ft-cell-num { background: var(--ft-accent); color: #0a0e12; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
 .ft-cell-over { background: rgba(163, 230, 53, 0.1); border-color: var(--ft-accent); border-style: dashed; }
 .ft-cell-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 3px; margin-bottom: 2px; }
-.ft-cell-num { font-size: 0.82rem; color: var(--ft-muted); font-weight: 600; }
-.ft-cell-dow { font-size: 0.72rem; color: var(--ft-muted); }
+.ft-cell-num { font-size: 0.945rem; color: var(--ft-muted); font-weight: 600; }
+.ft-cell-dow { font-size: 0.845rem; color: var(--ft-muted); }
 /* Net-calories-vs-goal badge — same header row as the date number, small and
    muted so it reads as metadata, not another interactive chip. */
-.ft-cell-cal { font-size: 0.64rem; font-weight: 700; color: #fb923c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ft-cell-cal { font-size: 0.765rem; font-weight: 700; color: #fb923c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* "Where I am" day tag — between the date and the calories. Light-gray text
    with a cyan outline only (the Miles/cyan family), transparent fill. */
 .ft-cell-where {
-  flex: none; max-width: 88px; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.03em;
+  flex: none; max-width: 88px; font-size: 0.705rem; font-weight: 800; letter-spacing: 0.03em;
   color: var(--ft-muted); background: transparent; border: 1px solid #67e8f9; border-radius: 20px;
   padding: 1px 7px; line-height: 1.35; cursor: pointer; font-family: inherit;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -276,7 +276,7 @@
 .ft-where-bases { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
 .ft-where-base {
   background: transparent; border: 1px solid #67e8f9; border-radius: 20px; color: var(--ft-text);
-  font-weight: 700; font-size: 0.82rem; padding: 5px 13px; cursor: pointer; font-family: inherit;
+  font-weight: 700; font-size: 0.945rem; padding: 5px 13px; cursor: pointer; font-family: inherit;
 }
 .ft-where-base:hover { border-color: #a5f3fc; }
 .ft-where-base.active { background: rgba(103, 232, 249, 0.16); }
@@ -297,10 +297,10 @@
   background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 8px; padding: 6px 10px;
 }
 .ft-whererange-tag {
-  flex: none; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.03em; color: var(--ft-muted);
+  flex: none; font-weight: 800; font-size: 0.845rem; letter-spacing: 0.03em; color: var(--ft-muted);
   border: 1px solid #67e8f9; border-radius: 20px; padding: 1px 8px;
 }
-.ft-whererange-dates { flex: 1; font-size: 0.82rem; color: var(--ft-text); font-variant-numeric: tabular-nums; }
+.ft-whererange-dates { flex: 1; font-size: 0.945rem; color: var(--ft-text); font-variant-numeric: tabular-nums; }
 /* Everything under the date stacks from the TOP: workouts, then classes, Google, coursework,
    Orbit. The chip list used to be flex:1, which shoved every strip below it to the bottom of
    the cell (Trey, 2026-11-03). The body owns the leftover height and clips; hovering the day
@@ -329,7 +329,7 @@
   background: none; border: none; border-radius: 3px;
   padding: 1px 3px; margin: 0;
   font-family: inherit;
-  font-size: var(--ft-chip-size, 13px);
+  font-size: calc(var(--ft-chip-size, 13px) + 2px);
   line-height: 1.32;
   letter-spacing: 0.005em;
   text-align: left; cursor: grab; box-sizing: border-box;
@@ -379,26 +379,26 @@
   background: var(--ft-panel); border: 1px solid var(--ft-accent); border-radius: 12px;
   padding: 10px 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
-.ft-selection-count { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.ft-selection-count { font-weight: 700; font-size: 0.975rem; white-space: nowrap; }
 .ft-selection-bar .ft-field { margin-bottom: 0; }
 
 /* ---- groups ---- */
 .ft-group-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .ft-group-chip {
   border-radius: 999px; border: 1.5px solid var(--ft-border); background: transparent;
-  color: var(--ft-muted); font-weight: 700; font-size: 0.78rem; padding: 5px 11px; cursor: pointer; font-family: inherit;
+  color: var(--ft-muted); font-weight: 700; font-size: 0.905rem; padding: 5px 11px; cursor: pointer; font-family: inherit;
 }
 .ft-group-chip.ft-group-none.active { border-color: var(--ft-muted); color: var(--ft-text); background: rgba(255, 255, 255, 0.08); }
 .ft-group-chip.ft-group-add { border-style: dashed; }
-.ft-cascade-group-tag { font-size: 0.72rem; font-weight: 700; margin-left: 6px; opacity: 0.9; }
+.ft-cascade-group-tag { font-size: 0.845rem; font-weight: 700; margin-left: 6px; opacity: 0.9; }
 
 /* ---- reschedule: move-more checklist prompt ---- */
 .ft-move-picker { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ft-border); }
 .ft-move-days { display: flex; gap: 8px; margin: 6px 0 10px; }
 .ft-move-days button.active { border-color: var(--ft-accent); color: var(--ft-accent); }
 .ft-move-candidates { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-.ft-move-candidate { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer; }
-.ft-cal-hint { text-align: center; color: var(--ft-muted); font-size: 0.8rem; margin-top: 14px; }
+.ft-move-candidate { display: flex; align-items: center; gap: 8px; font-size: 0.975rem; cursor: pointer; }
+.ft-cal-hint { text-align: center; color: var(--ft-muted); font-size: 0.925rem; margin-top: 14px; }
 
 /* ---- modal ---- */
 .ft-modal-backdrop {
@@ -407,19 +407,19 @@
 }
 .ft-modal { background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 16px; padding: 20px; width: 100%; max-width: 460px; }
 .ft-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.ft-modal-head h3 { margin: 0; font-size: 1.2rem; }
-.ft-x { background: transparent; border: none; color: var(--ft-muted); font-size: 1.1rem; cursor: pointer; }
+.ft-modal-head h3 { margin: 0; font-size: 1.325rem; }
+.ft-x { background: transparent; border: none; color: var(--ft-muted); font-size: 1.225rem; cursor: pointer; }
 .ft-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .ft-more { margin-top: 10px; }
-.ft-more summary { cursor: pointer; color: var(--ft-muted); font-size: 0.86rem; padding: 6px 0; }
+.ft-more summary { cursor: pointer; color: var(--ft-muted); font-size: 0.985rem; padding: 6px 0; }
 
 /* ---- form fields ---- */
 .ft-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-.ft-field-label { font-size: 0.8rem; color: var(--ft-muted); font-weight: 600; }
+.ft-field-label { font-size: 0.925rem; color: var(--ft-muted); font-weight: 600; }
 .ft-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ft-input {
   background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 9px;
-  padding: 11px 12px; color: var(--ft-text); font-size: 1rem; font-family: inherit; width: 100%; box-sizing: border-box;
+  padding: 11px 12px; color: var(--ft-text); font-size: 1.125rem; font-family: inherit; width: 100%; box-sizing: border-box;
 }
 .ft-input:focus { outline: none; border-color: var(--ft-accent); }
 
@@ -428,16 +428,16 @@
 .ft-input-clear {
   position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
   background: transparent; border: none; color: var(--ft-muted); cursor: pointer;
-  font-size: 0.85rem; padding: 6px 7px; line-height: 1; border-radius: 6px;
+  font-size: 0.975rem; padding: 6px 7px; line-height: 1; border-radius: 6px;
 }
 .ft-input-clear:hover { color: var(--ft-text); background: rgba(255, 255, 255, 0.08); }
-.ft-hint-sm { font-size: 0.78rem; color: var(--ft-muted); margin: 2px 0 10px; }
+.ft-hint-sm { font-size: 0.905rem; color: var(--ft-muted); margin: 2px 0 10px; }
 
 .ft-type-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .ft-type-btn {
   display: flex; align-items: center; gap: 6px; background: var(--ft-bg);
   border: 1.5px solid var(--ft-border); border-radius: 10px; padding: 9px 12px;
-  color: var(--ft-text); font-weight: 600; font-size: 0.88rem; cursor: pointer; font-family: inherit;
+  color: var(--ft-text); font-weight: 600; font-size: 1.005rem; cursor: pointer; font-family: inherit;
 }
 .ft-type-btn.active { border-color: var(--ft-accent); }
 
@@ -450,7 +450,7 @@
 /* Once Done is on, the word is gone and only the check remains — it pops in
    so the state change registers without needing to read a label. */
 .ft-status-done.active { background: rgba(163, 230, 53, 0.18); }
-.ft-status-check { display: inline-block; font-size: 1.25rem; line-height: 1; animation: ft-check-pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ft-status-check { display: inline-block; font-size: 1.375rem; line-height: 1; animation: ft-check-pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes ft-check-pop {
   0%   { transform: scale(0.2); opacity: 0; }
   60%  { transform: scale(1.28); opacity: 1; }
@@ -464,12 +464,12 @@
   border: 1px solid var(--ft-border); color: var(--ft-muted); font-weight: 700; cursor: pointer; font-family: inherit;
 }
 .ft-rpe-btn.active { border-color: var(--ft-accent); color: var(--ft-accent); background: rgba(163, 230, 53, 0.12); }
-.ft-rpe-caption { margin: 6px 0 0; min-height: 1.1em; font-size: 0.78rem; color: var(--ft-muted); }
+.ft-rpe-caption { margin: 6px 0 0; min-height: 1.1em; font-size: 0.905rem; color: var(--ft-muted); }
 
 /* ---- editor ---- */
 .ft-editor { max-width: 560px; margin: 0 auto; }
 .ft-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
-.ft-editor-head h2 { margin: 0; font-size: 1.3rem; }
+.ft-editor-head h2 { margin: 0; font-size: 1.425rem; }
 .ft-editor-actions { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
 .ft-empty { color: var(--ft-muted); text-align: center; padding: 40px 0; }
 
@@ -477,7 +477,7 @@
 .ft-settings { max-width: 640px; margin: 0 auto; }
 .ft-settings h2 { margin: 0 0 18px; }
 .ft-set-card { background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-.ft-set-card h3 { margin: 0 0 12px; font-size: 1.05rem; }
+.ft-set-card h3 { margin: 0 0 12px; font-size: 1.175rem; }
 .ft-set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
 .ft-set-label { font-weight: 600; }
 .ft-seg { display: flex; background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 9px; overflow: hidden; }
@@ -485,9 +485,9 @@
 .ft-seg-btn.active { background: rgba(163, 230, 53, 0.16); color: var(--ft-accent); }
 
 .ft-type-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.ft-type-chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid; border-radius: 20px; padding: 5px 12px; font-size: 0.86rem; font-weight: 600; }
-.ft-type-chip-tag { font-size: 0.68rem; color: var(--ft-muted); font-weight: 500; }
-.ft-type-chip-x { background: transparent; border: none; color: var(--ft-muted); cursor: pointer; font-size: 0.8rem; padding: 0 0 0 2px; }
+.ft-type-chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid; border-radius: 20px; padding: 5px 12px; font-size: 0.985rem; font-weight: 600; }
+.ft-type-chip-tag { font-size: 0.805rem; color: var(--ft-muted); font-weight: 500; }
+.ft-type-chip-x { background: transparent; border: none; color: var(--ft-muted); cursor: pointer; font-size: 0.925rem; padding: 0 0 0 2px; }
 .ft-add-type { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .ft-add-type .ft-input { flex: 1; min-width: 160px; }
 .ft-color { width: 44px; height: 44px; border: 1px solid var(--ft-border); border-radius: 9px; background: var(--ft-bg); cursor: pointer; }
@@ -509,24 +509,24 @@
   /* "Astral Project" at 1.5em plus "MyFitnessTracker" at 1.15rem is most of
      a phone's width before the tabs or + Log even get a turn. */
   .ft-topbar { gap: 8px; padding: 8px 12px; }
-  .ft-site-home { font-size: 1rem; padding-right: 10px; }
-  .ft-brand { font-size: 0.95rem; }
+  .ft-site-home { font-size: 1.125rem; padding-right: 10px; }
+  .ft-brand { font-size: 1.075rem; }
     .ft-topbar-right { gap: 8px; }
-  .ft-sync { font-size: 0.7rem; }
-  .ft-log-btn { font-size: 0.82rem; padding: 8px 12px; }
+  .ft-sync { font-size: 0.825rem; }
+  .ft-log-btn { font-size: 0.945rem; padding: 8px 12px; }
 
   .ft-cell-month { min-height: 72px; }
-  .ft-cell-num { font-size: 0.75rem; }
-  .ft-cell-cal { font-size: 0.58rem; }
+  .ft-cell-num { font-size: 0.875rem; }
+  .ft-cell-cal { font-size: 0.705rem; }
   /* The old rule here hid .ft-chip-text on mobile Month and left only the
      icon. There are no icons any more -- hiding the text would leave a blank
      row. Text stays; it shrinks and ellipsises instead. */
-  .ft-cell-month .ft-chip { font-size: 0.65rem; padding: 0 2px; }
+  .ft-cell-month .ft-chip { font-size: 0.775rem; padding: 0 2px; }
   .ft-cell-month .ft-chip-target { display: none; }
   .ft-week { grid-template-columns: 1fr; }
   .ft-cell-week { min-height: 140px; }
   .ft-two { grid-template-columns: 1fr; }
-  .ft-cal-title { font-size: 1.1rem; }
+  .ft-cal-title { font-size: 1.225rem; }
 
   /* Every modal here is a form. iOS doesn't shrink the layout viewport for the
      keyboard, so the backdrop's own bottom padding was landing behind it and
@@ -540,7 +540,7 @@
 /* fast entry: shorthand + templates */
 .ft-shorthand { display: flex; gap: 8px; margin-bottom: 6px; }
 .ft-shorthand .ft-input { flex: 1; }
-.ft-shorthand-go { flex: none; padding: 0 16px; font-size: 1.1rem; }
+.ft-shorthand-go { flex: none; padding: 0 16px; font-size: 1.225rem; }
 
 /* To-do mode — Orbit-style multi-add list inside the add modal. */
 .ft-todo-add { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
@@ -548,9 +548,9 @@
 .ft-todo-item {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 8px; padding: 8px 12px;
-  font-size: 0.9rem; color: var(--ft-text);
+  font-size: 1.025rem; color: var(--ft-text);
 }
-.ft-todo-remove { background: none; border: none; color: var(--ft-muted); cursor: pointer; font-size: 0.9rem; padding: 2px 6px; }
+.ft-todo-remove { background: none; border: none; color: var(--ft-muted); cursor: pointer; font-size: 1.025rem; padding: 2px 6px; }
 .ft-todo-remove:hover { color: var(--ft-text); }
 .ft-shorthand-preview { color: var(--ft-accent); margin: 0 0 10px; }
 .ft-templates { margin-bottom: 14px; }
@@ -558,7 +558,7 @@
 .ft-template-chip {
   display: flex; align-items: center; gap: 6px; background: var(--ft-bg);
   border: 1.5px solid var(--ft-border); border-radius: 20px; padding: 6px 12px;
-  color: var(--ft-text); font-weight: 600; font-size: 0.85rem; cursor: pointer; font-family: inherit;
+  color: var(--ft-text); font-weight: 600; font-size: 0.975rem; cursor: pointer; font-family: inherit;
 }
 
 /* inline pairs + selects */
@@ -569,13 +569,13 @@
 /* entry insights */
 .ft-insights { display: flex; flex-wrap: wrap; gap: 14px; background: var(--ft-panel-2); border: 1px solid var(--ft-border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
 .ft-insight { display: flex; flex-direction: column; gap: 2px; }
-.ft-insight-k { font-size: 0.7rem; color: var(--ft-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
-.ft-insight-v { font-size: 1rem; font-weight: 700; color: var(--ft-accent); }
+.ft-insight-k { font-size: 0.825rem; color: var(--ft-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.ft-insight-v { font-size: 1.125rem; font-weight: 700; color: var(--ft-accent); }
 .ft-insight-v small { color: var(--ft-muted); font-weight: 600; }
 
 /* HR zones */
 .ft-zone-preview { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
-.ft-zone-row { display: flex; justify-content: space-between; padding: 7px 10px; background: var(--ft-bg); border-radius: 8px; font-size: 0.86rem; }
+.ft-zone-row { display: flex; justify-content: space-between; padding: 7px 10px; background: var(--ft-bg); border-radius: 8px; font-size: 0.985rem; }
 .ft-zone-name { font-weight: 600; }
 .ft-zone-bpm { color: var(--ft-muted); font-variant-numeric: tabular-nums; }
 
@@ -586,26 +586,26 @@
 .ft-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 14px; }
 .ft-solver-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 10px; }
 .ft-preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.ft-preset-btn { background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 16px; padding: 5px 11px; color: var(--ft-muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+.ft-preset-btn { background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 16px; padding: 5px 11px; color: var(--ft-muted); font-size: 0.925rem; font-weight: 600; cursor: pointer; font-family: inherit; }
 .ft-preset-btn:hover { border-color: var(--ft-accent); color: var(--ft-accent); }
-.ft-vdot-big { font-size: 1.05rem; margin: 12px 0 2px; color: var(--ft-muted); }
+.ft-vdot-big { font-size: 1.175rem; margin: 12px 0 2px; color: var(--ft-muted); }
 .ft-goal-incomplete-hint { color: #f59e0b !important; }
-.ft-vdot-big strong { color: var(--ft-accent); font-size: 1.6rem; }
+.ft-vdot-big strong { color: var(--ft-accent); font-size: 1.725rem; }
 
 /* output tiles */
 .ft-out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; margin-top: 12px; }
 .ft-out { background: var(--ft-bg); border-radius: 9px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; }
-.ft-out-k { font-size: 0.72rem; color: var(--ft-muted); font-weight: 600; }
-.ft-out-v { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ft-out-k { font-size: 0.845rem; color: var(--ft-muted); font-weight: 600; }
+.ft-out-v { font-size: 1.175rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .ft-splits-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
-.ft-splits { margin: 4px 0 0; padding-left: 20px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.ft-splits { margin: 4px 0 0; padding-left: 20px; font-size: 0.975rem; font-variant-numeric: tabular-nums; }
 .ft-splits li { margin: 2px 0; }
 
 /* tables */
-.ft-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+.ft-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 1.005rem; }
 .ft-table th, .ft-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--ft-border); }
-.ft-table th { color: var(--ft-muted); font-weight: 600; font-size: 0.78rem; }
+.ft-table th { color: var(--ft-muted); font-weight: 600; font-size: 0.905rem; }
 .ft-num { text-align: right; font-variant-numeric: tabular-nums; }
 .ft-muted { color: var(--ft-muted); }
 
@@ -613,24 +613,24 @@
 .ft-chart { margin-top: 10px; }
 .ft-chart-svg { width: 100%; display: block; }
 .ft-chart-labels { display: flex; margin-top: 4px; }
-.ft-chart-label { font-size: 0.6rem; color: var(--ft-muted); flex: 1; text-align: center; overflow: hidden; white-space: nowrap; }
+.ft-chart-label { font-size: 0.725rem; color: var(--ft-muted); flex: 1; text-align: center; overflow: hidden; white-space: nowrap; }
 
 /* dashboard */
 .ft-dash-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .ft-pr-shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
 .ft-pr { background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
 .ft-pr-empty { opacity: 0.5; }
-.ft-pr-dist { font-size: 0.78rem; color: var(--ft-muted); font-weight: 600; }
-.ft-pr-time { font-size: 1.25rem; font-weight: 800; color: var(--ft-accent); font-variant-numeric: tabular-nums; }
+.ft-pr-dist { font-size: 0.905rem; color: var(--ft-muted); font-weight: 600; }
+.ft-pr-time { font-size: 1.375rem; font-weight: 800; color: var(--ft-accent); font-variant-numeric: tabular-nums; }
 .ft-pr-empty .ft-pr-time { color: var(--ft-muted); }
-.ft-pr-date { font-size: 0.72rem; color: var(--ft-muted); }
-.ft-pr-extra { display: flex; gap: 18px; margin-top: 12px; font-size: 0.88rem; color: var(--ft-muted); flex-wrap: wrap; }
+.ft-pr-date { font-size: 0.845rem; color: var(--ft-muted); }
+.ft-pr-extra { display: flex; gap: 18px; margin-top: 12px; font-size: 1.005rem; color: var(--ft-muted); flex-wrap: wrap; }
 .ft-pr-extra strong { color: var(--ft-text); }
 
 .ft-acwr { display: flex; align-items: center; gap: 16px; }
-.ft-acwr-num { font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ft-acwr-num { font-size: 2.525rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .ft-acwr-side { display: flex; flex-direction: column; gap: 5px; }
-.ft-acwr-badge { align-self: flex-start; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; background: rgba(255, 255, 255, 0.06); }
+.ft-acwr-badge { align-self: flex-start; padding: 3px 10px; border-radius: 20px; font-size: 0.905rem; font-weight: 700; background: rgba(255, 255, 255, 0.06); }
 .ft-acwr-good { color: #a3e635; } .ft-acwr-badge.ft-acwr-good { background: rgba(163, 230, 53, 0.15); }
 .ft-acwr-warn { color: #f59e0b; } .ft-acwr-badge.ft-acwr-warn { background: rgba(245, 158, 11, 0.15); }
 .ft-acwr-danger { color: #fb7185; } .ft-acwr-badge.ft-acwr-danger { background: rgba(251, 113, 133, 0.15); }
@@ -640,35 +640,35 @@
 .ft-corr-list { display: flex; flex-direction: column; gap: 8px; }
 .ft-corr { display: flex; justify-content: space-between; gap: 12px; padding: 9px 11px; background: var(--ft-bg); border-radius: 9px; flex-wrap: wrap; }
 .ft-corr-name { font-weight: 700; }
-.ft-corr-val { color: var(--ft-muted); font-size: 0.9rem; }
+.ft-corr-val { color: var(--ft-muted); font-size: 1.025rem; }
 
 /* import */
 .ft-drop { border: 2px dashed var(--ft-border); border-radius: 14px; padding: 34px 16px; text-align: center; color: var(--ft-muted); cursor: pointer; transition: border-color 0.12s, background 0.12s; }
 .ft-drop:hover { border-color: var(--ft-accent); }
 .ft-drop-over { border-color: var(--ft-accent); background: rgba(163, 230, 53, 0.08); color: var(--ft-text); }
-.ft-import-err { color: #fb7185; font-size: 0.86rem; margin-top: 10px; }
-.ft-import-msg { color: var(--ft-accent); font-size: 0.9rem; margin-top: 12px; }
+.ft-import-err { color: #fb7185; font-size: 0.985rem; margin-top: 10px; }
+.ft-import-msg { color: var(--ft-accent); font-size: 1.025rem; margin-top: 12px; }
 .ft-import-preview { margin-top: 14px; }
 .ft-import-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 @media (max-width: 640px) {
   .ft-dash-two, .ft-splits-two { grid-template-columns: 1fr; }
   .ft-topnav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .ft-acwr-num { font-size: 2rem; }
+  .ft-acwr-num { font-size: 2.125rem; }
 }
 
 /* tools sections + lift editor */
-.ft-tools-section { margin: 24px 0 6px; font-size: 0.86rem; color: var(--ft-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.ft-tools-section { margin: 24px 0 6px; font-size: 0.985rem; color: var(--ft-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
 .ft-lift { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
 .ft-lift-ex { background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 12px; padding: 12px; }
 .ft-lift-head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 .ft-lift-head .ft-input { flex: 1; }
 .ft-lift-sets { display: flex; flex-direction: column; gap: 6px; }
 .ft-lift-row { display: grid; grid-template-columns: 32px 1fr 1fr 28px; gap: 8px; align-items: center; }
-.ft-lift-row-head { font-size: 0.72rem; color: var(--ft-muted); font-weight: 600; }
+.ft-lift-row-head { font-size: 0.845rem; color: var(--ft-muted); font-weight: 600; }
 .ft-lift-n { color: var(--ft-muted); text-align: center; font-weight: 600; }
 .ft-lift-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; flex-wrap: wrap; }
-.ft-lift-addset { padding: 6px 12px; font-size: 0.8rem; }
+.ft-lift-addset { padding: 6px 12px; font-size: 0.925rem; }
 
 /* ================= Meals + Goals ================= */
 
@@ -676,7 +676,7 @@
 .ft-cal-toggles { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .ft-toggle-btn {
   background: var(--ft-panel); color: var(--ft-muted); border: 1px solid var(--ft-border);
-  border-radius: 9px; padding: 7px 14px; font-weight: 600; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  border-radius: 9px; padding: 7px 14px; font-weight: 600; font-size: 0.945rem; cursor: pointer; font-family: inherit;
 }
 .ft-toggle-btn.active { border-color: var(--ft-accent); color: var(--ft-accent); background: rgba(163, 230, 53, 0.1); }
 
@@ -692,7 +692,7 @@
 .ft-cell-col-meals { border-right: 1px dashed var(--ft-border); padding-right: 6px; }
 
 /* goal pin on a workout chip generated by an accepted goal's plan */
-.ft-chip-goal-pin { font-size: 0.78rem; flex: none; margin-left: auto; filter: drop-shadow(0 0 1px rgba(0,0,0,0.5)); }
+.ft-chip-goal-pin { font-size: 0.905rem; flex: none; margin-left: auto; filter: drop-shadow(0 0 1px rgba(0,0,0,0.5)); }
 .ft-chip-group-dot ~ .ft-chip-goal-pin { margin-left: 4px; }
 
 /* meal day view (calendar's "Meal day view" toggle destination) */
@@ -702,47 +702,47 @@
 .ft-meal-section { background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 12px; padding: 12px; }
 .ft-meal-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .ft-meal-section-title { font-weight: 700; }
-.ft-meal-add-btn { padding: 5px 12px; font-size: 0.78rem; }
+.ft-meal-add-btn { padding: 5px 12px; font-size: 0.905rem; }
 .ft-meal-section-items { display: flex; flex-direction: column; gap: 6px; }
 .ft-meal-entry {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   background: var(--ft-bg); color: var(--ft-text); border: 1.5px solid var(--ft-border); border-radius: 9px;
-  padding: 8px 11px; cursor: pointer; font-family: inherit; font-size: 0.9rem; text-align: left; width: 100%; box-sizing: border-box;
+  padding: 8px 11px; cursor: pointer; font-family: inherit; font-size: 1.025rem; text-align: left; width: 100%; box-sizing: border-box;
 }
 .ft-meal-entry-logged { border-style: solid; border-color: var(--ft-accent); }
 .ft-meal-entry-planned { border-style: dashed; }
 .ft-meal-entry-name { font-weight: 600; }
-.ft-meal-entry-cal { color: var(--ft-muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.ft-meal-entry-cal { color: var(--ft-muted); font-size: 0.975rem; font-variant-numeric: tabular-nums; }
 
 /* calorie/macro estimate suggestion (USDA lookup) */
 .ft-nutri-suggest {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   background: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.3); border-radius: 9px;
-  padding: 8px 10px; margin: 2px 0 10px; font-size: 0.8rem; color: var(--ft-text);
+  padding: 8px 10px; margin: 2px 0 10px; font-size: 0.925rem; color: var(--ft-text);
 }
-.ft-nutri-use-btn { padding: 5px 12px; font-size: 0.78rem; flex: none; }
+.ft-nutri-use-btn { padding: 5px 12px; font-size: 0.905rem; flex: none; }
 
 /* dedicated Meals tab */
 .ft-meals-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .ft-meals-head h2 { margin: 0; }
 .ft-meal-list-row {
-  background: transparent; border: none; color: var(--ft-text); font-family: inherit; font-size: 0.88rem;
+  background: transparent; border: none; color: var(--ft-text); font-family: inherit; font-size: 1.005rem;
   padding: 4px 0; cursor: pointer; text-align: left; width: 100%;
 }
 .ft-meal-table-row { cursor: pointer; }
 .ft-meal-table-row:hover { background: rgba(163, 230, 53, 0.06); }
-.ft-meal-del-btn { padding: 4px 10px; font-size: 0.74rem; }
+.ft-meal-del-btn { padding: 4px 10px; font-size: 0.865rem; }
 
 /* Goals card (Dashboard) */
 .ft-goals-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .ft-goals-head h3 { margin: 0; }
-.ft-goal-new-btn { padding: 6px 14px; font-size: 0.82rem; }
+.ft-goal-new-btn { padding: 6px 14px; font-size: 0.945rem; }
 .ft-goal-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .ft-goal-row { display: flex; align-items: center; gap: 12px; background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 11px; padding: 10px 12px; flex-wrap: wrap; }
 .ft-goal-info { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 160px; }
 .ft-goal-label { font-weight: 700; }
-.ft-goal-meta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ft-muted); flex-wrap: wrap; }
-.ft-goal-badge { padding: 2px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(255,255,255,0.08); }
+.ft-goal-meta { display: flex; align-items: center; gap: 8px; font-size: 0.925rem; color: var(--ft-muted); flex-wrap: wrap; }
+.ft-goal-badge { padding: 2px 9px; border-radius: 20px; font-size: 0.825rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; background: rgba(255,255,255,0.08); }
 .ft-goal-forecast { color: #67e8f9; }
 .ft-goal-accepted { color: var(--ft-accent); background: rgba(163, 230, 53, 0.14); }
 .ft-goal-abandoned { color: var(--ft-muted); }
@@ -750,10 +750,10 @@
 .ft-goal-closed_met { color: var(--ft-accent); background: rgba(163, 230, 53, 0.14); }
 .ft-goal-closed_not_met { color: var(--ft-muted); }
 .ft-goal-actions { display: flex; gap: 6px; flex: none; }
-.ft-goal-actions .ft-btn-ghost { padding: 6px 12px; font-size: 0.78rem; }
+.ft-goal-actions .ft-btn-ghost { padding: 6px 12px; font-size: 0.905rem; }
 
 /* Realism index — non-blocking, informational badge/flag (guidelinesForecast.md §7) */
-.ft-realism-badge { padding: 2px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.ft-realism-badge { padding: 2px 9px; border-radius: 20px; font-size: 0.825rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
 .ft-realism-conservative { color: var(--ft-accent); background: rgba(163, 230, 53, 0.14); }
 .ft-realism-plausible { color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
 .ft-realism-implausible { color: #fb7185; background: rgba(251, 113, 133, 0.14); }
@@ -770,10 +770,10 @@
 .ft-goal-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.3); border-radius: 10px;
-  padding: 10px 12px; margin-bottom: 16px; font-size: 0.88rem;
+  padding: 10px 12px; margin-bottom: 16px; font-size: 1.005rem;
 }
 .ft-goal-banner strong { color: var(--ft-accent); }
-.ft-goal-banner .ft-btn-ghost { padding: 6px 12px; font-size: 0.8rem; flex: none; }
+.ft-goal-banner .ft-btn-ghost { padding: 6px 12px; font-size: 0.925rem; flex: none; }
 
 @media (max-width: 640px) {
   .ft-cell-cols { flex-direction: column; }
@@ -786,9 +786,9 @@
 .ft-cascade { background: var(--ft-bg); border: 1px solid var(--ft-border); border-radius: 12px; padding: 12px; margin-top: 16px; }
 .ft-cascade-btns { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .ft-sched-conflicts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-.ft-sched-conflict { display: flex; flex-direction: column; gap: 2px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 9px; padding: 9px 11px; font-size: 0.86rem; }
+.ft-sched-conflict { display: flex; flex-direction: column; gap: 2px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 9px; padding: 9px 11px; font-size: 0.985rem; }
 .ft-sched-warn { color: #f59e0b; font-weight: 700; }
-.ft-sched-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; }
+.ft-sched-list { margin: 6px 0 0; padding-left: 18px; font-size: 1.005rem; }
 .ft-sched-list li { margin: 3px 0; }
 
 /* ---- Profile card + view-detailed toggle ---- */
@@ -808,13 +808,13 @@
 /* BMR input + its "Use calculated" reset button, side by side */
 .ft-bmr-row { display: flex; gap: 8px; align-items: center; }
 .ft-bmr-row .ft-input { flex: 1; min-width: 0; }
-.ft-bmr-use-calc { padding: 6px 10px; font-size: 0.76rem; flex: none; white-space: nowrap; }
+.ft-bmr-use-calc { padding: 6px 10px; font-size: 0.885rem; flex: none; white-space: nowrap; }
 
 /* "View detailed" OFF: a filled field renders this instead of .ft-input —
    plain hard data, deliberately no border/background so nothing here reads
    as an entry affordance. Matches .ft-input's padding/size so the layout
    doesn't jump switching modes. */
-.ft-field-static { margin: 0; padding: 11px 0; font-size: 1rem; color: var(--ft-text); white-space: pre-wrap; }
+.ft-field-static { margin: 0; padding: 11px 0; font-size: 1.125rem; color: var(--ft-text); white-space: pre-wrap; }
 
 /* Macro goal fields: grams + % side by side, both always live */
 .ft-macro-row { display: flex; gap: 8px; }
@@ -835,7 +835,7 @@
 .ft-orbit-chip {
   display: flex; align-items: baseline; width: 100%;
   background: none; border: none; border-radius: 3px;
-  padding: 1px 3px; font-family: inherit; font-size: 0.7rem; line-height: 1.3;
+  padding: 1px 3px; font-family: inherit; font-size: 0.825rem; line-height: 1.3;
   font-weight: 500; opacity: 0.8; text-align: left; cursor: pointer; box-sizing: border-box;
 }
 .ft-orbit-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -843,54 +843,54 @@
 .ft-orbit-chip-due { border-style: dotted; opacity: 0.85; }
 .ft-orbit-add-btn {
   background: transparent; border: 1px dashed var(--ft-border); border-radius: 8px; color: var(--ft-muted);
-  font-size: 0.66rem; font-weight: 600; padding: 2px 6px; cursor: pointer; font-family: inherit;
+  font-size: 0.785rem; font-weight: 600; padding: 2px 6px; cursor: pointer; font-family: inherit;
   align-self: flex-start;
 }
 .ft-orbit-add-btn:hover { border-color: var(--ft-accent); color: var(--ft-accent); }
 .ft-orbit-quickadd-form { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.ft-orbit-quickadd-caption { font-size: 0.6rem; color: var(--ft-muted); flex: none; width: 100%; }
+.ft-orbit-quickadd-caption { font-size: 0.725rem; color: var(--ft-muted); flex: none; width: 100%; }
 .ft-orbit-quickadd-input {
   flex: 1; min-width: 70px; background: var(--ft-bg); color: var(--ft-text); border: 1px solid var(--ft-border);
-  border-radius: 6px; padding: 3px 6px; font-size: 0.72rem; font-family: inherit;
+  border-radius: 6px; padding: 3px 6px; font-size: 0.845rem; font-family: inherit;
 }
 .ft-orbit-quickadd-submit, .ft-orbit-quickadd-cancel {
   background: var(--ft-panel-2); border: none; border-radius: 6px; color: var(--ft-text);
-  font-size: 0.68rem; padding: 2px 6px; cursor: pointer; flex: none;
+  font-size: 0.805rem; padding: 2px 6px; cursor: pointer; flex: none;
 }
 .ft-orbit-quickadd-submit:disabled { opacity: 0.4; cursor: not-allowed; }
 .ft-orbit-quickadd-note {
-  display: flex; align-items: center; gap: 6px; font-size: 0.66rem; color: var(--ft-muted);
+  display: flex; align-items: center; gap: 6px; font-size: 0.785rem; color: var(--ft-muted);
   background: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.25); border-radius: 8px; padding: 4px 6px;
 }
-.ft-orbit-quickadd-ok { background: var(--ft-accent); color: #0a0e12; border: none; border-radius: 5px; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; cursor: pointer; flex: none; }
+.ft-orbit-quickadd-ok { background: var(--ft-accent); color: #0a0e12; border: none; border-radius: 5px; font-size: 0.765rem; font-weight: 700; padding: 2px 7px; cursor: pointer; flex: none; }
 
 /* Zoom levels: Week/Day step Orbit chips up in size same as workout chips do
    (.ft-cell-week/.ft-cell-day .ft-chip above) — "more detail at this zoom
    level" has to actually apply here too, not just to the fitness content. */
-.ft-cell-week .ft-orbit-chip { font-size: 0.8rem; padding: 2px 4px; }
-.ft-cell-day .ft-orbit-chip { font-size: 0.92rem; padding: 3px 5px; }
-.ft-cell-day .ft-orbit-add-btn { font-size: 0.78rem; padding: 4px 9px; }
+.ft-cell-week .ft-orbit-chip { font-size: 0.925rem; padding: 2px 4px; }
+.ft-cell-day .ft-orbit-chip { font-size: 1.045rem; padding: 3px 5px; }
+.ft-cell-day .ft-orbit-add-btn { font-size: 0.905rem; padding: 4px 9px; }
 
 @media (max-width: 640px) {
   /* Month is cramped on phones — icon-only Orbit chips, same reasoning as
      the existing workout-chip-text hide right above this block. */
   .ft-cell-month .ft-orbit-chip-text { display: none; }
   .ft-cell-month .ft-orbit-add-btn { font-size: 0; padding: 2px 5px; }
-  .ft-cell-month .ft-orbit-add-btn::before { content: '+'; font-size: 0.72rem; }
+  .ft-cell-month .ft-orbit-add-btn::before { content: '+'; font-size: 0.845rem; }
 }
-.ft-macro-unit { color: var(--ft-muted); font-size: 0.85rem; flex: none; }
+.ft-macro-unit { color: var(--ft-muted); font-size: 0.975rem; flex: none; }
 
 /* #7 — watch import, inline in the Log-a-workout modal (the full drag-and-drop
    version still lives on the Import tab; this is the one-tap path). */
 .ft-watch-import { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .ft-watch-btn {
   background: var(--ft-panel-2); color: var(--ft-text); border: 1px dashed var(--ft-border);
-  border-radius: 9px; padding: 8px 12px; font-size: 0.82rem; font-weight: 600;
+  border-radius: 9px; padding: 8px 12px; font-size: 0.945rem; font-weight: 600;
   cursor: pointer; font-family: inherit;
 }
 .ft-watch-btn:hover { border-color: var(--ft-accent); color: var(--ft-accent); }
-.ft-watch-ok { font-size: 0.74rem; color: var(--ft-accent); }
-.ft-watch-err { font-size: 0.74rem; color: #fb7185; }
+.ft-watch-ok { font-size: 0.865rem; color: var(--ft-accent); }
+.ft-watch-err { font-size: 0.865rem; color: #fb7185; }
 
 /* Overflow fixes exposed once .ft-main's mobile padding went to 0 — with the
    grid running edge to edge there is no longer any slack to absorb a child
@@ -900,8 +900,8 @@
   /* The AFT strip is a 3-column grid of nowrap spans; at phone widths that
      total ran ~6px past the viewport. Two columns, and it may not exceed its
      parent. */
-  .ft-pfra-strip { max-width: 100%; min-width: 0; grid-template-columns: repeat(3, auto); column-gap: 10px; font-size: 0.72rem; }
-  [data-view="month"] .ft-pfra-strip { font-size: 0.68rem; }
+  .ft-pfra-strip { max-width: 100%; min-width: 0; grid-template-columns: repeat(3, auto); column-gap: 10px; font-size: 0.845rem; }
+  [data-view="month"] .ft-pfra-strip { font-size: 0.805rem; }
   /* The tab row can't wrap (it's a single flex line), so it scrolls instead of
      pushing the document wide. */
   .ft-topnav { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
@@ -977,37 +977,37 @@
    Added 2026-08-19: calc/ could always do this, nothing ever displayed it. */
 .ft-cf-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-bottom: 10px; }
 .ft-cf-vdot { display: flex; align-items: baseline; gap: 7px; }
-.ft-cf-vdot-num { font-size: 2.4rem; font-weight: 800; color: var(--ft-accent); line-height: 1; }
-.ft-cf-vdot-lbl { font-size: 0.8rem; font-weight: 700; color: var(--ft-muted); letter-spacing: 0.04em; }
+.ft-cf-vdot-num { font-size: 2.525rem; font-weight: 800; color: var(--ft-accent); line-height: 1; }
+.ft-cf-vdot-lbl { font-size: 0.925rem; font-weight: 700; color: var(--ft-muted); letter-spacing: 0.04em; }
 .ft-cf-badge {
-  font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.745rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
   border-radius: 5px; padding: 2px 6px; border: 1px solid var(--ft-border); color: var(--ft-muted);
 }
 .ft-cf-badge.ft-cf-measured { color: var(--ft-accent); border-color: var(--ft-accent); background: rgba(163, 230, 53, 0.12); }
 .ft-cf-badge.ft-cf-inferred { color: #fb923c; border-color: #fb923c; background: rgba(251, 146, 60, 0.12); }
 
-.ft-cf-predict { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
+.ft-cf-predict { display: flex; flex-direction: column; gap: 2px; font-size: 0.975rem; }
 .ft-cf-predict-row { display: flex; gap: 10px; justify-content: space-between; min-width: 190px; color: var(--ft-muted); }
 .ft-cf-predict-row strong { color: var(--ft-text); }
-.ft-cf-predict-sub { font-size: 0.72rem; color: var(--ft-muted); opacity: 0.8; }
-.ft-cf-gap { margin-top: 3px; font-size: 0.78rem; font-weight: 700; }
+.ft-cf-predict-sub { font-size: 0.845rem; color: var(--ft-muted); opacity: 0.8; }
+.ft-cf-gap { margin-top: 3px; font-size: 0.905rem; font-weight: 700; }
 .ft-cf-gap.ok { color: var(--ft-accent); }
 .ft-cf-gap.behind { color: #fb923c; }
 
-.ft-cf-source { font-size: 0.82rem; color: var(--ft-muted); line-height: 1.5; margin: 0 0 12px; }
+.ft-cf-source { font-size: 0.945rem; color: var(--ft-muted); line-height: 1.5; margin: 0 0 12px; }
 .ft-cf-source strong { color: var(--ft-text); }
 
-.ft-cf-paces { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.ft-cf-paces { width: 100%; border-collapse: collapse; font-size: 0.945rem; }
 .ft-cf-paces th {
   text-align: left; padding: 6px 8px; color: var(--ft-accent); font-weight: 700;
-  border-bottom: 1px solid var(--ft-border); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--ft-border); font-size: 0.845rem; text-transform: uppercase; letter-spacing: 0.04em;
 }
 .ft-cf-paces td { padding: 6px 8px; border-bottom: 1px solid var(--ft-border); vertical-align: top; }
 .ft-cf-paces tr:last-child td { border-bottom: none; }
-.ft-cf-why { color: var(--ft-muted); font-size: 0.76rem; line-height: 1.4; }
+.ft-cf-why { color: var(--ft-muted); font-size: 0.885rem; line-height: 1.4; }
 .ft-cf-zone {
   display: inline-block; min-width: 18px; text-align: center; border-radius: 4px;
-  font-size: 0.66rem; font-weight: 800; padding: 1px 4px; margin-right: 5px; color: #0a0e12;
+  font-size: 0.785rem; font-weight: 800; padding: 1px 4px; margin-right: 5px; color: #0a0e12;
 }
 .ft-cf-zone-E { background: #22c55e; }
 .ft-cf-zone-M { background: #38bdf8; }
@@ -1015,23 +1015,23 @@
 .ft-cf-zone-I { background: #fb923c; }
 .ft-cf-zone-R { background: #f43f5e; }
 
-.ft-cf-acwr { font-size: 0.78rem; color: var(--ft-muted); margin: 12px 0 0; }
+.ft-cf-acwr { font-size: 0.905rem; color: var(--ft-muted); margin: 12px 0 0; }
 .ft-cf-acwr strong { color: var(--ft-text); }
-.ft-cf-sub { font-size: 0.78rem; font-weight: 700; color: var(--ft-muted); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.ft-cf-sub { font-size: 0.905rem; font-weight: 700; color: var(--ft-muted); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
 .ft-cf-recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.ft-cf-recent li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--ft-text); }
+.ft-cf-recent li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.925rem; color: var(--ft-text); }
 .ft-cf-recent-date { color: var(--ft-muted); font-variant-numeric: tabular-nums; min-width: 84px; }
-.ft-cf-flag { color: #fb923c; font-size: 0.72rem; font-weight: 700; }
+.ft-cf-flag { color: #fb923c; font-size: 0.845rem; font-weight: 700; }
 
 @media (max-width: 640px) {
   .ft-cf-why { display: none; }
-  .ft-cf-vdot-num { font-size: 1.9rem; }
+  .ft-cf-vdot-num { font-size: 2.025rem; }
 }
 
 /* Firebase uid readout in Settings — long, monospace, must wrap on mobile. */
 .ft-uid {
   display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem; background: var(--ft-bg); border: 1px solid var(--ft-border);
+  font-size: 0.905rem; background: var(--ft-bg); border: 1px solid var(--ft-border);
   border-radius: 7px; padding: 7px 9px; color: var(--ft-text);
   word-break: break-all; user-select: all;
 }
@@ -1049,14 +1049,14 @@
   flex: none; display: flex; align-items: center; gap: 8px;
   margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--ft-border);
 }
-.ft-notes-state { margin-left: auto; font-size: 0.68rem; color: var(--ft-muted); }
+.ft-notes-state { margin-left: auto; font-size: 0.805rem; color: var(--ft-muted); }
 .ft-notes-x, .ft-side-rail-x { flex: none; }
 /* No resize handle: the pad already fills the rail's height, and a draggable corner
    inside a flex column just lets it fight the layout. */
 .ft-notes-area {
   flex: 1; min-height: 160px; resize: none; width: 100%; box-sizing: border-box;
   background: transparent; color: var(--ft-text); border: none; outline: none;
-  font-family: inherit; font-size: 0.86rem; line-height: 1.55; padding: 0;
+  font-family: inherit; font-size: 0.985rem; line-height: 1.55; padding: 0;
 }
 .ft-notes-area::placeholder { color: var(--ft-muted); opacity: 0.7; }
 
@@ -1075,14 +1075,14 @@
 }
 .ft-side-rail-tab {
   background: transparent; color: var(--ft-muted); border: none;
-  padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  padding: 6px 12px; font-size: 0.925rem; font-weight: 600; cursor: pointer; font-family: inherit;
 }
 .ft-side-rail-tab.active { background: rgba(163, 230, 53, 0.16); color: var(--ft-accent); }
 .ft-side-rail-body { flex: 1; min-height: 0; overflow-y: auto; }
 .ft-side-rail-foot {
   flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ft-border);
-  font-size: 0.7rem; color: var(--ft-muted);
+  font-size: 0.825rem; color: var(--ft-muted);
 }
 .ft-side-rail-foot a { color: var(--ft-accent); text-decoration: none; }
 .ft-side-rail-foot a:hover { text-decoration: underline; }
@@ -1091,16 +1091,16 @@
 .ft-crs-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .ft-crs-select {
   background: var(--ft-panel-2); color: var(--ft-text); border: 1px solid var(--ft-border);
-  border-radius: 8px; padding: 5px 8px; font-family: inherit; font-size: 0.78rem; font-weight: 600;
+  border-radius: 8px; padding: 5px 8px; font-family: inherit; font-size: 0.905rem; font-weight: 600;
 }
-.ft-crs-tally { font-size: 0.72rem; color: var(--ft-muted); }
-.ft-crs-empty { font-size: 0.78rem; color: var(--ft-muted); line-height: 1.5; padding: 10px 0; }
-.ft-crs-empty code { font-size: 0.72rem; word-break: break-all; }
+.ft-crs-tally { font-size: 0.845rem; color: var(--ft-muted); }
+.ft-crs-empty { font-size: 0.905rem; color: var(--ft-muted); line-height: 1.5; padding: 10px 0; }
+.ft-crs-empty code { font-size: 0.845rem; word-break: break-all; }
 
 .ft-crs-day { margin-bottom: 10px; }
 .ft-crs-day-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
-  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: 0.825rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--ft-muted); padding: 3px 0; border-bottom: 1px solid var(--ft-border); margin-bottom: 4px;
 }
 .ft-crs-day-today { color: var(--ft-accent); }
@@ -1117,12 +1117,12 @@
 a.ft-crs-row { cursor: pointer; }
 a.ft-crs-row:hover { filter: brightness(1.3); }
 .ft-crs-row-soon { box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.25); }
-.ft-crs-row-top { display: flex; align-items: baseline; gap: 6px; font-size: 0.66rem; }
+.ft-crs-row-top { display: flex; align-items: baseline; gap: 6px; font-size: 0.785rem; }
 .ft-crs-row-code { font-weight: 700; }
 .ft-crs-row-kind { color: var(--ft-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .ft-crs-row-time { margin-left: auto; color: var(--ft-muted); }
-.ft-crs-row-name { font-size: 0.78rem; line-height: 1.35; margin: 2px 0; word-break: break-word; }
-.ft-crs-row-meta { display: flex; gap: 8px; font-size: 0.66rem; color: var(--ft-muted); }
+.ft-crs-row-name { font-size: 0.905rem; line-height: 1.35; margin: 2px 0; word-break: break-word; }
+.ft-crs-row-meta { display: flex; gap: 8px; font-size: 0.785rem; color: var(--ft-muted); }
 .ft-crs-pts { color: var(--ft-text); font-weight: 600; }
 .ft-crs-row-meta { flex-wrap: wrap; }
 
@@ -1136,7 +1136,7 @@ a.ft-crs-row-body:hover .ft-crs-row-name { text-decoration: underline; }
 .ft-crs-check {
   flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 5px;
   border: 1.5px solid var(--ft-muted); background: transparent; color: var(--ft-bg);
-  font-size: 0.72rem; font-weight: 800; line-height: 1; cursor: pointer; padding: 0;
+  font-size: 0.845rem; font-weight: 800; line-height: 1; cursor: pointer; padding: 0;
   display: grid; place-items: center; font-family: inherit;
 }
 .ft-crs-check:hover { border-color: var(--ft-accent); }
@@ -1152,11 +1152,11 @@ a.ft-crs-row-body:hover .ft-crs-row-name { text-decoration: underline; }
   border-radius: 9px; padding: 8px; margin-bottom: 10px;
 }
 .ft-crs-next-head {
-  font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.825rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--ft-accent); margin-bottom: 6px;
 }
 .ft-crs-fresh {
-  font-size: 0.7rem; line-height: 1.45; color: #fbbf24; margin-bottom: 10px;
+  font-size: 0.825rem; line-height: 1.45; color: #fbbf24; margin-bottom: 10px;
   border-left: 2px solid #fbbf24; padding-left: 7px;
 }
 .ft-crs-fresh.ok { color: var(--ft-muted); border-left-color: var(--ft-accent); }
@@ -1167,14 +1167,14 @@ a.ft-crs-row-body:hover .ft-crs-row-name { text-decoration: underline; }
   border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.08);
   border-radius: 9px; padding: 8px; margin-bottom: 10px;
 }
-.ft-crs-alert-head { font-size: 0.72rem; font-weight: 700; color: #f87171; margin-bottom: 6px; }
+.ft-crs-alert-head { font-size: 0.845rem; font-weight: 700; color: #f87171; margin-bottom: 6px; }
 .ft-crs-note { margin-bottom: 10px; }
 .ft-crs-note-btn {
   background: none; border: none; padding: 0; font-family: inherit; cursor: pointer;
-  font-size: 0.7rem; color: var(--ft-muted); text-align: left;
+  font-size: 0.825rem; color: var(--ft-muted); text-align: left;
 }
 .ft-crs-note-btn:hover { color: var(--ft-text); }
-.ft-crs-note-text { font-size: 0.7rem; color: var(--ft-muted); line-height: 1.45; margin: 6px 0; }
+.ft-crs-note-text { font-size: 0.825rem; color: var(--ft-muted); line-height: 1.45; margin: 6px 0; }
 
 /* ---- week-row column, To-do mode ---- */
 /* Goals centre because there are one or two of them; a week's coursework can be six rows and
@@ -1189,7 +1189,7 @@ a.ft-crs-row-body:hover .ft-crs-row-name { text-decoration: underline; }
 .ft-course-chip {
   display: block; width: 100%; box-sizing: border-box; text-decoration: none;
   background: none; border: none; border-radius: 3px; padding: 0 2px;
-  font-family: inherit; font-size: 0.66rem; line-height: 1.3; text-align: left;
+  font-family: inherit; font-size: 0.785rem; line-height: 1.3; text-align: left;
 }
 a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-course-chip-exam .ft-course-chip-text { font-weight: 800; opacity: 1; }
@@ -1201,9 +1201,9 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 
 /* ---- coursework in the Day view's right rail ---- */
 .ft-day-course { display: flex; flex-direction: column; gap: 4px; }
-.ft-day-course .ft-course-chip { font-size: 0.76rem; white-space: normal; }
+.ft-day-course .ft-course-chip { font-size: 0.885rem; white-space: normal; }
 .ft-day-course .ft-course-chip-text { white-space: normal; }
-.ft-day-course-later { display: flex; align-items: baseline; gap: 6px; font-size: 0.72rem; }
+.ft-day-course-later { display: flex; align-items: baseline; gap: 6px; font-size: 0.845rem; }
 .ft-day-course-later-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ft-text); }
 .ft-day-course-later-when { color: var(--ft-muted); white-space: nowrap; }
 
@@ -1229,16 +1229,16 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-sched { display: flex; flex-direction: column; min-height: 0; flex: 1; gap: 12px; }
 
 .ft-sched-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.ft-sched-title { margin: 0; font-size: 1.25rem; font-weight: 700; }
-.ft-sched-sub { margin-top: 3px; font-size: 0.8rem; color: var(--ft-muted); }
+.ft-sched-title { margin: 0; font-size: 1.375rem; font-weight: 700; }
+.ft-sched-sub { margin-top: 3px; font-size: 0.925rem; color: var(--ft-muted); }
 .ft-sched-now {
   display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
   background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 10px;
   padding: 8px 12px; min-width: 190px;
 }
-.ft-sched-now-label { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ft-muted); }
-.ft-sched-now-name { font-size: 0.92rem; font-weight: 700; text-align: right; }
-.ft-sched-now-when { font-size: 0.74rem; color: var(--ft-muted); }
+.ft-sched-now-label { font-size: 0.785rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ft-muted); }
+.ft-sched-now-name { font-size: 1.045rem; font-weight: 700; text-align: right; }
+.ft-sched-now-when { font-size: 0.865rem; color: var(--ft-muted); }
 
 /* The grid is a fixed pixel height (40 half-hour rows), so it scrolls rather than squashing
    4am–11pm into whatever vertical space is left. */
@@ -1256,7 +1256,7 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-sched-dayhead {
   grid-row: 1; position: sticky; top: 0; z-index: 3;
   background: var(--ft-panel-2); border-left: 1px solid var(--ft-border); border-bottom: 1px solid var(--ft-border);
-  padding: 7px 6px; text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--ft-text);
+  padding: 7px 6px; text-align: center; font-size: 0.925rem; font-weight: 700; color: var(--ft-text);
 }
 .ft-sched-dayhead-today { color: var(--ft-accent); background: rgba(163, 230, 53, 0.12); }
 .ft-sched-day-abbr { display: none; }
@@ -1267,7 +1267,7 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
   grid-column: 1; position: sticky; left: 0; z-index: 2;
   background: var(--ft-panel); border-top: 1px solid var(--ft-border);
   padding: 2px 7px 0 0; text-align: right;
-  font-size: 0.68rem; color: var(--ft-muted); font-weight: 600;
+  font-size: 0.805rem; color: var(--ft-muted); font-weight: 600;
 }
 .ft-sched-cell { border-top: 1px solid var(--ft-border); border-left: 1px solid var(--ft-border); }
 .ft-sched-cell-today { background: rgba(163, 230, 53, 0.045); }
@@ -1279,9 +1279,9 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
   display: flex; flex-direction: column; justify-content: center; gap: 1px;
   text-align: center; z-index: 1; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
-.ft-sched-block-time { font-size: 0.58rem; font-weight: 700; line-height: 1.15; opacity: 0.85; }
-.ft-sched-block-name { font-size: 0.72rem; font-weight: 700; line-height: 1.15; }
-.ft-sched-block-where { font-size: 0.58rem; line-height: 1.15; opacity: 0.8; }
+.ft-sched-block-time { font-size: 0.705rem; font-weight: 700; line-height: 1.15; opacity: 0.85; }
+.ft-sched-block-name { font-size: 0.845rem; font-weight: 700; line-height: 1.15; }
+.ft-sched-block-where { font-size: 0.705rem; line-height: 1.15; opacity: 0.8; }
 
 /* Sits on the row the current half-hour occupies, offset within it by the real minute. */
 /* height:0 + align-self:start matters: as a normal grid item the element filled the whole
@@ -1296,10 +1296,10 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 
 .ft-sched-foot { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .ft-sched-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.ft-sched-legend-item { display: inline-flex; align-items: baseline; gap: 6px; font-size: 0.78rem; font-weight: 600; }
+.ft-sched-legend-item { display: inline-flex; align-items: baseline; gap: 6px; font-size: 0.905rem; font-weight: 600; }
 .ft-sched-legend-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; align-self: center; }
-.ft-sched-legend-days { font-size: 0.68rem; font-weight: 500; color: var(--ft-muted); }
-.ft-sched-source { font-size: 0.68rem; color: var(--ft-muted); }
+.ft-sched-legend-days { font-size: 0.805rem; font-weight: 500; color: var(--ft-muted); }
+.ft-sched-source { font-size: 0.805rem; color: var(--ft-muted); }
 
 @media (max-width: 640px) {
   .ft-sched-grid { --ft-sched-slot: 20px; grid-template-columns: 40px repeat(7, minmax(72px, 1fr)); min-width: 580px; }
@@ -1310,10 +1310,10 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
      the name gets two clamped lines; the full text stays in the legend and the tooltip. */
   .ft-sched-block-time { display: none; }
   .ft-sched-block-name {
-    font-size: 0.6rem;
+    font-size: 0.725rem;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .ft-sched-block-where { font-size: 0.53rem; }
+  .ft-sched-block-where { font-size: 0.655rem; }
   .ft-sched-now { min-width: 0; }
 }
 
@@ -1323,9 +1323,9 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-class-chip {
   display: flex; align-items: baseline; gap: 4px; width: 100%; box-sizing: border-box;
   border-left: 3px solid var(--ft-class-accent); border-radius: 0 3px 3px 0;
-  padding: 0 3px; font-size: 0.64rem; line-height: 1.35; background: rgba(255, 255, 255, 0.035);
+  padding: 0 3px; font-size: 0.765rem; line-height: 1.35; background: rgba(255, 255, 255, 0.035);
 }
-.ft-class-chip-time { flex: none; color: var(--ft-muted); font-size: 0.58rem; }
+.ft-class-chip-time { flex: none; color: var(--ft-muted); font-size: 0.705rem; }
 .ft-class-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 
 /* ===================================================================================
@@ -1334,20 +1334,20 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
    of inheriting the calendar's dense chip scale. Full width; the side column is fixed-ish
    and the table takes everything else.
    =================================================================================== */
-.ft-school { font-size: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ft-school { font-size: 18px; display: flex; flex-direction: column; gap: 12px; }
 .ft-school-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
-.ft-school-head h1 { margin: 0; font-size: 1.6rem; }
-.ft-school-sub { margin: 4px 0 0; color: var(--ft-muted); font-size: 1rem; line-height: 1.5; max-width: 70ch; }
+.ft-school-head h1 { margin: 0; font-size: 1.725rem; }
+.ft-school-sub { margin: 4px 0 0; color: var(--ft-muted); font-size: 1.125rem; line-height: 1.5; max-width: 70ch; }
 .ft-school-stats { display: flex; flex-wrap: wrap; gap: 8px; }
 .ft-school-stats > div {
   background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 10px;
   padding: 8px 14px; display: flex; flex-direction: column; min-width: 92px;
 }
-.ft-school-stats strong { font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.ft-school-stats span { font-size: 0.85rem; color: var(--ft-muted); }
+.ft-school-stats strong { font-size: 1.625rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ft-school-stats span { font-size: 0.975rem; color: var(--ft-muted); }
 .ft-school-stats .bad strong { color: #f87171; }
 .ft-school-stats .warn strong { color: #fbbf24; }
-.ft-school .ft-crs-fresh { font-size: 0.9rem; margin: 0; }
+.ft-school .ft-crs-fresh { font-size: 1.025rem; margin: 0; }
 
 .ft-school-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 440px); gap: 14px; align-items: start; }
 @media (max-width: 980px) { .ft-school-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -1358,22 +1358,22 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-school-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .ft-school-chip {
   background: var(--ft-panel-2); color: var(--ft-muted); border: 1px solid var(--ft-border);
-  border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 0.975rem; font-weight: 600; cursor: pointer;
 }
 .ft-school-chip:hover { color: var(--ft-text); }
 .ft-school-chip.on { color: var(--ft-accent); border-color: rgba(163, 230, 53, 0.45); background: rgba(163, 230, 53, 0.1); }
-.ft-school-toggle { font-size: 0.9rem; color: var(--ft-muted); display: flex; align-items: center; gap: 6px; }
+.ft-school-toggle { font-size: 1.025rem; color: var(--ft-muted); display: flex; align-items: center; gap: 6px; }
 .ft-school-empty { color: var(--ft-muted); }
 
 .ft-school-week { background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 12px; padding: 12px 14px; }
-.ft-school-week h2 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: baseline; gap: 10px; }
-.ft-school-week h2 span { font-size: 0.85rem; color: var(--ft-muted); font-weight: 500; }
+.ft-school-week h2 { margin: 0 0 8px; font-size: 1.175rem; display: flex; align-items: baseline; gap: 10px; }
+.ft-school-week h2 span { font-size: 0.975rem; color: var(--ft-muted); font-weight: 500; }
 .ft-school-table { width: 100%; border-collapse: collapse; }
 .ft-school-table th {
-  text-align: left; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  text-align: left; font-size: 0.905rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--ft-muted); padding: 4px 8px; border-bottom: 1px solid var(--ft-border);
 }
-.ft-school-table td { padding: 7px 8px; border-bottom: 1px solid var(--ft-border); vertical-align: top; font-size: 0.95rem; }
+.ft-school-table td { padding: 7px 8px; border-bottom: 1px solid var(--ft-border); vertical-align: top; font-size: 1.075rem; }
 .ft-school-row td:first-child { border-left: 3px solid var(--ft-crs-accent, var(--ft-border)); }
 .ft-school-row.done { opacity: 0.5; }
 .ft-school-row.done .ft-school-item a, .ft-school-row.done .ft-school-item > span { text-decoration: line-through; }
@@ -1381,24 +1381,24 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-school-check-cell { width: 26px; }
 .ft-school-due { white-space: nowrap; }
 .ft-school-due-day { display: block; font-weight: 600; }
-.ft-school-due-time { display: block; font-size: 0.85rem; color: var(--ft-muted); }
-.ft-school-course { white-space: nowrap; font-weight: 700; font-size: 0.9rem; }
+.ft-school-due-time { display: block; font-size: 0.975rem; color: var(--ft-muted); }
+.ft-school-course { white-space: nowrap; font-weight: 700; font-size: 1.025rem; }
 .ft-school-item a { color: var(--ft-text); text-decoration: none; }
 .ft-school-item a:hover { text-decoration: underline; }
 .ft-school-kind {
-  margin-left: 8px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
+  margin-left: 8px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--ft-muted); border: 1px solid var(--ft-border); border-radius: 5px; padding: 0 5px; white-space: nowrap;
 }
-.ft-school-note { font-size: 0.85rem; color: var(--ft-muted); margin-top: 2px; font-weight: 400; }
+.ft-school-note { font-size: 0.975rem; color: var(--ft-muted); margin-top: 2px; font-weight: 400; }
 .ft-school-pts { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ft-school-pts span { display: block; font-size: 0.85rem; color: var(--ft-muted); }
-.ft-school-opens { white-space: nowrap; font-size: 0.9rem; }
+.ft-school-pts span { display: block; font-size: 0.975rem; color: var(--ft-muted); }
+.ft-school-opens { white-space: nowrap; font-size: 1.025rem; }
 .ft-school-dim { color: var(--ft-muted); }
-.ft-school-start { white-space: nowrap; font-size: 0.9rem; color: var(--ft-muted); font-style: italic; }
+.ft-school-start { white-space: nowrap; font-size: 1.025rem; color: var(--ft-muted); font-style: italic; }
 .ft-school-start.now { color: var(--ft-accent); font-style: normal; font-weight: 700; }
 .ft-school-act { white-space: nowrap; text-align: right; }
 .ft-school-practice {
-  font-size: 0.85rem; font-weight: 700; color: var(--ft-accent); text-decoration: none;
+  font-size: 0.975rem; font-weight: 700; color: var(--ft-accent); text-decoration: none;
   border: 1px solid rgba(163, 230, 53, 0.4); border-radius: 7px; padding: 3px 8px;
 }
 .ft-school-practice:hover { background: rgba(163, 230, 53, 0.12); }
@@ -1412,14 +1412,14 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 }
 
 .ft-school-card { background: var(--ft-panel); border: 1px solid var(--ft-border); border-radius: 12px; padding: 12px 14px; }
-.ft-school-card h3 { margin: 0 0 4px; font-size: 1.02rem; }
-.ft-school-card-sub { margin: 0 0 10px; font-size: 0.9rem; color: var(--ft-muted); line-height: 1.5; }
+.ft-school-card h3 { margin: 0 0 4px; font-size: 1.145rem; }
+.ft-school-card-sub { margin: 0 0 10px; font-size: 1.025rem; color: var(--ft-muted); line-height: 1.5; }
 .ft-school-next { border-color: rgba(163, 230, 53, 0.35); }
 .ft-school-bad { border-color: rgba(248, 113, 113, 0.4); }
 .ft-school-warn { border-color: rgba(251, 191, 36, 0.4); }
-.ft-school-side .ft-crs-row-name { font-size: 0.92rem; }
-.ft-school-side .ft-crs-row-top, .ft-school-side .ft-crs-row-meta { font-size: 0.78rem; }
-.ft-school-steps { margin: 0 0 10px; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; line-height: 1.5; }
+.ft-school-side .ft-crs-row-name { font-size: 1.045rem; }
+.ft-school-side .ft-crs-row-top, .ft-school-side .ft-crs-row-meta { font-size: 0.905rem; }
+.ft-school-steps { margin: 0 0 10px; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px; font-size: 1.075rem; line-height: 1.5; }
 .ft-school-steps a { color: var(--ft-accent); }
 
 /* Load chart: one series, one hue (the accent), bars on a shared baseline with 4px rounded
@@ -1434,14 +1434,14 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-school-load-bar { width: 70%; background: var(--ft-accent); border-radius: 4px 4px 0 0; opacity: 0.8; }
 .ft-school-load-col.focus .ft-school-load-bar { opacity: 1; }
 .ft-school-load-col:focus-visible { outline: 2px solid var(--ft-accent); outline-offset: 1px; border-radius: 4px; }
-.ft-school-load-day { font-size: 0.75rem; margin-top: 3px; }
-.ft-school-load-date { font-size: 0.75rem; }
+.ft-school-load-day { font-size: 0.875rem; margin-top: 3px; }
+.ft-school-load-date { font-size: 0.875rem; }
 .ft-school-load-col.today .ft-school-load-day, .ft-school-load-col.today .ft-school-load-date { color: var(--ft-accent); font-weight: 800; }
-.ft-school-load-readout { margin-top: 8px; font-size: 0.88rem; color: var(--ft-muted); min-height: 2.6em; line-height: 1.45; }
+.ft-school-load-readout { margin-top: 8px; font-size: 1.005rem; color: var(--ft-muted); min-height: 2.6em; line-height: 1.45; }
 .ft-school-load-readout strong { color: var(--ft-text); }
 
 .ft-school-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 10px; }
-.ft-school-add label { display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; color: var(--ft-muted); }
+.ft-school-add label { display: flex; flex-direction: column; gap: 3px; font-size: 0.975rem; color: var(--ft-muted); }
 .ft-school-add label.wide { grid-column: span 2; }
 .ft-school-add-actions { display: flex; gap: 8px; align-items: end; }
 
@@ -1452,7 +1452,7 @@ a.ft-course-chip:hover { background: rgba(255, 255, 255, 0.06); }
 }
 .ft-gcal-chip {
   display: flex; align-items: baseline; gap: 4px; width: 100%; box-sizing: border-box;
-  text-decoration: none; color: var(--ft-text); font-size: 0.66rem; line-height: 1.3; padding: 0 2px; border-radius: 3px;
+  text-decoration: none; color: var(--ft-text); font-size: 0.785rem; line-height: 1.3; padding: 0 2px; border-radius: 3px;
 }
 a.ft-gcal-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-gcal-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; align-self: center; }
@@ -1467,49 +1467,49 @@ a.ft-gcal-chip:hover { background: rgba(255, 255, 255, 0.06); }
 .ft-day-solo { grid-template-columns: minmax(0, 1fr); }
 .ft-cell-day { padding: 14px 22px 12px; }
 .ft-cell-day .ft-cell-head { justify-content: flex-start; gap: 14px; margin-bottom: 14px; }
-.ft-cell-day .ft-cell-num { font-size: 1.75rem; font-weight: 700; color: var(--ft-text); line-height: 1; }
+.ft-cell-day .ft-cell-num { font-size: 1.875rem; font-weight: 700; color: var(--ft-text); line-height: 1; }
 .ft-cell-today.ft-cell-day .ft-cell-num { width: 48px; height: 48px; color: #0a0e12; }
-.ft-cell-day .ft-cell-dow { order: 1; font-size: 1.2rem; font-weight: 600; color: var(--ft-text); }
-.ft-cell-day .ft-cell-cal { order: 2; font-size: 0.9rem; }
-.ft-cell-day .ft-cell-where { order: 3; margin-left: auto; max-width: none; font-size: 0.8rem; padding: 3px 12px; }
+.ft-cell-day .ft-cell-dow { order: 1; font-size: 1.325rem; font-weight: 600; color: var(--ft-text); }
+.ft-cell-day .ft-cell-cal { order: 2; font-size: 1.025rem; }
+.ft-cell-day .ft-cell-where { order: 3; margin-left: auto; max-width: none; font-size: 0.925rem; padding: 3px 12px; }
 .ft-cell-day .ft-cell-class, .ft-cell-day .ft-cell-gcal, .ft-cell-day .ft-cell-course, .ft-cell-day .ft-cell-orbit {
   margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ft-border); gap: 5px;
 }
 .ft-cell-day .ft-cell-class::before, .ft-cell-day .ft-cell-gcal::before,
 .ft-cell-day .ft-cell-course::before, .ft-cell-day .ft-cell-orbit::before {
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  font-size: 0.905rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
   color: var(--ft-muted); margin-bottom: 4px;
 }
 .ft-cell-day .ft-cell-class::before { content: 'Classes'; }
 .ft-cell-day .ft-cell-gcal::before { content: 'Schedule'; }
 .ft-cell-day .ft-cell-course::before { content: 'Due'; }
 .ft-cell-day .ft-cell-orbit::before { content: 'To-dos'; }
-.ft-cell-day .ft-gcal-chip { font-size: 1.05rem; line-height: 1.45; gap: 12px; padding: 3px 6px; }
+.ft-cell-day .ft-gcal-chip { font-size: 1.175rem; line-height: 1.45; gap: 12px; padding: 3px 6px; }
 .ft-cell-day .ft-gcal-dot { width: 9px; height: 9px; }
 .ft-cell-day .ft-gcal-time { width: 5.2em; }
 .ft-cell-day .ft-gcal-title { white-space: normal; }
-.ft-cell-day .ft-course-chip { font-size: 1.05rem; line-height: 1.45; padding: 2px 6px; }
+.ft-cell-day .ft-course-chip { font-size: 1.175rem; line-height: 1.45; padding: 2px 6px; }
 .ft-cell-day .ft-course-chip-text { white-space: normal; }
-.ft-cell-day .ft-class-chip { font-size: 1rem; padding: 4px 10px; gap: 12px; }
-.ft-cell-day .ft-class-chip-time { font-size: 0.9rem; width: 4.5em; }
-.ft-cell-day .ft-orbit-chip { font-size: 1.05rem; }
-.ft-cell-day .ft-cell-energy { font-size: 0.8rem; }
+.ft-cell-day .ft-class-chip { font-size: 1.125rem; padding: 4px 10px; gap: 12px; }
+.ft-cell-day .ft-class-chip-time { font-size: 1.025rem; width: 4.5em; }
+.ft-cell-day .ft-orbit-chip { font-size: 1.175rem; }
+.ft-cell-day .ft-cell-energy { font-size: 0.925rem; }
 
 /* ---- Settings → Calendars ---- */
 .ft-hub-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ft-hub-sync .ft-import-msg, .ft-hub-sync .ft-import-err { flex-basis: 100%; margin: 4px 0 0; }
-.ft-hub-cals { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
-.ft-hub-cals th { text-align: left; font-size: 0.78rem; color: var(--ft-muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 6px; border-bottom: 1px solid var(--ft-border); }
+.ft-hub-cals { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.025rem; }
+.ft-hub-cals th { text-align: left; font-size: 0.905rem; color: var(--ft-muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 6px; border-bottom: 1px solid var(--ft-border); }
 .ft-hub-cals td { padding: 6px; border-bottom: 1px solid var(--ft-border); vertical-align: middle; }
-.ft-hub-cals .ft-input { padding: 4px 6px; font-size: 0.85rem; }
+.ft-hub-cals .ft-input { padding: 4px 6px; font-size: 0.975rem; }
 .ft-hub-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
 .ft-hub-feed { display: flex; flex-wrap: wrap; gap: 6px; }
 .ft-hub-link { color: var(--ft-accent); }
-.ft-hub-setup { margin-top: 10px; font-size: 0.9rem; line-height: 1.55; }
+.ft-hub-setup { margin-top: 10px; font-size: 1.025rem; line-height: 1.55; }
 .ft-hub-setup summary { cursor: pointer; font-weight: 700; color: var(--ft-accent); }
 .ft-hub-setup ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; }
 
 /* Colour key under the calendar: one colour per course, everywhere (PREFERENCES.md). */
-.ft-cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 8px 0 2px; font-size: 0.85rem; font-weight: 600; }
+.ft-cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 8px 0 2px; font-size: 0.975rem; font-weight: 600; }
 .ft-cal-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ft-cal-legend-item i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }

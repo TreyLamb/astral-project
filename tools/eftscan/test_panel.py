@@ -22,6 +22,8 @@ scanner.grab_screen = lambda monitor=0: IMG.copy()
 
 cfg = scanner.load_config()
 cfg["hotkey"], cfg["area_hotkey"] = "ctrl+alt+f19", "ctrl+alt+f18"      # keep clear of anything real
+assert cfg["hide_ammo"] is True, "ammo is hidden by default (Trey, 2026-12-16)"
+cfg["hide_ammo"] = False      # the ammo rows (tiers, the TOTAL row's note) are still tested here
 p = panel.Panel(cfg)
 
 
@@ -32,17 +34,20 @@ def pump(seconds):
         time.sleep(0.02)
 
 
-def scan():
+def scan(button=1):
     def drag():
         top = [w for w in p.root.winfo_children() if isinstance(w, panel.tk.Toplevel)][0]
         c = top.winfo_children()[0]
-        c.event_generate("<ButtonPress-1>", x=1262, y=78)
-        c.event_generate("<B1-Motion>", x=1700, y=600)
-        c.event_generate("<B1-Motion>", x=1910, y=958)
-        c.event_generate("<ButtonRelease-1>", x=1910, y=958)
+        c.event_generate(f"<ButtonPress-{button}>", x=1262, y=78)
+        c.event_generate(f"<B{button}-Motion>", x=1700, y=600)
+        c.event_generate(f"<B{button}-Motion>", x=1910, y=958)
+        c.event_generate(f"<ButtonRelease-{button}>", x=1910, y=958)
     p.root.after(900, drag)
     p.trigger("area")
-    pump(9)
+    pump(1.5)
+    t = time.time()
+    while p.busy and time.time() - t < 60:
+        pump(0.2)
 
 
 t = time.time()
@@ -69,7 +74,14 @@ ids = [r["id"] for r in rows]; assert len(ids) == len(set(ids)), "one row per di
 many = [r for r in rows if r["kind"] == "item" and r["qty"] > 1 and r["basis"] != "money"]
 assert many and all(r["value"] == r["unit"] for r in many), "default shows what ONE is worth, not the pile"
 assert list(p.tree["displaycolumns"]) == list(panel.ITEM_COLUMNS), "no quantity / total columns by default"
-assert [p.tree.set(i, "no") for i in p.tree.get_children()] == [r["label"] for r in rows], "table == screenshot labels"
+kids = p.tree.get_children()
+assert [p.tree.set(i, "no") for i in kids[:-1]] == [r["label"] for r in rows], "table == screenshot labels"
+# Trey 2026-12-16: "add a total sum to the bottom of the scan table" - every piece counted, like the bag total
+assert kids[-1] == panel.TOTAL_ROW and p.tree.set(kids[-1], "value") == f"{p.last['tot']['total']:,}"
+assert p.tree.set(kids[-1], "item").startswith("TOTAL") and "ammo not counted" in p.tree.set(kids[-1], "item")
+assert p.last["tot"]["total"] == sum(r["total"] for r in rows if r["kind"] == "item"), "ammo adds nothing"
+p.tree.event_generate("<ButtonRelease-1>", x=60, y=p.tree.bbox(kids[-1], "item")[1] + 4); p.root.update()
+assert p.editor is None, "the total row is not an item: no nickname editor"
 
 # --- 1b. bag mode is a toggle, off by default ----------------------------------------------------
 assert p.cfg["bag_mode"] is False
@@ -78,14 +90,16 @@ assert list(p.tree["displaycolumns"]) == list(panel.BAG_COLUMNS) and "BAG" not i
 bag_many = next(r for r in p.last["rows"] if r["id"] == many[0]["id"])
 assert bag_many["value"] == bag_many["unit"] * bag_many["qty"], "bag mode counts the pile"
 assert "RUB" in p.total.cget("text") and p.last["tot"]["total"] > 0
+assert p.tree.set(panel.TOTAL_ROW, "total") == f"{p.last['tot']['total']:,}", "bag mode: the sum sits under Total"
 p.bag_var.set(False); assert p.save_settings()
 assert list(p.tree["displaycolumns"]) == list(panel.ITEM_COLUMNS)
 
 ammo_rows = [r for r in rows if r["kind"] == "ammo"]
 assert ammo_rows and all(r["ammoTier"] in "SABCD" and r["total"] == 0 for r in ammo_rows), "ammo is tiered, not priced"
 
-# --- 1c. no Size column, per-slot first; click a name to nickname it ------------------------------
-assert "size" not in p.tree["columns"] and list(p.tree["displaycolumns"]) == ["no", "item", "slot", "value"]
+# --- 1c. no Size column, per-slot LAST (rightmost) in both views; click a name to nickname it ------
+assert "size" not in p.tree["columns"] and list(p.tree["displaycolumns"]) == ["no", "item", "rank", "value", "slot"]
+assert panel.ITEM_COLUMNS[-1] == "slot" and panel.BAG_COLUMNS[-1] == "slot", "Per slot is the rightmost column"
 first = next(r for r in p.last["rows"] if r["kind"] == "item")
 iid, official = first["id"], first["name"]
 box = p.tree.bbox(iid, "item")
@@ -154,8 +168,9 @@ p._recompute()
 # --- 3d. flea basis: lowest listing / average / halfway --------------------------------------------
 import prices as _prices
 book = _prices.load(p.cfg["mode"])["items"]
+# Not a thin item: one with few offers is always priced at its cheapest listing, whatever the setting (2026-12-13).
 pick = next(r for r in p.last["rows"] if r["kind"] == "item" and r["basis"] == "flea" and r["fleaAvg"] and r["fleaLow"]
-            and r["fleaLow"] < r["fleaAvg"])
+            and r["fleaLow"] < r["fleaAvg"] and not r["thin"])
 for basis, expect in (("smart", pick["fleaEst"]), ("low", pick["fleaLow"]), ("avg", pick["fleaAvg"]),
                       ("mid", round((pick["fleaLow"] + pick["fleaAvg"]) / 2))):
     p.cfg["flea_basis"] = basis
@@ -223,7 +238,8 @@ assert p.cfg["hotkey"] == "ctrl+alt+f16" and p.cfg["area_hotkey"] == "ctrl+alt+f
 disk = json.loads(scanner.CONFIG.read_text())
 assert disk["hotkey"] == "ctrl+alt+f16" and disk["tiers"][0]["min"] == 100000, "saved to disk"
 assert p.area_btn.cget("text").endswith("(ctrl+alt+f15)")
-assert [r["label"] for r in p.last["rows"]] == [p.tree.set(i, "no") for i in p.tree.get_children()]
+assert [r["label"] for r in p.last["rows"]] == [p.tree.set(i, "no") for i in p.tree.get_children()
+                                                if i != panel.TOTAL_ROW]
 tier_now = [r["tier"] for r in p.last["rows"] if r["kind"] == "item"]
 print("tiers after regrade:", tier_now)
 
@@ -263,6 +279,13 @@ p._tally_sort_by("item"); p.root.update()
 names = [p.ttree.item(i, "values")[1].lower() for i in p.ttree.get_children()
          if "unsure" not in p.ttree.item(i, "tags")]
 assert names == sorted(names) and "▲" in p.ttree.heading("item", "text")
+# Trey 2026-12-15: Per slot sits before Total, and each heading is over its own number
+assert list(panel.tally.COLUMNS).index("perSlot") == list(panel.tally.COLUMNS).index("unit") + 1
+assert list(panel.tally.COLUMNS).index("total") == list(panel.tally.COLUMNS).index("perSlot") + 1
+for r in p.tally_shown:
+    if r["kind"] == "item":
+        assert p.ttree.set(r["id"], "perSlot") == scanner.fmt_row(r, "perSlot")
+        assert p.ttree.set(r["id"], "total") == scanner.fmt_row(r, "total")
 p.min_var.set("50k"); p.root.update()
 assert all(r["total"] >= 50000 for r in p.tally_shown if r["kind"] == "item")
 p.min_var.set("")
@@ -277,6 +300,25 @@ assert len(p.shots) == 1 and all(r["shots"] == [1] for r in p.tally_rows)
 p.tally_clear(); p.toggle_tally(); p.root.update()
 assert not p.shots and not p.tally_rows and not p.tally_on and not p.send_btn.winfo_ismapped()
 print("tally mode OK")
+
+# --- 7. a RIGHT-drag adds a second picture to the scan showing; a left-drag starts over ------------
+# Trey, 2026-12-17: one scan sometimes needs two pictures, and tabbing out of the game to click a button is not on.
+one = {r["id"]: r for r in p.last["rows"]}
+tall = p.shot_bgr.shape[0]
+scan(button=3)
+assert len(p.last["shots"]) == 2 and "2 pictures in this scan" in p.note.cget("text")
+assert p.status.cget("text").startswith("Picture 2 added")
+rows = p.last["rows"]
+assert len({r["id"] for r in rows}) == len(rows), "still one row per item across both pictures"
+assert [r["no"] for r in rows if r["kind"] == "item"] == list(range(1, sum(r["kind"] == "item" for r in rows) + 1))
+for r in rows:
+    o = one.get(r["id"])
+    if o and r["kind"] == o["kind"] == "item" and not r["unread"] and r["basis"] != "money":
+        assert r["qty"] == 2 * o["qty"], (r["name"], r["qty"], o["qty"])
+assert p.last["tot"]["total"] > 0 and p.shot_bgr.shape[0] > 2 * tall, "both pictures drawn, one under the other"
+scan()
+assert len(p.last["shots"]) == 1 and p.shot_bgr.shape[0] == tall, "a left-drag is a new scan"
+print("right-drag add OK")
 
 p.root.update()
 p.close.__func__  # exists

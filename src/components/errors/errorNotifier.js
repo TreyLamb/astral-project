@@ -76,7 +76,7 @@ function el(tag, style, text) {
 function button(label, onClick) {
   const b = el('button', {
     font: 'inherit',
-    fontSize: '11px',
+    fontSize: '13px',
     letterSpacing: '0.04em',
     color: '#dde5ef',
     background: '#1c2836',
@@ -128,10 +128,10 @@ function reportHtml(report) {
 <title>Astral error report</title>
 <style>
   body { margin:0; background:#0e141d; color:#dde5ef;
-         font:13px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+         font:15px/1.6 ui-monospace, Menlo, Consolas, monospace; }
   header { position:sticky; top:0; display:flex; gap:8px; align-items:center;
            padding:10px 14px; background:#16202d; border-bottom:1px solid #27384b; }
-  h1 { font-size:13px; margin:0; margin-right:auto; letter-spacing:.08em;
+  h1 { font-size:15px; margin:0; margin-right:auto; letter-spacing:.08em;
        text-transform:uppercase; color:#8fa1b6; }
   button { font:inherit; color:#dde5ef; background:#1c2836; border:1px solid #33475f;
            border-radius:6px; padding:5px 12px; cursor:pointer; }
@@ -167,9 +167,9 @@ function showOverlay(report, why) {
   const box = el('div', {
     maxWidth: '860px', margin: '0 auto', background: '#0e141d',
     border: '1px solid #27384b', borderRadius: '10px', padding: '16px',
-    font: '12px/1.6 ui-monospace, Menlo, Consolas, monospace', color: '#dde5ef',
+    font: '14px/1.6 ui-monospace, Menlo, Consolas, monospace', color: '#dde5ef',
   });
-  const note = el('p', { color: '#e8b24a', marginBottom: '10px', fontSize: '12px' }, why);
+  const note = el('p', { color: '#e8b24a', marginBottom: '10px', fontSize: '14px' }, why);
   const pre = el('pre', { whiteSpace: 'pre-wrap', wordBreak: 'break-word', margin: '0' }, report);
   const close = button('Close', () => back.remove());
   close.style.marginTop = '12px';
@@ -204,7 +204,7 @@ function buildBanner() {
   const host = el('div', {
     position: 'fixed', right: '14px', bottom: '14px', zIndex: '2147483646',
     maxWidth: 'min(420px, calc(100vw - 28px))',
-    font: '13px/1.45 "Segoe UI", Tahoma, sans-serif',
+    font: '15px/1.45 "Segoe UI", Tahoma, sans-serif',
     color: '#dde5ef', background: '#111a24',
     border: '1px solid #e2586a', borderLeftWidth: '4px',
     borderRadius: '8px', boxShadow: '0 10px 34px rgba(0,0,0,0.5)',
@@ -216,10 +216,10 @@ function buildBanner() {
   host.setAttribute('role', 'alert');
 
   const top = el('div', { display: 'flex', alignItems: 'baseline', gap: '8px' });
-  const kind = el('strong', { fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#e2586a' }, 'Crash');
-  const where = el('span', { fontSize: '11px', color: '#8fa1b6', marginRight: 'auto' }, '');
+  const kind = el('strong', { fontSize: '14px', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#e2586a' }, 'Crash');
+  const where = el('span', { fontSize: '13px', color: '#8fa1b6', marginRight: 'auto' }, '');
   const close = el('button', {
-    font: 'inherit', fontSize: '15px', lineHeight: '1', color: '#8fa1b6',
+    font: 'inherit', fontSize: '17px', lineHeight: '1', color: '#8fa1b6',
     background: 'none', border: 'none', cursor: 'pointer', padding: '0 2px',
   }, '×');
   close.type = 'button';
@@ -228,10 +228,10 @@ function buildBanner() {
   top.append(kind, where, close);
 
   const msg = el('div', {
-    fontSize: '12.5px', margin: '5px 0 2px', wordBreak: 'break-word',
+    fontSize: '14.5px', margin: '5px 0 2px', wordBreak: 'break-word',
     maxHeight: '4.4em', overflow: 'hidden',
   }, '');
-  const sub = el('div', { fontSize: '11px', color: '#8fa1b6', marginBottom: '8px' }, '');
+  const sub = el('div', { fontSize: '13px', color: '#8fa1b6', marginBottom: '8px' }, '');
 
   const row = el('div', { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' });
   const openBtn = button('Open', openReportWindow);
@@ -251,7 +251,7 @@ function buildBanner() {
     setTimeout(() => { consoleBtn.textContent = 'Console'; }, 1500);
   });
   consoleBtn.title = 'Dump everything to the dev console (F12)';
-  const count = el('span', { marginLeft: 'auto', fontSize: '11px', color: '#8fa1b6' }, '');
+  const count = el('span', { marginLeft: 'auto', fontSize: '13px', color: '#8fa1b6' }, '');
   row.append(openBtn, copyBtn, consoleBtn, count);
 
   host.append(top, msg, sub, row);
@@ -296,7 +296,7 @@ function renderEarlierPill(n) {
   if (typeof document === 'undefined' || !document.body) return;
   const pill = el('button', {
     position: 'fixed', right: '14px', bottom: '14px', zIndex: '2147483646',
-    font: '11px/1 "Segoe UI", Tahoma, sans-serif', color: '#e8b24a',
+    font: '13px/1 "Segoe UI", Tahoma, sans-serif', color: '#e8b24a',
     background: '#111a24', border: '1px solid rgba(232,178,74,0.5)',
     borderRadius: '999px', padding: '6px 11px', cursor: 'pointer',
     boxShadow: '0 6px 20px rgba(0,0,0,0.4)',

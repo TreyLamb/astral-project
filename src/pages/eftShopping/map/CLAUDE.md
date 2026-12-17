@@ -286,6 +286,18 @@ Consequences worth knowing before touching this:
   ("Drawer x4"); drawers get their own off-by-default "Drawer (game data)" category. Lighthouse gained 158,
   Woods 105, Labs 181. mapgenie markers the game has no container for are left alone (not proof it is gone).
   ⚠️ Also: the SP-Tushonka mirror's default branch is now **`4.1x-dev`**; `main` 404s every path.
+- 🔴 **2026-12-16: mapgenie now blocks scripts entirely.** `/api/v1/maps/{id}/data` and, after a few requests, every
+  `/tarkov/maps/<slug>` page answer 200 with a "Client Challenge" page (a JavaScript bot check), so `npm run eft:markers`
+  fails on all 12 maps through plain `fetch`. 🔴 **A bot check is a step to get past, not a stopping point** (Trey,
+  2026-12-16: *"There's no reason not to try and get around it or worst case scenario i can click the button"*): load
+  the site in a real browser (Playwright) so the check runs as it would for him; if it needs a click, open a visible
+  window and ask him to click it. Never report a source as lost because a script was challenged.
+  `fetchEftMapMarkers.mjs` now does exactly that (headless Chromium, ~3 s; every mapgenie.io request goes out from
+  inside the page; tiles stay on plain fetch). Same day: the 7 free maps refreshed, only Customs had changed (Gate Near
+  Medblock added; RUAF Roadblock dropped by mapgenie but kept, because the game data still lists it). The 5 Pro maps
+  still return 0 markers: that is mapgenie's paywall, not the bot check, and reading them needs a Pro account.
+- (2026-12-16) **The game renamed "Shared bedroom marked key" to "Substation marked key"** (same item id); its lock is
+  ~1.2 km from mapgenie's pre-rework "Shared Bedroom Door" marker, so that door correctly no longer joins to it.
 
 ### Map reference sites (Trey's, 2026-08-16 — also in `EftShoppingPlan.md`)
 Use these in order when mapgenie doesn't have something. **mapgenie treats

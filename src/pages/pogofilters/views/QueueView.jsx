@@ -212,7 +212,7 @@ export default function QueueView() {
 
         <div className="pgf-panel" style={{ padding: 16, marginBottom: 18 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
-            <b style={{ fontSize: 20 }}>{doneCount} / {kept.length} assigned</b>
+            <b style={{ fontSize: 22 }}>{doneCount} / {kept.length} assigned</b>
             <span className="pgf-muted">
               {pct.toFixed(1)}% done · {kept.length - doneCount} to go
               {neverSaveCount ? ` · ${neverSaveCount} marked never-save` : ''}
@@ -230,8 +230,8 @@ export default function QueueView() {
 
         {kept.length > 0 && doneCount === kept.length && (
           <div className="pgf-panel" style={{ padding: 20, marginBottom: 18, textAlign: 'center', borderColor: 'var(--pgf-ok)' }}>
-            <div style={{ fontSize: 34, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
-            <b style={{ fontSize: 15, display: 'block', margin: '8px 0 4px' }}>
+            <div style={{ fontSize: 36, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
+            <b style={{ fontSize: 17, display: 'block', margin: '8px 0 4px' }}>
               Every species you keep has a CP tier.
             </b>
             <p className="pgf-sub" style={{ margin: 0 }}>
@@ -245,8 +245,8 @@ export default function QueueView() {
           {queues.map((q) => (
             <div key={q.id} className="pgf-panel" style={{ padding: 14, borderLeft: `4px solid ${q.color}` }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
-                <span style={{ fontSize: 14, fontWeight: 700 }}>{q.name}</span>
-                <span style={{ fontSize: 26, fontWeight: 800, color: q.color, fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontSize: 16, fontWeight: 700 }}>{q.name}</span>
+                <span style={{ fontSize: 28, fontWeight: 800, color: q.color, fontVariantNumeric: 'tabular-nums' }}>
                   {q.members.length}
                 </span>
               </div>
@@ -288,8 +288,8 @@ export default function QueueView() {
         <div className="pgf-page">
           {backBtn}
           <div className="pgf-panel" style={{ padding: 32, marginTop: 12, textAlign: 'center', borderColor: 'var(--pgf-ok)' }}>
-            <div style={{ fontSize: 40, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
-            <h3 style={{ margin: '10px 0 4px', fontSize: 18 }}>{queue.name} is clear.</h3>
+            <div style={{ fontSize: 42, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
+            <h3 style={{ margin: '10px 0 4px', fontSize: 20 }}>{queue.name} is clear.</h3>
             <p className="pgf-sub">Nothing left in this queue. Pick another one and keep going.</p>
             <button className="pgf-btn pgf-btn-primary" onClick={() => setMode('hub')}>
               ← All queues
@@ -305,8 +305,8 @@ export default function QueueView() {
         <div className="pgf-page">
           {backBtn}
           <div className="pgf-panel" style={{ padding: 32, marginTop: 12, textAlign: 'center', borderColor: 'var(--pgf-ok)' }}>
-            <div style={{ fontSize: 40, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
-            <h3 style={{ margin: '10px 0 4px', fontSize: 18 }}>End of the run — {run.length} species.</h3>
+            <div style={{ fontSize: 42, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
+            <h3 style={{ margin: '10px 0 4px', fontSize: 20 }}>End of the run — {run.length} species.</h3>
             <p className="pgf-sub">
               {left} are still in this queue — the ones you skipped. One more pass clears them.
             </p>
@@ -345,7 +345,7 @@ export default function QueueView() {
               onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
             />
             <div className="pgf-muted">#{String(cur.dex).padStart(3, '0')} · {cur.types.join(' / ')}</div>
-            <h3 style={{ fontSize: 'clamp(20px, 7vw, 26px)', fontWeight: 800, margin: '4px 0 0' }}>{cur.name}</h3>
+            <h3 style={{ fontSize: 'calc(clamp(20px, 7vw, 26px) + 2px)', fontWeight: 800, margin: '4px 0 0' }}>{cur.name}</h3>
 
             {/* passive reference — same shaded, bordered-off band as the matrix */}
             <div className="pgf-side-card pgf-side-ref" style={{ textAlign: 'left' }}>
@@ -355,7 +355,7 @@ export default function QueueView() {
                   <div key={l} style={{ textAlign: 'center' }}>
                     <div className="pgf-muted">L{l}</div>
                     <b style={{
-                      fontSize: 'clamp(18px, 6vw, 24px)',
+                      fontSize: 'calc(clamp(18px, 6vw, 24px) + 2px)',
                       fontFamily: '"Consolas", ui-monospace, monospace',
                       fontVariantNumeric: 'tabular-nums',
                       color: l === 25 ? 'var(--pgf-amber)' : 'var(--pgf-text-dim)',
@@ -398,7 +398,7 @@ export default function QueueView() {
                   onClick={(ev) => { ev.currentTarget.blur(); patch(cur.dex, { starThreshold: n }); }}
                 >
                   {n}★
-                  <small style={{ display: 'block', fontSize: 9, opacity: 0.6, marginTop: 3 }}>
+                  <small style={{ display: 'block', fontSize: 11, opacity: 0.6, marginTop: 3 }}>
                     key {STAR_KEYS[n]}
                   </small>
                 </button>
@@ -422,7 +422,7 @@ export default function QueueView() {
                     onClick={(e) => { e.currentTarget.blur(); patch(cur.dex, { tier: t, customCp: null }); step(1); }}
                   >
                     {t}
-                    <small style={{ display: 'block', fontSize: 9, fontWeight: 600, opacity: 0.6, marginTop: 4 }}>key {i + 1}</small>
+                    <small style={{ display: 'block', fontSize: 11, fontWeight: 600, opacity: 0.6, marginTop: 4 }}>key {i + 1}</small>
                   </button>
                 ))}
               </div>
@@ -431,7 +431,7 @@ export default function QueueView() {
             <div className="pgf-fcard-row" style={{ justifyContent: 'center' }}>
               <input
                 className="pgf-input"
-                style={{ width: 150, height: 44, fontSize: 16, textAlign: 'center' }}
+                style={{ width: 150, height: 44, fontSize: 18, textAlign: 'center' }}
                 type="number" inputMode="numeric" placeholder="custom CP…"
                 key={cur.dex}
                 defaultValue={cur.customCp ?? ''}
@@ -497,8 +497,8 @@ export default function QueueView() {
 
       {queue.members.length === 0 ? (
         <div className="pgf-panel" style={{ padding: 32, textAlign: 'center', borderColor: 'var(--pgf-ok)' }}>
-          <div style={{ fontSize: 40, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
-          <h3 style={{ margin: '10px 0 4px', fontSize: 18 }}>{queue.name} is clear.</h3>
+          <div style={{ fontSize: 42, lineHeight: 1, color: 'var(--pgf-ok)' }}>✓</div>
+          <h3 style={{ margin: '10px 0 4px', fontSize: 20 }}>{queue.name} is clear.</h3>
           <p className="pgf-sub">Nothing left in this queue. Pick another one and keep going.</p>
           <button className="pgf-btn pgf-btn-primary" onClick={() => setMode('hub')}>← All queues</button>
         </div>

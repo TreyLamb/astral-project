@@ -410,6 +410,7 @@ export default function ChemDrillRunner({ practice = null }) {
       <div className="chq-runner-body">
       <div className="chq-main">
       <div className="chq-card">
+        {q.acsSource && <p className="chq-acs-source">{q.acsSource}</p>}
         <ChemStem text={q.stem} />
         <button className="chq-btn chq-ghost chq-check-toggle" onClick={() => setChecking((v) => !v)}>
           Check each answer: {checking ? 'on' : 'off'}

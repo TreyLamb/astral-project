@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 
-import { useEft } from '../eftContext';
+import { useEft, usePanelOpen } from '../eftContext';
 import { itemIcon } from '../eftApi';
-import { Counter } from '../EftBits';
+import { Counter, Panel } from '../EftBits';
 import {
   buildItemPool, searchPool, addToList, updateEntry, removeEntry,
   setHave, setNeed, listTotals, listAsText,
@@ -128,8 +128,11 @@ function ListRow({ row, onChange, onRemove }) {
   );
 }
 
+const itemCount = (n) => `${n} item${n === 1 ? '' : 's'}`;
+
 function ListSection({ title, hint, listKey, rows, pool, update, actions }) {
   const totals = listTotals(rows);
+  const panel = usePanelOpen(listKey);
 
   const change = (id, field, value) => update(listKey, (prev) => {
     if (field === 'have') return setHave(prev, id, value);
@@ -138,44 +141,47 @@ function ListSection({ title, hint, listKey, rows, pool, update, actions }) {
   });
 
   return (
-    <section className="eft-panel eft-listsec">
-      <header className="eft-panel-head">
-        <h2>{title}</h2>
-        <div className="eft-spacer" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+    <Panel
+      className="eft-listsec"
+      title={title}
+      collapsible
+      minimize
+      {...panel}
+      summary={rows.length ? `${itemCount(totals.rows)} · ${totals.done} got` : 'empty'}
+      actions={(
+        <>
           <span className="eft-chip eft-is-met">{totals.done}/{totals.rows} got</span>
           {actions}
-        </div>
-      </header>
+        </>
+      )}
+    >
+      <ItemPicker
+        pool={pool}
+        placeholder="Type an item name…"
+        onPick={(entry) => update(listKey, (prev) => addToList(prev, entry))}
+      />
 
-      <div className="eft-panel-body">
-        <ItemPicker
-          pool={pool}
-          placeholder="Type an item name…"
-          onPick={(entry) => update(listKey, (prev) => addToList(prev, entry))}
-        />
-
-        {!rows.length ? (
-          <div className="eft-empty">{hint}</div>
-        ) : (
-          <ul className="eft-llist">
-            <li className="eft-lrow eft-lrow-head">
-              <span className="eft-lrow-item">Item</span>
-              <span className="eft-lrow-count">Count</span>
-              <span className="eft-lrow-note">Notes</span>
-              <span className="eft-lrow-x" />
-            </li>
-            {rows.map((row) => (
-              <ListRow
-                key={row.id}
-                row={row}
-                onChange={(field, value) => change(row.id, field, value)}
-                onRemove={() => update(listKey, (prev) => removeEntry(prev, row.id))}
-              />
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
+      {!rows.length ? (
+        <div className="eft-empty">{hint}</div>
+      ) : (
+        <ul className="eft-llist">
+          <li className="eft-lrow eft-lrow-head">
+            <span className="eft-lrow-item">Item</span>
+            <span className="eft-lrow-count">Count</span>
+            <span className="eft-lrow-note">Notes</span>
+            <span className="eft-lrow-x" />
+          </li>
+          {rows.map((row) => (
+            <ListRow
+              key={row.id}
+              row={row}
+              onChange={(field, value) => change(row.id, field, value)}
+              onRemove={() => update(listKey, (prev) => removeEntry(prev, row.id))}
+            />
+          ))}
+        </ul>
+      )}
+    </Panel>
   );
 }
 
@@ -183,56 +189,62 @@ function ListSection({ title, hint, listKey, rows, pool, update, actions }) {
  *  the same shape as the shopping list, because it answers a different question
  *  ("is this worth the slot?") and sharing a row layout would blur the two. */
 function ValueList({ rows, pool, update }) {
+  const panel = usePanelOpen('value');
   return (
-    <section className="eft-panel eft-valuesec">
-      <header className="eft-panel-head">
-        <h2>Value list</h2>
-        <div className="eft-spacer">
-          <span className="eft-note">{rows.length} item{rows.length === 1 ? '' : 's'}</span>
-        </div>
-      </header>
-      <div className="eft-panel-body">
-        <ItemPicker
-          pool={pool}
-          placeholder="Add an item…"
-          onPick={(entry) => update('value', (prev) => addToList(prev, entry))}
-        />
-        {!rows.length ? (
-          <div className="eft-empty">Nothing here yet — add what you want to remember the value of.</div>
-        ) : (
-          <ul className="eft-llist">
-            <li className="eft-vrow eft-lrow-head">
-              <span className="eft-vrow-item">Item</span>
-              <span className="eft-vrow-value">Value</span>
-              <span className="eft-lrow-x" />
+    <Panel
+      className="eft-valuesec"
+      title="Value list"
+      collapsible
+      minimize
+      {...panel}
+      summary={itemCount(rows.length)}
+      actions={<span className="eft-note">{itemCount(rows.length)}</span>}
+    >
+      <ItemPicker
+        pool={pool}
+        placeholder="Add an item…"
+        onPick={(entry) => update('value', (prev) => addToList(prev, entry))}
+      />
+      {!rows.length ? (
+        <div className="eft-empty">Nothing here yet — add what you want to remember the value of.</div>
+      ) : (
+        <ul className="eft-llist">
+          <li className="eft-vrow eft-lrow-head">
+            <span className="eft-vrow-item">Item</span>
+            <span className="eft-vrow-value">Value</span>
+            <span className="eft-lrow-x" />
+          </li>
+          {rows.map((row) => (
+            <li key={row.id} className="eft-vrow">
+              <div className="eft-vrow-item">
+                {row.itemId ? (
+                  <img className="eft-lrow-icon" src={itemIcon(row.itemId)} alt="" loading="lazy"
+                    onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+                ) : <span className="eft-lrow-icon eft-picker-noicon" />}
+                <span className="eft-lrow-name" title={row.name}>{row.name}</span>
+              </div>
+              <input
+                className="eft-input eft-vrow-value"
+                value={row.value || ''}
+                placeholder="value…"
+                onChange={(e) => update('value', (prev) => updateEntry(prev, row.id, { value: e.target.value }))}
+              />
+              <button type="button" className="eft-iconbtn eft-lrow-x" title={`Remove ${row.name}`}
+                onClick={() => update('value', (prev) => removeEntry(prev, row.id))}>×</button>
             </li>
-            {rows.map((row) => (
-              <li key={row.id} className="eft-vrow">
-                <div className="eft-vrow-item">
-                  {row.itemId ? (
-                    <img className="eft-lrow-icon" src={itemIcon(row.itemId)} alt="" loading="lazy"
-                      onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-                  ) : <span className="eft-lrow-icon eft-picker-noicon" />}
-                  <span className="eft-lrow-name" title={row.name}>{row.name}</span>
-                </div>
-                <input
-                  className="eft-input eft-vrow-value"
-                  value={row.value || ''}
-                  placeholder="value…"
-                  onChange={(e) => update('value', (prev) => updateEntry(prev, row.id, { value: e.target.value }))}
-                />
-                <button type="button" className="eft-iconbtn eft-lrow-x" title={`Remove ${row.name}`}
-                  onClick={() => update('value', (prev) => removeEntry(prev, row.id))}>×</button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
+          ))}
+        </ul>
+      )}
+    </Panel>
   );
 }
 
-export default function MyListPanels() {
+/**
+ * The /EFTsh/list frame (Trey picked "option 2", 2026-12-17): the left three quarters hold the
+ * ongoing and raid lists side by side with the hideout list (`children`) under them; the value
+ * list sits in the right quarter and stays in view while you scroll.
+ */
+export default function MyListPanels({ children }) {
   const { items, myList, update, showToast } = useEft();
 
   const pool = useMemo(() => buildItemPool(items), [items]);
@@ -261,37 +273,41 @@ export default function MyListPanels() {
   return (
     <div className="eft-listsplit">
       <div className="eft-listsplit-main">
-        <ListSection
-          title="Ongoing list"
-          hint="Nothing on the ongoing list. Type an item above to start one — this list survives raids."
-          listKey="ongoing"
-          rows={myList.ongoing || []}
-          pool={pool}
-          update={updateList}
-          actions={(
-            <button type="button" className="eft-btn eft-btn-sm"
-              onClick={() => copy('EFT ongoing list', myList.ongoing || [])}>Copy</button>
-          )}
-        />
-
-        <ListSection
-          title="This raid only"
-          hint="Nothing packed for this raid yet."
-          listKey="raid"
-          rows={myList.raid || []}
-          pool={pool}
-          update={updateList}
-          actions={(
-            <>
+        <div className="eft-listpair">
+          <ListSection
+            title="Ongoing list"
+            hint="Nothing on the ongoing list. Type an item above to start one — this list survives raids."
+            listKey="ongoing"
+            rows={myList.ongoing || []}
+            pool={pool}
+            update={updateList}
+            actions={(
               <button type="button" className="eft-btn eft-btn-sm"
-                onClick={() => copy('EFT raid list', myList.raid || [])}>Copy</button>
-              <button type="button" className="eft-btn eft-btn-sm eft-is-danger"
-                onClick={clearRaid} title="Wipe this raid's list and start fresh">
-                Clear all
-              </button>
-            </>
-          )}
-        />
+                onClick={() => copy('EFT ongoing list', myList.ongoing || [])}>Copy</button>
+            )}
+          />
+
+          <ListSection
+            title="This raid only"
+            hint="Nothing packed for this raid yet."
+            listKey="raid"
+            rows={myList.raid || []}
+            pool={pool}
+            update={updateList}
+            actions={(
+              <>
+                <button type="button" className="eft-btn eft-btn-sm"
+                  onClick={() => copy('EFT raid list', myList.raid || [])}>Copy</button>
+                <button type="button" className="eft-btn eft-btn-sm eft-is-danger"
+                  onClick={clearRaid} title="Wipe this raid's list and start fresh">
+                  Clear all
+                </button>
+              </>
+            )}
+          />
+        </div>
+
+        {children}
       </div>
 
       <div className="eft-listsplit-side">

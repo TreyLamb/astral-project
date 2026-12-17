@@ -348,8 +348,10 @@ def propose_rects(img_bgr, catalog, scales=CELL_SCALES, floor=7.0, per_size=60):
             # local maxima only, above the floor
             mx = cv2.dilate(sc, np.ones((5, 5), np.uint8))
             ys, xs = np.nonzero((sc >= mx) & (sc > floor))
-            if len(ys) > per_size:
-                keep = np.argsort(-sc[ys, xs])[:per_size]
+            # at least as many as could fit: a flat 60 dropped tiles in a box holding ~80 one-square items (2026-12-16)
+            most = max(per_size, int(1.5 * grey.size / (Wp * Hp)))
+            if len(ys) > most:
+                keep = np.argsort(-sc[ys, xs])[:most]
                 ys, xs = ys[keep], xs[keep]
             props += [(float(sc[y, x]), int(x), int(y), w, h, Wp, Hp, cell) for y, x in zip(ys, xs)]
     props.sort(key=lambda t: -t[0])
@@ -369,7 +371,7 @@ def _overlap(a, b):
 def scan_free(img_bgr, catalog, min_score=0.55, max_props=900):
     """Grid-free scan. -> list of items with pixel positions (x, y) inside img_bgr."""
     grey = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
-    props = propose_rects(img_bgr, catalog)[:max_props]
+    props = propose_rects(img_bgr, catalog)[:max(max_props, img_bgr.shape[0] * img_bgr.shape[1] // 400)]
     cands = []
     bysize = defaultdict(list)
     for k, (edge, x, y, w, h, Wp, Hp, cell) in enumerate(props):

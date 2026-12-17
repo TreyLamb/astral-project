@@ -37,7 +37,7 @@
   background: rgba(61, 48, 22, 0.9);
   border: 1px solid #ffd166;
   color: #ffd166;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   padding: 4px 10px;
   border-radius: 6px;
   white-space: nowrap;
@@ -60,7 +60,7 @@
 .aq-g8-leaderboard-table {
   border-collapse: collapse;
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   text-align: left;
 }
 
@@ -74,7 +74,7 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   color: #666;
-  font-size: 0.62rem;
+  font-size: 0.745rem;
 }
 
 .aq-g8-lb-wentout td {
@@ -94,7 +94,7 @@
 
 .aq-g8-player-info {
   font-weight: 800;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -112,7 +112,7 @@
 
 .aq-g8-cache-badge {
   margin-left: 6px;
-  font-size: 0.55rem;
+  font-size: 0.675rem;
   font-weight: 700;
   color: #ffd166;
   background: rgba(61, 48, 22, 0.9);
@@ -127,7 +127,7 @@
   border: 1px solid #7c5cff;
   border-radius: 6px;
   padding: 3px 8px;
-  font-size: 0.6rem;
+  font-size: 0.725rem;
   color: #f4f2fb;
   margin-bottom: 4px;
   max-width: 140px;
@@ -152,7 +152,7 @@
 }
 
 .aq-g8-book-tag {
-  font-size: 0.45rem;
+  font-size: 0.575rem;
   font-weight: 700;
   text-align: center;
   text-transform: uppercase;
@@ -168,7 +168,7 @@
 /* A closed book's own small marker — sits above its (reduced) card preview,
    never a card-sized element itself, so it can't cover neighboring stacks. */
 .aq-g8-closed-label {
-  font-size: 0.45rem;
+  font-size: 0.575rem;
   font-weight: 800;
   text-align: center;
   color: #6ee89a;
@@ -184,7 +184,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   font-weight: 800;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
@@ -215,7 +215,7 @@
 }
 
 .aq-g8-seat-btn {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   padding: 6px 10px;
   border-radius: 6px;
@@ -249,7 +249,7 @@
 }
 
 .aq-g8-seat-picker-option {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   padding: 6px 8px;
   border-radius: 5px;
   border: none;
@@ -264,7 +264,7 @@
 }
 
 .aq-g8-seat-picker-empty {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   color: #6a6486;
   padding: 4px 8px;
 }

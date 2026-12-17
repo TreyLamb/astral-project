@@ -47,6 +47,24 @@ export function targetLevelOf(station, targets, levels) {
 }
 
 /**
+ * Stations you tagged "later" aim at their MAX level by default, so their whole cost shows up in the
+ * lists until you set a goal by hand. A goal you set yourself always wins; untagged stations keep the
+ * "next level" default from targetLevelOf. Applied once, in the context, so every view agrees.
+ */
+export function withLaterDefaults(targets, laterKeys, stations) {
+  const later = new Set(laterKeys || []);
+  if (!later.size) return targets;
+  const out = { ...targets };
+  for (const station of stations) {
+    const key = stationKey(station);
+    if (later.has(key) && (out[key] === undefined || out[key] === null || out[key] === '')) {
+      out[key] = maxLevelOf(station);
+    }
+  }
+  return out;
+}
+
+/**
  * Every station level still to be built, given the user's current levels and
  * the active scope/filters. This is the single input the shopping list, the
  * cost totals and the build order all derive from — they never re-decide what
@@ -224,6 +242,39 @@ const ROW_SORTS = {
 export function sortShoppingRows(rows, sort = 'level') {
   const by = ROW_SORTS[sort] || ROW_SORTS.level;
   return [...rows].sort((a, b) => Number(a.done) - Number(b.done) || by(a, b) || a.name.localeCompare(b.name));
+}
+
+/** How many of an item one station level number wants, across every station at that level. */
+export const countAtLevel = (row, level) =>
+  row.sources.reduce((n, s) => n + (s.level === level ? s.count : 0), 0);
+
+/** Every station level number the rows draw on, lowest first. */
+export const levelsInRows = (rows) =>
+  [...new Set(rows.flatMap((r) => r.sources.map((s) => s.level)))].sort((a, b) => a - b);
+
+/**
+ * The hideout list's sections. A row is already the sum over every level that wants the item.
+ * Trey, 2026-12-17: one summed list, split by level only where the levels do not overlap. So an item
+ * more than one level number wants goes under Total; an item only one level wants goes under that level.
+ */
+export function levelSections(rows) {
+  const total = [];
+  const byLevel = new Map();
+  for (const row of rows) {
+    const levels = levelsInRows([row]);
+    if (levels.length > 1) total.push(row);
+    else {
+      if (!byLevel.has(levels[0])) byLevel.set(levels[0], []);
+      byLevel.get(levels[0]).push(row);
+    }
+  }
+  const sections = total.length
+    ? [{ key: 'total', title: 'Total', note: 'wanted at more than one level, counts added together', rows: total }]
+    : [];
+  for (const level of [...byLevel.keys()].sort((a, b) => a - b)) {
+    sections.push({ key: `level-${level}`, title: `Level ${level}`, level, note: `only level ${level} upgrades want these`, rows: byLevel.get(level) });
+  }
+  return sections;
 }
 
 export function filterRows(rows, { search, hideOwned, showFirOnly, stationKey: onlyStation }) {

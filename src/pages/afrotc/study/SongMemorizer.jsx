@@ -248,6 +248,7 @@ function Run({ song, parsed, mode, stanza, ctx, runs, onRunDone }) {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'r' || e.key === 'R') { again(); return; }
       if (done) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); again(); } return; }
       if (e.key === ' ') { e.preventDefault(); revealed ? next() : reveal(); }

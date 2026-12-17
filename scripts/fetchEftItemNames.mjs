@@ -36,17 +36,30 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data', 'itemNames.json');
 
-const SPT = 'https://raw.githubusercontent.com/sp-tarkov/server/master/project/assets/database';
+// 2026-12-14: the live game's names. sp-tarkov/server master still printed the Daniel Defense grip as "DD M-LOK"
+// where the game now prints "DD VFG", so the bag scanner could not read it. Same source as tools/eftscan/modrank.py.
+const SPT = 'https://raw.githubusercontent.com/SP-Tushonka/server-csharp/5.0x-dev/Libraries/'
+  + 'SPTushonka.Server.Assets/SPT_Data/database';
+const LFS = 'https://lfs.sp-tushonka.com/sp-tushonka/server-csharp/objects';
 const UA = { 'User-Agent': 'astral-project-eftsh (personal hideout planner)' };
+
+async function getJson(url) {
+  const res = await fetch(url, { headers: UA });
+  if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
+  const text = await res.text();
+  if (!text.startsWith('version https://git-lfs')) return JSON.parse(text);
+  const oid = text.split('oid sha256:')[1].split(/\s/)[0];
+  const big = await fetch(`${LFS}/${oid}`, { headers: UA });
+  if (!big.ok) throw new Error(`LFS ${oid} HTTP ${big.status}`);
+  return big.json();
+}
 
 const NAME_KEY = /^([0-9a-f]{24}) Name$/;
 const SHORT_KEY = /^([0-9a-f]{24}) ShortName$/;
 
 async function main() {
   console.log('→ SPT locale (locales/global/en.json) …');
-  const res = await fetch(`${SPT}/locales/global/en.json`, { headers: UA });
-  if (!res.ok) throw new Error(`SPT locale HTTP ${res.status}`);
-  const locale = await res.json();
+  const locale = await getJson(`${SPT}/locales/global/en.json`);
 
   const names = new Map();
   const shorts = new Map();
@@ -70,7 +83,7 @@ async function main() {
 
   const payload = {
     generatedAt: new Date().toISOString(),
-    source: 'sp-tarkov/server locales/global/en.json',
+    source: 'SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json',
     sourceNote:
       'Every template id carrying both a Name and a ShortName. Entries without a ShortName are '
       + 'factions, maps and organisations rather than items, and are excluded — see the file '

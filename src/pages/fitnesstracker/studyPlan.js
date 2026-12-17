@@ -499,6 +499,7 @@ export const PLAN = [
   // AEROS (BYU Learning Suite) graded items, with their weight, so none is a surprise (Trey, 11-18: "you act like its no big deal").
   E('2026-12-03', '09:00', null, 'due', 'DUE: AEROS 210 Official Memorandum on paper in class, 9 AM (one page; it also goes on Learning Suite by Wed 4 PM)'),
   E('2026-12-03', '10:59', null, 'due', 'DUE: AEROS 110 Official Memorandum (final AFSC memo), 10:59 AM: 8.33% of the AEROS 110 grade'),
+  E('2026-12-11', '23:59', null, 'due', 'DUE: GMC end-of-semester survey (about 20 minutes)'),
   E('2026-12-12', '18:00', null, 'due', 'DUE: AEROS 210 Final Exam, 6:00 PM: 24.75% of the AEROS 210 grade'),
   E('2026-12-15', '23:59', null, 'due', 'DUE: AEROS 110 Final Exam, 11:59 PM: 35% of the AEROS 110 grade per the syllabus (not posted in Learning Suite as of 11-30)'),
   E('2026-11-14', '16:00', null, 'due', 'DUE: honor points, 4 PM (Warrior Knowledge Week 9 quiz DONE)'),
@@ -752,6 +753,7 @@ export const PLAN = [
   ALL('2026-12-09', 'work', 'MICR 2060 Exam 4 study 4: the answered key against your OLQ misses, then skim Chapter 16 for the reading', { course: 'MICR 2060', prio: 'must', due: '2026-12-11', mins: 60, note: 'About 1 hour.' }),
   ALL('2026-12-09', 'work', 'MICR 2060 Exam 4, one sitting, open book: MMAHP Chapters 13 to 15 plus a reading on Chapter 16', { course: 'MICR 2060', prio: 'must', due: '2026-12-11', mins: 125, note: '125 minutes, about 50 questions, one attempt, 150 points. Open 12-7 to 12-11 11:59 PM. Have the study guide, the OLQ guides and my answered guide open.' }),
   ALL('2026-12-09', 'work', 'Warrior Knowledge', { course: 'AFROTC', prio: 'must', mins: 30, note: '30 minutes.' }),
+  ALL('2026-12-09', 'work', 'GMC end-of-semester survey (about 20 minutes; Tue, Wed or Thu is fine, it only has to be in by Friday)', { course: 'AFROTC', prio: 'must', due: '2026-12-11', mins: 20, note: 'Trey, 12-7: "I just can\'t forget to do it." Wednesday is the planned slot so it is not crowded by the Thursday deadline. Survey name and link still to confirm (the Teams GMC channel).' }),
   ALL('2026-12-09', 'extra', 'Extra if you have time: AEROS 210 final review', { course: 'AFROTC', mins: 45 }),
   ALL('2026-12-09', 'extra', 'Extra if you have time: AEROS 110 final, read the course material once', { course: 'AFROTC', mins: 45 }),
 

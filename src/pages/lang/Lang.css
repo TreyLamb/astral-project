@@ -19,7 +19,7 @@
   background: none;
   border: none;
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   font-weight: 700;
   cursor: pointer;
   padding: 0;
@@ -28,7 +28,7 @@
 
 .lang-topbar-brand:hover { opacity: 0.8; }
 
-.lang-sync { margin-left: auto; font-size: 0.8rem; color: #9ca3af; white-space: nowrap; }
+.lang-sync { margin-left: auto; font-size: 0.925rem; color: #9ca3af; white-space: nowrap; }
 .lang-sync-cloud { color: #67e8f9; }
 
 /* Main content area */
@@ -40,7 +40,7 @@
 
 /* Home — language selector */
 .lang-section-title {
-  font-size: 2rem;
+  font-size: 2.125rem;
   font-weight: 700;
   color: #1a1a2e;
   margin: 0 0 8px;
@@ -49,7 +49,7 @@
 .lang-section-subtitle {
   color: #666;
   margin: 0 0 32px;
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .lang-language-grid {
@@ -78,10 +78,10 @@
   box-shadow: 0 4px 14px rgba(108, 92, 231, 0.15);
 }
 
-.lang-language-flag   { font-size: 2.8rem; line-height: 1; }
-.lang-language-name   { font-size: 1rem; font-weight: 700; color: #1a1a2e; }
-.lang-language-native { font-size: 1rem; color: #444; }
-.lang-language-rom    { font-size: 0.78rem; color: #999; }
+.lang-language-flag   { font-size: 2.925rem; line-height: 1; }
+.lang-language-name   { font-size: 1.125rem; font-weight: 700; color: #1a1a2e; }
+.lang-language-native { font-size: 1.125rem; color: #444; }
+.lang-language-rom    { font-size: 0.905rem; color: #999; }
 
 /* Back button */
 .lang-back-btn {
@@ -89,7 +89,7 @@
   border: none;
   color: #6c5ce7;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   padding: 0;
   margin-bottom: 20px;
   display: inline-flex;
@@ -107,9 +107,9 @@
   margin-bottom: 28px;
 }
 
-.lang-hub-flag   { font-size: 3rem; line-height: 1; }
-.lang-hub-title  { font-size: 1.85rem; font-weight: 700; color: #1a1a2e; margin: 0 0 4px; }
-.lang-hub-native { font-size: 1.1rem; color: #555; }
+.lang-hub-flag   { font-size: 3.125rem; line-height: 1; }
+.lang-hub-title  { font-size: 1.975rem; font-weight: 700; color: #1a1a2e; margin: 0 0 4px; }
+.lang-hub-native { font-size: 1.225rem; color: #555; }
 
 /* Sub-navigation (Vocab / Slang / Grammar) */
 .lang-subnav {
@@ -124,7 +124,7 @@
   border: none;
   padding: 10px 22px;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: #777;
   border-bottom: 3px solid transparent;
   margin-bottom: -2px;
@@ -153,7 +153,7 @@
   padding: 28px 16px;
   cursor: pointer;
   text-align: center;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: #1a1a2e;
   transition: border-color 0.15s, transform 0.12s;
@@ -166,7 +166,7 @@
 
 /* Vocab title */
 .lang-vocab-title {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   color: #1a1a2e;
   margin: 0 0 24px;
@@ -190,7 +190,7 @@
   color: #e0e0e0;
   padding: 12px 16px;
   text-align: left;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 600;
@@ -199,7 +199,7 @@
 .lang-word-table td {
   padding: 13px 16px;
   border-bottom: 1px solid #f0f0f0;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: #222;
 }
 
@@ -208,7 +208,7 @@
 
 /* Large, readable script for non-Latin chars */
 .lang-word-script {
-  font-size: 1.4rem;
+  font-size: 1.525rem;
   font-weight: 500;
   font-family:
     'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans KR', 'Noto Sans JP',
@@ -218,8 +218,8 @@
 }
 
 .lang-word-rom    { color: #888; font-style: italic; }
-.lang-word-pos    { color: #6c5ce7; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; }
-.lang-word-notes  { color: #999; font-size: 0.85rem; }
+.lang-word-pos    { color: #6c5ce7; font-size: 0.945rem; font-weight: 600; text-transform: uppercase; }
+.lang-word-notes  { color: #999; font-size: 0.975rem; }
 
 /* Placeholder */
 .lang-placeholder {
@@ -231,9 +231,9 @@
   color: #aaa;
 }
 
-.lang-placeholder p { margin: 0 0 8px; font-size: 0.95rem; }
+.lang-placeholder p { margin: 0 0 8px; font-size: 1.075rem; }
 .lang-placeholder code {
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   background: #f0f0f0;
   padding: 2px 7px;
   border-radius: 4px;
@@ -251,7 +251,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.125rem;
   opacity: 0.4;
   transition: opacity 0.15s;
   padding: 4px;
@@ -269,7 +269,7 @@
   border: none;
   border-radius: 8px;
   padding: 12px 24px;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
@@ -286,7 +286,7 @@
 }
 
 .lang-quiz-section-label {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -306,7 +306,7 @@
   border-radius: 8px;
   padding: 8px 16px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   transition: border-color 0.12s, background 0.12s;
 }
 
@@ -315,7 +315,7 @@
 
 .lang-quiz-pool-hint {
   margin: 8px 0 0;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   color: #999;
 }
 
@@ -338,8 +338,8 @@
 .lang-quiz-mode-btn:hover    { border-color: #6c5ce7; }
 .lang-quiz-mode-btn.selected { border-color: #6c5ce7; background: #ede9fe; }
 
-.lang-quiz-mode-name { font-size: 0.95rem; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
-.lang-quiz-mode-desc { font-size: 0.8rem; color: #888; }
+.lang-quiz-mode-name { font-size: 1.075rem; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+.lang-quiz-mode-desc { font-size: 0.925rem; color: #888; }
 
 .lang-quiz-dir-grid {
   display: flex;
@@ -353,7 +353,7 @@
   border-radius: 8px;
   padding: 12px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   font-weight: 600;
   transition: border-color 0.12s, background 0.12s;
 }
@@ -380,8 +380,8 @@
   margin-top: 2px;
 }
 
-.lang-quiz-toggle-label { font-size: 0.95rem; font-weight: 600; color: #1a1a2e; margin-bottom: 3px; }
-.lang-quiz-toggle-desc  { font-size: 0.82rem; color: #888; }
+.lang-quiz-toggle-label { font-size: 1.075rem; font-weight: 600; color: #1a1a2e; margin-bottom: 3px; }
+.lang-quiz-toggle-desc  { font-size: 0.945rem; color: #888; }
 
 .lang-quiz-start-btn {
   background: #6c5ce7;
@@ -389,7 +389,7 @@
   border: none;
   border-radius: 10px;
   padding: 14px 36px;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s;
@@ -424,7 +424,7 @@
   transition: width 0.3s ease;
 }
 
-.lang-quiz-progress-label { font-size: 0.85rem; color: #999; white-space: nowrap; }
+.lang-quiz-progress-label { font-size: 0.975rem; color: #999; white-space: nowrap; }
 
 .lang-quiz-card {
   background: #fff;
@@ -435,10 +435,10 @@
   margin-bottom: 20px;
 }
 
-.lang-quiz-card-lang { font-size: 0.85rem; color: #aaa; margin-bottom: 20px; }
+.lang-quiz-card-lang { font-size: 0.975rem; color: #aaa; margin-bottom: 20px; }
 
 .lang-quiz-card-question {
-  font-size: 1.6rem;
+  font-size: 1.725rem;
   font-weight: 700;
   color: #1a1a2e;
   margin-bottom: 8px;
@@ -446,14 +446,14 @@
 }
 
 .lang-quiz-card-question.script {
-  font-size: 2.8rem;
+  font-size: 2.925rem;
   font-family:
     'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans KR', 'Noto Sans JP',
     'Microsoft YaHei', 'Apple Gothic', 'Malgun Gothic',
     system-ui, sans-serif;
 }
 
-.lang-quiz-card-rom  { font-size: 1rem; color: #999; font-style: italic; margin-bottom: 12px; }
+.lang-quiz-card-rom  { font-size: 1.125rem; color: #999; font-style: italic; margin-bottom: 12px; }
 
 .lang-quiz-speak-btn {
   background: none;
@@ -461,7 +461,7 @@
   border-radius: 6px;
   padding: 5px 10px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.125rem;
   margin-bottom: 24px;
   opacity: 0.6;
   transition: opacity 0.12s;
@@ -473,14 +473,14 @@
   background: #f5f3ff;
   border-radius: 10px;
   padding: 18px 20px;
-  font-size: 1.3rem;
+  font-size: 1.425rem;
   font-weight: 600;
   color: #4c1d95;
   margin-bottom: 20px;
 }
 
 .lang-quiz-answer-rom {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   font-weight: 400;
   color: #7c3aed;
   font-style: italic;
@@ -499,7 +499,7 @@
   border: none;
   border-radius: 8px;
   padding: 12px 24px;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.12s, background 0.12s;
@@ -539,7 +539,7 @@
   border-radius: 10px;
   padding: 14px 12px;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 500;
   color: #1a1a2e;
   transition: border-color 0.12s, background 0.12s;
@@ -560,7 +560,7 @@
   padding: 13px 16px;
   border: 2px solid #e0e0e0;
   border-radius: 10px;
-  font-size: 1rem;
+  font-size: 1.125rem;
   outline: none;
   transition: border-color 0.15s, background 0.15s;
   box-sizing: border-box;
@@ -571,7 +571,7 @@
 .lang-quiz-typein-input.wrong    { border-color: #ef4444; background: #fee2e2; color: #7f1d1d; }
 
 .lang-quiz-correct-reveal {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: #555;
   margin-bottom: 8px;
 }
@@ -581,7 +581,7 @@
   display: flex;
   gap: 16px;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   font-weight: 600;
 }
 
@@ -598,7 +598,7 @@
 }
 
 .lang-quiz-results-pct {
-  font-size: 5rem;
+  font-size: 5.125rem;
   font-weight: 800;
   color: #6c5ce7;
   line-height: 1;
@@ -606,7 +606,7 @@
 }
 
 .lang-quiz-results-title {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   color: #1a1a2e;
   margin-bottom: 24px;
@@ -619,8 +619,8 @@
   margin-bottom: 32px;
 }
 
-.lang-quiz-results-breakdown .large { font-size: 1.1rem; font-weight: 700; }
-.lang-quiz-results-total { font-size: 0.9rem; color: #aaa; margin-top: 4px; }
+.lang-quiz-results-breakdown .large { font-size: 1.225rem; font-weight: 700; }
+.lang-quiz-results-total { font-size: 1.025rem; color: #aaa; margin-top: 4px; }
 
 .lang-quiz-results-btns {
   display: flex;
@@ -639,7 +639,7 @@
   border: 2px solid #6c5ce7;
   border-radius: 10px;
   padding: 14px 20px;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 700;
   cursor: pointer;
   margin-bottom: 20px;
@@ -661,7 +661,7 @@
   padding: 11px 14px;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   outline: none;
 }
 
@@ -691,7 +691,7 @@
   border: none;
   border-radius: 8px;
   padding: 9px 16px;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
@@ -723,7 +723,7 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 600;
   color: #666;
   margin-bottom: 14px;
@@ -733,7 +733,7 @@
   padding: 10px 12px;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
-  font-size: 0.92rem;
+  font-size: 1.045rem;
   font-weight: 400;
   color: #1a1a2e;
   outline: none;
@@ -756,8 +756,8 @@
   margin-bottom: 24px;
 }
 
-.lang-bulk-hint { font-size: 0.82rem; color: #888; margin: 0 0 10px; }
-.lang-bulk-hint code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; }
+.lang-bulk-hint { font-size: 0.945rem; color: #888; margin: 0 0 10px; }
+.lang-bulk-hint code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.905rem; }
 
 .lang-bulk-textarea {
   width: 100%;
@@ -766,14 +766,14 @@
   border: 2px solid #e0e0e0;
   border-radius: 8px;
   font-family: 'Courier New', monospace;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   resize: vertical;
   outline: none;
   margin-bottom: 10px;
 }
 
 .lang-bulk-textarea:focus { border-color: #6c5ce7; }
-.lang-bulk-preview { font-size: 0.85rem; color: #6c5ce7; font-weight: 600; margin: 0 0 12px; }
+.lang-bulk-preview { font-size: 0.975rem; color: #6c5ce7; font-weight: 600; margin: 0 0 12px; }
 
 /* ── Custom-word row styling (LangVocab table) ───────────────────────────────── */
 
@@ -782,7 +782,7 @@
 .lang-custom-badge {
   display: inline-block;
   margin-left: 8px;
-  font-size: 0.62rem;
+  font-size: 0.745rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -799,7 +799,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   opacity: 0.5;
   padding: 4px 6px;
   transition: opacity 0.12s;

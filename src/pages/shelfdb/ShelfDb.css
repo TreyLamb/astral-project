@@ -9,7 +9,7 @@
   min-height: 100dvh;
   background: var(--sdb-bg);
   color: var(--sdb-text);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.45;
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
@@ -26,8 +26,8 @@
   background: var(--sdb-bg);
   border-bottom: 1px solid var(--sdb-line);
 }
-.sdb-bar h1 { margin: 0; font-size: 18px; font-weight: 600; }
-.sdb-hub { color: var(--sdb-dim); text-decoration: none; font-size: 14px; }
+.sdb-bar h1 { margin: 0; font-size: 20px; font-weight: 600; }
+.sdb-hub { color: var(--sdb-dim); text-decoration: none; font-size: 16px; }
 .sdb-tabs { display: flex; gap: 4px; margin-left: auto; }
 .sdb-tabs a {
   color: var(--sdb-dim);
@@ -40,16 +40,16 @@
 }
 .sdb-tabs a.active { color: var(--sdb-text); background: var(--sdb-panel); border: 1px solid var(--sdb-line); }
 
-.sdb-banner { margin: 10px 16px 0; color: var(--sdb-dim); font-size: 14px; }
+.sdb-banner { margin: 10px 16px 0; color: var(--sdb-dim); font-size: 16px; }
 
 .sdb-panel { padding: 8px 16px 16px; }
-.sdb-panel h2 { font-size: 20px; margin: 12px 0 6px; }
-.sdb-group h3 { font-size: 15px; text-transform: capitalize; color: var(--sdb-accent); margin: 18px 0 6px; }
+.sdb-panel h2 { font-size: 22px; margin: 12px 0 6px; }
+.sdb-group h3 { font-size: 17px; text-transform: capitalize; color: var(--sdb-accent); margin: 18px 0 6px; }
 .sdb-dim { color: var(--sdb-dim); }
-.sdb-small { font-size: 13px; }
+.sdb-small { font-size: 15px; }
 
 .sdb-field { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 4px; }
-.sdb-field span { font-size: 13px; color: var(--sdb-dim); }
+.sdb-field span { font-size: 15px; color: var(--sdb-dim); }
 
 .sdb-app select,
 .sdb-app input {
@@ -58,7 +58,7 @@
   border: 1px solid var(--sdb-line);
   border-radius: 8px;
   padding: 10px;
-  font-size: 16px;
+  font-size: 18px;
   min-height: 44px;
   min-width: 0;
 }
@@ -71,7 +71,7 @@
   border: 1px solid var(--sdb-line);
   border-radius: 8px;
   min-height: 44px;
-  font-size: 15px;
+  font-size: 17px;
   padding: 0 14px;
 }
 .sdb-x { padding: 0; color: var(--sdb-dim); }
@@ -79,7 +79,7 @@
 .sdb-ranked { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .sdb-ranked li { background: var(--sdb-panel); border: 1px solid var(--sdb-line); border-radius: 10px; padding: 10px 12px; }
 .sdb-ranked li.sdb-best { background: var(--sdb-best); border-color: var(--sdb-accent); }
-.sdb-unit { display: block; color: var(--sdb-dim); font-size: 14px; margin-top: 2px; }
+.sdb-unit { display: block; color: var(--sdb-dim); font-size: 16px; margin-top: 2px; }
 .sdb-best .sdb-unit { color: var(--sdb-accent); }
 
 .sdb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -87,7 +87,7 @@
 .sdb-li-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .sdb-chip {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--sdb-accent);
   border: 1px solid var(--sdb-line);
   border-radius: 999px;

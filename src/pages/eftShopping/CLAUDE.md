@@ -163,6 +163,11 @@ every wipe" treatment quests already get, for the same reason:
   every item's own infobox); wire it up once tarkov.dev is reachable.
 ### EFT PRICES: read `src/pages/eftShopping/PRICES.md` before touching prices
 
+- (2026-12-10) **Never quote, rank or sort by the flea AVERAGE.** Trey: *"we don't go off the average it's wrong 90% of
+  the time."* Use the smart price (`smart_price` in `tools/eftscan/prices.py`, the scanner's default basis), and the
+  cheapest listing as the second figure when one helps. A table that shows "flea average" is wrong by construction.
+- (2026-12-13) **A thin flea sample (10 or fewer offers) is priced at its cheapest listing and visibly marked rough** (`~` on the value and the number, dashed box; `THIN_OFFERS` in tools/eftscan/scanner.py, pinned in test_tally.py). Trey: *"Show cheapest with some formatting ... to show it's not super accurate based on the low data."*
+
 🔴 **There IS a public, unauthenticated, live flea-price API covering PVP, PVE and season, and it
 is the upstream tarkov.dev itself consumes** —
 `publicfleaapi.asoloproject.xyz/api/v2/flea-advanced/{eft|pve|season}/items-overview`. No key.
@@ -277,5 +282,4 @@ It finds his exact loop without being told about it, and there is a test asserti
   (Customs) and orgs (TERRAGROUP); none of those have a short name and every
   real inventory item does. That cut is exact, not a threshold, and leaves
   4,137. The printed count is the canary.
-
----
+- (2026-12-17) **The `/EFTsh/list` hideout list is one SUMMED row per item, split by level only where levels do not overlap**: an item several levels want goes under Total, the rest under their one level (`levelSections` in `eftHideoutLogic.js`, tested). One column per section; a row is picture, name, need, have; stations live only in the tooltip (Trey cut the second line as "too much").

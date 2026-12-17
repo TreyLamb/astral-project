@@ -26,6 +26,9 @@ import { mulberry32, shuffle } from '../../../engine/rng.js';
 import { makeHelpers, tidy } from '../engine/generator.js';
 import { chemHints } from '../engine/hints.js';
 import { norm } from '../practiceExam/index.js';
+import { nearestItem, FRAME_MIN } from './frame.js';
+import { makeVersion } from './clone.js';
+import VERIFIED from './verified.js';
 import { TOPICS_T0 } from './t0-toolbox.js';
 import { TOPICS_T1 } from './t1-atomic.js';
 import { TOPICS_T2 } from './t2-electronic.js';
@@ -48,6 +51,11 @@ export const ACS_CHAPTERS = [
   { acs: 8, title: 'States of Matter', course: 'Course ch 9-10' },
 ];
 const CH_NAME = { 0: 'Toolbox', 1: 'Ch 1', 2: 'Ch 2', 3: 'Ch 3', 4: 'Ch 4', 5: 'Ch 5', 6: 'Ch 6', 7: 'Ch 7', 8: 'Ch 8' };
+/** Where the guide question is, so Trey can open the guide and check any question himself. */
+function guideRef(topic, ref) {
+  const page = VERIFIED[`${topic.id}/${ref}`]?.questionPage;
+  return `ACS study guide ${CH_NAME[topic.acs]} ${ref}${page ? `, page ${page} of the PDF` : ''}`;
+}
 
 export const TOPICS = [...TOPICS_T0, ...TOPICS_T1, ...TOPICS_T2, ...TOPICS_T3, ...TOPICS_T4, ...TOPICS_T5, ...TOPICS_T6, ...TOPICS_T7, ...TOPICS_T8];
 export const topicById = (id) => TOPICS.find((t) => t.id === id);
@@ -92,6 +100,7 @@ export function realQuestion(topic, item) {
     errors: null,
     whys: null,
     acs: { topic: topic.id, real: true, ref: item.ref },
+    acsSource: `Real question: ${guideRef(topic, item.ref)}`,
   }), style.ladder);
 }
 
@@ -104,13 +113,50 @@ export const OFF_FRAME = new Set([
   't3-percent/percent-compare', 't3-empirical-percent/molecular', 't4-limiting/limiting-concept',
 ]);
 
-export function siblingQuestion(topic, style, seed, avoid) {
-  if (OFF_FRAME.has(`${topic.id}/${style.id}`)) return null;
-  for (let t = 0; t < 60; t++) {
+const itemsOfStyle = (topic, style) => topic.items.filter((it) => (it.style ?? topic.styles[0].id) === style.id);
+// Items not yet rebuilt as clones still get gated generator versions; a rebuilt item (clone or clone: null) never does.
+const gateParents = (topic, style) => itemsOfStyle(topic, style).filter((it) => !('clone' in it));
+const styleIdOf = (topic, item) => item.style ?? topic.styles[0].id;
+
+/** One version of a rebuilt real item (clone.js), or null when it has none new to `avoid`. */
+export function cloneQuestion(topic, item, seed, avoid) {
+  if (!item.clone) return null;
+  const style = styleOf(topic, styleIdOf(topic, item));
+  const guideRight = item.choices['ABCD'.indexOf(item.answer)];
+  for (let t = 0; t < 30; t++) {
+    const h = makeHelpers(mulberry32((seed + t * 7919) >>> 0), seed);
+    const v = makeVersion(item, h, guideRight);
+    if (!v) return null;
+    const c = h.choices(v.right, v.wrong);
+    const key = `${norm(v.stem)}|${norm(v.right)}`;
+    if (avoid.has(key) || c.choices.length < 4) continue;
+    avoid.add(key);
+    return withLadder(tidy({
+      templateId: `sheet-acs-${topic.id}-${item.ref}-v${seed}-${t}`,
+      section: topic.sections[0],
+      stem: v.stem,
+      ...c,
+      explanation: `${v.explanation}\n\nA version of the ACS study guide's ${CH_NAME[topic.acs]} ${item.ref}: the guide's own wording, with only the substances or numbers changed.`,
+      acs: { topic: topic.id, real: false, style: style.id, parent: item.ref, values: v.values },
+      acsSource: `Version of ${guideRef(topic, item.ref)}: the guide's wording, new substances or numbers`,
+    }), style.ladder);
+  }
+  return null;
+}
+
+/**
+ * One gated generator version, or null. It must pass the frame gate against `parents` (by default the real items of
+ * its style not yet rebuilt as clones) and records the closest one as its parent.
+ */
+export function siblingQuestion(topic, style, seed, avoid, parents = gateParents(topic, style)) {
+  if (OFF_FRAME.has(`${topic.id}/${style.id}`) || !parents.length) return null;
+  for (let t = 0; t < 200; t++) {
     const rng = mulberry32((seed + t * 7919) >>> 0);
     const h = makeHelpers(rng, seed);
     const g = style.gen(h, null);
     if (!g) continue;
+    const near = nearestItem(g.stem, parents);
+    if (!near || near.score < FRAME_MIN) continue;
     const c = h.choices(g.right, g.wrong);
     const key = `${norm(g.stem)}|${norm(g.right)}`;
     if (avoid.has(key) || c.choices.length < 4) continue;
@@ -120,8 +166,9 @@ export function siblingQuestion(topic, style, seed, avoid) {
       section: topic.sections[0],
       stem: g.stem,
       ...c,
-      explanation: `${g.explanation}\n\nACS-style question (${CH_NAME[topic.acs]} ${topic.sq}: ${style.title}), built in the same frame as the guide's item with new substances and numbers.`,
-      acs: { topic: topic.id, real: false, style: style.id },
+      explanation: `${g.explanation}\n\nA version of the ACS study guide's ${CH_NAME[topic.acs]} ${near.item.ref}, with new substances or numbers.`,
+      acs: { topic: topic.id, real: false, style: style.id, parent: near.item.ref },
+      acsSource: `Close to ${guideRef(topic, near.item.ref)} (not yet rebuilt word for word)`,
     }), style.ladder);
   }
   return null;
@@ -144,10 +191,13 @@ export function acsStyleOf(q) {
 export function acsVariants(q, count, seed = Date.now()) {
   const found = acsStyleOf(q);
   if (!found) return [];
+  const parent = found.topic.items.find((it) => it.ref === (q.acs.real ? q.acs.ref : q.acs.parent));
+  if (!parent) return [];
   const avoid = new Set([`${norm(q.stem)}|${norm(q.choices[q.correctIndex])}`]);
   const out = [];
   for (let k = 0; out.length < count && k < count * 4; k++) {
-    const s = siblingQuestion(found.topic, found.style, (seed * 31 + k * 104729) >>> 0, avoid);
+    const s2 = (seed * 31 + k * 104729) >>> 0;
+    const s = 'clone' in parent ? cloneQuestion(found.topic, parent, s2, avoid) : siblingQuestion(found.topic, found.style, s2, avoid, [parent]);
     if (s) out.push({ ...s, practiceKind: 'same' });
   }
   return out;
@@ -169,13 +219,21 @@ export function topicQuestions(topic, n, { real = true, seed = Date.now() } = {}
     }
   }
   const rng = mulberry32(seed >>> 0);
-  const order = shuffle([...topic.styles], rng);
+  const sources = [
+    ...topic.items.filter((it) => it.clone).map((item) => (s) => cloneQuestion(topic, item, s, avoid)),
+    ...topic.styles.filter((st) => gateParents(topic, st).length).map((st) => (s) => siblingQuestion(topic, st, s, avoid)),
+  ];
+  const order = shuffle(sources, rng);
   let k = 0, misses = 0;
   while (out.length < n && misses < order.length) {
-    const style = order[k % order.length];
-    const q = siblingQuestion(topic, style, (seed * 31 + k * 104729) >>> 0, avoid);
+    const q = order[k % order.length]((seed * 31 + k * 104729) >>> 0);
     k++;
     if (q) { out.push(q); misses = 0; } else misses++;
+  }
+  // When the gate leaves too few versions, the guide's own questions fill the rest.
+  if (!real) for (const item of shuffle([...topic.items], rng)) {
+    if (out.length >= n) break;
+    out.push(realQuestion(topic, item));
   }
   return out;
 }
@@ -222,8 +280,14 @@ export function buildAcsFinal({ n = 70, seed = Date.now(), real = false, inClass
 export function buildAcsFinalPaired({ n = ACS_FINAL_N, seed = Date.now(), real = false, inClassOnly = true } = {}) {
   const base = acsFinalInOrder({ n, seed, real, inClassOnly });
   const pairs = base.map((q, i) => {
-    const second = acsVariants(q, 1, (seed * 13 + i * 2654435) >>> 0)[0];
-    return second ? [q, second] : [q];
+    let second = acsVariants(q, 1, (seed * 13 + i * 2654435) >>> 0)[0];
+    if (!second) {
+      const { topic, style } = acsStyleOf(q);
+      const own = q.acs.real ? q.acs.ref : q.acs.parent;
+      const other = itemsOfStyle(topic, style).find((it) => it.ref !== own);
+      second = other && realQuestion(topic, other);
+    }
+    return second ? [q, second] : [];
   });
   return shuffle(pairs, mulberry32((seed * 17 + 9) >>> 0)).flat();
 }

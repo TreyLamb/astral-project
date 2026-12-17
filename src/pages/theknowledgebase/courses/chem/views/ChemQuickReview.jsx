@@ -85,6 +85,7 @@ export default function ChemQuickReview() {
       // fires answer letters into the running review.
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Enter' || e.key === ' ') {
         if (picked !== null) { e.preventDefault(); next(); }
         return;

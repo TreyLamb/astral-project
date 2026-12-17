@@ -169,7 +169,7 @@ export default function SettingsView() {
         </div>
 
         <h3 style={{
-          margin: '0 0 8px', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--eft-text-faint)',
+          margin: '0 0 8px', fontSize: 13, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--eft-text-faint)',
         }}
         >
           Trader loyalty levels
@@ -200,7 +200,7 @@ export default function SettingsView() {
         )}
 
         <h3 style={{
-          margin: '0 0 8px', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--eft-text-faint)',
+          margin: '0 0 8px', fontSize: 13, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--eft-text-faint)',
         }}
         >
           Skill levels

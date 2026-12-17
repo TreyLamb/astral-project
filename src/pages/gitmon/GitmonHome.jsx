@@ -53,8 +53,8 @@ export default function GitmonHome() {
   if (phase === 'warn') {
     return (
       <div className="gm-home">
-        <div className="gm-title" style={{ fontSize: 22, color: '#f44336' }}>WARNING</div>
-        <div style={{ fontSize: 13, color: '#ccc', textAlign: 'center', lineHeight: 2, maxWidth: 400 }}>
+        <div className="gm-title" style={{ fontSize: 24, color: '#f44336' }}>WARNING</div>
+        <div style={{ fontSize: 15, color: '#ccc', textAlign: 'center', lineHeight: 2, maxWidth: 400 }}>
           Starting a new game will permanently erase your current save data.<br/>
           <span style={{ color: '#7ec8e3' }}>{save.playerName || 'Trainer'}</span>'s adventure will be lost.
         </div>
@@ -71,7 +71,7 @@ export default function GitmonHome() {
     return (
       <div className="gm-home">
         <div className="gm-title">GITMON<br />BLUE</div>
-        <div style={{ fontSize: '3rem', margin: '4px 0' }}>🌐</div>
+        <div style={{ fontSize: '3.125rem', margin: '4px 0' }}>🌐</div>
         <div className="gm-subtitle">VERSION 1.0</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%', marginTop: 8 }}>
           {save && (
@@ -92,7 +92,7 @@ export default function GitmonHome() {
   if (phase === 'name') {
     return (
       <div className="gm-home">
-        <div style={{ fontSize: 14, color: '#ccc', marginBottom: 8, textAlign: 'center' }}>
+        <div style={{ fontSize: 16, color: '#ccc', marginBottom: 8, textAlign: 'center' }}>
           What is your name, trainer?
         </div>
         <form onSubmit={handleNameSubmit} style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -108,7 +108,7 @@ export default function GitmonHome() {
               borderRadius: 3,
               color: '#e8e8e8',
               fontFamily: "'Press Start 2P', monospace",
-              fontSize: 14,
+              fontSize: 16,
               padding: '8px 10px',
               width: '100%',
               outline: 'none',
@@ -125,7 +125,7 @@ export default function GitmonHome() {
   if (phase === 'starter') {
     return (
       <div className="gm-home">
-        <div style={{ fontSize: 13, color: '#ccc', marginBottom: 8, textAlign: 'center', lineHeight: 1.8 }}>
+        <div style={{ fontSize: 15, color: '#ccc', marginBottom: 8, textAlign: 'center', lineHeight: 1.8 }}>
           {name}, choose your first Gitmon!
         </div>
         <div className="gm-starter-grid">
@@ -147,9 +147,9 @@ export default function GitmonHome() {
           ))}
         </div>
         {selected && (
-          <div style={{ fontSize: 11, color: '#aaa', textAlign: 'center', lineHeight: 1.8, margin: '4px 0' }}>
+          <div style={{ fontSize: 13, color: '#aaa', textAlign: 'center', lineHeight: 1.8, margin: '4px 0' }}>
             {selected.name} — {TYPE_LABELS[selected.type]}<br />
-            <span style={{ color: '#777', fontSize: 10 }}>{selected.description}</span>
+            <span style={{ color: '#777', fontSize: 12 }}>{selected.description}</span>
           </div>
         )}
         <div style={{ display: 'flex', gap: 6, width: '100%' }}>

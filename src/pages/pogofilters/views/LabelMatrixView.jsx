@@ -26,7 +26,7 @@ function cellStyle(cell, color) {
   const base = {
     width: '100%', height: 22, padding: 0, borderRadius: 5, cursor: 'pointer',
     display: 'grid', placeItems: 'center',
-    font: '800 10px/1 "Consolas", ui-monospace, monospace',
+    font: '800 12px/1 "Consolas", ui-monospace, monospace',
   };
   const edge = cell.exact ? null : '2px solid var(--pgf-warn)';
   if (cell.state === 'negated') {
@@ -317,7 +317,7 @@ export default function LabelMatrixView() {
                     width: COL_W, minWidth: COL_W, maxWidth: COL_W, overflow: 'hidden',
                     padding: '6px 2px 4px', textAlign: 'center', verticalAlign: 'bottom',
                     borderBottom: `2px solid ${c.gaps ? 'var(--pgf-warn)' : 'var(--pgf-line-str)'}`,
-                    fontSize: 10, fontWeight: 700, letterSpacing: 0, textTransform: 'none',
+                    fontSize: 12, fontWeight: 700, letterSpacing: 0, textTransform: 'none',
                     color: c.gaps ? 'var(--pgf-warn)' : 'var(--pgf-text-dim)',
                   }}
                 >

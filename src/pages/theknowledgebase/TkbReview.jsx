@@ -236,6 +236,7 @@ export default function TkbReview() {
     function handleKeyDown(e) {
       const tag = document.activeElement && document.activeElement.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (phase === 'done' || !queue) return;
 
       if (e.key === 'Escape') {

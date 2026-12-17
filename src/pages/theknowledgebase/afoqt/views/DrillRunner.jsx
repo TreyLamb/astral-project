@@ -20,6 +20,21 @@ import VoiceBar from '../voice/VoiceBar';
 import { mulberry32 } from '../../engine/rng';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const DRILL_SAVE_KEY = 'afq_drill_run_v1';
+
+function loadSavedDrill(search) {
+  try {
+    const s = JSON.parse(localStorage.getItem(DRILL_SAVE_KEY) || 'null');
+    if (!s || s.search !== search || !Array.isArray(s.items) || s.items.length !== s.answers?.length) return null;
+    const questions = s.items.map(({ templateId, seed, fromMissPool, missFlavour }) => {
+      const inst = templateId.startsWith('bank:') ? bankItemByTemplateId(templateId) : generateInstance(templateId, seed);
+      return inst && (fromMissPool ? { ...inst, fromMissPool, missFlavour } : inst);
+    });
+    return questions.every(Boolean) ? { ...s, questions } : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Stem + lettered choices, plain text - the shape you'd want pasted into a note or a chat with
  *  someone else. `withAnswer` also names the correct letter and the explanation, so it is only
@@ -211,11 +226,18 @@ export default function DrillRunner() {
   const conceptsKey = params.get('concepts') ?? '';
   const topicConcepts = conceptsKey ? conceptsKey.split(',').map((c) => c.trim()).filter(Boolean) : null;
 
+  // A drill in progress survives a refresh (2026-12-14: a refresh used to lose every answer). The
+  // run is saved as (templateId, seed) pairs, which regenerate byte-identically, and it is only
+  // resumed when the URL is the same drill config.
+  const search = params.toString();
+  const [restored, setRestored] = useState(() => (replayTemplateId ? null : loadSavedDrill(search)));
+
   // Build once. A drill is a fixed queue; rebuilding on re-render would reshuffle underfoot.
   //
   // `progress` is read here but deliberately left out of the dependency list: it changes on
   // every answered question, and re-running this would rebuild the queue mid-drill.
   const questions = useMemo(() => {
+    if (restored) return restored.questions;
     if (replayTemplateId && replaySeed != null) {
       // Bank items (real OATTS / migrated ASVAB questions - see engine/bank.js) have no
       // template+rng behind them to regenerate; the item itself IS the content, looked up by id.
@@ -260,9 +282,9 @@ export default function DrillRunner() {
   // matter how long it takes; the interface shouldn't be the obstacle, the clock and the content
   // are the real difficulty." Re-submitting on an already-answered question overwrites it, so
   // going back to change an answer works the way it would on paper.
-  const [current, setCurrent] = useState(0);
-  const [answers, setAnswers] = useState(() => Array(questions.length).fill(null));
-  const [elapsedMs, setElapsedMs] = useState(0);
+  const [current, setCurrent] = useState(restored?.current ?? 0);
+  const [answers, setAnswers] = useState(() => restored?.answers ?? Array(questions.length).fill(null));
+  const [elapsedMs, setElapsedMs] = useState(() => (restored ? Date.now() - restored.startedAt : 0));
   const [done, setDone] = useState(false);
   // The results page is about the misses by default - a wall of 40 correct answers buries the
   // three that matter. But provenance is worth reading on a question you got RIGHT too ("was
@@ -274,10 +296,24 @@ export default function DrillRunner() {
   // navigation so the next word isn't spoiled by habit.
   const [revealMode, setRevealMode] = useState(false);
   const [revealed, setRevealed] = useState(false);
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef(restored?.startedAt ?? Date.now());
   const questionStart = useRef(Date.now());
 
   useEffect(() => { questionStart.current = Date.now(); setRevealed(false); }, [current]);
+
+  useEffect(() => {
+    if (replayTemplateId || questions.length === 0) return;
+    if (done) { localStorage.removeItem(DRILL_SAVE_KEY); return; }
+    try {
+      localStorage.setItem(DRILL_SAVE_KEY, JSON.stringify({
+        search,
+        items: questions.map((q) => ({ templateId: q.templateId, seed: q.seed, fromMissPool: q.fromMissPool, missFlavour: q.missFlavour })),
+        answers, current, startedAt: startedAt.current,
+      }));
+    } catch { /* storage full or blocked: the run still works, it just will not survive a refresh */ }
+  }, [questions, answers, current, done, search, replayTemplateId]);
+
+  const startFresh = () => { localStorage.removeItem(DRILL_SAVE_KEY); setRestored(null); navigate(0); };
 
   const answeredCount = useMemo(() => answers.filter((a) => a != null).length, [answers]);
 
@@ -441,7 +477,11 @@ export default function DrillRunner() {
       // voice being on, because a browser refuses to speak before the toggle's user gesture and a
       // key that silently does nothing is worse than one that does not exist.
       if (voice.on && e.key.toUpperCase() === 'R') { e.preventDefault(); voice.readQuestion(); return; }
-      if (e.key === 'Escape') { e.preventDefault(); finish(answers); return; }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (window.confirm('End this drill now? Questions you have not answered stay blank.')) finish(answers);
+        return;
+      }
       if (e.key === 'ArrowLeft') { e.preventDefault(); setCurrent((c) => Math.max(0, c - 1)); }
       if (e.key === 'ArrowRight') { e.preventDefault(); setCurrent((c) => Math.min(questions.length - 1, c + 1)); }
     };
@@ -700,6 +740,13 @@ export default function DrillRunner() {
 
       {timed && <div className="afq-bar"><div className="afq-bar-fill" style={{ width: barPct + '%' }} /></div>}
 
+      {restored && (
+        <div className="afq-alert">
+          Picked up your unfinished drill where you left it.{' '}
+          <button className="afq-btn afq-ghost" onClick={startFresh}>Start a fresh one</button>
+        </div>
+      )}
+
       {sweepWarn && (
         <div className="afq-alert afq-toast-fixed">
           Under 15s left. Mark every remaining question - there is no guessing penalty.
@@ -791,7 +838,7 @@ export default function DrillRunner() {
             <button className="afq-btn" disabled={current === 0} onClick={() => setCurrent((c) => Math.max(0, c - 1))}>← Back</button>
             <button className="afq-btn" disabled={current === questions.length - 1} onClick={() => setCurrent((c) => Math.min(questions.length - 1, c + 1))}>Forward →</button>
             <p className="afq-hint">
-              Press {LETTERS.slice(0, q.choices.length).join(' / ')} to answer · ←/→ to move
+              Tap an answer · ←/→ to move
               {voice.on ? ' · R to re-read' : ''} · Esc to end
             </p>
           </div>

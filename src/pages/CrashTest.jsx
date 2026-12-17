@@ -107,13 +107,13 @@ export default function CrashTest() {
 // CLAUDE.md's one-CSS-file-per-page rule is about shipped pages.
 const S = {
   page: { maxWidth: 720, margin: '0 auto', padding: '32px 20px 80px', color: '#dde5ef', fontFamily: "'Segoe UI', Tahoma, sans-serif" },
-  h1: { fontSize: '1.5rem', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10 },
-  dev: { fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0b1017', background: '#e8b24a', borderRadius: 4, padding: '2px 7px' },
-  lede: { fontSize: '0.85rem', color: '#8fa1b6', marginBottom: 10, lineHeight: 1.6 },
+  h1: { fontSize: '1.625rem', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10 },
+  dev: { fontSize: '0.725rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0b1017', background: '#e8b24a', borderRadius: 4, padding: '2px 7px' },
+  lede: { fontSize: '0.975rem', color: '#8fa1b6', marginBottom: 10, lineHeight: 1.6 },
   link: { color: '#a3e635' },
   case: { marginTop: 22, padding: 14, background: '#111a24', border: '1px solid #27384b', borderRadius: 10 },
-  h2: { fontSize: '0.95rem', marginBottom: 4 },
-  note: { fontSize: '0.78rem', color: '#8fa1b6', marginBottom: 10, lineHeight: 1.6 },
-  ok: { fontSize: '0.8rem', color: '#86e2ac', padding: '10px 12px' },
-  btn: { font: 'inherit', fontSize: '0.8rem', color: '#dde5ef', background: '#1c2836', border: '1px solid #33475f', borderRadius: 6, padding: '7px 13px', cursor: 'pointer', marginRight: 8 },
+  h2: { fontSize: '1.075rem', marginBottom: 4 },
+  note: { fontSize: '0.905rem', color: '#8fa1b6', marginBottom: 10, lineHeight: 1.6 },
+  ok: { fontSize: '0.925rem', color: '#86e2ac', padding: '10px 12px' },
+  btn: { font: 'inherit', fontSize: '0.925rem', color: '#dde5ef', background: '#1c2836', border: '1px solid #33475f', borderRadius: 6, padding: '7px 13px', cursor: 'pointer', marginRight: 8 },
 };

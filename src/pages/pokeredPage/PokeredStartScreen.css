@@ -29,7 +29,7 @@
 }
 
 .pkrs-logo-top {
-  font-size: 28px;
+  font-size: 30px;
   letter-spacing: 8px;
   color: #ffd700;
   text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 2px 2px 0 #8b6914;
@@ -37,7 +37,7 @@
 }
 
 .pkrs-logo-bottom {
-  font-size: 52px;
+  font-size: 54px;
   letter-spacing: 4px;
   color: #cc2222;
   text-shadow: 0 0 30px rgba(200, 40, 40, 0.7), 3px 3px 0 #660000;
@@ -57,7 +57,7 @@
   border: 2px solid #5a9eaa;
   color: #d0d0f0;
   font-family: 'Courier New', monospace;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 2px;
   padding: 10px 0;
   cursor: pointer;
@@ -87,7 +87,7 @@
 
 .pkrs-extra-title {
   color: #ffd700;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 3px;
   text-transform: uppercase;
   margin-bottom: 2px;
@@ -95,7 +95,7 @@
 
 .pkrs-extra-note {
   color: #5a5a7a;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
   margin-bottom: 4px;
   text-transform: uppercase;
@@ -115,7 +115,7 @@
   border: 1px solid #4a4a6a;
   color: #b0b0d0;
   font-family: 'Courier New', monospace;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 1px;
   padding: 7px 12px;
   cursor: pointer;
@@ -136,7 +136,7 @@
   border: 1px solid #4a4a6a;
   color: #6a6a9a;
   font-family: 'Courier New', monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1px;
   padding: 5px 16px;
   cursor: pointer;
@@ -160,7 +160,7 @@
   border: 1px solid #4a4a6a;
   color: #6a6a9a;
   font-family: 'Courier New', monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
   padding: 7px 4px;
   cursor: pointer;
@@ -192,7 +192,7 @@
   border: 2px solid #5a9eaa;
   color: #ffd700;
   font-family: 'Courier New', monospace;
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: 6px;
   text-align: center;
   text-transform: uppercase;
@@ -243,14 +243,14 @@
 }
 
 .pkrs-save-row-name {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #ffd700;
 }
 
 .pkrs-save-row-meta {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #8a8ab0;
@@ -260,7 +260,7 @@
   background: transparent;
   border: 1px solid #4a4a6a;
   color: #6a6a9a;
-  font-size: 14px;
+  font-size: 16px;
   width: 32px;
   cursor: pointer;
   transition: background 0.1s, border-color 0.1s, color 0.1s;
@@ -279,7 +279,7 @@
 
 .pkrs-save-io-msg {
   color: #7ac87a;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
   text-align: center;
   margin-top: 4px;

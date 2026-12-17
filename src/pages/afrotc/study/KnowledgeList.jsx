@@ -327,6 +327,7 @@ function SequenceRun({ id, withExtra, prompt, setPrompt }) {
   useEffect(() => {
     const onKey = (e) => {
       if (typing() || ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button'))) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); forward(); }
       else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); back(); }
       else if (e.key === 'r' || e.key === 'R') restart();

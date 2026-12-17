@@ -40,7 +40,7 @@
   border: none;
   color: var(--mmr-accent);
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   padding: 0;
   margin-bottom: 1rem;
 }
@@ -68,7 +68,7 @@
   color: var(--mmr-ink);
   border-radius: 8px;
   padding: 0.55rem 0.9rem;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   cursor: pointer;
   width: 100%;
   text-align: left;
@@ -99,7 +99,7 @@
   color: var(--mmr-ink);
   border-radius: 6px;
   padding: 0.3rem 0.7rem;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   cursor: pointer;
 }
 
@@ -112,7 +112,7 @@
   padding: 0.4rem 0.3rem;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 0.92rem;
+  font-size: 1.045rem;
 }
 .mmr-picker-row:hover { background: var(--mmr-accent-soft); }
 .mmr-picker-row input { flex-shrink: 0; }
@@ -124,7 +124,7 @@
   color: var(--mmr-ink-soft);
   border-radius: 5px;
   padding: 0.15rem 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -149,7 +149,7 @@
   color: var(--mmr-ink);
   border-radius: 8px;
   padding: 0.55rem 0.9rem;
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 .mmr-filter input[type="search"]:not(:placeholder-shown) {
   border-color: var(--mmr-accent);
@@ -164,13 +164,13 @@
   border: none;
   color: var(--mmr-ink-soft);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.125rem;
   padding: 0.2rem 0.4rem;
 }
 
 .mmr-filter-count {
   margin-top: 0.3rem;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   color: var(--mmr-accent);
   font-weight: 600;
   display: flex;
@@ -189,7 +189,7 @@
   height: 1.6rem;
   line-height: 1;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 .mmr-filter-nav:hover { background: var(--mmr-accent-soft); }
 
@@ -223,14 +223,14 @@
 
 .mmr-search-hit-loc {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: var(--mmr-ink-soft);
   margin-bottom: 0.15rem;
 }
 
 .mmr-search-hit-snippet {
   display: block;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   line-height: 1.4;
 }
 
@@ -244,7 +244,7 @@
   border-radius: 10px;
   padding: 0.6rem 0.8rem;
   color: var(--mmr-ink-soft);
-  font-size: 0.9rem;
+  font-size: 1.025rem;
 }
 
 .mmr-tag-slide {
@@ -253,7 +253,7 @@
   color: #fff;
   border-radius: 4px;
   padding: 0.05rem 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   margin-left: 0.4rem;
   vertical-align: middle;
 }
@@ -263,7 +263,7 @@
   color: #fff;
   border-radius: 4px;
   padding: 0.05rem 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   margin-left: 0.4rem;
   vertical-align: middle;
 }
@@ -294,14 +294,14 @@
 }
 .mmr-chapter-head h2 {
   margin: 0;
-  font-size: 1.9rem;
+  font-size: 2.025rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
 .mmr-openstax-tag {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: var(--mmr-ink-soft);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -311,7 +311,7 @@
   font-style: italic;
   color: var(--mmr-ink-soft);
   line-height: 1.6;
-  font-size: 1.02rem;
+  font-size: 1.145rem;
   margin-bottom: 1.4rem;
   padding-bottom: 1.1rem;
   border-bottom: 1px solid var(--mmr-border);
@@ -324,7 +324,7 @@
    and never competes with either. */
 .mmr-section { margin-bottom: 2rem; }
 .mmr-section h3 {
-  font-size: 1.35rem;
+  font-size: 1.475rem;
   font-weight: 800;
   margin: 0 0 1rem;
   padding-bottom: 0.5rem;
@@ -335,7 +335,7 @@
 
 .mmr-p {
   line-height: 1.75;
-  font-size: 1.05rem;
+  font-size: 1.175rem;
   font-weight: 400;
   color: var(--mmr-ink);
   margin: 0 0 1rem;
@@ -345,7 +345,7 @@
 .mmr-subheading {
   display: inline-block;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin: 1.4rem 0 0.6rem;
@@ -371,7 +371,7 @@
   margin-bottom: 0.5rem;
 }
 .mmr-figure-caption {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: var(--mmr-ink-soft);
   line-height: 1.45;
   font-style: italic;
@@ -398,7 +398,7 @@
 }
 .mmr-openstax-label {
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: var(--mmr-openstax-ink);
   margin-bottom: 0.6rem;
   padding-bottom: 0.4rem;
@@ -414,19 +414,19 @@
 }
 .mmr-slide-label {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   margin-bottom: 0.3rem;
   color: var(--mmr-ink);
 }
 .mmr-slide-box ul {
   margin: 0;
   padding-left: 1.1rem;
-  font-size: 0.92rem;
+  font-size: 1.045rem;
   line-height: 1.5;
 }
 
 .mmr-unmatched { border-top: 1px dashed var(--mmr-border); padding-top: 1rem; }
-.mmr-text-soft { color: var(--mmr-ink-soft); font-size: 0.92rem; line-height: 1.5; }
+.mmr-text-soft { color: var(--mmr-ink-soft); font-size: 1.045rem; line-height: 1.5; }
 
 /* --- in-page filter: highlight + collapse --- */
 
@@ -450,7 +450,7 @@
   border: 1px dashed var(--mmr-border);
   border-radius: 6px;
   color: var(--mmr-ink-soft);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   padding: 0.4rem 0.7rem;
   margin: 0.5rem 0;
   cursor: pointer;
@@ -490,13 +490,13 @@
   padding: 1rem 1.1rem 0.75rem;
   border-bottom: 1px solid var(--mmr-border);
 }
-.mmr-modal-sub { color: var(--mmr-ink-soft); font-size: 0.88rem; margin-top: 0.2rem; }
+.mmr-modal-sub { color: var(--mmr-ink-soft); font-size: 1.005rem; margin-top: 0.2rem; }
 
 .mmr-modal-close {
   background: none;
   border: none;
   color: var(--mmr-ink-soft);
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -521,7 +521,7 @@
   border-radius: 7px;
   padding: 0.5rem 1rem;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
 }
 .mmr-btn.secondary {
   background: none;

@@ -12,6 +12,7 @@ import {
   levelRequirements, upgradeCandidates, suggestedBuildOrder, stationProgress,
   unitCost, traderBeatsFlea, isCurrency, itemReqsOf, CURRENCY_IDS,
   itemNeeds, searchItemNeeds, withTradeableItems, usedByQuestsAndBarters, rarityRank, compareRarity,
+  withLaterDefaults, levelSections, levelsInRows, countAtLevel,
 } from './eftHideoutLogic';
 import { buildCraftIndex } from './eftCraftGraph';
 
@@ -228,6 +229,43 @@ describe('sortShoppingRows', () => {
   it('falls back to level for an unknown sort key', () => {
     expect(sortShoppingRows(rows, 'nonsense').map((r) => r.itemId))
       .toEqual(sortShoppingRows(rows, 'level').map((r) => r.itemId));
+  });
+});
+
+// Trey, 2026-12-17: the hideout list is one summed list, split by level only where levels do not overlap.
+describe('levelSections', () => {
+  const levels = Object.fromEntries(stations.map((s) => [stationKey(s), 1]));
+  const targets = Object.fromEntries(stations.map((s) => [stationKey(s), Math.min(3, maxLevelOf(s))]));
+  const pending = pendingLevels(stations, { ...base, levels, targets, scope: 'all' });
+  const { rows } = buildShoppingList(pending, items, {});
+  const sections = levelSections(rows);
+
+  it('puts every item in exactly one section, once', () => {
+    const ids = sections.flatMap((s) => s.rows.map((r) => r.itemId));
+    expect(ids).toHaveLength(rows.length);
+    expect(new Set(ids).size).toBe(rows.length);
+  });
+
+  it('Total holds exactly the items more than one level wants, at their summed count', () => {
+    const total = sections.find((s) => s.key === 'total');
+    expect(total.rows.length).toBeGreaterThan(0);
+    for (const r of total.rows) {
+      expect(levelsInRows([r]).length).toBeGreaterThan(1);
+      expect(levelsInRows([r]).reduce((n, lv) => n + countAtLevel(r, lv), 0)).toBe(r.needed);
+    }
+  });
+
+  it('a level section holds only items no other level wants, and comes after Total in level order', () => {
+    expect(sections.map((s) => s.title)).toEqual(['Total', 'Level 2', 'Level 3']);
+    for (const s of sections.filter((x) => x.level)) {
+      for (const r of s.rows) expect(levelsInRows([r])).toEqual([s.level]);
+    }
+  });
+
+  it('has no Total section when no item spans two levels', () => {
+    const single = rows.filter((r) => levelsInRows([r]).length === 1);
+    expect(levelSections(single).map((s) => s.key)).toEqual(['level-2', 'level-3']);
+    expect(levelSections([])).toEqual([]);
   });
 });
 
@@ -603,5 +641,33 @@ describe('helpers', () => {
     expect(traderBeatsFlea({ avg24hPrice: 500 })).toBeNull();
     const win = traderBeatsFlea({ bestTraderBuy: { price: 300, vendor: 'Prapor' }, avg24hPrice: 500 });
     expect(win.saving).toBe(200);
+  });
+});
+
+describe('withLaterDefaults', () => {
+  const stations = snapshot.stations;
+  const wb = stations.find((s) => stationKey(s) === 'workbench');
+  const gym = stations.find((s) => stationKey(s) === 'gym');
+
+  it('gives a later-tagged station its max level when no goal is set', () => {
+    const out = withLaterDefaults({}, [stationKey(wb)], stations);
+    expect(out[stationKey(wb)]).toBe(maxLevelOf(wb));
+    expect(targetLevelOf(wb, out, {})).toBe(maxLevelOf(wb));
+  });
+
+  it('never overrides a goal you set yourself', () => {
+    const out = withLaterDefaults({ [stationKey(wb)]: 1 }, [stationKey(wb)], stations);
+    expect(out[stationKey(wb)]).toBe(1);
+  });
+
+  it('leaves untagged stations on the next-level default', () => {
+    const out = withLaterDefaults({}, [stationKey(wb)], stations);
+    expect(out[stationKey(gym)]).toBeUndefined();
+    expect(targetLevelOf(gym, out, { [stationKey(gym)]: 0 })).toBe(1);
+  });
+
+  it('returns the same object when nothing is tagged', () => {
+    const t = { x: 2 };
+    expect(withLaterDefaults(t, [], stations)).toBe(t);
   });
 });

@@ -21,7 +21,7 @@ body.qa-tracker-mode {
 }
 
 .qa-gate-label {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: #4b5563;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -35,7 +35,7 @@ body.qa-tracker-mode {
   border-radius: 7px;
   color: #e5e7eb;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   text-align: center;
   transition: border-color 0.15s ease;
   outline: none;
@@ -46,7 +46,7 @@ body.qa-tracker-mode {
 .qa-gate-input.qa-gate-error { border-color: #7f1d1d; }
 
 .qa-gate-hint {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #b91c1c;
   letter-spacing: 0.05em;
 }
@@ -59,7 +59,7 @@ body.qa-tracker-mode {
   background: #1c1c1c;
   color: #9ca3af;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -87,7 +87,7 @@ body.qa-tracker-mode {
 }
 
 .qa-title {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   color: #f3f4f6;
   background: none !important;
@@ -96,7 +96,7 @@ body.qa-tracker-mode {
 }
 
 .qa-reset-btn {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   padding: 5px 14px;
   border-radius: 6px;
   border: 1px solid #374151;
@@ -129,14 +129,14 @@ body.qa-tracker-mode {
 }
 
 .qa-stat-num {
-  font-size: 1.7rem;
+  font-size: 1.825rem;
   font-weight: 700;
   color: #f3f4f6;
   line-height: 1;
 }
 
 .qa-stat-label {
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   color: #4b5563;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -167,7 +167,7 @@ body.qa-tracker-mode {
 }
 
 .qa-progress-pct {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: #4b5563;
   white-space: nowrap;
 }
@@ -195,7 +195,7 @@ body.qa-tracker-mode {
 .qa-cat-header:hover { background: #222; }
 
 .qa-cat-name {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   font-weight: 700;
   color: #e5e7eb;
 }
@@ -207,12 +207,12 @@ body.qa-tracker-mode {
 }
 
 .qa-cat-ready {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: #374151;
 }
 
 .qa-cat-chevron {
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   color: #374151;
 }
 
@@ -245,13 +245,13 @@ body.qa-tracker-mode {
 }
 
 .qa-tool-name {
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   font-weight: 700;
   color: #e5e7eb;
 }
 
 .qa-tool-notes {
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   color: #4b5563;
   white-space: nowrap;
   overflow: hidden;
@@ -268,7 +268,7 @@ body.qa-tracker-mode {
 
 .qa-select {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 0.76rem;
+  font-size: 0.885rem;
   padding: 4px 8px;
   border-radius: 5px;
   border: 1px solid #2d2d2d;
@@ -279,7 +279,7 @@ body.qa-tracker-mode {
 .qa-select:focus { outline: none; border-color: #374151; }
 
 .qa-badge {
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 4px;
@@ -290,7 +290,7 @@ body.qa-tracker-mode {
 
 .qa-path-btn {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   padding: 4px 11px;
   border-radius: 5px;
   border: 1px solid #2d2d2d;
@@ -322,7 +322,7 @@ body.qa-tracker-mode {
 }
 
 .qa-path li {
-  font-size: 0.79rem;
+  font-size: 0.915rem;
   color: #9ca3af;
   line-height: 1.5;
   padding-left: 16px;

@@ -179,9 +179,14 @@ export function Seg({ options, value, onChange }) {
  * `help` is the panel's explanatory prose. It lives behind a `?` in the header
  * because it is read once and then in the way forever — a rail full of
  * paragraphs is what the controls have to be found between.
+ *
+ * `minimize` swaps the caret for a boxed −/+ button (Trey asked for "minimize
+ * buttons" on the shopping list panels, 2026-12-17); `summary` is the one line a
+ * closed panel still shows.
  */
 export function Panel({
   title, actions, help, children, flush, collapsible, open, onToggle, defaultOpen = true, className = '',
+  minimize, summary,
 }) {
   const [selfOpen, setSelfOpen] = useState(defaultOpen);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -194,9 +199,12 @@ export function Panel({
         <header className="eft-panel-head">
           {collapsible ? (
             <button type="button" className="eft-panel-toggle" onClick={toggle}
-              aria-expanded={isOpen} title={isOpen ? 'Collapse' : 'Expand'}>
-              <span className="eft-caret">{isOpen ? '▾' : '▸'}</span>
+              aria-expanded={isOpen} title={isOpen ? (minimize ? 'Minimize' : 'Collapse') : (minimize ? 'Restore' : 'Expand')}>
+              {minimize
+                ? <span className="eft-minbtn" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                : <span className="eft-caret">{isOpen ? '▾' : '▸'}</span>}
               {title ? <h2>{title}</h2> : null}
+              {!isOpen && summary ? <span className="eft-panel-summary">{summary}</span> : null}
             </button>
           ) : (title ? <h2>{title}</h2> : null)}
           {(actions || help) && isOpen ? (
@@ -338,7 +346,7 @@ export function EditableLines({ lines, onChange, placeholder = 'Add a line…', 
             </button>
           </li>
         ))}
-        {!lines.length ? <li style={{ color: 'var(--eft-text-faint)', fontSize: 12 }}>nothing yet</li> : null}
+        {!lines.length ? <li style={{ color: 'var(--eft-text-faint)', fontSize: 14 }}>nothing yet</li> : null}
       </ul>
       <div style={{ display: 'flex', gap: 5, marginTop: 8 }}>
         <input

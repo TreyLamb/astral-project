@@ -428,7 +428,7 @@ export default function ExamRunner() {
         </ol>
       </div>
 
-      <p className="afq-hint">Press {LETTERS.slice(0, q.choices.length).join(' / ')} to answer</p>
+      <p className="afq-hint">Tap an answer</p>
     </div>
   );
 }

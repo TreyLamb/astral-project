@@ -59,8 +59,8 @@ export default function BashmonHome() {
   if (phase === 'warn') {
     return (
       <div className="bm-home">
-        <div className="bm-title" style={{ fontSize: 22, color: '#f44336' }}>WARNING</div>
-        <div style={{ fontSize: 13, color: '#ccc', textAlign: 'center', lineHeight: 2, maxWidth: 400 }}>
+        <div className="bm-title" style={{ fontSize: 24, color: '#f44336' }}>WARNING</div>
+        <div style={{ fontSize: 15, color: '#ccc', textAlign: 'center', lineHeight: 2, maxWidth: 400 }}>
           Starting a new game will permanently erase your current save data.<br/>
           <span style={{ color: '#ff6b35' }}>{save.playerName || 'Trainer'}</span>'s adventure will be lost.
         </div>
@@ -75,7 +75,7 @@ export default function BashmonHome() {
   if (phase === 'name') {
     return (
       <div className="bm-home">
-        <div style={{ fontSize: '0.45rem', color: '#ccc', marginBottom: 8, textAlign: 'center' }}>
+        <div style={{ fontSize: '0.575rem', color: '#ccc', marginBottom: 8, textAlign: 'center' }}>
           What is your name, trainer?
         </div>
         <form onSubmit={handleNameSubmit} style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -87,7 +87,7 @@ export default function BashmonHome() {
             placeholder="TRAINER"
             style={{
               background: '#0a0202', border: '1px solid rgba(255,107,53,0.4)', borderRadius: 3,
-              color: '#e8e8e8', fontFamily: "'Press Start 2P', monospace", fontSize: '0.55rem',
+              color: '#e8e8e8', fontFamily: "'Press Start 2P', monospace", fontSize: '0.675rem',
               padding: '8px 10px', width: '100%', outline: 'none', boxSizing: 'border-box',
             }}
           />
@@ -100,7 +100,7 @@ export default function BashmonHome() {
   if (phase === 'starter') {
     return (
       <div className="bm-home">
-        <div style={{ fontSize: '0.42rem', color: '#ccc', marginBottom: 8, textAlign: 'center', lineHeight: 1.8 }}>
+        <div style={{ fontSize: '0.545rem', color: '#ccc', marginBottom: 8, textAlign: 'center', lineHeight: 1.8 }}>
           {name}, choose your first Bashmon!
         </div>
         <div className="bm-starter-grid">
@@ -117,9 +117,9 @@ export default function BashmonHome() {
           ))}
         </div>
         {selected && (
-          <div style={{ fontSize: '0.35rem', color: '#aaa', textAlign: 'center', lineHeight: 1.8, margin: '4px 0' }}>
+          <div style={{ fontSize: '0.475rem', color: '#aaa', textAlign: 'center', lineHeight: 1.8, margin: '4px 0' }}>
             {selected.name} — {TYPE_LABELS[selected.type]}<br />
-            <span style={{ color: '#777', fontSize: '0.3rem' }}>{selected.description}</span>
+            <span style={{ color: '#777', fontSize: '0.425rem' }}>{selected.description}</span>
           </div>
         )}
         <div style={{ display: 'flex', gap: 6, width: '100%' }}>

@@ -18,7 +18,7 @@
 
 .sgate-label {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: #6b7280;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -33,7 +33,7 @@
   border-radius: 7px;
   color: #e5e7eb;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   text-align: center;
   outline: none;
 }
@@ -44,7 +44,7 @@
 
 .sgate-hint {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #b91c1c;
   letter-spacing: 0.05em;
 }
@@ -57,7 +57,7 @@
   background: #1c1c1c;
   color: #9ca3af;
   font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   cursor: pointer;
 }
 .sgate-btn:hover { border-color: #4b5563; color: #e5e7eb; }

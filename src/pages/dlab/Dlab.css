@@ -43,7 +43,7 @@
 }
 
 .dlab-app .dlab-site-home {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--dlab-muted);
   text-decoration: none;
   border-right: 1px solid var(--dlab-border);
@@ -54,7 +54,7 @@
 
 .dlab-app .dlab-brand {
   font-weight: 800;
-  font-size: 17px;
+  font-size: 19px;
   letter-spacing: 0.06em;
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@
 }
 .dlab-app .dlab-brand-sub {
   font-weight: 500;
-  font-size: 10.5px;
+  font-size: 12.5px;
   letter-spacing: 0.02em;
   color: var(--dlab-muted);
 }
@@ -79,13 +79,13 @@
   text-decoration: none;
   color: var(--dlab-muted);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
 }
 .dlab-app .dlab-nav a:hover { color: var(--dlab-ink); background: var(--dlab-panel-2); }
 .dlab-app .dlab-nav a.is-on { background: var(--dlab-accent-dim); color: var(--dlab-accent); }
 
 .dlab-app .dlab-mode {
-  font-size: 11px;
+  font-size: 13px;
   padding: 4px 9px;
   border-radius: 999px;
   border: 1px solid var(--dlab-border);
@@ -110,23 +110,23 @@
   margin-bottom: 18px;
 }
 
-.dlab-app h1 { font-size: 1.5rem; margin: 0 0 6px; line-height: 1.2; }
-.dlab-app h2 { font-size: 1.08rem; margin: 0 0 10px; }
-.dlab-app h4 { font-size: 0.82rem; margin: 14px 0 7px; color: var(--dlab-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.dlab-app h1 { font-size: 1.625rem; margin: 0 0 6px; line-height: 1.2; }
+.dlab-app h2 { font-size: 1.205rem; margin: 0 0 10px; }
+.dlab-app h4 { font-size: 0.945rem; margin: 14px 0 7px; color: var(--dlab-muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
 .dlab-app .dlab-lede { color: var(--dlab-muted); line-height: 1.6; max-width: 68ch; margin: 0 0 4px; }
-.dlab-app .dlab-help { color: var(--dlab-muted); font-size: 0.83rem; line-height: 1.55; max-width: 74ch; display: block; }
+.dlab-app .dlab-help { color: var(--dlab-muted); font-size: 0.955rem; line-height: 1.55; max-width: 74ch; display: block; }
 .dlab-app .dlab-muted { color: var(--dlab-muted); }
-.dlab-app .dlab-tiny { font-size: 0.78rem; }
-.dlab-app .dlab-subtle { color: var(--dlab-muted); font-size: 0.8rem; }
+.dlab-app .dlab-tiny { font-size: 0.905rem; }
+.dlab-app .dlab-subtle { color: var(--dlab-muted); font-size: 0.925rem; }
 .dlab-app .dlab-empty { color: var(--dlab-muted); text-align: center; padding: 48px 16px; }
-.dlab-app .dlab-warn { color: var(--dlab-warn); font-size: 0.84rem; line-height: 1.5; }
-.dlab-app .dlab-warn-inline { color: var(--dlab-warn); font-size: 0.78rem; }
+.dlab-app .dlab-warn { color: var(--dlab-warn); font-size: 0.965rem; line-height: 1.5; }
+.dlab-app .dlab-warn-inline { color: var(--dlab-warn); font-size: 0.905rem; }
 
 .dlab-app .dlab-form {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--dlab-accent);
-  font-size: 0.94rem;
+  font-size: 1.065rem;
   word-break: break-word;
 }
 
@@ -140,7 +140,7 @@
   border-radius: 10px;
   padding: 9px 15px;
   font-weight: 650;
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   font-family: inherit;
   cursor: pointer;
   text-decoration: none;
@@ -155,8 +155,8 @@
 .dlab-app .dlab-btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
 .dlab-app .dlab-btn-danger { background: rgba(244, 63, 94, 0.15); color: var(--dlab-bad); border-color: rgba(244, 63, 94, 0.3); }
 .dlab-app .dlab-btn-quiet { background: transparent; }
-.dlab-app .dlab-btn-lg { padding: 12px 22px; font-size: 0.98rem; }
-.dlab-app .dlab-btn-tiny { padding: 5px 10px; font-size: 0.76rem; border-radius: 8px; }
+.dlab-app .dlab-btn-lg { padding: 12px 22px; font-size: 1.105rem; }
+.dlab-app .dlab-btn-tiny { padding: 5px 10px; font-size: 0.885rem; border-radius: 8px; }
 
 .dlab-app .dlab-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 .dlab-app .dlab-actions-end { justify-content: flex-end; }
@@ -170,7 +170,7 @@
   border-radius: 9px;
   padding: 10px 12px;
   color: var(--dlab-ink);
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-family: inherit;
   width: 100%;
   max-width: 420px;
@@ -179,15 +179,15 @@
 .dlab-app .dlab-input:focus { outline: none; border-color: var(--dlab-accent); }
 
 .dlab-app .dlab-setrow { display: block; margin-bottom: 16px; max-width: 560px; }
-.dlab-app .dlab-setlabel { display: block; font-size: 0.82rem; font-weight: 650; margin-bottom: 6px; }
+.dlab-app .dlab-setlabel { display: block; font-size: 0.945rem; font-weight: 650; margin-bottom: 6px; }
 .dlab-app .dlab-setrow input[type="range"] { width: 100%; accent-color: var(--dlab-accent); }
 
 .dlab-app .dlab-check { display: flex; gap: 11px; align-items: flex-start; margin: 16px 0; max-width: 74ch; cursor: pointer; }
 .dlab-app .dlab-check input { margin-top: 3px; accent-color: var(--dlab-accent); flex-shrink: 0; }
-.dlab-app .dlab-check strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+.dlab-app .dlab-check strong { display: block; font-size: 1.025rem; margin-bottom: 3px; }
 
 .dlab-app .dlab-details { margin: 14px 0; }
-.dlab-app .dlab-details summary { cursor: pointer; font-size: 0.86rem; color: var(--dlab-accent); font-weight: 600; }
+.dlab-app .dlab-details summary { cursor: pointer; font-size: 0.985rem; color: var(--dlab-accent); font-weight: 600; }
 .dlab-app .dlab-details > *:not(summary) { margin-top: 10px; }
 
 /* ── chips and pills ────────────────────────────────────────────────────── */
@@ -198,7 +198,7 @@
 .dlab-app .dlab-tier-chip,
 .dlab-app .dlab-pool,
 .dlab-app .dlab-est-tag {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--dlab-border);
@@ -236,10 +236,10 @@
 }
 .dlab-app .dlab-preset:hover { border-color: rgba(251, 191, 36, 0.45); }
 .dlab-app .dlab-preset.is-on { border-color: var(--dlab-accent); background: var(--dlab-accent-dim); }
-.dlab-app .dlab-presetname { font-weight: 750; font-size: 0.96rem; }
-.dlab-app .dlab-presetsplit { font-size: 0.8rem; color: var(--dlab-accent); font-variant-numeric: tabular-nums; }
-.dlab-app .dlab-presetdesc { font-size: 0.8rem; color: var(--dlab-muted); line-height: 1.45; }
-.dlab-app .dlab-presetmeta { font-size: 0.72rem; color: var(--dlab-muted); margin-top: 2px; }
+.dlab-app .dlab-presetname { font-weight: 750; font-size: 1.085rem; }
+.dlab-app .dlab-presetsplit { font-size: 0.925rem; color: var(--dlab-accent); font-variant-numeric: tabular-nums; }
+.dlab-app .dlab-presetdesc { font-size: 0.925rem; color: var(--dlab-muted); line-height: 1.45; }
+.dlab-app .dlab-presetmeta { font-size: 0.845rem; color: var(--dlab-muted); margin-top: 2px; }
 
 .dlab-app .dlab-customsliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 14px 0; }
 
@@ -282,8 +282,8 @@
 
 .dlab-app .dlab-briefrules { display: flex; flex-direction: column; gap: 15px; }
 .dlab-app .dlab-rule { border-left: 3px solid var(--dlab-accent); padding-left: 13px; }
-.dlab-app .dlab-rule h4 { margin: 0 0 5px; color: var(--dlab-ink); text-transform: none; letter-spacing: 0; font-size: 0.94rem; }
-.dlab-app .dlab-rule p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--dlab-muted); max-width: 70ch; }
+.dlab-app .dlab-rule h4 { margin: 0 0 5px; color: var(--dlab-ink); text-transform: none; letter-spacing: 0; font-size: 1.065rem; }
+.dlab-app .dlab-rule p { margin: 0; font-size: 1.005rem; line-height: 1.6; color: var(--dlab-muted); max-width: 70ch; }
 
 .dlab-app .dlab-examples {
   background: var(--dlab-bg);
@@ -292,7 +292,7 @@
   padding: 9px 11px;
   margin: 8px 0 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   line-height: 1.65;
   color: var(--dlab-accent);
   overflow-x: auto;
@@ -305,11 +305,11 @@
 .dlab-app .dlab-briefblockhead h2,
 .dlab-app .dlab-briefblockhead h4 { margin: 0; }
 
-.dlab-app .dlab-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; display: block; overflow-x: auto; }
+.dlab-app .dlab-table { width: 100%; border-collapse: collapse; font-size: 0.975rem; display: block; overflow-x: auto; }
 .dlab-app .dlab-table thead th {
   text-align: left;
   color: var(--dlab-muted);
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -338,7 +338,7 @@
   border: 1px solid var(--dlab-border);
   background: var(--dlab-panel);
   color: var(--dlab-muted);
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   font-weight: 650;
   cursor: pointer;
   font-family: inherit;
@@ -356,10 +356,10 @@
    full-width rule is about dashboards, tables and maps. */
 .dlab-app .dlab-test { max-width: 900px; }
 .dlab-app .dlab-qmeta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-.dlab-app .dlab-qn { font-size: 0.76rem; color: var(--dlab-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 650; }
+.dlab-app .dlab-qn { font-size: 0.885rem; color: var(--dlab-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 650; }
 
 .dlab-app .dlab-prompt {
-  font-size: 1.06rem;
+  font-size: 1.185rem;
   line-height: 1.65;
   margin: 0 0 16px;
   white-space: pre-line;
@@ -374,11 +374,11 @@
   padding: 13px 15px;
   color: var(--dlab-accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.06rem;
+  font-size: 1.185rem;
   box-sizing: border-box;
 }
 .dlab-app .dlab-answerbox:focus { outline: none; border-color: var(--dlab-accent); }
-.dlab-app .dlab-answerbox::placeholder { color: var(--dlab-muted); font-family: system-ui, sans-serif; font-size: 0.94rem; }
+.dlab-app .dlab-answerbox::placeholder { color: var(--dlab-muted); font-family: system-ui, sans-serif; font-size: 1.065rem; }
 
 .dlab-app .dlab-choices { display: flex; flex-direction: column; gap: 8px; }
 .dlab-app .dlab-choice {
@@ -389,7 +389,7 @@
   padding: 12px 15px;
   color: var(--dlab-ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.96rem;
+  font-size: 1.085rem;
   cursor: pointer;
 }
 .dlab-app .dlab-choice:hover { border-color: rgba(251, 191, 36, 0.45); }
@@ -445,14 +445,14 @@
 /* ── results ────────────────────────────────────────────────────────────── */
 .dlab-app .dlab-scorehead { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px; align-items: start; }
 .dlab-app .dlab-scorebig { display: flex; flex-direction: column; gap: 5px; }
-.dlab-app .dlab-scorepct { font-size: 3rem; font-weight: 800; line-height: 1; color: var(--dlab-accent); font-variant-numeric: tabular-nums; }
-.dlab-app .dlab-scorefrac { color: var(--dlab-muted); font-size: 0.88rem; }
-.dlab-app .dlab-scorecode { color: var(--dlab-muted); font-size: 0.76rem; font-family: ui-monospace, monospace; letter-spacing: 0.08em; }
+.dlab-app .dlab-scorepct { font-size: 3.125rem; font-weight: 800; line-height: 1; color: var(--dlab-accent); font-variant-numeric: tabular-nums; }
+.dlab-app .dlab-scorefrac { color: var(--dlab-muted); font-size: 1.005rem; }
+.dlab-app .dlab-scorecode { color: var(--dlab-muted); font-size: 0.885rem; font-family: ui-monospace, monospace; letter-spacing: 0.08em; }
 
 .dlab-app .dlab-estimate h4 { margin-top: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.dlab-app .dlab-esta { font-size: 1.6rem; font-weight: 750; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
-.dlab-app .dlab-estcat { font-size: 0.82rem; font-weight: 600; color: var(--dlab-ok); }
-.dlab-app .dlab-cats { list-style: none; padding: 0; margin: 10px 0 0; font-size: 0.78rem; }
+.dlab-app .dlab-esta { font-size: 1.725rem; font-weight: 750; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+.dlab-app .dlab-estcat { font-size: 0.945rem; font-weight: 600; color: var(--dlab-ok); }
+.dlab-app .dlab-cats { list-style: none; padding: 0; margin: 10px 0 0; font-size: 0.905rem; }
 .dlab-app .dlab-cats li { display: flex; gap: 9px; padding: 3px 0; color: var(--dlab-muted); flex-wrap: wrap; }
 .dlab-app .dlab-cats li.is-met { color: var(--dlab-ink); }
 .dlab-app .dlab-cats li.is-met strong { color: var(--dlab-ok); }
@@ -461,7 +461,7 @@
 
 .dlab-app .dlab-breakdown { min-width: 0; }
 .dlab-app .dlab-bar,
-.dlab-app .dlab-scorebar { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 0.8rem; }
+.dlab-app .dlab-scorebar { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 0.925rem; }
 .dlab-app .dlab-bar-label,
 .dlab-app .dlab-scorebar-label { flex: 0 0 6.6em; color: var(--dlab-muted); }
 .dlab-app .dlab-bar-track,
@@ -485,39 +485,39 @@
 .dlab-app .dlab-review.is-right { border-left-color: var(--dlab-ok); }
 .dlab-app .dlab-review.is-wrong { border-left-color: var(--dlab-bad); }
 .dlab-app .dlab-review-head { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
-.dlab-app .dlab-review-mark { font-weight: 800; font-size: 1rem; }
+.dlab-app .dlab-review-mark { font-weight: 800; font-size: 1.125rem; }
 .dlab-app .dlab-review.is-right .dlab-review-mark { color: var(--dlab-ok); }
 .dlab-app .dlab-review.is-wrong .dlab-review-mark { color: var(--dlab-bad); }
-.dlab-app .dlab-pool { border: none; padding: 0; font-size: 0.86rem; }
+.dlab-app .dlab-pool { border: none; padding: 0; font-size: 0.985rem; }
 .dlab-app .dlab-form.is-blank { color: var(--dlab-muted); font-style: italic; }
-.dlab-app .dlab-review-n { font-family: ui-monospace, monospace; color: var(--dlab-muted); font-size: 0.8rem; }
-.dlab-app .dlab-review-type { color: var(--dlab-muted); font-size: 0.76rem; }
+.dlab-app .dlab-review-n { font-family: ui-monospace, monospace; color: var(--dlab-muted); font-size: 0.925rem; }
+.dlab-app .dlab-review-type { color: var(--dlab-muted); font-size: 0.885rem; }
 .dlab-app .dlab-review-head .dlab-btn { margin-left: auto; }
-.dlab-app .dlab-review-prompt { margin: 0 0 10px; font-size: 0.9rem; line-height: 1.55; max-width: 72ch; }
-.dlab-app .dlab-review-heard { font-size: 0.8rem; color: var(--dlab-muted); margin: 0 0 8px; }
+.dlab-app .dlab-review-prompt { margin: 0 0 10px; font-size: 1.025rem; line-height: 1.55; max-width: 72ch; }
+.dlab-app .dlab-review-heard { font-size: 0.925rem; color: var(--dlab-muted); margin: 0 0 8px; }
 .dlab-app .dlab-review-answers { display: flex; gap: 26px; flex-wrap: wrap; margin-bottom: 8px; }
 .dlab-app .dlab-review-answers > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .dlab-app .dlab-review-k,
-.dlab-app .dlab-field-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dlab-muted); font-weight: 650; }
+.dlab-app .dlab-field-label { font-size: 0.825rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dlab-muted); font-weight: 650; }
 .dlab-app .dlab-blank { color: var(--dlab-muted); font-style: italic; }
-.dlab-app .dlab-review-note { font-size: 0.8rem; color: var(--dlab-warn); margin: 0 0 8px; }
+.dlab-app .dlab-review-note { font-size: 0.925rem; color: var(--dlab-warn); margin: 0 0 8px; }
 .dlab-app .dlab-override { margin-top: 6px; }
 
-.dlab-app .dlab-trace { margin: 10px 0 0; padding-left: 20px; font-size: 0.82rem; line-height: 1.7; }
+.dlab-app .dlab-trace { margin: 10px 0 0; padding-left: 20px; font-size: 0.945rem; line-height: 1.7; }
 .dlab-app .dlab-trace li { margin-bottom: 2px; }
 .dlab-app .dlab-trace strong { color: var(--dlab-ink); }
-.dlab-app .dlab-trace-detail { color: var(--dlab-muted); font-family: ui-monospace, monospace; font-size: 0.78rem; }
+.dlab-app .dlab-trace-detail { color: var(--dlab-muted); font-family: ui-monospace, monospace; font-size: 0.905rem; }
 
 /* ── history ────────────────────────────────────────────────────────────── */
 .dlab-app .dlab-histhead { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
 .dlab-app .dlab-stats { display: flex; gap: 26px; flex-wrap: wrap; margin: 12px 0; }
 .dlab-app .dlab-stat { display: flex; flex-direction: column; gap: 2px; }
-.dlab-app .dlab-statn { font-size: 1.5rem; font-weight: 750; font-variant-numeric: tabular-nums; }
-.dlab-app .dlab-histtable { width: 100%; border-collapse: collapse; font-size: 0.84rem; display: block; overflow-x: auto; }
+.dlab-app .dlab-statn { font-size: 1.625rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.dlab-app .dlab-histtable { width: 100%; border-collapse: collapse; font-size: 0.965rem; display: block; overflow-x: auto; }
 .dlab-app .dlab-histtable th {
   text-align: left;
   color: var(--dlab-muted);
-  font-size: 0.71rem;
+  font-size: 0.835rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 6px 11px 6px 0;
@@ -553,7 +553,7 @@
   border-left: 3px solid var(--dlab-accent);
   border-radius: 10px;
   padding: 12px 16px;
-  font-size: 0.86rem;
+  font-size: 0.985rem;
   max-width: 340px;
   z-index: 50;
 }
@@ -563,5 +563,5 @@
   .dlab-app .dlab-main { padding: 14px 13px 50px; }
   .dlab-app .dlab-panel { padding: 14px 15px; border-radius: 12px; }
   .dlab-app .dlab-brand-sub { display: none; }
-  .dlab-app .dlab-scorepct { font-size: 2.4rem; }
+  .dlab-app .dlab-scorepct { font-size: 2.525rem; }
 }

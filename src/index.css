@@ -8,6 +8,8 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* The browser default plus 2px: every text size on the site went up 2px (2026-12-17). */
+  font-size: 18px;
   background: linear-gradient(135deg, #1e2d42 0%, #2c4a6e 100%);
   color: #333;
   line-height: 1.6;

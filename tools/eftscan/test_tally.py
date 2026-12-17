@@ -5,6 +5,7 @@ import json
 import pathlib
 import tempfile
 
+import modrank
 import prices
 import scanner
 import tally
@@ -14,6 +15,7 @@ A = json.loads((SCANS / "20261127-215809.json").read_text(encoding="utf8"))["ite
 B = json.loads((SCANS / "20261127-182633.json").read_text(encoding="utf8"))["items"]
 cfg = scanner.load_config()
 cfg["manual"], cfg["bag_mode"] = {}, False          # the panel's own bag setting must not matter
+cfg["hide_ammo"] = False                             # the ammo rows are tested here; hiding them is checked below
 book = prices.load(cfg["mode"])
 
 one = tally.combine([{"n": 1, "items": A}], book, cfg)
@@ -23,7 +25,54 @@ twice = tally.combine([{"n": 1, "items": A}, {"n": 3, "items": A}], book, cfg)
 # one row per distinct item, across screenshots
 ids = [r["id"] for r in both]
 assert len(ids) == len(set(ids)), "one row per item"
-assert set(ids) == {i["id"] for i in A + B}, "every item from every screenshot is in the tally"
+# bags and rigs carry the loot and are left out (hide_carry is on by default); turning it off brings them back
+carried = {i["id"] for i in A + B if book["items"].get(i["id"], {}).get("carry") or modrank.is_carry(i["id"])}
+assert carried, "the saved scans should include at least one bag or rig"
+assert set(ids) == {i["id"] for i in A + B} - carried, "every non-bag, non-rig item is in the tally"
+shown_all = tally.combine([{"n": 1, "items": A}, {"n": 2, "items": B}], book, dict(cfg, hide_carry=False))
+assert {r["id"] for r in shown_all} == {i["id"] for i in A + B}, "hide_carry off shows every item"
+# Trey 2026-12-16: "ammo prices dont need included at all" - Hide ammo (on by default) drops ammo and nothing else
+no_ammo = tally.combine([{"n": 1, "items": A}, {"n": 2, "items": B}], book, dict(cfg, hide_ammo=True))
+ammo_ids = {r["id"] for r in both if r["kind"] == "ammo" or book["items"].get(r["id"], {}).get("ammo")}
+assert ammo_ids, "the saved scans should include some ammo"
+assert {r["id"] for r in both} - {r["id"] for r in no_ammo} == ammo_ids, "only ammo is dropped"
+
+# the trader flag: only on flea-valued rows where a trader's best price beats the flea unit price
+for r in both:
+    rec = book["items"].get(r["id"], {})
+    expect = r["basis"] == "flea" and bool(rec.get("trader")) and rec["trader"] > r["unit"]
+    assert bool(r["traderBeats"]) == expect, (r["name"], r["traderBeats"], rec.get("trader"), r["unit"])
+
+# a thin flea sample (THIN_OFFERS or fewer offers) is priced at its cheapest listing and marked ~
+probe = next(i for i in A if (r := next((x for x in both if x["id"] == i["id"]), None)) and r["basis"] == "flea")
+rec = dict(book["items"][probe["id"]])
+thin_book = dict(book, items=dict(book["items"]))
+for n, want_thin in ((scanner.THIN_OFFERS, True), (scanner.THIN_OFFERS + 1, False)):
+    thin_book["items"][probe["id"]] = dict(rec, n=n, low=1234, flea=99999, est=50000, ladder=[[1234, 1], [50000, 9]])
+    row = next(r for r in scanner.value_items([probe], thin_book, dict(cfg, flea_basis="smart"))
+               if r["id"] == probe["id"])
+    if row.get("source"):
+        break   # you read this item off the flea screen yourself: that price wins and is never thin
+    assert row["thin"] is want_thin and (row["unit"] == 1234) is want_thin, (n, row["thin"], row["unit"])
+    assert scanner.fmt_row(row, "unit").startswith("~") is want_thin
+    assert row["label"].endswith("~") is want_thin, "the screenshot number carries the ~ too"
+
+# secure containers are hidden like bags and rigs (only the container: its contents are separate items)
+GAMMA = "5857a8bc2459772bad15db29"
+assert modrank.is_carry(GAMMA), "Secure container Gamma is in the hidden set (run python modrank.py)"
+gamma = dict(A[0], id=GAMMA, name="Secure container Gamma", short="Gamma")
+assert GAMMA not in {r["id"] for r in scanner.value_items([gamma, A[1]], book, cfg)}
+assert GAMMA in {r["id"] for r in scanner.value_items([gamma, A[1]], book, dict(cfg, hide_carry=False))}
+
+# the rank against ALL guns shows only when its switch is on, after the normal rank: A/B (C)
+MOD = "544a38634bdc2d58388b4568"
+if modrank.load().get("mods", {}).get(MOD):
+    brake = dict(A[0], id=MOD, name="muzzle brake", short="brake")
+    off = next(r for r in scanner.value_items([brake], book, cfg) if r["id"] == MOD)
+    on = next(r for r in scanner.value_items([brake], book, dict(cfg, show_rank_all=True)) if r["id"] == MOD)
+    assert off["rank"] and not off["rankAll"] and "(" not in tally.rank_text(off)
+    assert on["rankAll"] == modrank.load()["mods"][MOD]["all"]
+    assert tally.rank_text(on) == f"{on['rank']}/{on['trueRank']} ({on['rankAll']})"
 
 # the same page twice counts everything twice (and says which screenshots it came from)
 by1 = {r["id"]: r for r in one}
@@ -98,5 +147,11 @@ assert filled == {r["name"] for r in s if r["id"] in top3}, filled
 first_item = next(i for i, r in enumerate(s) if r["kind"] == "item")
 assert isinstance(rows[first_item + 1][5], int), "totals are numbers Excel can sum"
 assert ws.auto_filter.ref and ws.freeze_panes == "A2"
+# Rank sort: the stat rank always wins and the true rank only breaks ties, on the +/- scale too (2026-12-16)
+ranked = [{"kind": "item", "rank": r, "trueRank": t} for r, t in
+          (("S", "F"), ("S-", "S-"), ("A+", "D"), ("A", "A"), ("B-", "B-"), ("B-", "C-"), ("F", "F"))]
+assert [(r["rank"], r["trueRank"]) for r in sorted(ranked, key=lambda r: tally.metric(r, "rank"), reverse=True)] == \
+    [(r["rank"], r["trueRank"]) for r in ranked], "rank sort mixes grades"
+
 print(f"tally OK: {len(both)} rows from 2 screenshots, {tally.summary(both)['pieces']} pieces, "
       f"{tally.summary(both)['total']:,} RUB")

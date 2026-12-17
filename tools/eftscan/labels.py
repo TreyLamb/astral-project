@@ -19,6 +19,7 @@ has to be very sure of itself on its own.
 """
 import difflib
 import re
+import unicodedata
 
 import cv2
 import numpy as np
@@ -38,13 +39,22 @@ def ocr_engine():
     return _OCR
 
 
+# Cyrillic letters the game's own data uses inside Latin names ("С-1" keycard, "ТТ" ammo packs), as the Latin they look like
+CYRILLIC_LOOKALIKE = str.maketrans("асеорхукмтнвАСЕОРХУКМТНВ", "aceopxykmthbACEOPXYKMTHB")
+
+
 def norm(s):
-    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+    """Lower-case letters and digits only. Accents are dropped first, never the letter: "Pâté" was "pt" (a pistol
+    ammo) and could never match the "Pate" the OCR reads (2026-12-16)."""
+    s = unicodedata.normalize("NFKD", (s or "").translate(CYRILLIC_LOOKALIKE))
+    return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
 def fold(k):
-    """A normed name with the letters the OCR confuses made the same: i/l/1 -> l, 0 -> o, rn -> m."""
-    return k.replace("rn", "m").translate(str.maketrans("i10", "llo"))
+    """A normed name with the letters the OCR confuses made the same: i/l/1 -> l, 0 -> o, rn -> m, e -> c (the
+    screwdriver's "Scdr." read "Sedr." at every scale, 2026-12-16; it merges no two names but MRC/MRE, and an exact
+    read still wins)."""
+    return k.replace("rn", "m").translate(str.maketrans("i10e", "lloc"))
 
 
 def is_window_title(img, box, texts=()):
@@ -110,6 +120,7 @@ def is_heading(text):
 
 
 NOT_A_NAME = re.compile(r"^[\d\s/.,:x%+-]*$")   # 148/163, 400/400, 976461, 20/20 ...
+TRADER_PRICE = re.compile(r"^\s*[P₽Р$€]\s*[\d\s.,]*[kK]?\s*$")   # "P", "P 16065", "₽8557", "$ 120" (Р is Cyrillic)
 
 
 class NameIndex:
@@ -128,6 +139,25 @@ class NameIndex:
         self.folded = {}
         for k, ids in self.exact.items():
             self.folded.setdefault(fold(k), set()).update(ids)
+
+    def is_exact(self, text):
+        t = norm(text)
+        return t in self.exact or fold(t) in self.folded
+
+    def is_piece(self, text):
+        """A name, or a name the game cut short to fit the tile ("Toothpast"), that can only be ONE item and keeps at
+        least 80% of it. The game drops a letter or two (Toothpast, Humpbac, Mk47Amb: 86-90%). Any shorter start was a
+        heading or a gun's own label: "WEAPONBOX" became a Stolen weapon case and "USP .45 Tactical" a magazine
+        ("Tactical" = 62% of "Tactical Sport") when lookup()'s looser 60% was used (checked on 60 scans, 2026-12-16)."""
+        if self.is_exact(text):
+            return True
+        if not hasattr(self, "_cut"):
+            self._cut = {}
+            for k in self.keys:
+                for n in range(5, len(k)):
+                    if n >= 0.8 * len(k):
+                        self._cut.setdefault(k[:n], set()).update(self.exact[k])
+        return len(self._cut.get(norm(text), ())) == 1
 
     def lookup(self, text):
         """-> {item id: strength}. 1.0 exact, 0.95 exact once look-alike letters are folded, 0.9 truncated
@@ -194,6 +224,27 @@ def _partition(words, index):
     return None
 
 
+def _partition_chars(text, index, most=10, memo=None):
+    """A joined box with the spaces dropped ("AFGBLKM-LOK4.1", Trey 2026-12-14) -> the fewest runs of characters
+    that are each a name or a name cut short to fit its tile, or None. A whole row of the same item reads that way
+    ("ToothpastToothpastToothpastToothpast", Trey 2026-12-16: "why would it have issues recognizin the same item
+    again and again"), so up to `most` pieces, one per tile across a row. Only asked when the whole box is no name."""
+    memo = {} if memo is None else memo
+    if not text:
+        return []
+    if most == 0:
+        return None
+    if (text, most) not in memo:
+        memo[(text, most)] = None
+        for k in range(len(text), 2, -1):
+            if len(norm(text[:k])) >= 3 and index.is_piece(text[:k]):
+                rest = _partition_chars(text[k:].strip(), index, most - 1, memo)
+                if rest is not None:
+                    memo[(text, most)] = [text[:k].strip()] + rest
+                    break
+    return memo[(text, most)]
+
+
 def split_merged(texts, index, img_bgr):
     """The OCR joins the labels of two items side by side into one box ("Chainlet HMatches"), and the joined text
     is no name at all, so the left item was lost. Split such a box into one box per name. The cut goes in the dark
@@ -203,18 +254,21 @@ def split_merged(texts, index, img_bgr):
     for t in texts:
         x0, y0, x1, y1, text, conf = t
         words = (text or "").split()
-        if len(words) < 2 or text.isupper() or index.lookup(text):
+        if not words or is_heading(text) or index.lookup(text):
             out.append(t)
             continue
-        parts = _partition(words, index)
+        parts, sep = None, 1
+        if len(words) >= 2 and not text.isupper():
+            parts = [" ".join(p) for p in _partition(words, index) or []]
+        if not parts or len(parts) < 2:
+            parts, sep = _partition_chars(text, index), 0
         if not parts or len(parts) < 2:
             out.append(t)
             continue
         band = grey[max(0, int(y0)):int(y1) + 1]
         total = len(text)
         left, pos = x0, 0
-        for i, part in enumerate(parts):
-            s = " ".join(part)
+        for i, s in enumerate(parts):
             pos += len(s)
             if i == len(parts) - 1:
                 out.append((left, y0, x1, y1, s, conf))
@@ -237,7 +291,7 @@ def split_merged(texts, index, img_bgr):
                     cut = (run[0] - 1, run[-1] + 1)
             cut = cut or (est - 2, est + 2)
             out.append((left, y0, cut[0], y1, s, conf))
-            left, pos = cut[1], pos + 1
+            left, pos = cut[1], pos + sep
     return out
 
 
@@ -263,6 +317,28 @@ def _fit(tmpl, w, h, scale):
 
 
 SLOT_DIMS = (65, 130, 195, 260, 313)
+SHORT_NAME_OUTLINE = 20.0   # the cord's own tile measured 45-50
+
+
+def _label_corner(lines, x0, y0, x1):
+    """-> (right, top): the top-right corner of the cell a label names. The stash, rigs and bags print the name at
+    the cell's top-RIGHT; the weapon-modding parts list prints it at the top-LEFT, and anchoring those on the right
+    slid every box a cell to the left and two squares long (Trey's screenshot, 2026-12-14). The list is told apart by
+    a square drawn from just left of the name that is clearly outlined and reaches well past the name's end."""
+    lv, lh = lines
+    right, top = x1 + 2, y0 - 2
+
+    def strongest(x_of):
+        return max(((matcher._outline(lv, lh, x_of(s, d), y, s, s), x_of(s, d), s) for s in range(60, 74)
+                    for d in range(-2, 3) for y in range(int(top) - 2, int(top) + 3)), default=(0.0, 0, 0))
+
+    st_r = strongest(lambda s, d: int(right) - s + d)[0]
+    st_l, lx, s = strongest(lambda s, d: int(x0) - 4 + d)
+    # Measured: list names score 70-88 on the left square and 2-13 on the right; stash names that merely sit near
+    # a line on their left reach 41-69 with the right still at 10-25 (cigarettes and wires slid 7-14 px at 2x).
+    if st_l >= 60.0 and st_l >= 5.0 * st_r and lx + s >= right + 8:
+        return lx + s, top
+    return right, top
 
 
 def _slot_rect(lines, right, top):
@@ -421,7 +497,7 @@ def detect(img_bgr, catalog, index=None, texts=None):
                                                       re.sub(r"[^A-Za-z0-9]", "", catalog.meta[i]["name"]))}
             if same and len(same) < len(cands):
                 cands = {i: (s if i in same else s * 0.85) for i, s in cands.items()}
-        right, top = x1 + 2, y0 - 2          # the label is right-aligned to the item's top-right corner
+        right, top = _label_corner(lines, x0, y0, x1)
         slot = _slot_rect(lines, right, top)
         if slot and slot[2] >= 250 and slot[4] >= 8.0 and any(is_weapon(catalog, i) for i in cands):
             # A weapon slot (ON SLING / ON BACK / HOLSTER). Several things share the short name ("RFB" is the rifle
@@ -453,7 +529,7 @@ def detect(img_bgr, catalog, index=None, texts=None):
                     # all four sides at ITS size, and a too-small guess has no edge where its left side would be.
                     outline = matcher._outline(lines[0], lines[1], x, y, t.shape[1], t.shape[0])
                     rank = strength * (score + min(outline, 30.0) / 60.0)
-                    cand = {"_rank": rank, "id": iid, "rot": rot, "w": w, "h": h, "x": x, "y": y,
+                    cand = {"_rank": rank, "_outline": outline, "id": iid, "rot": rot, "w": w, "h": h, "x": x, "y": y,
                             "wpx": t.shape[1], "hpx": t.shape[0], "visual": score, "strength": strength}
                     evaluated.append(cand)
                     if best is None or rank > best["_rank"]:
@@ -573,11 +649,16 @@ def detect(img_bgr, catalog, index=None, texts=None):
                 group = [best["id"]] + twins
                 pick = max(group, key=lambda i: (market.get(i, (-1, -1, -1)), cands[i], i == best["id"]))
                 best = dict(best, id=pick, twins=sorted(catalog.meta[i]["name"] for i in group if i != pick))
-        floor = 0.12 if best and best["strength"] >= 0.88 and len(norm(text)) >= 5 else 0.25
+        # A short name could be stray text, so it needs more picture - unless it was read exactly, only one item has
+        # it, and a tile of exactly that item's size is drawn where the picture sits. The loot panel is see-through,
+        # so a thin dark Power cord over the blurred world scored 0.18 and vanished (Trey's screenshot, 2026-12-15).
+        boxed = best and best["strength"] >= 0.95 and len(cands) == 1 and best.get("_outline", 0.0) >= SHORT_NAME_OUTLINE
+        floor = 0.12 if best and best["strength"] >= 0.88 and (len(norm(text)) >= 5 or boxed) else 0.25
         if not best or (best["visual"] < floor and not best.get("byName")):
             continue
         m = catalog.meta[best["id"]]
         best.pop("_rank", None)
+        best.pop("_outline", None)
         strength = min(1.0, best["strength"] + 0.08) if len(cands) == 1 else best["strength"]  # nothing else it could be
         best.update(name=m["name"], short=m["short"], viaLabel=text, alts=[],
                     score=(round(min(0.9, strength * 0.88), 3) if best.get("byName")
@@ -648,15 +729,103 @@ def assign_counts(items, texts):
             it["count"] = best
 
 
+def _label_ink(strip_bgr):
+    """Columns holding the label's pale grey text: bright and colourless, so a cyan selection border or a
+    colourful icon poking into the strip does not count. A PALE icon right beside the label (a toilet roll, a Salewa
+    kit) still joins it; reread_label's index trims that off."""
+    s = strip_bgr.astype(np.int16)
+    pale = (s.min(axis=2) > 120) & (s.max(axis=2) - s.min(axis=2) < 50)
+    return pale.any(axis=0)
+
+
+def names_item(text, item, index):
+    """Does this re-read label name THIS item (the one its picture matched)? As read, or with a first character or
+    two dropped: a piece of pale icon beside the label reads as a letter ("OTP" for TP, "6Salewa", "/ F-1"). Never
+    trimmed blind: "P226 FDE" cut to "FDE" and trimmed to "DE" named a Desert Eagle magazine (2026-12-16), so the
+    trimmed text must name the very item the picture saw, and a label that names some OTHER item exactly is a no."""
+    named = index.lookup(text)
+    if item["id"] not in named and any(v >= 0.95 for v in named.values()):
+        return False
+    for k in (0, 1, 2):
+        rest = text[k:].lstrip(" /|")
+        if len(norm(rest)) < 2:
+            break
+        if norm(rest) == norm(item.get("short")) or index.lookup(rest).get(item["id"], 0) >= 0.9:
+            return True
+    return False
+
+
+def reread_label(img_bgr, item, scale=3):
+    """Read just the name strip at the top-right of one tile, larger. A whole area at 2x can skip a tiny label ("TP"
+    on toilet paper, the second of two F-1 grenades, 2026-12-16) that this strip alone reads fine. The name is
+    right-aligned, so the strip is cut to the pale text running left from the tile's edge (gaps of a word space at
+    most: "P226 FDE" has 6 px)
+    and read with recognition only: about 0.02 s, where finding the text first took 0.3-0.7 s a tile and the bits
+    of icon to its left came back as "/ F-1", "m 42" and "OTP". Texts come back in img_bgr's pixels."""
+    H, W = img_bgr.shape[:2]
+    x0, y0 = max(0, item["x"] + item["wpx"] // 5), max(0, item["y"] - 1)
+    x1, y1 = min(W, item["x"] + item["wpx"] - 2), min(H, item["y"] + 18)
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        return []
+    cols = _label_ink(img_bgr[y0:y1, x0:x1])
+    ink = np.flatnonzero(cols)
+    if not len(ink):
+        return []
+    right = left = ink[-1]
+    for c in ink[::-1]:
+        if left - c > 8:
+            break
+        left = c
+    a, b = max(0, x0 + left - 3), min(W, x0 + right + 3)
+    big = cv2.resize(img_bgr[y0:y1, a:b], None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+    result, _ = ocr_engine()(big, use_det=False, use_cls=False)
+    return [(float(a), float(y0), float(b), float(y1), text, float(conf))
+            for text, conf in (result or []) if text and text.strip()]
+
+
+class _OneSquare:
+    @staticmethod
+    def sizes():
+        return [(1, 1)]
+
+
+def unclaimed_labels(img_bgr, claimed, most=40):
+    """Texts read one tile at a time from the name strips of one-square tiles nothing claimed. The read of a whole area
+    can skip a perfectly clear label: the second of two F-1 grenades side by side (2026-12-16), whose picture no longer
+    matches the game's art either. A strip with no light text in it is an empty slot and is not read."""
+    grey = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+    taken = [(c["x"], c["y"], c["wpx"], c["hpx"]) for c in claimed]
+    out, n = [], 0
+    for _, x, y, _w, _h, wp, hp, _cell in matcher.propose_rects(img_bgr, _OneSquare):
+        rect = (x, y, wp, hp)
+        if any(matcher._overlap(rect, t) > 0.30 for t in taken):
+            continue
+        taken.append(rect)
+        strip = grey[y + 2:y + 16, x + wp // 3:x + wp - 3]
+        if strip.size == 0 or int((strip > 130).sum()) < 8:
+            continue
+        out += reread_label(img_bgr, {"x": x, "y": y, "wpx": wp, "hpx": hp})
+        n += 1
+        if n >= most:
+            break
+    return out
+
+
 def label_near(item, texts):
     """The name-like text printed at this rectangle's top-right, or None."""
     for (x0, y0, x1, y1, text, conf) in texts:
-        if conf < 0.5 or NOT_A_NAME.match(text) or len(norm(text)) < 2:
+        if conf < 0.5 or not _name_like(text, item) or len(norm(text)) < 2:
             continue
         right = item["x"] + item["wpx"]
         if right - 14 <= x1 <= right + 6 and item["y"] - 6 <= y0 <= item["y"] + 22:
             return text
     return None
+
+
+def _name_like(text, item):
+    """Digits alone are a stack count or durability, unless they are exactly the short name of the item the picture
+    matched: "42" is a tea (2026-12-16), and 18 more names ("553", "1911", "0013") are digits only."""
+    return not NOT_A_NAME.match(text) or (norm(text) and norm(text) == norm(item.get("short")))
 
 
 def label_agrees(text, item):
@@ -676,7 +845,14 @@ def has_label_near(item, texts):
     """True if the game printed some NAME-like text at this rectangle's top-right - i.e. something is
     really there. (Digits-only text is a stack count or durability, not a label.)"""
     for (x0, y0, x1, y1, text, conf) in texts:
-        if conf < 0.5 or NOT_A_NAME.match(text) or len(norm(text)) < 2:
+        if conf < 0.5:
+            continue
+        # A trader window prints the PRICE at the tile's top-left instead of a name ("P 16065"), so its dog tags
+        # were all dropped (Trey, 2026-12-16). The rouble/dollar/euro sign there is as good as a label.
+        if (TRADER_PRICE.match(text) and item["x"] - 6 <= x0 <= item["x"] + 12
+                and item["y"] - 6 <= y0 <= item["y"] + 14):
+            return True
+        if not _name_like(text, item) or len(norm(text)) < 2:
             continue
         right = item["x"] + item["wpx"]
         if right - 14 <= x1 <= right + 6 and item["y"] - 6 <= y0 <= item["y"] + 22:

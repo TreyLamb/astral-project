@@ -1,0 +1,441 @@
+{
+ "source": "Trey hand ranks 1-10, Drive _EFT/EFT-mod-stats-ranking.xlsx, 2026-12-10 (column A); his notes in column O",
+ "notes": [
+  "Ties are fine; letters, not a single #1 per category.",
+  "Top tier is rare (his sheet said SSS; 2026-12-10 he changed the scale to S+ S A B C D F).",
+  "Ranked mostly on ergonomics and recoil; when both are equal ergonomics is worth more; a part with far less ergonomics but much better recoil control still ranks up.",
+  "A low-ranked item with a good flea price is still valuable (the price colours show that)."
+ ],
+ "ranks": [
+  {
+   "id": "5ab372a310e891001717f0d8",
+   "name": "M14 TROY S.A.S.S. Chassis stock",
+   "trey": 9
+  },
+  {
+   "id": "5cdeac22d7f00c000f26168f",
+   "name": "M700 Magpul Pro 700 chassis",
+   "trey": 8
+  },
+  {
+   "id": "627254cc9c563e6e442c398f",
+   "name": "AR-15 Strike Industries Viper PDW stock",
+   "trey": 10
+  },
+  {
+   "id": "5a33e75ac4a2826c6e06d759",
+   "name": "AR-15 Hera Arms CQR pistol grip/buttstock",
+   "trey": 9
+  },
+  {
+   "id": "6087e2a5232e5a31c233d552",
+   "name": "AKM/AK-74 ProMag Archangel OPFOR AA47 buttstock",
+   "trey": 8
+  },
+  {
+   "id": "5a9eb32da2750c00171b3f9c",
+   "name": "AR-15 FAB Defense GL-SHOCK buttstock",
+   "trey": 7
+  },
+  {
+   "id": "624c29ce09cd027dff2f8cd7",
+   "name": "CNC Guns OV-SV98 M12B stock",
+   "trey": 7
+  },
+  {
+   "id": "5e217ba4c1434648c13568cd",
+   "name": "AKM/AK-74 Hexagon \"Kocherga\" stock (Anodized Red)",
+   "trey": 8
+  },
+  {
+   "id": "5fbbaa86f9986c4cff3fe5f6",
+   "name": "AR-15 KRISS Defiance DS150 stock (Black)",
+   "trey": 8
+  },
+  {
+   "id": "5fce16961f152d4312622bc9",
+   "name": "AR-15 KRISS Defiance DS150 stock (FDE)",
+   "trey": 8
+  },
+  {
+   "id": "56eabf3bd2720b75698b4569",
+   "name": "AR-15 Magpul MOE Carbine stock (Black)",
+   "trey": 7
+  },
+  {
+   "id": "5947e98b86f774778f1448bc",
+   "name": "AR-15 Magpul UBR GEN2 stock (Black)",
+   "trey": 8
+  },
+  {
+   "id": "5c87a07c2e2216001219d4a2",
+   "name": "AR-15 HK E1 buttstock",
+   "trey": 8
+  },
+  {
+   "id": "5d4406a8a4b9361e4f6eb8b7",
+   "name": "AR-15 Magpul PRS GEN3 stock (Grey)",
+   "trey": 7
+  },
+  {
+   "id": "5d44069ca4b9361ebd26fc37",
+   "name": "AR-15 Magpul PRS GEN3 stock (Black)",
+   "trey": 7
+  },
+  {
+   "id": "5c793fc42e221600114ca25d",
+   "name": "AR-15 Strike Industries Advanced Receiver Extension buffer tube (Anodized Red)",
+   "trey": 6
+  },
+  {
+   "id": "5a0c59791526d8dba737bba7",
+   "name": "AK GP-25 accessory kit recoil pad",
+   "trey": 6
+  },
+  {
+   "id": "5fc2369685fd526b824a5713",
+   "name": "AR-15 B5 Systems Collapsible Precision Stock",
+   "trey": 6
+  },
+  {
+   "id": "6719023b612cc94b9008e78c",
+   "name": "AA-12 stock assembly (TerraGroup)",
+   "trey": 10
+  },
+  {
+   "id": "66ffc20ba73a7bce3d0b45ab",
+   "name": "FN SCAR Vltor RE-SCAR Stock Adapter (Patriot Brown)",
+   "trey": 9
+  },
+  {
+   "id": "5d122e7bd7ad1a07102d6d7f",
+   "name": "AR-15 KAC URX 3.1 10.75 inch handguard",
+   "trey": 2
+  },
+  {
+   "id": "637f57b78d137b27f70c496a",
+   "name": "AR-15 KAC RIS lower handguard",
+   "trey": 3
+  },
+  {
+   "id": "6491c6f6ef312a876705191b",
+   "name": "PK Zenit B-50 handguard",
+   "trey": 5
+  },
+  {
+   "id": "5efaf417aeb21837e749c7f2",
+   "name": "AK Zenit B-30 handguard with B-31S upper handguard rail",
+   "trey": 6
+  },
+  {
+   "id": "5df916dfbb49d91fb446d6b9",
+   "name": "AR-10 KAC URX 4 14.5 inch handguard",
+   "trey": 6
+  },
+  {
+   "id": "5c6d10fa2e221600106f3f23",
+   "name": "HK 416 Midwest Industries 9 inch M-LOK handguard",
+   "trey": 7
+  },
+  {
+   "id": "623c3c1f37b4b31470357737",
+   "name": "SV-98 CNC Guns OV-SV98 KeyMod handguard",
+   "trey": 7
+  },
+  {
+   "id": "619b5db699fb192e7430664f",
+   "name": "AR-15 Aeroknox AX-15 10.5 inch M-LOK handguard",
+   "trey": 8
+  },
+  {
+   "id": "595cf16b86f77427440c32e2",
+   "name": "AR-15 War Sport LVOA-S handguard (Black)",
+   "trey": 8
+  },
+  {
+   "id": "6895bd19d55f0ebf6a0c0306",
+   "name": "AR-15 Radian Model 1 14 inch handguard",
+   "trey": 9
+  },
+  {
+   "id": "5c78f2612e221600114c9f0d",
+   "name": "AR-15 SAI 10 inch QD Rail handguard",
+   "trey": 9
+  },
+  {
+   "id": "595cfa8b86f77427437e845b",
+   "name": "AR-15 War Sport LVOA-C handguard (Black)",
+   "trey": 9
+  },
+  {
+   "id": "5c17664f2e2216398b5a7e3c",
+   "name": "AK Vltor CMRD KeyMod handguard",
+   "trey": 9
+  },
+  {
+   "id": "5a957c3fa2750c00137fa5f7",
+   "name": "AKS-74U CAA XRSU47SU tactical handguard",
+   "trey": 9
+  },
+  {
+   "id": "57cffd8224597763b03fc609",
+   "name": "AK Magpul MOE AKM handguard (FDE)",
+   "trey": 9
+  },
+  {
+   "id": "5b7bedd75acfc43d825283f9",
+   "name": "SA58/FAL Vltor CASV-FAL handguard",
+   "trey": 9
+  },
+  {
+   "id": "5d4405f0a4b9361e6a4e6bd9",
+   "name": "AR-15 Lone Star Ion Lite handguard",
+   "trey": 10
+  },
+  {
+   "id": "5c78f2492e221600114c9f04",
+   "name": "AR-15 SAI 14.5 inch QD Rail handguard",
+   "trey": 10
+  },
+  {
+   "id": "67405fd0812f476fb2020066",
+   "name": "Sako TRG M10 M-LOK 15 inch handguard assembly",
+   "trey": 10
+  },
+  {
+   "id": "5b80242286f77429445e0b47",
+   "name": "AK Hexagon tubular handguard (Anodized Red)",
+   "trey": 10
+  }
+ ],
+ "round3": [
+  {
+   "id": "6194f5d418a3974e5e7421ef",
+   "name": "HK USP Elite .45 ACP pistol slide",
+   "group": "HK USP .45 pistol: slides (every one that fits)",
+   "trey": "S-",
+   "note": "This is a recoil slide. so the rank should be higher, DEFINITELY not C. You are weighing Ergo TOO muc hstill. We like less recoil it looks like you're favoring more recoil.  The 1 ergo does NOT out weigh the recoil decrease. This basically tells usthat the HK is moreso meant to be a -recoil weapon and NOT so much ergo."
+  },
+  {
+   "id": "6194f5722d2c397d6600348f",
+   "name": "HK USP Expert .45 ACP pistol slide",
+   "group": "HK USP .45 pistol: slides (every one that fits)",
+   "trey": "A+",
+   "note": null
+  },
+  {
+   "id": "6193d382ed0429009f543e65",
+   "name": "HK USP .45 ACP pistol slide",
+   "group": "HK USP .45 pistol: slides (every one that fits)",
+   "trey": "B+",
+   "note": null
+  },
+  {
+   "id": "6194f41f9fb0c665d5490e75",
+   "name": "HK USP Tactical .45 ACP pistol slide",
+   "group": "HK USP .45 pistol: slides (every one that fits)",
+   "trey": "B+",
+   "note": null
+  },
+  {
+   "id": "6194f5a318a3974e5e7421eb",
+   "name": "HK USP Match .45 ACP pistol slide",
+   "group": "HK USP .45 pistol: slides (every one that fits)",
+   "trey": "B+",
+   "note": null
+  },
+  {
+   "id": "5bffef760db8340019668fe4",
+   "name": "P226 Hogue G10 Chain Link pistol grip",
+   "group": "SIG P226R pistol: pistol grips (every one that fits)",
+   "trey": "S",
+   "note": "looks good, all ergo so this is straightforward, my ranks match yours."
+  },
+  {
+   "id": "5b39ffbd5acfc47a8773fb06",
+   "name": "P226 Hogue Rubberized pistol grip",
+   "group": "SIG P226R pistol: pistol grips (every one that fits)",
+   "trey": "A",
+   "note": null
+  },
+  {
+   "id": "5c0006470db834001a6697fe",
+   "name": "P226 Emperor Scorpion pistol grip",
+   "group": "SIG P226R pistol: pistol grips (every one that fits)",
+   "trey": "B",
+   "note": null
+  },
+  {
+   "id": "5c00076d0db834001d23ee1f",
+   "name": "P226 Stainless Elite Wooden pistol grip",
+   "group": "SIG P226R pistol: pistol grips (every one that fits)",
+   "trey": "B",
+   "note": null
+  },
+  {
+   "id": "5bffec120db834001c38f5fa",
+   "name": "P226 Axelson Tactical MK25 pistol grip",
+   "group": "SIG P226R pistol: pistol grips (every one that fits)",
+   "trey": "C",
+   "note": null
+  },
+  {
+   "id": "56d5a2bbd2720bb8418b456a",
+   "name": "P226 polymer pistol grip (Black)",
+   "group": "SIG P226R pistol: pistol grips (every one that fits)",
+   "trey": "F",
+   "note": null
+  },
+  {
+   "id": "57c9a89124597704ee6faec1",
+   "name": "P226 Combat pistol grip (FDE)",
+   "group": "SIG P226R pistol: pistol grips (every one that fits)",
+   "trey": "F",
+   "note": null
+  },
+  {
+   "id": "669924a69950f5f4cd060295",
+   "name": "UZI Type 6 buttstock",
+   "group": "UZI submachine gun: stocks (every one that fits)",
+   "trey": null,
+   "note": "rankings for type6-3 look accurate."
+  },
+  {
+   "id": "6699249f3c4fda6471005cba",
+   "name": "UZI Type 5 buttstock",
+   "group": "UZI submachine gun: stocks (every one that fits)",
+   "trey": null,
+   "note": null
+  },
+  {
+   "id": "6698c9e07356874dfe0a0b88",
+   "name": "UZI Type 7 buttstock",
+   "group": "UZI submachine gun: stocks (every one that fits)",
+   "trey": null,
+   "note": null
+  },
+  {
+   "id": "6698c9ed36ba38d291017713",
+   "name": "UZI Type 3 buttstock",
+   "group": "UZI submachine gun: stocks (every one that fits)",
+   "trey": null,
+   "note": null
+  },
+  {
+   "id": "66992f4db9f31ddda10dd1c8",
+   "name": "UZI StormWerkz stock adapter",
+   "group": "UZI submachine gun: stocks (every one that fits)",
+   "trey": "=",
+   "note": null
+  },
+  {
+   "id": "5a32a064c4a28200741e22de",
+   "name": "SilencerCo Osprey 9 9x19 sound suppressor",
+   "group": "Vityaz 9mm submachine gun: muzzle devices (every one that fits)",
+   "trey": "A",
+   "note": "Technically these are muzzle breaks vs suppresors. Not the same type of muzzle attachment. Im ranking them as separate things."
+  },
+  {
+   "id": "5998598e86f7740b3f498a86",
+   "name": "Saiga-9 9x19 muzzle brake-compensator",
+   "group": "Vityaz 9mm submachine gun: muzzle devices (every one that fits)",
+   "trey": "A",
+   "note": "this is a dogshit dogs hit dogshit item, WHY would you rank it S? "
+  },
+  {
+   "id": "5c6165902e22160010261b28",
+   "name": "SIG Sauer SRD9 9x19 sound suppressor",
+   "group": "Vityaz 9mm submachine gun: muzzle devices (every one that fits)",
+   "trey": "B+",
+   "note": null
+  },
+  {
+   "id": "59bfc5c886f7743bf6794e62",
+   "name": "PP-19-01 Vityaz 9x19 sound suppressor",
+   "group": "Vityaz 9mm submachine gun: muzzle devices (every one that fits)",
+   "trey": "B",
+   "note": "Suppresors prioritize sound suppression and recoil decrease. The ergo decrease is a necessary evil so we focus on how much ergo is decreased vs how much recoil decrease we get."
+  },
+  {
+   "id": "5998597786f77414ea6da093",
+   "name": "PP-19-01 Vityaz 9x19 muzzle brake-compensator",
+   "group": "Vityaz 9mm submachine gun: muzzle devices (every one that fits)",
+   "trey": "B",
+   "note": null
+  },
+  {
+   "id": "5a9fb739a2750c003215717f",
+   "name": "Rotor 43 9x19 sound suppressor",
+   "group": "Vityaz 9mm submachine gun: muzzle devices (every one that fits)",
+   "trey": "C",
+   "note": null
+  },
+  {
+   "id": "5894a13e86f7742405482982",
+   "name": "SIG Sauer Collapsing/Telescoping Stock",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "S",
+   "note": null
+  },
+  {
+   "id": "5c5db6ee2e221600113fba54",
+   "name": "MPX/MCX Maxim Defense CQB stock",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "S-",
+   "note": "COMPARED to the other S item, we value the loss in ergo more than the increase in recoil. -2 ergo is not worth +3 recoil comapred to the 17/-18 stock. So this one drops by half a letter grade"
+  },
+  {
+   "id": "6686717ffb75ee4a5e02eb19",
+   "name": "UZI PRO A3 Tactical Modular Folding Brace",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "A",
+   "note": "A, good. The lossin recoil compared to the one we just ranked, row41, is obviously drastically lower, but the ergo is still the main priority. Still a good item comapred to all the other ones"
+  },
+  {
+   "id": "6761496fe2cf1419500357e9",
+   "name": "SB Tactical MPX Pistol Stabilizing Brace",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "A",
+   "note": null
+  },
+  {
+   "id": "5fbcc429900b1d5091531dd7",
+   "name": "SIG Sauer Telescoping/Folding Stock",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "A",
+   "note": "this one is obviously a recoil stock. The ergo is not ideal compared to other options but instead of being B the recoil brings it up to an A, really I should give it an A+ because it's best-in-slot as a recoil reducing part that also has recoil. But I just don’t value recoil reduction enough to do that, so A flat."
+  },
+  {
+   "id": "5fbcc437d724d907e2077d5c",
+   "name": "SIG Sauer Thin Side-Folding Stock",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "B",
+   "note": "Good B's. these are recoil reduection but ergo is still more important than reducing recoil in most situations."
+  },
+  {
+   "id": "5c5db6f82e2216003a0fe914",
+   "name": "MPX/MCX PMM ULSS stock",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "B",
+   "note": null
+  },
+  {
+   "id": "58ac1bf086f77420ed183f9f",
+   "name": "SIG Sauer Folding Knuckle Stock Adapter",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "=",
+   "note": "stock adapter is NOT a stock. The stock adapter is requried for the buttstock to be installed. They should not be compared against each other. The value for stock adapters is if there's other options, costvs availability, etc."
+  },
+  {
+   "id": "6529348224cbe3c74a05e5c4",
+   "name": "SIG Sauer Locking Stock Hinge Assembly",
+   "group": "SIG MPX submachine gun: stocks (every one that fits)",
+   "trey": "=",
+   "note": "stock adapter is NOT a stock. The stock adapter is requried for the buttstock to be installed. They should not be compared against each other. The value for stock adapters is if there's other options, costvs availability, etc."
+  }
+ ],
+ "round3_source": "Trey's ranks, 2026-12-14, G:/My Drive/SupplementalCourseDocs/_EFT/EFT-mod-ranks-round-3-same-gun.xlsx: five gun-specific groups ranked for that gun. '=' means a stock adapter, which he says is not a stock and is not ranked against stocks.",
+ "round3_notes": [
+  "stock adapter is NOT a stock. The stock adapter is requried for the buttstock to be installed. They should not be compared against each other. The value for stock adapters is if there's other options, costvs availability, etc."
+ ]
+}

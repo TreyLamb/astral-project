@@ -97,7 +97,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   color: #e0e0e0;
   margin-bottom: 3px;
   white-space: nowrap;
@@ -105,11 +105,11 @@
 
 .gm-mon-level {
   color: #aaa;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .gm-hp-label {
-  font-size: 11px;
+  font-size: 13px;
   color: #aaa;
   margin-bottom: 2px;
 }
@@ -133,7 +133,7 @@
 .gm-hp-bar-fill.low   { background: #f44336; }
 
 .gm-hp-numbers {
-  font-size: 11px;
+  font-size: 13px;
   color: #ccc;
   text-align: right;
   margin-top: 2px;
@@ -161,7 +161,7 @@
   border-top: 2px solid rgba(255,255,255,0.1);
   min-height: 100px;
   padding: 20px 24px;
-  font-size: 14px;
+  font-size: 16px;
   color: #e8e8e8;
   line-height: 1.9;
   position: relative;
@@ -190,7 +190,7 @@
   border-radius: 3px;
   color: #e0e0e0;
   font-family: 'Press Start 2P', monospace;
-  font-size: 14px;
+  font-size: 16px;
   padding: 12px 16px;
   cursor: pointer;
   transition: background 0.1s, color 0.1s;
@@ -211,8 +211,8 @@
 
 .gm-menu-btn.selected { background: rgba(126,200,227,0.15); border-color: rgba(126,200,227,0.6); color: #7ec8e3; }
 .gm-menu-btn.selected::before { opacity: 1; }
-.gm-menu-key { font-size: 10px; color: rgba(255,255,255,0.3); margin-left: 4px; }
-.gm-kb-hint  { font-size: 10px; color: rgba(255,255,255,0.3); }
+.gm-menu-key { font-size: 12px; color: rgba(255,255,255,0.3); margin-left: 4px; }
+.gm-kb-hint  { font-size: 12px; color: rgba(255,255,255,0.3); }
 
 .gm-menu-btn:hover::before,
 .gm-menu-btn:focus::before {
@@ -234,7 +234,7 @@
 }
 
 .gm-move-chip {
-  font-size: 12px;
+  font-size: 14px;
   color: #7ec8e3;
   background: rgba(126,200,227,0.08);
   border: 1px solid rgba(126,200,227,0.2);
@@ -246,7 +246,7 @@
 .gm-move-chip .gm-move-hint {
   display: block;
   color: rgba(255,255,255,0.55);
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 3px;
 }
 
@@ -267,7 +267,7 @@
 
 .gm-terminal-prompt {
   color: #7ec8e3;
-  font-size: 14px;
+  font-size: 16px;
   white-space: nowrap;
 }
 
@@ -278,13 +278,13 @@
   outline: none;
   color: #e8e8e8;
   font-family: 'Press Start 2P', monospace;
-  font-size: 14px;
+  font-size: 16px;
   caret-color: #7ec8e3;
 }
 
 .gm-error-text {
   color: #f44336;
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 4px;
   line-height: 1.5;
 }
@@ -294,7 +294,7 @@
   border: none;
   color: rgba(255,255,255,0.4);
   font-family: 'Press Start 2P', monospace;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   margin-top: 4px;
   padding: 0;
@@ -315,7 +315,7 @@
 }
 
 .gm-title {
-  font-size: 36px;
+  font-size: 38px;
   color: #7ec8e3;
   text-shadow: 0 0 12px rgba(126,200,227,0.6), 2px 2px 0 #0a2a44;
   text-align: center;
@@ -324,7 +324,7 @@
 }
 
 .gm-subtitle {
-  font-size: 13px;
+  font-size: 15px;
   color: rgba(255,255,255,0.35);
   text-align: center;
 }
@@ -335,7 +335,7 @@
   border-radius: 3px;
   color: #7ec8e3;
   font-family: 'Press Start 2P', monospace;
-  font-size: 14px;
+  font-size: 16px;
   padding: 14px 24px;
   cursor: pointer;
   transition: background 0.15s, transform 0.05s;
@@ -372,8 +372,8 @@
 }
 
 .gm-starter-sprite { display: block; margin-bottom: 4px; }
-.gm-starter-name   { font-size: 12px; color: #e0e0e0; }
-.gm-starter-type   { font-size: 11px; color: #888; margin-top: 2px; }
+.gm-starter-name   { font-size: 14px; color: #e0e0e0; }
+.gm-starter-type   { font-size: 13px; color: #888; margin-top: 2px; }
 
 /* ── OVERWORLD ── */
 .gm-overworld {
@@ -390,7 +390,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   color: #aaa;
 }
 
@@ -405,7 +405,7 @@
 }
 
 .gm-ow-desc {
-  font-size: 13px;
+  font-size: 15px;
   color: #ccc;
   line-height: 1.8;
   margin-bottom: 6px;
@@ -423,7 +423,7 @@
   border-radius: 3px;
   color: #e0e0e0;
   font-family: 'Press Start 2P', monospace;
-  font-size: 13px;
+  font-size: 15px;
   padding: 10px 12px;
   cursor: pointer;
   text-align: left;
@@ -443,14 +443,14 @@
   padding: 5px 8px;
   display: flex;
   gap: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: #777;
 }
 
 .gm-ow-money { color: #ffd700; }
-.gm-ow-log   { font-size: 13px; color: #ffd700; margin-top: 6px; line-height: 1.8; }
-.gm-qty-btn  { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #aaa; font-family: 'Press Start 2P',monospace; font-size: 11px; padding: 3px 8px; cursor: pointer; border-radius: 2px; }
-.gm-qty-val  { font-size: 11px; color: #e0e0e0; min-width: 14px; text-align: center; }
+.gm-ow-log   { font-size: 15px; color: #ffd700; margin-top: 6px; line-height: 1.8; }
+.gm-qty-btn  { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #aaa; font-family: 'Press Start 2P',monospace; font-size: 13px; padding: 3px 8px; cursor: pointer; border-radius: 2px; }
+.gm-qty-val  { font-size: 13px; color: #e0e0e0; min-width: 14px; text-align: center; }
 
 /* ── PARTY / BAG ── */
 .gm-party-list {
@@ -474,8 +474,8 @@
 .gm-party-sprite { display: flex; align-items: center; }
 
 .gm-party-info { flex: 1; }
-.gm-party-name { font-size: 13px; color: #e0e0e0; }
-.gm-party-stats { font-size: 11px; color: #888; margin-top: 2px; }
+.gm-party-name { font-size: 15px; color: #e0e0e0; }
+.gm-party-stats { font-size: 13px; color: #888; margin-top: 2px; }
 
 /* ── LEVEL UP SCREEN ── */
 .gm-levelup {
@@ -490,8 +490,8 @@
 }
 
 .gm-levelup-sprite { display: flex; align-items: center; justify-content: center; }
-.gm-levelup-text   { font-size: 20px; color: #ffd700; text-align: center; }
-.gm-levelup-sub    { font-size: 13px; color: #ccc; text-align: center; line-height: 1.8; }
+.gm-levelup-text   { font-size: 22px; color: #ffd700; text-align: center; }
+.gm-levelup-sub    { font-size: 15px; color: #ccc; text-align: center; line-height: 1.8; }
 
 /* ── EVOLVE SCREEN ── */
 .gm-evolve {
@@ -517,11 +517,11 @@
   gap: 16px;
 }
 
-.gm-evolve-arrow { font-size: 1.5rem; color: #7ec8e3; }
-.gm-evolve-text  { font-size: 14px; color: #e0e0e0; text-align: center; }
+.gm-evolve-arrow { font-size: 1.625rem; color: #7ec8e3; }
+.gm-evolve-text  { font-size: 16px; color: #e0e0e0; text-align: center; }
 
 /* ── Type badge colors ── */
-.gm-type { font-size: 11px; border-radius: 2px; padding: 1px 4px; }
+.gm-type { font-size: 13px; border-radius: 2px; padding: 1px 4px; }
 .gm-type-FILE    { background: #5d8a5e; color: #e0f0e0; }
 .gm-type-PROCESS { background: #7c5cbf; color: #f0e0ff; }
 .gm-type-NETWORK { background: #1a6091; color: #d0e8ff; }
@@ -529,7 +529,7 @@
 
 /* ── Utility ── */
 .gm-press-a {
-  font-size: 14px;
+  font-size: 16px;
   color: rgba(255,255,255,0.4);
   animation: gm-blink 1s step-end infinite;
   margin-top: 4px;

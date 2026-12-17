@@ -1,8 +1,9 @@
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
-import { useEft } from '../eftContext';
+import { useEft, usePanelOpen } from '../eftContext';
 import {
   stationKey, pendingLevels, buildShoppingList, filterRows, groupRows, traderBeatsFlea, sortShoppingRows,
+  levelSections,
 } from '../eftHideoutLogic';
 import { Seg, Panel, Counter, ItemCell, useItemDetail, fmtRub, fmtShort } from '../EftBits';
 import { itemIcon } from '../eftApi';
@@ -194,10 +195,9 @@ export default function ShoppingListView() {
       </div>
 
       {mode === 'mine' ? (
-        <>
-          <MyListPanels />
+        <MyListPanels>
           <HideoutList rows={rows} setHave={setHave} openItem={openItem} sort={sort} />
-        </>
+        </MyListPanels>
       ) : null}
 
       {mode === 'order' ? <BuildOrderPanels /> : null}
@@ -458,102 +458,93 @@ function Row({ row, setHave, openItem }) {
 }
 
 /**
- * The derived hideout list, as one flat run of rows at the bottom of the page.
+ * The derived hideout list under the hand-built lists (Trey picked this layout, 2026-12-17).
  *
- * On the station question: showing every station that wants an item is what
- * made the old table's last column a wall of chips, and hiding it entirely
- * loses the one thing you'd want to know. So the middle ground — one station
- * gets named outright, several collapse to "3 stations" with the full list in
- * the tooltip. The common case reads at a glance and the messy case never
- * takes more than one chip's worth of room.
+ * One SUMMED row per item, split by level only where levels do not overlap (levelSections): Total
+ * for items several levels want, then one column per level for the rest. The sections sit side by
+ * side as columns, so a row is just picture, name, need and the have counter, with no wide gap
+ * between the name and its numbers. Which stations want an item is in the row's tooltip; Trey had
+ * the second line that spelled it out removed as too much.
  */
 function HideoutList({ rows, setHave, openItem, sort }) {
   const [openOnly, setOpenOnly] = useState(true);
+  const [query, setQuery] = useState('');
+  const panel = usePanelOpen('hideout');
 
-  const shown = useMemo(
-    () => sortShoppingRows(openOnly ? rows.filter((r) => !r.done) : rows, sort),
-    [rows, openOnly, sort],
-  );
+  const sections = useMemo(() => {
+    const shown = filterRows(rows, { search: query, hideOwned: openOnly });
+    const out = levelSections(shown.filter((r) => !r.done))
+      .map((sec) => ({ ...sec, rows: sortShoppingRows(sec.rows, sort) }));
+    const done = shown.filter((r) => r.done);
+    if (done.length) out.push({ key: 'done', title: 'Already have', note: 'every one collected', rows: sortShoppingRows(done, sort) });
+    return out;
+  }, [rows, query, openOnly, sort]);
 
-  // Sorted by level, the list breaks into "Level 1 / Level 2 / …" runs so the
-  // order reads at a glance — the For column, the only other place a level
-  // shows, is hidden on a phone.
-  const sectionOf = (row) => {
-    if (sort !== 'level') return null;
-    return row.done ? 'Already have' : `Level ${row.minLevel}`;
-  };
+  const got = rows.filter((r) => r.done).length;
 
   return (
-    <section className="eft-panel eft-hideoutlist">
-      <header className="eft-panel-head">
-        <h2>Hideout shopping list</h2>
-        <div className="eft-spacer" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="eft-note">everything your station targets still need</span>
+    <Panel
+      className="eft-hideoutlist"
+      title="Hideout shopping list"
+      collapsible
+      minimize
+      {...panel}
+      summary={`${rows.length} item${rows.length === 1 ? '' : 's'} · ${got} got`}
+      actions={(
+        <>
+          <input
+            className="eft-input eft-hlist-search"
+            placeholder="Filter items…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
           <label className="eft-checkline">
             <input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} />
             Hide what I have
           </label>
-          <span className="eft-chip eft-is-met">{rows.filter((r) => r.done).length}/{rows.length} got</span>
+          <span className="eft-chip eft-is-met">{got}/{rows.length} got</span>
+        </>
+      )}
+    >
+      {!sections.length ? (
+        <div className="eft-empty">
+          {query.trim() ? `No hideout item matches “${query.trim()}”.`
+            : rows.length ? 'Everything on the hideout list is covered.'
+              : 'Nothing outstanding — set some station targets on the Hideout tab.'}
         </div>
-      </header>
-
-      <div className="eft-panel-body">
-        {!shown.length ? (
-          <div className="eft-empty">
-            {rows.length ? 'Everything on the hideout list is covered.' : 'Nothing outstanding — set some station targets on the Hideout tab.'}
-          </div>
-        ) : (
-          <ul className="eft-llist">
-            <li className="eft-hrow eft-lrow-head">
-              <span className="eft-lrow-item">Item</span>
-              <span className="eft-hrow-need">Need</span>
-              <span className="eft-lrow-count">Have</span>
-              <span className="eft-hrow-for">For</span>
-            </li>
-            {shown.map((row, i) => {
-              const stations = [...new Set(row.sources.map((s) => s.stationName))];
-              const lvls = [...new Set(row.sources.map((s) => s.level))].sort((a, b) => a - b);
-              const where = row.sources.map((s) => `${s.stationName} level ${s.level} — ${s.count}`).join('\n');
-              const section = sectionOf(row);
-              const heading = section && section !== (i ? sectionOf(shown[i - 1]) : null);
-              return (
-                <Fragment key={row.itemId}>
-                  {heading ? <li className="eft-hrow-sect">{section}</li> : null}
-                  <li className={`eft-hrow${row.done ? ' eft-is-done' : ''}`}>
-                    <div className="eft-lrow-item">
+      ) : (
+        <div className="eft-hcols">
+          {sections.map((sec) => (
+            <section key={sec.key} className="eft-hcol">
+              <header className="eft-hcol-head">
+                <h3>{sec.title}</h3>
+                <span className="eft-hcol-count">{sec.rows.length} item{sec.rows.length === 1 ? '' : 's'}</span>
+              </header>
+              <p className="eft-hcol-note">{sec.note}</p>
+              <ul className="eft-hcol-list">
+                {sec.rows.map((row) => (
+                  <li key={row.itemId} className={`eft-hrow${row.done ? ' eft-is-done' : ''}`}
+                    title={row.sources.map((s) => `${s.stationName} level ${s.level}: ${s.count}`).join('\n')}>
+                    <div className="eft-hrow-item">
                       <img className="eft-lrow-icon" src={itemIcon(row.itemId)} alt="" loading="lazy"
                         onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-                      <button type="button" className="eft-hrow-name" title={row.name}
+                      {/* FIR rides inside the name text, so the name gets the whole width and the
+                          tag only wraps when the name itself does. */}
+                      <button type="button" className="eft-hrow-name"
                         onClick={row.item ? () => openItem(row.item) : undefined}>
                         {row.name}
+                        {row.fir ? <span className="eft-chip eft-is-fir">FIR</span> : null}
                       </button>
-                      {row.fir ? <span className="eft-chip eft-is-fir">FIR</span> : null}
                     </div>
-
                     <span className="eft-hrow-need">{row.needed}</span>
-
-                    <div className="eft-lrow-count">
-                      <Counter value={row.have} max={row.needed * 4} onChange={(n) => setHave(row.itemId, n)} />
-                    </div>
-
-                    <span className="eft-hrow-for">
-                      {stations.length === 1 ? (
-                        <span className="eft-chip" title={where}>
-                          <span className="eft-hrow-station">{stations[0]}</span>{lvls.join('/')}
-                        </span>
-                      ) : (
-                        <span className="eft-chip" title={where}>
-                          {stations.length} stations · from {lvls[0]}
-                        </span>
-                      )}
-                    </span>
+                    <Counter value={row.have} max={row.needed * 4} onChange={(n) => setHave(row.itemId, n)} />
                   </li>
-                </Fragment>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-    </section>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+    </Panel>
   );
 }

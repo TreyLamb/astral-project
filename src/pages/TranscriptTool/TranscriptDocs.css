@@ -32,7 +32,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   color: var(--tt-dim);
 }
 .tt-doc-dot {
@@ -51,14 +51,14 @@
 .tt-doc-status-error .tt-doc-dot { background: var(--tt-fail); }
 
 .tt-doc-err {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: #f0a3af;
   background: rgba(226, 88, 106, 0.12);
   border: 1px solid rgba(226, 88, 106, 0.4);
   border-radius: 7px;
   padding: 8px 12px;
 }
-.tt-doc-hint { font-size: 0.75rem; color: var(--tt-dim); }
+.tt-doc-hint { font-size: 0.875rem; color: var(--tt-dim); }
 
 /* Source and preview side by side while editing; stacked on a phone, where
    two half-width columns would leave neither usable. */
@@ -70,7 +70,7 @@
 }
 .tt-doc-editor {
   font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   line-height: 1.6;
   min-height: 60vh;
   padding: 18px;
@@ -97,7 +97,7 @@
   background: var(--tt-panel-2);
   color: var(--tt-dim);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -123,14 +123,14 @@
 }
 
 .tt-doc-content h1 {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 800;
   margin: 0 0 6px;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 .tt-doc-content h2 {
-  font-size: 1.08rem;
+  font-size: 1.205rem;
   font-weight: 800;
   margin: 30px 0 12px;
   color: var(--tt-accent);
@@ -139,16 +139,16 @@
   text-wrap: balance;
 }
 .tt-doc-content h3 {
-  font-size: 0.96rem;
+  font-size: 1.085rem;
   font-weight: 700;
   margin: 20px 0 8px;
   color: var(--tt-text);
 }
-.tt-doc-content p { margin: 0 0 13px; font-size: 0.92rem; }
+.tt-doc-content p { margin: 0 0 13px; font-size: 1.045rem; }
 .tt-doc-content strong { color: var(--tt-accent); font-weight: 700; }
 .tt-doc-content em { color: var(--tt-dim); font-style: italic; }
 .tt-doc-content ul,
-.tt-doc-content ol { margin: 0 0 14px; padding-left: 22px; font-size: 0.92rem; }
+.tt-doc-content ol { margin: 0 0 14px; padding-left: 22px; font-size: 1.045rem; }
 .tt-doc-content li { margin-bottom: 5px; }
 .tt-doc-content li::marker { color: var(--tt-dim); }
 .tt-doc-content hr { border: none; border-top: 1px solid var(--tt-line); margin: 26px 0; }
@@ -193,7 +193,7 @@
 .tt-doc-content table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 0.84rem;
+  font-size: 0.965rem;
   font-variant-numeric: tabular-nums;
 }
 .tt-doc-content th,
@@ -214,6 +214,6 @@
 @media (max-width: 720px) {
   .tt-docs { padding: 0 12px 22px; }
   .tt-doc-content { padding: 16px; }
-  .tt-doc-content h1 { font-size: 1.22rem; }
-  .tt-doc-content h2 { font-size: 1rem; }
+  .tt-doc-content h1 { font-size: 1.345rem; }
+  .tt-doc-content h2 { font-size: 1.125rem; }
 }

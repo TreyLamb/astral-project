@@ -32,12 +32,12 @@
   text-align: center;
   padding: 3rem 1rem;
   color: var(--stash-text-dim);
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .stash-empty-small {
   padding: 1rem;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 
 /* Header */
@@ -57,7 +57,7 @@
 }
 
 .stash-title {
-  font-size: 2.75rem;
+  font-size: 2.875rem;
   font-weight: 300;
   letter-spacing: 3px;
   margin-bottom: 0.4rem;
@@ -68,7 +68,7 @@
 }
 
 .stash-subtitle {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: var(--stash-text-dim);
   letter-spacing: 0.5px;
   margin-bottom: 1.5rem;
@@ -85,7 +85,7 @@
   padding: 0.7rem 1.25rem;
   background: rgba(255, 255, 255, 0.05);
   color: var(--stash-text-dimmer);
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   letter-spacing: 0.4px;
   border-radius: 8px;
   border: 1px solid var(--stash-panel-border);
@@ -134,7 +134,7 @@
 }
 
 .stash-section-label {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--stash-teal);
@@ -153,7 +153,7 @@
   background: rgba(255, 255, 255, 0.05);
   color: var(--stash-text-dim);
   cursor: pointer;
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   border-radius: 8px;
   border: 1px solid var(--stash-panel-border);
   transition: all 0.25s ease;
@@ -195,7 +195,7 @@
   background: none;
   border: none;
   color: var(--stash-text-dim);
-  font-size: 1.3rem;
+  font-size: 1.425rem;
   line-height: 1;
   cursor: pointer;
   padding: 0.15rem 0.5rem;
@@ -216,7 +216,7 @@
   color: var(--stash-text);
   border: 1px solid var(--stash-panel-border);
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   font-family: inherit;
   transition: all 0.25s ease;
   width: 100%;
@@ -246,7 +246,7 @@
   background: var(--stash-amber-soft);
   border: 1px solid rgba(227, 168, 87, 0.35);
   border-radius: 12px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--stash-amber);
   white-space: nowrap;
 }
@@ -256,7 +256,7 @@
   border: none;
   color: var(--stash-teal);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   padding: 0;
   text-decoration: none;
   font-family: inherit;
@@ -304,7 +304,7 @@
 
 .stash-inventory-count {
   color: var(--stash-text-dimmer);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 
 /* ~4/5 the size of .stash-tab (padding 0.7rem 1.25rem, font 0.9rem). */
@@ -312,7 +312,7 @@
   padding: 0.56rem 1rem;
   background: rgba(255, 255, 255, 0.05);
   color: var(--stash-text-dimmer);
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   letter-spacing: 0.3px;
   border-radius: 8px;
   border: 1px solid var(--stash-panel-border);
@@ -377,7 +377,7 @@
 .stash-field > span {
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  font-size: 0.7rem;
+  font-size: 0.825rem;
 }
 
 .stash-field-row {
@@ -421,13 +421,13 @@
 
 .stash-item-name {
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: 1.145rem;
   color: var(--stash-text);
 }
 
 .stash-item-qty {
   color: var(--stash-text-dim);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 
 .stash-item-location {
@@ -438,12 +438,12 @@
 .stash-item-unplaced {
   color: var(--stash-text-dimmer);
   font-style: italic;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 
 .stash-item-desc {
   color: var(--stash-text-dim);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   margin: 0.3rem 0;
 }
 
@@ -465,13 +465,13 @@
   border-collapse: collapse;
   background: var(--stash-panel-bg);
   backdrop-filter: blur(var(--stash-blur-sm));
-  font-size: 0.88rem;
+  font-size: 1.005rem;
 }
 
 .stash-inv-table th {
   text-align: left;
   padding: 0.7rem 0.9rem;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: var(--stash-text-dimmer);
@@ -555,7 +555,7 @@
 }
 
 .stash-room-group-count {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: var(--stash-text-dimmer);
   background: rgba(255, 255, 255, 0.06);
   padding: 0.15rem 0.55rem;
@@ -591,7 +591,7 @@
 
 .stash-sub-location {
   color: var(--stash-teal);
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   white-space: nowrap;
 }
 
@@ -652,7 +652,7 @@
 
 .stash-breadcrumb-popover-caption {
   margin-top: 0.45rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--stash-text-dim);
   text-align: center;
 }
@@ -891,7 +891,7 @@
   text-transform: none;
   letter-spacing: 0;
   color: var(--stash-amber);
-  font-size: 0.72rem;
+  font-size: 0.845rem;
 }
 
 .stash-focused-item {
@@ -908,7 +908,7 @@
 }
 
 .stash-focused-item-name {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   font-weight: 600;
   color: var(--stash-amber);
   margin: 0.3rem 0 0.5rem;
@@ -922,7 +922,7 @@
 }
 
 .stash-focused-item-location {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: var(--stash-text-dim);
   margin-top: 0.5rem;
 }
@@ -942,7 +942,7 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--stash-panel-border);
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   color: var(--stash-text-dim);
 }
 
@@ -1013,7 +1013,7 @@
 
 .stash-room-name-input {
   flex: 1;
-  font-size: 1.02rem;
+  font-size: 1.145rem;
   font-weight: 600;
 }
 
@@ -1075,7 +1075,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: var(--stash-text-dim);
   margin: 0.6rem 0;
 }
@@ -1107,7 +1107,7 @@
 }
 
 .stash-app-wide .stash-title {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   letter-spacing: 2px;
   margin-bottom: 0;
 }
@@ -1185,7 +1185,7 @@
   border-right: none;
   border-radius: var(--stash-radius) 0 0 var(--stash-radius);
   color: var(--stash-text-dim);
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   letter-spacing: 1px;
   text-transform: uppercase;
   cursor: pointer;
@@ -1221,7 +1221,7 @@
   background: transparent;
   color: var(--stash-text-dim);
   border-radius: calc(var(--stash-radius) - 4px);
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -1238,7 +1238,7 @@
 
 .stash-mode-hint {
   flex: 1 1 100%;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--stash-text-dimmer);
 }
 
@@ -1262,7 +1262,7 @@
   border: none;
   border-radius: calc(var(--stash-radius) - 4px);
   color: var(--stash-text-dim);
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -1273,7 +1273,7 @@
 }
 
 .stash-zoom-btn-wide {
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   padding: 0.35rem 0.6rem;
 }
 
@@ -1294,19 +1294,19 @@
 }
 
 .stash-map-hovercard-title {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 500;
   color: var(--stash-text);
 }
 
 .stash-map-hovercard-sub {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--stash-text-dimmer);
   margin-bottom: 0.5rem;
 }
 
 .stash-map-hovercard-empty {
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   color: var(--stash-text-dimmer);
   font-style: italic;
 }
@@ -1324,7 +1324,7 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
 }
 
 .stash-map-hovercard-name {
@@ -1339,14 +1339,14 @@
 }
 
 .stash-map-hovercard-more {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--stash-text-dimmer);
   padding-top: 0.2rem;
 }
 
 .stash-cell-item-label,
 .stash-zone-item-label {
-  font-size: 9px;
+  font-size: 11px;
   fill: rgba(238, 241, 247, 0.75);
   pointer-events: none;
 }
@@ -1377,12 +1377,12 @@
 
 .stash-side-item-grip {
   color: var(--stash-text-dimmer);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 
 .stash-side-panel-dnd-hint {
   margin-top: 0.75rem;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--stash-text-dimmer);
   line-height: 1.5;
 }
@@ -1405,13 +1405,13 @@
 }
 
 .stash-side-panel-title {
-  font-size: 1.05rem;
+  font-size: 1.175rem;
   font-weight: 500;
   color: var(--stash-text);
 }
 
 .stash-side-panel-sub {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--stash-text-dimmer);
 }
 
@@ -1434,7 +1434,7 @@
   background: transparent;
   border: none;
   color: var(--stash-text-dim);
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   cursor: pointer;
   text-align: left;
 }
@@ -1485,7 +1485,7 @@
 }
 
 .stash-dupe-bell-icon {
-  font-size: 1.15rem;
+  font-size: 1.275rem;
   line-height: 1;
 }
 
@@ -1502,7 +1502,7 @@
   background: var(--stash-red);
   color: #fff;
   border-radius: 10px;
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   font-weight: 700;
   box-shadow: 0 0 0 2px rgba(18, 22, 31, 0.9);
 }
@@ -1544,7 +1544,7 @@
   border: 1px solid rgba(217, 99, 108, 0.4);
   border-radius: 999px;
   color: #f0a3a9;
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   font-weight: 600;
   line-height: 1.5;
   cursor: pointer;
@@ -1577,7 +1577,7 @@
   border: 1px solid rgba(217, 99, 108, 0.35);
   border-radius: 999px;
   color: #f0a3a9;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   cursor: pointer;
 }
 
@@ -1613,12 +1613,12 @@
 }
 
 .stash-dupe-menu-title {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 500;
 }
 
 .stash-dupe-menu-sub {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--stash-text-dimmer);
 }
 
@@ -1649,11 +1649,11 @@
 }
 
 .stash-dupe-menu-copy-name {
-  font-size: 0.82rem;
+  font-size: 0.945rem;
 }
 
 .stash-dupe-menu-copy-loc {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   color: var(--stash-text-dimmer);
 }
 
@@ -1669,7 +1669,7 @@
   border: 1px solid rgba(79, 176, 165, 0.3);
   border-radius: 8px;
   color: var(--stash-teal);
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   text-align: left;
   cursor: pointer;
 }
@@ -1689,7 +1689,7 @@
 }
 
 .stash-dupe-menu-foot {
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   color: var(--stash-text-dimmer);
   padding-top: 0.3rem;
   border-top: 1px solid var(--stash-panel-border);
@@ -1705,7 +1705,7 @@
 }
 
 .stash-dupe-pattern-lead {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--stash-text-dimmer);
 }
 
@@ -1758,7 +1758,7 @@
 }
 
 .stash-dupe-drawer-title {
-  font-size: 1.35rem;
+  font-size: 1.475rem;
   font-weight: 300;
   letter-spacing: 1px;
   margin: 0;
@@ -1766,7 +1766,7 @@
 
 .stash-dupe-drawer-sub {
   margin: 0.25rem 0 0;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   color: var(--stash-text-dim);
 }
 
@@ -1786,7 +1786,7 @@
   border: 1px solid transparent;
   border-radius: 999px;
   color: var(--stash-text-dimmer);
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   cursor: pointer;
 }
 
@@ -1806,7 +1806,7 @@
   background: var(--stash-red);
   color: #fff;
   border-radius: 9px;
-  font-size: 0.66rem;
+  font-size: 0.785rem;
   font-weight: 700;
   text-align: center;
 }
@@ -1843,14 +1843,14 @@
 }
 
 .stash-dupe-group-name {
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
 }
 
 .stash-dupe-kind {
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -1867,12 +1867,12 @@
 
 .stash-dupe-group-meta {
   margin-left: auto;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   color: var(--stash-text-dimmer);
 }
 
 .stash-dupe-group-reason {
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   color: var(--stash-text-dimmer);
   font-style: italic;
 }
@@ -1890,7 +1890,7 @@
   padding: 0.4rem 0.5rem;
   background: rgba(255, 255, 255, 0.03);
   border-radius: 8px;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   flex-wrap: wrap;
 }
 
@@ -1904,7 +1904,7 @@
 }
 
 .stash-dupe-copy-loc {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
 }
 
 .stash-dupe-copy-action {
@@ -1913,7 +1913,7 @@
   border: 1px solid var(--stash-panel-border);
   border-radius: 999px;
   color: var(--stash-text-dim);
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1944,7 +1944,7 @@
 
 .stash-dupe-rule-hint {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   color: var(--stash-text-dimmer);
   line-height: 1.5;
 }
@@ -1963,7 +1963,7 @@
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--stash-panel-border);
   border-radius: 8px;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   cursor: pointer;
 }
 
@@ -1990,18 +1990,18 @@
   padding: 0.4rem 0.6rem;
   background: rgba(255, 255, 255, 0.03);
   border-radius: 8px;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
 }
 
 .stash-dupe-rule-foot {
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   color: var(--stash-text-dimmer);
   padding-top: 0.5rem;
   border-top: 1px solid var(--stash-panel-border);
 }
 
 .stash-dupe-close {
-  font-size: 1.4rem;
+  font-size: 1.525rem;
 }
 
 /* ---------- Responsive ---------- */
@@ -2016,7 +2016,7 @@
   }
 
   .stash-title {
-    font-size: 2rem;
+    font-size: 2.125rem;
     letter-spacing: 1.5px;
   }
 
@@ -2026,7 +2026,7 @@
 
   .stash-tab {
     padding: 0.55rem 0.9rem;
-    font-size: 0.82rem;
+    font-size: 0.945rem;
   }
 
   .stash-panel {
@@ -2055,7 +2055,7 @@
   }
 
   .stash-inv-table {
-    font-size: 0.8rem;
+    font-size: 0.925rem;
   }
 
   /* Stacked on phones — a 20% rail and a fold-away corner tab are both

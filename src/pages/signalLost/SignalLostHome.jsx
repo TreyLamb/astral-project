@@ -79,7 +79,7 @@ export default function SignalLostHome() {
 
             {confirmNew ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <span style={{ fontSize: '0.7rem', color: '#ffaa00', textAlign: 'center' }}>
+                <span style={{ fontSize: '0.825rem', color: '#ffaa00', textAlign: 'center' }}>
                   ERASE SAVE DATA?
                 </span>
                 <button className="sl-btn sl-btn-danger" onClick={handleNewGame}>

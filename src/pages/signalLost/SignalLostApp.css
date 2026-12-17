@@ -62,7 +62,7 @@
 }
 
 .sl-boot-log {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #00bb66;
   text-align: left;
   width: 100%;
@@ -83,7 +83,7 @@
 }
 
 .sl-title {
-  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-size: calc(clamp(2.5rem, 8vw, 5rem) + 2px);
   color: #00ff88;
   text-shadow:
     0 0 10px #00ff88,
@@ -100,7 +100,7 @@
 }
 
 .sl-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #ffaa00;
   letter-spacing: 0.2em;
   margin-bottom: 3rem;
@@ -117,7 +117,7 @@
 
 .sl-btn {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   letter-spacing: 0.1em;
   padding: 0.75rem 2rem;
   border: 1px solid currentColor;
@@ -187,13 +187,13 @@
   color: #00ff88;
   text-shadow: 0 0 10px #00ff88;
   margin: 0 0 1.5rem;
-  font-size: 1.2rem;
+  font-size: 1.325rem;
   letter-spacing: 0.15em;
 }
 
 .sl-modal p, .sl-modal li {
   color: #88ccaa;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   line-height: 1.7;
   margin-bottom: 0.5rem;
 }
@@ -245,14 +245,14 @@
 }
 
 .sl-hud-label {
-  font-size: 0.55rem;
+  font-size: 0.675rem;
   color: #446655;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .sl-hud-value {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #00ff88;
 }
 
@@ -318,7 +318,7 @@
 
 /* Combo display */
 .sl-combo {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   color: #ffaa00;
   text-shadow: 0 0 10px #ffaa00;
   animation: sl-combo-pop 0.2s ease-out;
@@ -334,14 +334,14 @@
 
 /* Score */
 .sl-score-val {
-  font-size: 1rem;
+  font-size: 1.125rem;
   color: #00ff88;
   text-shadow: 0 0 8px #00ff88;
 }
 
 /* Overdrive banner */
 .sl-overdrive-banner {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   color: #ff4444;
   text-shadow: 0 0 8px #ff4444;
   letter-spacing: 0.1em;
@@ -372,7 +372,7 @@
   align-items: center;
   padding: 0.2rem 0.6rem;
   border-right: 1px solid #001a0a;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   letter-spacing: 0.06em;
   transition: all 0.5s ease;
   min-width: 60px;
@@ -382,14 +382,14 @@
 }
 
 .sl-module-icon {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   margin-bottom: 2px;
   filter: grayscale(1) brightness(0.3);
   transition: filter 0.5s ease;
 }
 
 .sl-module-name {
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   color: #224433;
   letter-spacing: 0.05em;
   transition: color 0.5s ease;
@@ -494,7 +494,7 @@
   padding: 3px 8px;
   border: 1px solid rgba(0, 255, 136, 0.3);
   background: rgba(0, 20, 10, 0.7);
-  font-size: 1rem;
+  font-size: 1.125rem;
   color: #00ff88;
   letter-spacing: 0.05em;
   pointer-events: none;
@@ -551,13 +551,13 @@
 
 /* PHRASE category — dashed border signals it's a multi-word packet */
 .sl-word-packet.phrase {
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   border-style: dashed;
 }
 
 /* LONG category — thicker solid border signals harder target */
 .sl-word-packet.long {
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   border-width: 2px;
 }
 
@@ -590,14 +590,14 @@
 
 .sl-input-prompt {
   color: #00ff88;
-  font-size: 1rem;
+  font-size: 1.125rem;
   flex-shrink: 0;
   text-shadow: 0 0 6px #00ff88;
 }
 
 .sl-terminal-input {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 1rem;
+  font-size: 1.125rem;
   background: transparent;
   border: none;
   border-bottom: 1px solid #00ff88;
@@ -625,7 +625,7 @@
 
 .sl-skill-btn {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   letter-spacing: 0.06em;
   padding: 0.3rem 0.7rem;
   background: transparent;
@@ -665,11 +665,11 @@
 }
 
 .sl-skill-key {
-  font-size: 0.6rem;
+  font-size: 0.725rem;
   opacity: 0.6;
 }
 .sl-skill-cost {
-  font-size: 0.55rem;
+  font-size: 0.675rem;
   opacity: 0.7;
 }
 
@@ -701,7 +701,7 @@
 .sl-story-title {
   color: #ffaa00;
   text-shadow: 0 0 10px #ffaa00;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   letter-spacing: 0.2em;
   margin: 0 0 1.5rem;
   border-bottom: 1px solid #332200;
@@ -710,14 +710,14 @@
 
 .sl-story-text {
   white-space: pre-wrap;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   line-height: 1.8;
   color: #88ccaa;
   margin-bottom: 2rem;
 }
 
 .sl-story-dismiss {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   color: #446655;
   letter-spacing: 0.1em;
   animation: sl-blink 1.2s step-start infinite;
@@ -738,7 +738,7 @@
 }
 
 .sl-levelup-text {
-  font-size: 2.5rem;
+  font-size: 2.625rem;
   color: #00ff88;
   text-shadow: 0 0 20px #00ff88, 0 0 60px #00ff88;
   letter-spacing: 0.2em;
@@ -746,7 +746,7 @@
 }
 
 .sl-levelup-sub {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #ffaa00;
   letter-spacing: 0.1em;
   margin-top: 0.5rem;
@@ -775,7 +775,7 @@
 }
 
 .sl-gameover-title {
-  font-size: 3rem;
+  font-size: 3.125rem;
   color: #ff4444;
   text-shadow: 0 0 20px #ff4444, 0 0 60px #ff4444;
   letter-spacing: 0.2em;
@@ -788,7 +788,7 @@
 
 .sl-gameover-stats {
   color: #88ccaa;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   line-height: 2;
 }
 
@@ -823,7 +823,7 @@
 }
 
 .sl-pause-title {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   color: #00ff88;
   text-shadow: 0 0 10px #00ff88;
   letter-spacing: 0.2em;

@@ -1,0 +1,5 @@
+{
+  "note": "Personal nicknames for items, keyed by BSG item id. Written by tools/eftscan. A nickname is display-only: the official name stays the source of truth.",
+  "updatedAt": "2026-12-10T10:49:19",
+  "nicknames": {}
+}

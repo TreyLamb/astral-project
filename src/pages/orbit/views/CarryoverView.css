@@ -6,8 +6,8 @@
 .orb-cv { display: flex; flex-direction: column; gap: 14px; }
 
 .orb-cv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.orb-cv-h2 { margin: 0; font-size: 1.15rem; }
-.orb-cv-sub { margin: 4px 0 0; font-size: 0.82rem; color: var(--orb-muted); max-width: 620px; }
+.orb-cv-h2 { margin: 0; font-size: 1.275rem; }
+.orb-cv-sub { margin: 4px 0 0; font-size: 0.945rem; color: var(--orb-muted); max-width: 620px; }
 
 .orb-cv-list { display: flex; flex-direction: column; gap: 8px; }
 .orb-cv-row { display: flex; flex-direction: column; }
@@ -19,12 +19,12 @@
   border-radius: 0 0 10px 10px;
 }
 
-.orb-cv-suggestion { flex: 1 1 auto; min-width: 200px; font-size: 0.8rem; color: var(--orb-muted); }
+.orb-cv-suggestion { flex: 1 1 auto; min-width: 200px; font-size: 0.925rem; color: var(--orb-muted); }
 .orb-cv-suggestion-raiseUrgency { color: var(--orb-warn); }
 
 .orb-cv-reschedule { display: flex; align-items: center; gap: 6px; }
 .orb-cv-reschedule input[type="date"] {
-  font: inherit; font-size: 0.82rem; color: var(--orb-text); background: var(--orb-panel);
+  font: inherit; font-size: 0.945rem; color: var(--orb-text); background: var(--orb-panel);
   border: 1px solid var(--orb-accent); border-radius: 7px; padding: 5px 8px; box-sizing: border-box;
 }
 
@@ -33,10 +33,10 @@
 
 .orb-cv-empty {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  min-height: 240px; color: var(--orb-muted); font-size: 0.95rem;
+  min-height: 240px; color: var(--orb-muted); font-size: 1.075rem;
   border: 1px dashed var(--orb-border); border-radius: 12px; text-align: center; padding: 24px;
 }
-.orb-cv-empty-icon { font-size: 1.8rem; color: var(--orb-accent); }
+.orb-cv-empty-icon { font-size: 1.925rem; color: var(--orb-accent); }
 
 @media (max-width: 640px) {
   .orb-cv-suggestion { flex-basis: 100%; }

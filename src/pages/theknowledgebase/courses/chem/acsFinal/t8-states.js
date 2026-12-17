@@ -569,9 +569,58 @@ export const TOPICS_T8 = [
         ref: 'SQ-3', stem: 'A 10.0 L sample of an ideal gas at 25.0 °C is heated at constant pressure until the volume has doubled. What is the final temperature of the gas?', choices: ['50.0 °C', '149 °C', '323 °C', '596 °C'], answer: 'C', style: 'single-law-unknown-condition',
         calc: () => 2 * K(25.0) - 273.15,
         explanation: 'At constant pressure V₁/T₁ = V₂/T₂ (Charles\'s law) with T in kelvin: T₂ = V₂T₁/V₁ = (20.0 L)(298 K) ÷ (10.0 L) = 596 K = 323 °C. Choice A skips the kelvin conversion, B inverts the ratio and stays in kelvin, and D is the answer in kelvin.',
+        clone: {
+          frame: '{A} {V} L sample of an ideal gas at {T} °C is heated at constant pressure until the volume has {change}. What is the final temperature of the gas?',
+          slots: {
+            V: { num: [2.0, 50.0, 1], why: 'The starting volume does not enter the answer, as in the guide.' },
+            A: { from: (v) => (/^(8|11|18)\./.test(v.V) ? 'An' : 'A'), why: 'Grammar only: "An" before eight, eleven and eighteen.' },
+            T: { num: [10.0, 45.0, 1], why: 'A room-range Celsius start, so skipping the kelvin conversion stays the trap.' },
+            change: { pool: ['doubled', 'tripled'], why: 'A whole-number volume growth at constant pressure: the same Charles\'s-law step with kelvin.' },
+          },
+          guide: { A: 'A', V: '10.0', T: '25.0', change: 'doubled' },
+          solve: (v) => {
+            const f = v.change === 'doubled' ? 2 : 3, T = Number(v.T), Tk = K(T);
+            const c = (x) => `${sf(x, 3)} °C`;
+            return {
+              right: c(f * Tk - 273.15),
+              wrong: [c(f * T), c(Tk / f), c(f * Tk)],
+              explanation: `At constant pressure V₁/T₁ = V₂/T₂ (Charles's law) with T in kelvin: T₂ = ${f} × ${sf(Tk, 3)} K = ${sf(f * Tk, 3)} K = ${sf(f * Tk - 273.15, 3)} °C. Skipping the kelvin conversion gives ${c(f * T)}, inverting the ratio gives ${c(Tk / f)}, and ${c(f * Tk)} is the kelvin value.`,
+            };
+          },
+        },
       },
-      { ref: 'PQ-7', stem: 'What happens to the volume of a fixed amount of gas if both the pressure and absolute temperature are doubled?', choices: ['halved', 'doubles', 'quadruples', 'no change'], answer: 'D', style: 'law-proportional-reasoning', explanation: 'For a fixed amount V ∝ T/P. Doubling T doubles V and doubling P halves it, so the two changes cancel: V does not change.' },
-      { ref: 'PQ-8', stem: 'A sample of gas occupies 3.00 L at 1.00 atm. What volume will it occupy at 1.45 atm and the same temperature?', choices: ['2.07 L', '4.35 L', '2280 L', '1572.4 L'], answer: 'A', style: 'single-law-final', calc: () => (3.0 * 1.0) / 1.45, explanation: 'At constant temperature P₁V₁ = P₂V₂ (Boyle\'s law): V₂ = (1.00 atm)(3.00 L) ÷ 1.45 atm = 2.07 L. The pressure went up, so the volume must go down; 4.35 L multiplies instead of dividing.' },
+      { ref: 'PQ-7', stem: 'What happens to the volume of a fixed amount of gas if both the pressure and absolute temperature are doubled?', choices: ['halved', 'doubles', 'quadruples', 'no change'], answer: 'D', style: 'law-proportional-reasoning', explanation: 'For a fixed amount V ∝ T/P. Doubling T doubles V and doubling P halves it, so the two changes cancel: V does not change.',
+        clone: {
+          frame: 'What happens to the volume of a fixed amount of gas if both the pressure and absolute temperature are {change}?',
+          slots: { change: { pool: ['doubled', 'tripled', 'halved'], why: 'Both changed by the same factor, so the effects still cancel: the guide\'s point.' } },
+          guide: { change: 'doubled' },
+          solve: (v) => {
+            const sets = {
+              doubled: ['halved', 'doubles', 'quadruples'],
+              tripled: ['one-third as large', 'triples', 'nine times as large'],
+              halved: ['doubles', 'halved', 'one-fourth as large'],
+            };
+            return { right: 'no change', wrong: sets[v.change], explanation: `For a fixed amount V ∝ T/P. The temperature change alone and the pressure change alone are equal and opposite, so the two cancel: V does not change. The wrong choices apply only the pressure change, only the temperature change, or both in the same direction.` };
+          },
+        } },
+      { ref: 'PQ-8', stem: 'A sample of gas occupies 3.00 L at 1.00 atm. What volume will it occupy at 1.45 atm and the same temperature?', choices: ['2.07 L', '4.35 L', '2280 L', '1572.4 L'], answer: 'A', style: 'single-law-final', calc: () => (3.0 * 1.0) / 1.45, explanation: 'At constant temperature P₁V₁ = P₂V₂ (Boyle\'s law): V₂ = (1.00 atm)(3.00 L) ÷ 1.45 atm = 2.07 L. The pressure went up, so the volume must go down; 4.35 L multiplies instead of dividing.',
+        clone: {
+          frame: 'A sample of gas occupies {V1} L at 1.00 atm. What volume will it occupy at {P2} atm and the same temperature?',
+          slots: {
+            V1: { num: [1.00, 9.99, 2], why: 'Any starting volume: the same one-step Boyle\'s law.' },
+            P2: { num: [0.50, 2.50, 2], why: 'A new pressure other than 1.00 atm; the start stays at 1.00 atm so the guide\'s torr mistakes (× 760) carry over.' },
+          },
+          guide: { V1: '3.00', P2: '1.45' },
+          solve: (v) => {
+            const V1 = Number(v.V1), P2 = Number(v.P2);
+            if (P2 === 1) return null;
+            return {
+              right: `${sf(V1 / P2, 3)} L`,
+              wrong: [`${sf(V1 * P2, 3)} L`, `${Math.round(V1 * 760)} L`, `${((V1 * 760) / P2).toFixed(1)} L`],
+              explanation: `At constant temperature P₁V₁ = P₂V₂ (Boyle's law): V₂ = (1.00 atm)(${v.V1} L) ÷ ${v.P2} atm = ${sf(V1 / P2, 3)} L. Multiplying instead of dividing gives ${sf(V1 * P2, 3)} L; the two large choices bring in 760 torr where atm belongs.`,
+            };
+          },
+        } },
     ],
   },
   {
@@ -621,10 +670,10 @@ export const TOPICS_T8 = [
       reuse('chem1-09-graham-rate-ratio', LADDER_KMT),
     ],
     items: [
-      { ref: 'SQ-6', stem: 'The graph represents four different gases at the same temperature. Which are the correct labels for curves I-IV? (Curve I peaks at the lowest speed and is the tallest and narrowest; curve IV peaks at the highest speed and is the lowest and broadest.)', choices: ['I CO₂, II F₂, III Cl₂, IV Kr', 'I Kr, II CO₂, III Cl₂, IV F₂', 'I Kr, II Cl₂, III CO₂, IV F₂', 'I F₂, II CO₂, III Cl₂, IV Kr'], answer: 'C', style: 'mb-label', p: { ids: ['Kr', 'Cl2', 'CO2', 'F2'] } },
+      { ref: 'SQ-6', stem: 'The graph represents four different gases at the same temperature. Which are the correct labels for curves I-IV? (Curve I peaks at the lowest speed and is the tallest and narrowest; curves II and III peak at higher and higher speeds and are lower and broader; curve IV peaks at the highest speed and is the lowest and broadest.)', choices: ['I CO₂, II F₂, III Cl₂, IV Kr', 'I Kr, II CO₂, III Cl₂, IV F₂', 'I Kr, II Cl₂, III CO₂, IV F₂', 'I F₂, II CO₂, III Cl₂, IV Kr'], answer: 'C', style: 'mb-label', p: { ids: ['Kr', 'Cl2', 'CO2', 'F2'] } },
       { ref: 'PQ-14', stem: 'According to kinetic-molecular theory, why does pressure increase as the temperature of an ideal gas increases?\nI  The gas molecules collide more frequently with the wall.\nII  The gas molecules collide more energetically with the wall.', choices: ['Only I', 'Only II', 'Both I and II', 'Neither I nor II'], answer: 'C', style: 'kmt-reasoning', explanation: 'A higher temperature means a higher average kinetic energy, so the molecules move faster. Faster molecules reach the wall more often (I) and hit it harder (II). Both effects raise the pressure.' },
       { ref: 'PQ-15', stem: 'For a gas sample containing equimolar amounts of nitrogen and hydrogen at 300 K, hydrogen has ___ average speed and ___ average kinetic energy compared to nitrogen.', choices: ['lower; the same', 'the same; the same', 'higher; the same', 'higher; higher'], answer: 'C', style: 'kmt-reasoning', explanation: 'At one temperature every gas has the same average kinetic energy (½mv²). Hydrogen molecules are lighter than nitrogen molecules, so to carry the same energy they must move faster: higher speed, the same kinetic energy.' },
-      { ref: 'PQ-16', stem: 'The gases F₂, H₂, N₂ and O₂ at STP are represented in the plot of molecules against speed. (Curve I peaks at the lowest speed and is the tallest and narrowest; curve IV peaks at the highest speed and is the lowest and broadest.) Which gas corresponds to curve III?', choices: ['O₂', 'N₂', 'H₂', 'F₂'], answer: 'B', style: 'mb-curves', explanation: 'The heavier the molecule, the slower its average speed and the taller and narrower its curve. Molar masses: F₂ 38.0, O₂ 32.0, N₂ 28.0, H₂ 2.0 g·mol⁻¹. From slowest to fastest the curves are I F₂, II O₂, III N₂, IV H₂, so curve III is N₂.' },
+      { ref: 'PQ-16', stem: 'The gases F₂, H₂, N₂ and O₂ at STP are represented in the plot of molecules against speed. (Curve I peaks at the lowest speed and is the tallest and narrowest; curves II and III peak at higher and higher speeds and are lower and broader; curve IV peaks at the highest speed and is the lowest and broadest.) Which gas corresponds to curve III?', choices: ['O₂', 'N₂', 'H₂', 'F₂'], answer: 'B', style: 'mb-curves', explanation: 'The heavier the molecule, the slower its average speed and the taller and narrower its curve. Molar masses: F₂ 38.0, O₂ 32.0, N₂ 28.0, H₂ 2.0 g·mol⁻¹. From slowest to fastest the curves are I F₂, II O₂, III N₂, IV H₂, so curve III is N₂.' },
       { ref: 'PQ-17', stem: 'Under the same conditions of temperature and pressure, hydrogen (H₂) diffuses ___ than oxygen (O₂).', choices: ['two times slower', 'eight times slower', 'four times faster', 'sixteen times faster'], answer: 'C', style: 'graham-rate-ratio', explanation: 'Graham\'s law: rate(H₂)/rate(O₂) = √(ℳ(O₂)/ℳ(H₂)) = √(32.00 ÷ 2.016) = 3.98, about 4. The lighter gas diffuses faster, so hydrogen diffuses four times faster.' },
     ],
   },
@@ -632,7 +681,7 @@ export const TOPICS_T8 = [
     id: 't8-imf-forces', acs: 8, sq: 'SQ-7', title: 'Intermolecular forces and hydrogen bonding', sections: ['10-2'],
     styles: [styleHBond, styleDipole, reuse('chem1-10-imf-force-types', LADDER_IMF), reuse('chem1-10-dispersion-reasoning', LADDER_IMF)],
     items: [
-      { ref: 'SQ-7', stem: 'Which correctly shows a hydrogen bond between two molecules of methanol? The hydrogen bond is represented as a dashed line. (The guide draws four pairs of methanol molecules; here they are in words.)', choices: ['The dashed line joins the hydrogen on the oxygen of one molecule to the carbon atom of the other molecule.', 'The dashed line joins the oxygen atom of one molecule to the hydrogen bonded to the oxygen atom of the other molecule.', 'The dashed line joins the oxygen atom of one molecule to a hydrogen bonded to carbon in the other molecule.', 'The dashed line joins a hydrogen of one molecule to a hydrogen of the other molecule.'], answer: 'B', style: 'h-bond-picture', p: { name: 'methanol' } },
+      { ref: 'SQ-7', stem: 'Which correctly shows a hydrogen bond between two molecules of methanol? The hydrogen bond is represented as a dashed line. (The figure shows four pairs of methanol molecules; here they are in words.)', choices: ['The dashed line joins the hydrogen on the oxygen of one molecule to the carbon atom of the other molecule.', 'The dashed line joins the oxygen atom of one molecule to the hydrogen bonded to the oxygen atom of the other molecule.', 'The dashed line joins the oxygen atom of one molecule to a hydrogen bonded to carbon in the other molecule.', 'The dashed line joins a hydrogen of one molecule to a hydrogen of the other molecule.'], answer: 'B', style: 'h-bond-picture', p: { name: 'methanol' } },
       { ref: 'PQ-18', stem: 'Which compound(s) exhibit(s) dipole-dipole forces?\nI  BCl₃    II  XeF₂    III  NF₃    IV  Cl₂O', choices: ['I and II', 'III only', 'III and IV', 'II, III and IV'], answer: 'C', style: 'dipole-which', p: { fs: ['BCl₃', 'XeF₂', 'NF₃', 'Cl₂O'] } },
       { ref: 'PQ-19', stem: 'What intermolecular forces are present in a pure sample of ethanol (C₂H₅OH)?', choices: ['dispersion and ion-dipole', 'dispersion and dipole-dipole', 'hydrogen bonding and ion-dipole', 'dispersion, dipole-dipole and hydrogen bonding'], answer: 'D', style: 'imf-force-types', explanation: 'Every substance has dispersion forces. Ethanol is polar, so it also has dipole-dipole forces, and it has an H bonded to O with lone pairs on O, so it hydrogen bonds. Ion-dipole forces need an ion, which a pure molecular liquid does not have.' },
       { ref: 'PQ-20', stem: 'Why is the boiling point of Br₂ higher than that of Cl₂?', choices: ['Br₂ has greater molar mass and is therefore easier to vaporize.', 'Br is less electronegative and therefore its bonding is more ionic.', 'Br is more electronegative and therefore has greater dipole-dipole forces.', 'Br₂ is more polarizable and therefore has greater London dispersion forces.'], answer: 'D', style: 'dispersion-reasoning', explanation: 'Br₂ and Cl₂ are both nonpolar, so each has only dispersion forces. Br₂ is larger with more electrons, so its electron cloud is more polarizable and the dispersion forces are stronger, which raises the boiling point. A larger mass does not make a liquid easier to vaporize, and neither molecule has dipole-dipole forces or ionic bonding.' },
@@ -645,7 +694,7 @@ export const TOPICS_T8 = [
       { ref: 'SQ-8', stem: 'What is the correct order of increasing normal boiling point of NaCl, Br₂ and ICl?', choices: ['Br₂ < ICl < NaCl', 'ICl < Br₂ < NaCl', 'NaCl < Br₂ < ICl', 'NaCl < ICl < Br₂'], answer: 'A', style: 'bp-rank-from-forces', explanation: 'Stronger attractions mean a higher boiling point. NaCl is ionic (the strongest). ICl is polar, so it has dispersion and dipole-dipole forces. Br₂ is nonpolar with dispersion forces only, so it is lowest: Br₂ < ICl < NaCl. (These rules compare molecules of similar size, as Br₂ and ICl are.)' },
       { ref: 'PQ-21', stem: 'Which substance has the lowest boiling point?', choices: ['CH₄', 'CCl₄', 'CBr₄', 'CI₄'], answer: 'A', style: 'bp-extreme', explanation: 'All four are nonpolar tetrahedral molecules with only dispersion forces, so size decides. CH₄ (16 g·mol⁻¹) is the smallest, so it has the weakest dispersion forces and the lowest boiling point; CCl₄ is 154, CBr₄ 332 and CI₄ 520 g·mol⁻¹.' },
       { ref: 'PQ-22', stem: 'Arrange LiF, HCl, HF, and F₂ in order of increasing normal boiling point.', choices: ['F₂ < HF < HCl < LiF', 'F₂ < HCl < HF < LiF', 'F₂ < HCl < LiF < HF', 'HF < LiF < HCl < F₂'], answer: 'B', style: 'bp-rank-from-forces', explanation: 'LiF is ionic, the strongest attraction. HF hydrogen bonds, HCl has dipole-dipole forces only, and F₂ is nonpolar with dispersion forces only. Increasing: F₂ < HCl < HF < LiF.' },
-      { ref: 'PQ-23', stem: 'Which pure substance has the lowest boiling point? (The guide draws four amines.)', choices: ['trimethylamine, (CH₃)₃N, 59 g·mol⁻¹', 'triethylamine, (C₂H₅)₃N, 101 g·mol⁻¹', 'propylamine, CH₃CH₂CH₂NH₂, 59 g·mol⁻¹', 'ethylenediamine, H₂NCH₂CH₂NH₂, 60 g·mol⁻¹'], answer: 'A', style: 'bp-extreme', explanation: 'Propylamine and ethylenediamine have N–H bonds, so they hydrogen bond. Trimethylamine and triethylamine have no H on N: dispersion and dipole-dipole forces only. Of those two, trimethylamine is much smaller (59 against 101 g·mol⁻¹), so it has the weakest forces and the lowest boiling point.' },
+      { ref: 'PQ-23', stem: 'Which pure substance has the lowest boiling point? (The figure shows four amines.)', choices: ['trimethylamine, (CH₃)₃N, 59 g·mol⁻¹', 'triethylamine, (C₂H₅)₃N, 101 g·mol⁻¹', 'propylamine, CH₃CH₂CH₂NH₂, 59 g·mol⁻¹', 'ethylenediamine, H₂NCH₂CH₂NH₂, 60 g·mol⁻¹'], answer: 'A', style: 'bp-extreme', explanation: 'Propylamine and ethylenediamine have N–H bonds, so they hydrogen bond. Trimethylamine and triethylamine have no H on N: dispersion and dipole-dipole forces only. Of those two, trimethylamine is much smaller (59 against 101 g·mol⁻¹), so it has the weakest forces and the lowest boiling point.' },
     ],
   },
   {
@@ -670,10 +719,675 @@ export const TOPICS_T8 = [
     id: 't8-phase-diagrams', acs: 8, sq: 'SQ-11', title: 'Phase diagrams and changes of state', sections: ['10-4'],
     styles: [stylePressureChange, stylePdMove, stylePdPoint],
     items: [
-      { ref: 'SQ-11', stem: 'A pure substance is initially at 365 K and 545 torr. What happens to the substance when the pressure is increased to 760 torr at constant temperature? (In the guide\'s phase diagram the starting point lies in the gas region and the end point, at the same temperature, lies in the liquid region.)', choices: ['The substance boils and becomes a gas.', 'The substance melts and becomes a liquid.', 'The substance sublimes and becomes a gas.', 'The substance condenses and becomes a liquid.'], answer: 'D', style: 'pd-pressure-change', p: { T: 365, P1: 545, P2: 760, vp: 650, up: true } },
-      { ref: 'PQ-28', stem: 'Which point corresponds to the normal boiling point of a substance? (In the guide\'s phase diagram, point A is where the three lines meet, point B is where the solid-liquid line crosses the 1 atm line, point C is where the liquid-gas line crosses the 1 atm line, and point D is the upper end of the liquid-gas line.)', choices: ['Point A', 'Point B', 'Point C', 'Point D'], answer: 'C', style: 'pd-feature-point', p: { order: ['triple', 'melt', 'boil', 'crit'], ask: 'boil', forms: [0, 0, 0, 0] } },
-      { ref: 'PQ-29', stem: 'The process described by changing the system from point A to point B is ____. (In the guide\'s phase diagram point A is in the solid region and point B is in the liquid region, at the same pressure.)', choices: ['condensation', 'evaporation', 'melting', 'sublimation'], answer: 'C', style: 'pd-move-name', p: { frame: 'points', from: 'solid', to: 'liquid', form: 0 } },
+      { ref: 'SQ-11', stem: 'A pure substance is initially at 365 K and 545 torr. What happens to the substance when the pressure is increased to 760 torr at constant temperature? (In the phase diagram the starting point lies in the gas region and the end point, at the same temperature, lies in the liquid region.)', choices: ['The substance boils and becomes a gas.', 'The substance melts and becomes a liquid.', 'The substance sublimes and becomes a gas.', 'The substance condenses and becomes a liquid.'], answer: 'D', style: 'pd-pressure-change', p: { T: 365, P1: 545, P2: 760, vp: 650, up: true } },
+      { ref: 'PQ-28', stem: 'Which point corresponds to the normal boiling point of a substance? (In the phase diagram, point A is where the three lines meet, point B is where the solid-liquid line crosses the 1 atm line, point C is where the liquid-gas line crosses the 1 atm line, and point D is the upper end of the liquid-gas line.)', choices: ['Point A', 'Point B', 'Point C', 'Point D'], answer: 'C', style: 'pd-feature-point', p: { order: ['triple', 'melt', 'boil', 'crit'], ask: 'boil', forms: [0, 0, 0, 0] } },
+      { ref: 'PQ-29', stem: 'The process described by changing the system from point A to point B is ____. (In the phase diagram point A is in the solid region and point B is in the liquid region, at the same pressure.)', choices: ['condensation', 'evaporation', 'melting', 'sublimation'], answer: 'C', style: 'pd-move-name', p: { frame: 'points', from: 'solid', to: 'liquid', form: 0 } },
       { ref: 'PQ-30', stem: 'Which arrow on the phase diagram corresponds to the particle-level phase change shown? (The picture shows a few widely separated particles becoming particles packed in a regular array: a gas becoming a solid. Arrow 1 goes from solid to liquid, arrow 2 from liquid to solid, arrow 3 from liquid to gas and arrow 4 from gas to solid.)', choices: ['1', '2', '3', '4'], answer: 'D', style: 'pd-move-name', explanation: 'Widely separated moving particles are a gas; particles in a regular array are a solid. Gas to solid is deposition, which on a phase diagram is a move from the gas region straight into the solid region, across the solid-gas line below the triple point: arrow 4. Arrow 1 is melting, arrow 2 freezing and arrow 3 evaporation.' },
     ],
   },
 ];
+
+// ------------------------------------------------------------------------------------------------
+// Real guide items rebuilt as versions (ACS-FOUNDATION-PLAN.md): each frame is the guide's own stem with only the
+// marked values replaced, and `solve` reproduces the guide's four choices from the guide's own values (or says why not).
+// (t8-gas-laws was finished earlier and keeps its clones inline above.)
+
+const four = (right, wrong, explanation) => (new Set([right, ...wrong]).size === 4 ? { right, wrong, explanation } : null);
+const sig = (x, n = 3) => { const t = Math.abs(x).toPrecision(n); return t.includes('e') ? String(Number(t)) : t; };
+const trunc3 = (x) => { const e = Math.floor(Math.log10(x)); const f = 10 ** (e - 2); return (Math.floor(x / f + 1e-9) * f).toFixed(Math.max(0, 2 - e)); };
+const combos4 = (arr) => {
+  const out = [];
+  for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) for (let k = j + 1; k < arr.length; k++) for (let l = k + 1; l < arr.length; l++) out.push([arr[i], arr[j], arr[k], arr[l]]);
+  return out;
+};
+const NUMW = { 2: 'two', 4: 'four', 8: 'eight', 16: 'sixteen' };
+
+// Molar masses in g/mol for the gases that turn up in the speed, density and diffusion items
+const GAS_M = { He: 4.00, Ne: 20.18, Ar: 39.95, Kr: 83.80, Xe: 131.29, 'H₂': 2.02, 'N₂': 28.01, 'O₂': 32.00, 'F₂': 38.00, 'Cl₂': 70.90, 'CO₂': 44.01, 'CH₄': 16.04, 'NH₃': 17.03, 'SO₂': 64.07 };
+const MONATOMIC = ['He', 'Ne', 'Ar', 'Kr', 'Xe'];
+// Four gases, heaviest first, with no two molar masses within 10% of each other so every curve or density has a clear place
+const GAS_SETS = combos4(Object.keys(GAS_M)).map((s) => s.sort((a, b) => GAS_M[b] - GAS_M[a])).filter((s) => s.every((g, i) => i === 0 || GAS_M[s[i - 1]] / GAS_M[g] >= 1.1));
+const GAS_SET_KEYS = GAS_SETS.map((s) => s.join('|'));
+const DENSE_SET_KEYS = GAS_SETS.filter((s) => s.some((g) => MONATOMIC.includes(g))).map((s) => s.join('|'));
+const alphaKey = (g) => g.replace(/[₀-₉]/g, '');
+const SPEED_LIST = GAS_SETS.map((s) => [...s].sort((a, b) => (alphaKey(a) < alphaKey(b) ? -1 : 1))).map((s) => `${s.slice(0, 3).join(', ')} and ${s[3]}`);
+const ROMAN_CURVES = ['I', 'II', 'III', 'IV'];
+
+const DIATOMIC_SYM = { 'F₂': 'F', 'Cl₂': 'Cl', 'N₂': 'N', 'O₂': 'O' };
+const NOBLE_SYM = ['Xe', 'Kr', 'Ar', 'Ne', 'He'];
+
+// Oxygen-producing decompositions: [equation, molar mass, name, mol O₂ per mol of the reactant]
+const O2_SOURCES = {
+  'HgO(s)': ['2HgO(s) → 2Hg(l) + O₂(g)', '216.59', 'HgO', 1 / 2],
+  'KClO₃(s)': ['2KClO₃(s) → 2KCl(s) + 3O₂(g)', '122.55', 'KClO₃', 3 / 2],
+  'H₂O₂(aq)': ['2H₂O₂(aq) → 2H₂O(l) + O₂(g)', '34.02', 'H₂O₂', 1 / 2],
+  'Ag₂O(s)': ['2Ag₂O(s) → 4Ag(s) + O₂(g)', '231.74', 'Ag₂O', 1 / 2],
+  'NaNO₃(s)': ['2NaNO₃(s) → 2NaNO₂(s) + O₂(g)', '85.00', 'NaNO₃', 1 / 2],
+};
+
+const UNKNOWN_M = { 'NH₃': 17, HCN: 27, NO: 39, 'NO₂': 46 };
+
+const MIX_GASES = ['oxygen', 'nitrogen', 'helium', 'neon', 'argon', 'hydrogen', 'methane', 'krypton'];
+const MIX_PAIRS = MIX_GASES.flatMap((a) => MIX_GASES.filter((b) => b !== a).map((b) => `${a}|${b}`));
+// [lighter, heavier, ratio of molar masses] for equal moles of two gases
+const EQUAL_MOLES = { 'He|O₂': 8, 'H₂|CH₄': 8, 'H₂|O₂': 16, 'He|SO₂': 16 };
+
+// [heavier gas, lighter gas] at one temperature
+const SPEED_PAIRS = ['nitrogen|hydrogen', 'oxygen|hydrogen', 'oxygen|helium', 'nitrogen|helium', 'argon|helium', 'argon|neon', 'carbon dioxide|helium', 'nitrogen|methane', 'oxygen|methane', 'krypton|argon', 'carbon dioxide|hydrogen', 'chlorine|oxygen'];
+// [lighter, heavier, speed ratio (a whole number, from the molar masses)]
+const GRAHAM_PAIRS = {
+  'hydrogen (H₂)|oxygen (O₂)': 4, 'helium (He)|sulfur dioxide (SO₂)': 4, 'helium (He)|methane (CH₄)': 2, 'methane (CH₄)|sulfur dioxide (SO₂)': 2, 'neon (Ne)|krypton (Kr)': 2,
+};
+
+const HB_PAIRS = { methanol: ['oxygen', 'the carbon atom'], methylamine: ['nitrogen', 'the carbon atom'], ethanol: ['oxygen', 'a carbon atom'], ethylamine: ['nitrogen', 'a carbon atom'] };
+
+// Dipole-dipole: nonpolar without lone pairs, nonpolar with lone pairs on the central atom, polar pyramidal, polar bent
+const NONPOLAR_A = ['BCl₃', 'BF₃', 'CO₂', 'CCl₄', 'SF₆', 'CS₂', 'BeCl₂', 'SiF₄', 'SO₃', 'PCl₅', 'CH₄'];
+const NONPOLAR_B = ['XeF₂', 'XeF₄'];
+const POLAR_A = ['NF₃', 'PCl₃', 'PF₃', 'PBr₃'];
+const POLAR_B = ['Cl₂O', 'SO₂', 'H₂S', 'SCl₂', 'OF₂'];
+const SHAPE_OF = Object.fromEntries([
+  ...POLAR_TABLE.map((m) => [m.f, m.shape]),
+  ['PF₃', 'trigonal pyramidal'], ['PBr₃', 'trigonal pyramidal'], ['OF₂', 'bent'],
+]);
+const POLAR_PATTERNS = ['12', '13', '14', '23', '24', '34'];
+
+const PAIR_FORCES = ['ethanol (C₂H₅OH)', 'methanol (CH₃OH)', '1-propanol (C₃H₇OH)', '2-propanol (C₃H₇OH)', 'water (H₂O)', 'ammonia (NH₃)', 'hydrogen fluoride (HF)', 'acetic acid (CH₃COOH)', 'methylamine (CH₃NH₂)'];
+const HALOGEN_PAIRS = ['Br₂|Cl₂', 'I₂|Br₂', 'Cl₂|F₂', 'I₂|Cl₂', 'Br₂|F₂', 'I₂|F₂'];
+
+// Boiling-point order items: [nonpolar, polar] molecules of similar size, plus an ionic compound
+const MOLECULE_PAIRS = ['Br₂|ICl', 'F₂|HCl', 'Ar|HCl', 'C₃H₈|CH₃CHO', 'O₂|H₂S'];
+const IONIC_BP = ['NaCl', 'KBr', 'LiF', 'CsCl', 'MgO', 'KCl', 'NaF', 'CaF₂', 'KI'];
+// Series of nonpolar molecules in order of increasing boiling point
+const BP_FAMILIES = [
+  ['CH₄', 'CF₄', 'CCl₄', 'CBr₄', 'CI₄'], ['He', 'Ne', 'Ar', 'Kr', 'Xe'], ['F₂', 'Cl₂', 'Br₂', 'I₂'],
+  ['CH₄', 'C₂H₆', 'C₃H₈', 'C₄H₁₀', 'C₅H₁₂', 'C₆H₁₄'], ['CH₄', 'SiH₄', 'GeH₄', 'SnH₄'],
+];
+const LOWEST_SETS = BP_FAMILIES.flatMap((f) => combos4(f).map((s) => s.join('|')));
+// Real boiling points in °C only decide which four-amine sets are allowed; they are never shown
+const AMINES_BP = {
+  trimethylamine: ['(CH₃)₃N', 59, false, 3], dimethylethylamine: ['(CH₃)₂NC₂H₅', 73, false, 37], diethylmethylamine: ['(C₂H₅)₂NCH₃', 87, false, 64], triethylamine: ['(C₂H₅)₃N', 101, false, 89], tripropylamine: ['(C₃H₇)₃N', 143, false, 156],
+  propylamine: ['CH₃CH₂CH₂NH₂', 59, true, 48], butylamine: ['CH₃CH₂CH₂CH₂NH₂', 73, true, 78], pentylamine: ['CH₃CH₂CH₂CH₂CH₂NH₂', 87, true, 104], ethylenediamine: ['H₂NCH₂CH₂NH₂', 60, true, 117], '1,3-diaminopropane': ['H₂NCH₂CH₂CH₂NH₂', 74, true, 140],
+};
+const AMINE_SETS = (() => {
+  const names = Object.keys(AMINES_BP);
+  return combos4(names).filter((s) => {
+    const t = s.filter((n) => !AMINES_BP[n][2]), p = s.filter((n) => AMINES_BP[n][2]);
+    if (t.length !== 2 || p.length !== 2) return false;
+    const low = t.reduce((a, b) => (AMINES_BP[a][3] < AMINES_BP[b][3] ? a : b));
+    return AMINES_BP[low][1] < AMINES_BP[t.find((n) => n !== low)][1] && p.every((n) => AMINES_BP[n][3] > AMINES_BP[low][3] + 10);
+  }).map((s) => s.join('|'));
+})();
+const amineText = (n) => `${n}, ${AMINES_BP[n][0]}, ${AMINES_BP[n][1]} g·mol⁻¹`;
+
+const ALCOHOL = (n) => `CH₃${'CH₂'.repeat(n - 1)}OH`;
+const ALKANE = (n) => `CH₃${'CH₂'.repeat(n - 2)}CH₃`;
+// [weaker-forces substance, stronger-forces substance] as 'name|formula|name|formula'
+const VP_PAIRS = [
+  ['methanol', ALCOHOL(1), '1-hexanol', ALCOHOL(6)], ['methanol', 'CH₃OH', '1-butanol', ALCOHOL(4)], ['ethanol', ALCOHOL(2), '1-hexanol', ALCOHOL(6)],
+  ['methanol', 'CH₃OH', '1-octanol', ALCOHOL(8)], ['ethanol', ALCOHOL(2), '1-butanol', ALCOHOL(4)], ['pentane', ALKANE(5), 'octane', ALKANE(8)], ['hexane', ALKANE(6), 'decane', ALKANE(10)],
+  ['butane', ALKANE(4), 'heptane', ALKANE(7)],
+].map((p) => p.join('|'));
+// [property, direction as intermolecular forces increase] pairs
+const FORCE_TRENDS = [
+  ['enthalpy of vaporization', 'increases', 'vapor pressure', 'decreases'], ['vapor pressure', 'decreases', 'enthalpy of vaporization', 'increases'],
+  ['normal boiling point', 'increases', 'vapor pressure', 'decreases'], ['vapor pressure', 'decreases', 'normal boiling point', 'increases'],
+];
+
+const LOW_VP_STRONG = ['H₂O', 'CH₃OH', 'C₂H₅OH', 'NH₃'];
+const LOW_VP_POLAR = ['H₂S', 'HCl'];
+const LOW_VP_NONPOLAR = ['CO₂', 'O₂', 'N₂', 'CH₄', 'Ar', 'Ne'];
+
+const REGION_PAIRS = ['solid|liquid', 'liquid|gas', 'gas|liquid', 'solid|gas'];
+const REGION_NAME = { 'solid|liquid': 'melting', 'liquid|gas': 'evaporation', 'gas|liquid': 'condensation', 'solid|gas': 'sublimation' };
+const ARROWS = { 1: ['solid', 'liquid'], 2: ['liquid', 'solid'], 3: ['liquid', 'gas'], 4: ['gas', 'solid'] };
+const PIC = { gas: 'a few widely separated particles', liquid: 'particles touching one another but arranged at random', solid: 'particles packed in a regular array' };
+const PD_POINTS = { 'normal boiling point': 'C', 'normal melting point': 'B', 'triple point': 'A', 'critical point': 'D' };
+
+// Which entry of [nonpolar 1, nonpolar 2, polar 1, polar 2] sits in position `pos` when the polar ones are the positions in `o` (e.g. '34')
+const posOf = (o, pos) => {
+  const polar = [...o].map((d) => Number(d) - 1);
+  return polar.includes(pos) ? 2 + polar.indexOf(pos) : [0, 1, 2, 3].filter((i) => !polar.includes(i)).indexOf(pos);
+};
+
+const CLONES_T8 = {
+  // ---------------------------------------------------------------- t8-ideal-gas
+  't8-ideal-gas/SQ-1': { clone: {
+    frame: '{lead}',
+    slots: {
+      lead: { pool: ['A gas behaves most ideally at', 'All gases approach ideal behavior under conditions of'], why: 'The guide\'s own two wordings of this one question (SQ-1 and PQ-2); both ask for the conditions of ideal behavior.' },
+      x: { choice: true, pool: ['pressure', 'density'], why: 'The guide words the choices in pressure (SQ-1) or in density (PQ-2); high pressure and high density are the same condition.' },
+    },
+    guide: { lead: 'A gas behaves most ideally at', x: 'pressure' },
+    solve: (v) => {
+      const [xw, tw] = v.x === 'pressure' ? ['pressures', 'temperatures'] : ['density', 'temperature'];
+      const c = (a, b) => `${a} ${xw} and ${b} ${tw}.`;
+      return four(c('low', 'high'), [c('high', 'low'), c('high', 'high'), c('low', 'low')], `The ideal gas model assumes the molecules take up no space and do not attract one another. Low ${v.x} keeps the molecules far apart, so their own volume does not matter, and high temperature keeps them moving fast, so attractions have little effect. Any other combination breaks one of the two assumptions.`);
+    },
+  } },
+  't8-ideal-gas/PQ-1': { clone: {
+    frame: 'Which sample deviates most from ideal gas behavior?',
+    slots: {
+      heavy: { choice: true, pool: ['Xe', 'Kr', 'Ar'], why: 'A large, easily distorted atom with strong dispersion forces, as Xe is in the guide.' },
+      light: { choice: true, pool: ['He', 'Ne', 'H₂'], why: 'A very small gas with weak attractions, the closest to ideal, as He is in the guide.' },
+      pl: { choice: true, pool: ['1', '0.5', '2', '5'], why: 'A low pressure: far apart molecules, as the guide\'s 1 atm.' },
+      ph: { choice: true, pool: ['200', '100', '150', '300', '500'], why: 'A high pressure: crowded molecules, as the guide\'s 200 atm.' },
+      tl: { choice: true, pool: ['−50', '−100', '−150', '−20'], why: 'A low temperature in °C, as the guide\'s −50 °C.' },
+      th: { choice: true, pool: ['1000', '800', '1200', '600'], why: 'A high temperature in °C, as the guide\'s 1000 °C.' },
+    },
+    guide: { heavy: 'Xe', light: 'He', pl: '1', ph: '200', tl: '−50', th: '1000' },
+    solve: (v) => four(`${v.heavy} at ${v.ph} atm and ${v.tl} °C`, [`${v.heavy} at ${v.pl} atm and ${v.tl} °C`, `${v.light} at ${v.ph} atm and ${v.tl} °C`, `${v.heavy} at ${v.ph} atm and ${v.th} °C`],
+      `A real gas departs most from the ideal model when the molecules are crowded (high pressure), slow (low temperature) and strongly attracted to one another (a large, easily distorted atom such as ${v.heavy}). ${v.heavy} at ${v.ph} atm and ${v.tl} °C has all three. At ${v.pl} atm the molecules are far apart, at ${v.th} °C they move too fast for attractions to matter, and ${v.light} is among the closest of all gases to ideal.`),
+  } },
+  't8-ideal-gas/PQ-2': { clone: {
+    frame: '{lead}',
+    slots: {
+      lead: { pool: ['All gases approach ideal behavior under conditions of', 'A gas behaves most ideally at'], why: 'The guide\'s own two wordings of this one question (PQ-2 and SQ-1); both ask for the conditions of ideal behavior.' },
+      x: { choice: true, pool: ['density', 'pressure'], why: 'The guide words the choices in density (PQ-2) or in pressure (SQ-1); high pressure and high density are the same condition.' },
+    },
+    guide: { lead: 'All gases approach ideal behavior under conditions of', x: 'density' },
+    solve: (v) => {
+      const [xw, tw] = v.x === 'pressure' ? ['pressures', 'temperatures'] : ['density', 'temperature'];
+      const c = (a, b) => `${a} ${xw} and ${b} ${tw}.`;
+      return four(c('low', 'high'), [c('high', 'low'), c('high', 'high'), c('low', 'low')], `The ideal gas model assumes the molecules take up no space and do not attract one another. Low ${v.x} keeps the molecules far apart, so their own volume does not matter, and high temperature keeps them moving fast, so attractions have little effect. Any other combination breaks one of the two assumptions.`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-gas-density
+  't8-gas-density/SQ-2': { clone: {
+    frame: 'What is the density of {g} gas at {T} °C and {P} atm?',
+    slots: {
+      g: { pool: ['Xe', 'Kr', 'Ar', 'Ne', 'He'], why: 'A monatomic gas, as Xe is: its molar mass is the atomic mass, with no doubling.' },
+      T: { num: [10, 150, 0], why: 'A Celsius temperature that must become kelvin; both Celsius traps stay.' },
+      P: { num: [0.50, 5.00, 2], why: 'Any pressure in atm: the same d = ℳP/RT.' },
+    },
+    guide: { g: 'Xe', T: '70', P: '2.50' },
+    solve: (v) => {
+      const M = acsMass(v.g), T = Number(v.T), P = Number(v.P), Tk = K(T);
+      const u = (x) => `${sig(x)} g·L⁻¹`;
+      return four(u((M * P) / (R * Tk)), [u(M / (R * Tk * P)), u((M * P) / T), u((M * P) / (R * T))],
+        `Density is intensive, so take 1.00 L: n = PV/RT = (${v.P} atm)(1.00 L) ÷ (0.08206 L·atm·mol⁻¹·K⁻¹ × ${sig(Tk)} K) = ${sig((P) / (R * Tk))} mol, and ${sig(P / (R * Tk))} mol × ${M.toFixed(2)} g·mol⁻¹ = ${sig((M * P) / (R * Tk))} g, so d = ${u((M * P) / (R * Tk))} (equivalently d = ℳP/RT). Dividing by P instead of multiplying gives ${u(M / (R * Tk * P))}, leaving out R and using ${v.T} °C gives ${u((M * P) / T)}, and using ${v.T} °C instead of ${sig(Tk)} K gives ${u((M * P) / (R * T))}.`);
+    },
+  } },
+  't8-gas-density/PQ-3': { clone: {
+    frame: 'What is the density of {g}(g) at {P} atm and {T} °C?',
+    slots: {
+      g: { pool: ['F₂', 'Cl₂', 'N₂', 'O₂'], why: 'A diatomic gas, as F₂ is: the molar mass must be doubled from the atomic mass.' },
+      P: { num: [0.50, 3.00, 2], why: 'Any pressure in atm: the same d = ℳP/RT.' },
+      T: { num: [10.0, 50.0, 1], why: 'A Celsius temperature that is not 0 °C, so using 273 K stays a mistake.' },
+    },
+    guide: { g: 'F₂', P: '1.00', T: '25.0' },
+    ownDistractors: 'The guide\'s 0.850 g·L⁻¹ is not what the rule that fits its other choices gives (19.00 g·mol⁻¹ at 273 K is 0.848), and its 0.776 is 0.777 at R = 0.08206 and 298.15 K; versions use the three named mistakes: atomic mass instead of the molecule\'s, 273 K instead of the given temperature, and both.',
+    solve: (v) => {
+      const M = 2 * acsMass(DIATOMIC_SYM[v.g]), P = Number(v.P), Tk = K(Number(v.T));
+      const u = (x) => `${sig(x)} g·L⁻¹`;
+      return four(u((M * P) / (R * Tk)), [u((M / 2 * P) / (R * Tk)), u((M * P) / (R * 273.15)), u((M / 2 * P) / (R * 273.15))],
+        `d = ℳP/RT = (${M.toFixed(2)} g·mol⁻¹ × ${v.P} atm) ÷ (0.08206 L·atm·mol⁻¹·K⁻¹ × ${sig(Tk)} K) = ${u((M * P) / (R * Tk))}. ${v.g} is diatomic, so ℳ = ${M.toFixed(2)}, not ${(M / 2).toFixed(2)} (which gives ${u((M / 2 * P) / (R * Tk))}); using 273 K instead of ${sig(Tk)} K gives ${u((M * P) / (R * 273.15))}.`);
+    },
+  } },
+  't8-gas-density/PQ-4': { clone: {
+    frame: 'A {m} g sample of {g}(g) occupies what volume at 0 °C and 1.00 atm?',
+    slots: {
+      m: { num: [10.0, 40.0, 1], why: 'Any mass of gas to three significant figures, as 14.0 g is: the same grams to moles to volume at 0 °C and 1.00 atm.' },
+      g: { pool: ['N₂', 'O₂', 'F₂', 'Cl₂'], why: 'A diatomic gas, as N₂ is.' },
+    },
+    guide: { m: '14.0', g: 'N₂' },
+    solve: (v) => {
+      const M = 2 * acsMass(DIATOMIC_SYM[v.g]), m = Number(v.m), mol = m / M, Vm = R * 273.15;
+      const L = (x) => `${sig(x)} L`;
+      return four(L(mol * Vm), [L(Vm), L(m), L((mol / 2) * Vm)],
+        `${v.g} is ${M.toFixed(2)} g·mol⁻¹, so ${v.m} g is ${sig(mol)} mol. At 0 °C and 1 atm one mole occupies about 22.4 L, so ${sig(mol)} mol occupies ${L(mol * Vm)} (PV = nRT gives the same). ${L(Vm)} would be a full mole, and ${L(m)} just repeats the mass.`);
+    },
+  } },
+  't8-gas-density/PQ-5': { clone: {
+    frame: 'Which gas is most dense at {P} atm and {T} K?',
+    slots: {
+      P: { num: [1, 5, 0], why: 'Any pressure: for every gas at one T and P, density is ℳP/RT, so the molar masses decide.' },
+      T: { num: [250, 600, 0], why: 'Any temperature: it does not change which gas is densest.' },
+      set: { choice: true, pool: DENSE_SET_KEYS, why: 'Four gases, at least one monatomic (as Ne is), no two within 10% in molar mass; the densest is the one with the largest molar mass.' },
+    },
+    guide: { P: '2', T: '400', set: 'F₂|O₂|N₂|Ne' },
+    solve: (v) => {
+      const s = v.set.split('|');
+      return four(s[0], s.slice(1), `At one temperature and pressure d = ℳP/RT, so the gas with the largest molar mass is the densest: ${s.map((g) => `${g} ${GAS_M[g].toFixed(1)}`).join(', ')} g·mol⁻¹. A monatomic gas has the atomic mass, not a doubled one.`);
+    },
+  } },
+  't8-gas-density/PQ-6': { clone: {
+    frame: 'In a {V} L vessel at {T} °C, {m} grams of an unknown gas exert a pressure of {P} atm. What is the gas?\nMolar mass / g·mol⁻¹: NH₃ 17, HCN 27, NO 39, NO₂ 46',
+    slots: {
+      V: { num: [10.0, 17.9, 1], why: 'A vessel volume to three significant figures, as 10.0 L is (11.0 to 11.9 are skipped because the stem reads "a" before the number).' },
+      T: { num: [20.0, 150.0, 1], why: 'A Celsius temperature that becomes kelvin in M = mRT/PV.' },
+      m: { num: [10.0, 15.0, 1], why: 'A mass of gas to three significant figures, as 10.0 grams is.' },
+      ans: { choice: true, pool: ['NH₃', 'HCN', 'NO₂'], why: 'Which of the guide\'s four listed gases the sample is (NO is left out because the guide prints a wrong molar mass for it); the pressure is worked out from it.' },
+      P: { from: (v) => (((Number(v.m) / UNKNOWN_M[v.ans]) * R * K(Number(v.T))) / Number(v.V)).toFixed(2), why: 'The pressure that the chosen gas would give, to three significant figures.' },
+    },
+    guide: { V: '10.0', T: '100.0', m: '10.0', ans: 'HCN', P: '1.13' },
+    solve: (v) => {
+      const P = Number(v.P);
+      if (P < 0.4 || P > 4 || Math.floor(Number(v.V)) === 11) return null;
+      const M = (Number(v.m) * R * K(Number(v.T))) / (P * Number(v.V));
+      const best = Object.entries(UNKNOWN_M).sort((a, b) => Math.abs(a[1] - M) - Math.abs(b[1] - M))[0][0];
+      return four(best, Object.keys(UNKNOWN_M).filter((g) => g !== best),
+        `n = PV/RT = (${v.P} atm)(${v.V} L) ÷ (0.08206 × ${sig(K(Number(v.T)))} K) = ${sig((P * Number(v.V)) / (R * K(Number(v.T))))} mol, so ℳ = ${v.m} g ÷ that = ${sig(M)} g·mol⁻¹, which matches ${best} (${UNKNOWN_M[best]}). The molar masses are the ones printed in the question.`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-gas-stoich
+  't8-gas-stoich/SQ-4': { clone: {
+    frame: 'What volume of CO₂(g), measured at {P} atm and {T} °C, must react in order to completely consume {m} g of Al₂O₃(s)?\nAl₂O₃(s) + 3CO₂(g) → Al₂(CO₃)₃(s)\nMolar mass Al₂O₃ = 101.96 g·mol⁻¹',
+    slots: {
+      P: { num: [0.900, 1.100, 3], why: 'A pressure near 1 atm: the same nRT/P step.' },
+      T: { num: [15, 35, 0], why: 'A Celsius temperature, so the trap of using °C instead of kelvin stays.' },
+      m: { num: [10.0, 99.9, 1], why: 'Any mass of Al₂O₃: the same grams to moles, 3:1 ratio, volume route.' },
+    },
+    guide: { P: '0.993', T: '28', m: '59.0' },
+    solve: (v) => {
+      const P = Number(v.P), T = Number(v.T), Tk = T + 273, n = Number(sig(Number(v.m) / 101.96)), nC = Number(sig(3 * n));
+      const L = (x) => `${sig(x)} L`;
+      return four(L((nC * R * Tk) / P), [L((n * R * Tk) / P), L((nC * R * T) / P), L((n * R * T) / P)],
+        `Grams to moles to moles of the other reactant to volume: ${v.m} g ÷ 101.96 g·mol⁻¹ = ${sig(n)} mol Al₂O₃; × 3 mol CO₂ per mol Al₂O₃ = ${sig(nC)} mol CO₂; V = nRT/P = (${sig(nC)})(0.08206)(${Tk} K) ÷ ${v.P} atm = ${L((nC * R * Tk) / P)}. Leaving out the 3:1 mole ratio gives ${L((n * R * Tk) / P)}, using ${v.T} °C instead of ${Tk} K gives ${L((nC * R * T) / P)}, and doing both gives ${L((n * R * T) / P)}.`);
+    },
+  } },
+  't8-gas-stoich/PQ-9': { clone: {
+    frame: 'What volume of oxygen gas, measured at {T} °C and {P} atm, is produced from the decomposition of {m} g of {sub}?\n{eq}\nMolar mass {name} = {M} g·mol⁻¹',
+    slots: {
+      T: { num: [15, 40, 0], why: 'A Celsius temperature that must become kelvin.' },
+      P: { num: [0.900, 1.100, 3], why: 'A pressure near 1 atm.' },
+      m: { num: [10.0, 99.9, 1], why: 'Any mass of the solid or solution: the same grams to moles, mole ratio, volume route.' },
+      sub: { pool: Object.keys(O2_SOURCES), why: 'A real reaction that makes O₂ from one reactant with a mole ratio other than 1:1, as 2HgO → O₂ does; the equation and molar mass follow it.' },
+      eq: { from: (v) => O2_SOURCES[v.sub][0], why: 'The balanced equation of the chosen reaction.' },
+      name: { from: (v) => O2_SOURCES[v.sub][2], why: 'The reactant\'s formula without its state.' },
+      M: { from: (v) => O2_SOURCES[v.sub][1], why: 'The molar mass of the chosen reactant, to the guide\'s two decimals.' },
+    },
+    guide: { T: '27', P: '0.987', m: '67.5', sub: 'HgO(s)', eq: '2HgO(s) → 2Hg(l) + O₂(g)', name: 'HgO', M: '216.59' },
+    solve: (v) => {
+      const [, Ms, name, ratio] = O2_SOURCES[v.sub], P = Number(v.P), Tk = Number(v.T) + 273, n = Number(v.m) / Number(Ms), nO = n * ratio;
+      const L = (x) => `${sig(x)} L`;
+      return four(L((nO * R * Tk) / P), [L(nO * 22.4), L((n * R * Tk) / P), L(n * 22.4)],
+        `${v.m} g ÷ ${Ms} g·mol⁻¹ = ${sig(n)} mol ${name}; the equation gives ${ratio} mol O₂ per mol ${name}, so ${sig(nO)} mol O₂; V = nRT/P = (${sig(nO)})(0.08206)(${Tk} K) ÷ ${v.P} atm = ${L((nO * R * Tk) / P)}. Skipping the mole ratio gives ${L((n * R * Tk) / P)}, and using 22.4 L per mole (which holds only at 0 °C and 1 atm) gives ${L(nO * 22.4)}.`);
+    },
+  } },
+  't8-gas-stoich/PQ-10': { clone: {
+    frame: 'What mass of solid aluminum is needed to react with excess H₂SO₄(aq) to produce {V} L of H₂(g) at {P} atm and {T} K?\n2Al(s) + 3H₂SO₄(aq) → Al₂(SO₄)₃(aq) + 3H₂(g)\nMolar mass Al = 26.98 g·mol⁻¹',
+    slots: {
+      V: { num: [5.0, 50.0, 1], why: 'Any volume of H₂: the same PV = nRT, 2:3 ratio, grams route.' },
+      P: { num: [0.5, 2.5, 1], why: 'Any pressure in atm.' },
+      T: { num: [273, 350, 0], why: 'A temperature already in kelvin, as in the guide.' },
+    },
+    guide: { V: '20.0', P: '1.0', T: '298' },
+    ownDistractors: 'The guide\'s 22.0 g is the no-ratio mass cut off rather than rounded (22.07 g); versions show the same three named mistakes (the moles instead of the mass, no 2:3 ratio, the ratio upside down) with the no-ratio value cut off after three figures the way the guide cut it.',
+    solve: (v) => {
+      const n = (Number(v.P) * Number(v.V)) / (R * Number(v.T)), nAl = (n * 2) / 3, g = (x) => `${sig(x)} g`;
+      return four(g(nAl * 26.98), [g(nAl), `${trunc3(n * 26.98)} g`, g(n * 1.5 * 26.98)],
+        `Moles of H₂ first, from PV = nRT: n = (${v.P} atm)(${v.V} L) ÷ (0.08206 × ${v.T} K) = ${sig(n)} mol. The equation gives 2 mol Al per 3 mol H₂: ${sig(n)} × 2/3 = ${sig(nAl)} mol Al, and ${sig(nAl)} mol × 26.98 g·mol⁻¹ = ${g(nAl * 26.98)}. The value ${sig(nAl)} is the moles, not the mass.`);
+    },
+  } },
+  't8-gas-stoich/PQ-11': { clone: {
+    frame: 'What is the percent yield when {m} g of H₂O₂ decomposes and produces {V} mL of O₂ gas measured at {T} °C and {P} atm?\n2H₂O₂(aq) → 2H₂O(l) + O₂(g)\nMolar mass H₂O₂ = 34.02 g·mol⁻¹',
+    slots: {
+      m: { num: [0.50, 5.00, 2], why: 'Any mass of H₂O₂: the same theoretical moles of O₂ from the 2:1 ratio.' },
+      V: { num: [50, 900, 0], why: 'The measured volume of O₂ in mL; a version is kept only when the yield comes out between 25% and 97%.' },
+      T: { num: [15, 50, 0], why: 'A Celsius temperature that must become kelvin.' },
+      P: { num: [0.90, 1.60, 2], why: 'Any pressure in atm.' },
+    },
+    guide: { m: '1.72', V: '375', T: '42', P: '1.52' },
+    ownDistractors: 'The guide\'s 43.7% is the no-ratio yield (43.6%), but its 30.7% and 15.3% follow no rule found; versions show three named mistakes: no 2:1 ratio, the ratio the wrong way round, and the percent lost (100 minus the yield) instead of the yield.',
+    solve: (v) => {
+      const nAct = (Number(v.P) * (Number(v.V) / 1000)) / (R * K(Number(v.T))), nHyd = Number(v.m) / 34.02, nTh = nHyd / 2, y = (100 * nAct) / nTh;
+      if (y < 25 || y > 97) return null;
+      const pc = (x) => `${sig(x)}%`;
+      return four(pc(y), [pc((100 * nAct) / nHyd), pc((100 * nAct) / (nHyd * 2)), pc(100 - y)],
+        `Actual O₂: n = PV/RT = (${v.P} atm)(${(Number(v.V) / 1000).toFixed(3)} L) ÷ (0.08206 × ${sig(K(Number(v.T)))} K) = ${sig(nAct)} mol. Theoretical O₂: ${v.m} g ÷ 34.02 g·mol⁻¹ = ${sig(nHyd)} mol H₂O₂, and the equation gives 1 mol O₂ per 2 mol H₂O₂, so ${sig(nTh)} mol. Percent yield = ${sig(nAct)} ÷ ${sig(nTh)} × 100 = ${pc(y)}.`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-partial-pressure
+  't8-partial-pressure/SQ-5': { clone: {
+    frame: 'If the diagram shown is representative of the particles in a sample of ideal gases, which statement is true? (The diagram shows {a} particles of gas A, {b} particles of gas B and {c} particles of gas C.)',
+    slots: {
+      a: { num: [2, 9, 0], why: 'The number of particles of gas A in the picture.' },
+      b: { num: [2, 9, 0], why: 'The number of particles of gas B in the picture.' },
+      c: { num: [2, 9, 0], why: 'The number of particles of gas C in the picture.' },
+    },
+    guide: { a: '4', b: '5', c: '3' },
+    solve: (v) => {
+      const n = { A: Number(v.a), B: Number(v.b), C: Number(v.c) }, top = Math.max(...Object.values(n)), lead = Object.keys(n).filter((k) => n[k] === top);
+      if (lead.length !== 1) return null;
+      const say = (k) => `${k} has the largest partial pressure.`;
+      return four(say(lead[0]), ['A', 'B', 'C'].filter((k) => k !== lead[0]).map(say).concat('All partial pressures are equal.'),
+        `Count the particles: ${v.a} of A, ${v.b} of B, ${v.c} of C, which stand for moles. The partial pressure is the pressure a gas would exert alone in the container, and by Avogadro's law pressure is proportional to moles, so the gas with the most particles (${lead[0]}) has the largest partial pressure.`);
+    },
+  } },
+  't8-partial-pressure/PQ-12': { clone: {
+    frame: 'Suppose a gas mixture contains equal moles of {g1}(g) and {g2}(g). Which is true?',
+    slots: {
+      pr: { choice: true, pool: Object.keys(EQUAL_MOLES), why: 'Two gases whose molar masses are about 8 or 16 times apart, as He and O₂ are, so the guide\'s mass-ratio mistakes can be written with whole numbers.' },
+      ord: { choice: true, pool: ['0', '1'], why: 'Which of the two gases is named first; the answer is the same either way.' },
+      g1: { from: (v) => v.pr.split('|')[Number(v.ord)], why: 'The first gas named.' },
+      g2: { from: (v) => v.pr.split('|')[1 - Number(v.ord)], why: 'The second gas named.' },
+    },
+    guide: { pr: 'He|O₂', ord: '0', g1: 'He', g2: 'O₂' },
+    solve: (v) => {
+      const [L, H] = v.pr.split('|'), k = EQUAL_MOLES[v.pr];
+      return four('The partial pressure of each gas is the same.', [
+        `The partial pressure of ${L}(g) is ${NUMW[k / 2]} times the partial pressure of ${H}(g).`,
+        `The partial pressure of ${H}(g) is ${NUMW[k / 4]} times the partial pressure of ${L}(g).`,
+        `The partial pressure of ${H}(g) is ${NUMW[k]} times the partial pressure of ${L}(g).`,
+      ], `Partial pressure depends on moles, not on molar mass: Pᵢ = (nᵢ/n_total) × P_total. Equal moles mean equal mole fractions, so the partial pressures are equal. The molar masses (${GAS_M[L].toFixed(2)} and ${GAS_M[H].toFixed(2)}) are a distraction.`);
+    },
+  } },
+  't8-partial-pressure/PQ-13': { clone: {
+    frame: 'A mixture of {n1} moles of {g1} gas and {n2} moles of {g2} gas exert a total pressure of {P} atm. What is the partial pressure of {g1}?',
+    slots: {
+      pr: { choice: true, pool: MIX_PAIRS, why: 'Two gases of a mixture, the first being the one asked about.' },
+      g1: { from: (v) => v.pr.split('|')[0], why: 'The gas whose partial pressure is asked.' },
+      g2: { from: (v) => v.pr.split('|')[1], why: 'The other gas.' },
+      n1: { num: [0.50, 6.00, 2], why: 'Moles of the first gas.' },
+      n2: { num: [0.50, 6.00, 2], why: 'Moles of the second gas.' },
+      P: { num: [10.0, 30.0, 1], why: 'A total pressure to three significant figures, as 22.4 atm is: the same mole-fraction step.' },
+    },
+    guide: { pr: 'oxygen|nitrogen', g1: 'oxygen', g2: 'nitrogen', n1: '3.25', n2: '2.75', P: '22.4' },
+    solve: (v) => {
+      const n1 = Number(v.n1), n2 = Number(v.n2), P = Number(v.P), a = (x) => `${sig(x)} atm`;
+      return four(a((P * n1) / (n1 + n2)), [a(P * n1), a(P / 2), a((P * n2) / (n1 + n2))],
+        `Mole fraction of ${v.g1} = ${v.n1} ÷ (${v.n1} + ${v.n2}) = ${sig(n1 / (n1 + n2))}. P(${v.g1}) = ${sig(n1 / (n1 + n2))} × ${v.P} atm = ${a((P * n1) / (n1 + n2))}. The answer must be smaller than the total pressure (${a(P * n1)} multiplies by the moles instead).`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-kmt
+  't8-kmt/SQ-6': { clone: {
+    frame: 'The graph represents four different gases at the same temperature. Which are the correct labels for curves I-IV? (Curve I peaks at the lowest speed and is the tallest and narrowest; curves II and III peak at higher and higher speeds and are lower and broader; curve IV peaks at the highest speed and is the lowest and broadest.)',
+    slots: { set: { choice: true, pool: GAS_SET_KEYS, why: 'Four gases with no two molar masses within 10% of each other, listed heaviest first; the heavier the gas the slower the peak, so the labels follow the molar masses.' } },
+    guide: { set: 'Kr|Cl₂|CO₂|F₂' },
+    solve: (v) => {
+      const d = v.set.split('|'), lab = (o) => o.map((i, k) => `${ROMAN_CURVES[k]} ${d[i]}`).join(', ');
+      return four(lab([0, 1, 2, 3]), [lab([0, 2, 1, 3]), lab([3, 2, 1, 0]), lab([2, 3, 1, 0])],
+        `At one temperature every gas has the same average kinetic energy, so the heavier the molecule the slower it moves and the taller and narrower its curve. Molar masses: ${d.map((g) => `${g} ${GAS_M[g].toFixed(1)}`).join(', ')} g·mol⁻¹. From slowest to fastest the curves are ${d.map((g, k) => `${ROMAN_CURVES[k]} ${g}`).join(', ')}.`);
+    },
+  } },
+  't8-kmt/PQ-14': { clone: null, cloneWhy: 'One reasoning question with two fixed statements about why pressure rises with temperature; both statements are true and the answer is "both". Any other pair of statements would be a different question, not this one with other values.' },
+  't8-kmt/PQ-15': { clone: {
+    frame: 'For a gas sample containing equimolar amounts of {heavy} and {light} at {T} K, {light} has ___ average speed and ___ average kinetic energy compared to {heavy}.',
+    slots: {
+      pr: { choice: true, pool: SPEED_PAIRS, why: 'Two gases, the heavier named first as nitrogen is; the lighter gas is the subject.' },
+      heavy: { from: (v) => v.pr.split('|')[0], why: 'The heavier gas.' },
+      light: { from: (v) => v.pr.split('|')[1], why: 'The lighter gas.' },
+      T: { num: [200, 500, 0], why: 'Any temperature: both gases are at the same one, so the kinetic energies are equal.' },
+    },
+    guide: { pr: 'nitrogen|hydrogen', heavy: 'nitrogen', light: 'hydrogen', T: '300' },
+    solve: (v) => four('higher; the same', ['lower; the same', 'the same; the same', 'higher; higher'],
+      `At one temperature every gas has the same average kinetic energy (½mv²). ${cap(v.light)} molecules are lighter than ${v.heavy} molecules, so to carry the same energy they must move faster: higher speed, the same kinetic energy.`),
+  } },
+  't8-kmt/PQ-16': { clone: {
+    frame: 'The gases {gs} at STP are represented in the plot of molecules against speed. (Curve I peaks at the lowest speed and is the tallest and narrowest; curves II and III peak at higher and higher speeds and are lower and broader; curve IV peaks at the highest speed and is the lowest and broadest.) Which gas corresponds to curve {c}?',
+    slots: {
+      gs: { pool: SPEED_LIST, why: 'Four gases (listed in alphabetical order as the guide lists them) with no two molar masses within 10% of each other.' },
+      c: { pool: ROMAN_CURVES, why: 'Which of the four curves is asked about; curve III in the guide.' },
+    },
+    guide: { gs: 'F₂, H₂, N₂ and O₂', c: 'III' },
+    solve: (v) => {
+      const names = v.gs.split(/, | and /), d = [...names].sort((a, b) => GAS_M[b] - GAS_M[a]), i = ROMAN_CURVES.indexOf(v.c);
+      return four(d[i], d.filter((g, k) => k !== i),
+        `The heavier the molecule, the slower its average speed and the taller and narrower its curve. Molar masses: ${d.map((g) => `${g} ${GAS_M[g].toFixed(1)}`).join(', ')} g·mol⁻¹. From slowest to fastest the curves are ${d.map((g, k) => `${ROMAN_CURVES[k]} ${g}`).join(', ')}, so curve ${v.c} is ${d[i]}.`);
+    },
+  } },
+  't8-kmt/PQ-17': { clone: {
+    frame: 'Under the same conditions of temperature and pressure, {a} diffuses ___ than {b}.',
+    slots: {
+      pr: { choice: true, pool: Object.keys(GRAHAM_PAIRS), why: 'A lighter and a heavier gas whose molar masses are about 4 or 16 times apart, so the Graham\'s-law ratio comes out as a whole number, as 16 gives 4 for H₂ and O₂.' },
+      a: { from: (v) => v.pr.split('|')[0], why: 'The lighter gas, named first as hydrogen is.' },
+      b: { from: (v) => v.pr.split('|')[1], why: 'The heavier gas.' },
+    },
+    guide: { pr: 'hydrogen (H₂)|oxygen (O₂)', a: 'hydrogen (H₂)', b: 'oxygen (O₂)' },
+    ownDistractors: 'The guide\'s "two times slower" and "eight times slower" follow no rule found; versions use three named mistakes: the direction reversed, the square root forgotten (the molar-mass ratio itself), and both.',
+    solve: (v) => {
+      const r = GRAHAM_PAIRS[v.pr], nm = v.pr.split('|');
+      return four(`${NUMW[r]} times faster`, [`${NUMW[r]} times slower`, `${NUMW[r * r]} times faster`, `${NUMW[r * r]} times slower`],
+        `Graham's law: rate(${nm[0]})/rate(${nm[1]}) = √(ℳ(${nm[1]})/ℳ(${nm[0]})) = √${r * r}, about ${r}. The lighter gas diffuses faster, so ${nm[0]} diffuses ${NUMW[r]} times faster. Forgetting the square root gives ${NUMW[r * r]} times.`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-imf-forces
+  't8-imf-forces/SQ-7': { clone: {
+    frame: 'Which correctly shows a hydrogen bond between two molecules of {m}? The hydrogen bond is represented as a dashed line. (The figure shows four pairs of {m} molecules; here they are in words.)',
+    slots: { m: { pool: Object.keys(HB_PAIRS), why: 'A small molecule with an O–H or N–H bond and a carbon chain, so the same four kinds of dashed line can be drawn (methanol in the guide).' } },
+    guide: { m: 'methanol' },
+    solve: (v) => {
+      const [X, C] = HB_PAIRS[v.m], line = (t) => `The dashed line joins ${t}.`;
+      return four(line(`the ${X} atom of one molecule to the hydrogen bonded to the ${X} atom of the other molecule`), [
+        line(`the hydrogen on the ${X} of one molecule to ${C} of the other molecule`),
+        line(`the ${X} atom of one molecule to a hydrogen bonded to carbon in the other molecule`),
+        line('a hydrogen of one molecule to a hydrogen of the other molecule'),
+      ], `A hydrogen bond is the attraction between a hydrogen bonded to ${X} and a lone pair on the ${X} of a neighbouring molecule. In ${v.m} the ${X} carries the lone pairs and the O–H or N–H hydrogen is the partly positive one, so the dashed line runs from the ${X} of one molecule to the H on the ${X} of the other. A hydrogen on carbon is not partly positive enough to hydrogen bond.`);
+    },
+  } },
+  't8-imf-forces/PQ-18': { clone: {
+    frame: 'Which compound(s) exhibit(s) dipole-dipole forces?\nI  {c1}    II  {c2}    III  {c3}    IV  {c4}',
+    slots: {
+      o: { choice: true, pool: POLAR_PATTERNS, why: 'Which two of the four positions hold the polar molecules (III and IV in the guide).' },
+      n1: { choice: true, pool: NONPOLAR_A, why: 'A nonpolar molecule whose polar bonds cancel by symmetry, as BCl₃ is.' },
+      n2: { choice: true, pool: NONPOLAR_B, why: 'A nonpolar molecule that has lone pairs on its central atom and is still symmetric, as XeF₂ is.' },
+      p1: { choice: true, pool: POLAR_A, why: 'A polar pyramidal molecule, as NF₃ is.' },
+      p2: { choice: true, pool: POLAR_B, why: 'A polar bent molecule, as Cl₂O is.' },
+      c1: { from: (v) => [v.n1, v.n2, v.p1, v.p2][posOf(v.o, 0)], why: 'The compound in position I.' },
+      c2: { from: (v) => [v.n1, v.n2, v.p1, v.p2][posOf(v.o, 1)], why: 'The compound in position II.' },
+      c3: { from: (v) => [v.n1, v.n2, v.p1, v.p2][posOf(v.o, 2)], why: 'The compound in position III.' },
+      c4: { from: (v) => [v.n1, v.n2, v.p1, v.p2][posOf(v.o, 3)], why: 'The compound in position IV.' },
+    },
+    guide: { o: '34', n1: 'BCl₃', n2: 'XeF₂', p1: 'NF₃', p2: 'Cl₂O', c1: 'BCl₃', c2: 'XeF₂', c3: 'NF₃', c4: 'Cl₂O' },
+    solve: (v) => {
+      const four4 = [v.c1, v.c2, v.c3, v.c4], polar = [...v.o].map((d) => Number(d) - 1), non = [0, 1, 2, 3].filter((i) => !polar.includes(i));
+      const plusOne = [...polar, non[non.length - 1]].sort();
+      return four(romanSet(polar), [romanSet(non), romanSet(polar.slice(0, 1)), romanSet(plusOne)],
+        `Dipole-dipole forces need a permanent dipole, so a polar molecule. ${four4.map((f, i) => `${ROMAN4[i]} ${f}: ${SHAPE_OF[f]}, ${polar.includes(i) ? 'the bond dipoles do not cancel, so it is polar' : 'the bond dipoles cancel, so it is nonpolar'}`).join('; ')}.`);
+    },
+  } },
+  't8-imf-forces/PQ-19': { clone: {
+    frame: 'What intermolecular forces are present in a pure sample of {s}?',
+    slots: { s: { pool: PAIR_FORCES, why: 'A polar molecular liquid or gas with an H bonded to O, N or F, so it has all three of dispersion, dipole-dipole and hydrogen bonding, as ethanol does.' } },
+    guide: { s: 'ethanol (C₂H₅OH)' },
+    explain: (v) => `Every substance has dispersion forces. ${cap(v.s.split(' (')[0])} is polar, so it also has dipole-dipole forces, and it has an H bonded to O, N or F with lone pairs on that atom, so it hydrogen bonds. Ion-dipole forces need an ion, which a pure molecular substance does not have.`,
+  } },
+  't8-imf-forces/PQ-20': { clone: {
+    frame: 'Why is the boiling point of {a} higher than that of {b}?',
+    slots: {
+      pr: { choice: true, pool: HALOGEN_PAIRS, why: 'Two halogens, the heavier named first; the boiling points rise F₂ < Cl₂ < Br₂ < I₂.' },
+      a: { from: (v) => v.pr.split('|')[0], why: 'The heavier halogen.' },
+      b: { from: (v) => v.pr.split('|')[1], why: 'The lighter halogen.' },
+    },
+    guide: { pr: 'Br₂|Cl₂', a: 'Br₂', b: 'Cl₂' },
+    solve: (v) => {
+      const [a, b] = v.pr.split('|'), s = a.replace('₂', '');
+      return four(`${a} is more polarizable and therefore has greater London dispersion forces.`, [
+        `${a} has greater molar mass and is therefore easier to vaporize.`,
+        `${s} is less electronegative and therefore its bonding is more ionic.`,
+        `${s} is more electronegative and therefore has greater dipole-dipole forces.`,
+      ], `${a} and ${b} are both nonpolar, so each has only dispersion forces. ${a} is larger with more electrons, so its electron cloud is more polarizable and the dispersion forces are stronger, which raises the boiling point. A larger mass does not make a liquid easier to vaporize, and neither molecule has dipole-dipole forces or ionic bonding.`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-boiling-point
+  't8-boiling-point/SQ-8': { clone: {
+    frame: 'What is the correct order of increasing normal boiling point of {i}, {n} and {p}?',
+    slots: {
+      pr: { choice: true, pool: MOLECULE_PAIRS, why: 'A nonpolar and a polar molecule of similar size (Br₂ and ICl in the guide), so the polar one boils higher.' },
+      i: { pool: IONIC_BP, why: 'An ionic compound, which boils far above any molecular substance, as NaCl does.' },
+      n: { from: (v) => v.pr.split('|')[0], why: 'The nonpolar molecule.' },
+      p: { from: (v) => v.pr.split('|')[1], why: 'The polar molecule.' },
+    },
+    guide: { pr: 'Br₂|ICl', i: 'NaCl', n: 'Br₂', p: 'ICl' },
+    solve: (v) => {
+      const o = (a, b, c) => `${a} < ${b} < ${c}`;
+      return four(o(v.n, v.p, v.i), [o(v.p, v.n, v.i), o(v.i, v.n, v.p), o(v.i, v.p, v.n)],
+        `Stronger attractions mean a higher boiling point. ${v.i} is ionic (the strongest). ${v.p} is polar, so it has dispersion and dipole-dipole forces. ${v.n} is nonpolar with dispersion forces only, so it is lowest: ${o(v.n, v.p, v.i)}. (These rules compare molecules of similar size, as ${v.n} and ${v.p} are.)`);
+    },
+  } },
+  't8-boiling-point/PQ-21': { clone: {
+    frame: 'Which substance has the lowest boiling point?',
+    slots: { set: { choice: true, pool: LOWEST_SETS, why: 'Four members of one series of nonpolar substances (CH₄, CCl₄, CBr₄, CI₄ in the guide); they have only dispersion forces, so size decides and the smallest has the lowest boiling point.' } },
+    guide: { set: 'CH₄|CCl₄|CBr₄|CI₄' },
+    solve: (v) => {
+      const s = v.set.split('|');
+      return four(s[0], s.slice(1), `All four are nonpolar with only dispersion forces, so size decides. ${s[0]} is the smallest, so it has the weakest dispersion forces and the lowest boiling point; the larger ones (${s.slice(1).join(', ')}) have more electrons, stronger dispersion forces and higher boiling points.`);
+    },
+  } },
+  't8-boiling-point/PQ-22': { clone: {
+    frame: 'Arrange {i}, {p}, {h}, and {n} in order of increasing normal boiling point.',
+    slots: {
+      i: { pool: ['LiF', 'NaCl', 'NaF', 'KF', 'MgO', 'KBr'], why: 'An ionic compound, the strongest attraction, as LiF is.' },
+      p: { pool: ['HCl', 'H₂S'], why: 'A polar molecule with dipole-dipole forces only, as HCl is.' },
+      h: { pool: ['HF', 'H₂O', 'NH₃'], why: 'A molecule that hydrogen bonds, as HF does; it boils above the polar molecule.' },
+      n: { pool: ['F₂', 'O₂', 'Ar', 'N₂'], why: 'A small nonpolar substance with dispersion forces only, as F₂ is.' },
+    },
+    guide: { i: 'LiF', p: 'HCl', h: 'HF', n: 'F₂' },
+    solve: (v) => {
+      const o = (a, b, c, d) => `${a} < ${b} < ${c} < ${d}`;
+      return four(o(v.n, v.p, v.h, v.i), [o(v.n, v.h, v.p, v.i), o(v.n, v.p, v.i, v.h), o(v.h, v.i, v.p, v.n)],
+        `${v.i} is ionic, the strongest attraction. ${v.h} hydrogen bonds, ${v.p} has dipole-dipole forces only, and ${v.n} is nonpolar with dispersion forces only. Increasing: ${o(v.n, v.p, v.h, v.i)}.`);
+    },
+  } },
+  't8-boiling-point/PQ-23': { clone: {
+    frame: 'Which pure substance has the lowest boiling point? (The figure shows four amines.)',
+    slots: { set: { choice: true, pool: AMINE_SETS, why: 'Two amines with no H on the nitrogen and two with N–H bonds, where the smaller N–H-free amine boils below the other three, as trimethylamine does.' } },
+    guide: { set: 'trimethylamine|triethylamine|propylamine|ethylenediamine' },
+    solve: (v) => {
+      const s = v.set.split('|'), t = s.filter((n) => !AMINES_BP[n][2]).sort((a, b) => AMINES_BP[a][1] - AMINES_BP[b][1]), p = s.filter((n) => AMINES_BP[n][2]);
+      return four(amineText(t[0]), [amineText(t[1]), ...p.map(amineText)],
+        `${p.join(' and ')} have N–H bonds, so they hydrogen bond. ${t.join(' and ')} have no H on N: dispersion and dipole-dipole forces only. Of those two, ${t[0]} is much smaller (${AMINES_BP[t[0]][1]} against ${AMINES_BP[t[1]][1]} g·mol⁻¹), so it has the weakest forces and the lowest boiling point.`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-vapor-pressure
+  't8-vapor-pressure/SQ-9': { clone: {
+    frame: 'Two vapor pressure curves, A and B, are shown. One is for {n1}, {f1}, and the other is for {n2}, {f2}. At {T} °C curve A is the upper curve (the higher vapor pressure). Which statement correctly completes the sentence?\nAt T = {T} °C,',
+    slots: {
+      pr: { choice: true, pool: VP_PAIRS, why: 'Two members of one family (two alcohols or two alkanes) of different chain length, as methanol and 1-hexanol; the longer chain has the stronger forces.' },
+      ord: { choice: true, pool: ['0', '1'], why: 'Which of the two substances is named first; the answer is the one with the weaker forces either way.' },
+      n1: { from: (v) => v.pr.split('|')[2 * Number(v.ord)], why: 'The first substance named.' },
+      f1: { from: (v) => v.pr.split('|')[2 * Number(v.ord) + 1], why: 'Its formula.' },
+      n2: { from: (v) => v.pr.split('|')[2 - 2 * Number(v.ord)], why: 'The second substance named.' },
+      f2: { from: (v) => v.pr.split('|')[3 - 2 * Number(v.ord)], why: 'Its formula.' },
+      T: { num: [20, 55, 0], why: 'Any temperature at which both are liquids: the upper curve is still the weaker-forces substance.' },
+    },
+    guide: { pr: 'methanol|CH₃OH|1-hexanol|CH₃CH₂CH₂CH₂CH₂CH₂OH', ord: '0', n1: 'methanol', f1: 'CH₃OH', n2: '1-hexanol', f2: 'CH₃CH₂CH₂CH₂CH₂CH₂OH', T: '35' },
+    solve: (v) => {
+      const [w, , s] = v.pr.split('|'), say = (x, y, how) => `curve A is ${x} because ${x} has ${how} intermolecular forces than ${y}.`;
+      return four(say(w, s, 'weaker'), [say(s, w, 'weaker'), say(s, w, 'stronger'), say(w, s, 'stronger')],
+        `The curve with the higher vapor pressure at a given temperature belongs to the substance with the weaker intermolecular forces, because fewer of its molecules are held in the liquid. ${cap(s)} is larger, so it has stronger dispersion forces (and the same hydrogen bonding if both are alcohols), and ${w} has the weaker forces. So the upper curve, A, is ${w}.`);
+    },
+  } },
+  't8-vapor-pressure/PQ-24': { clone: {
+    frame: 'Which pure substance has the lowest vapor pressure at {T} °C?',
+    slots: {
+      T: { num: [15, 35, 0], why: 'Any temperature near room temperature: the order of the vapor pressures does not change.' },
+      st: { choice: true, pool: LOW_VP_STRONG, why: 'A substance that hydrogen bonds, as H₂O does, which has the strongest forces and so the lowest vapor pressure.' },
+      po: { choice: true, pool: LOW_VP_POLAR, why: 'A polar molecule with dipole-dipole forces only, as H₂S is.' },
+      na: { choice: true, pool: LOW_VP_NONPOLAR, why: 'A nonpolar substance with dispersion forces only, as CO₂ is.' },
+      nb: { choice: true, pool: LOW_VP_NONPOLAR, why: 'A second nonpolar substance, as O₂ is.' },
+    },
+    guide: { T: '25', st: 'H₂O', po: 'H₂S', na: 'CO₂', nb: 'O₂' },
+    solve: (v) => {
+      if (v.na === v.nb) return null;
+      return four(v.st, [v.po, v.na, v.nb], `The lowest vapor pressure belongs to the substance with the strongest intermolecular forces. ${v.st} hydrogen bonds; ${v.po} has dipole-dipole forces; ${v.na} and ${v.nb} are nonpolar with only dispersion forces. So ${v.st} has the lowest vapor pressure.`);
+    },
+  } },
+  't8-vapor-pressure/PQ-25': { clone: {
+    frame: 'As intermolecular forces increase, {p1} ___ and {p2} ___.',
+    slots: {
+      k: { choice: true, pool: ['0', '1', '2', '3'], why: 'Which two properties are named and in which order: the enthalpy of vaporization and the normal boiling point rise with the forces, and the vapor pressure falls.' },
+      p1: { from: (v) => FORCE_TRENDS[Number(v.k)][0], why: 'The first property.' },
+      p2: { from: (v) => FORCE_TRENDS[Number(v.k)][2], why: 'The second property.' },
+    },
+    guide: { k: '0', p1: 'enthalpy of vaporization', p2: 'vapor pressure' },
+    solve: (v) => {
+      const [p1, d1, p2, d2] = FORCE_TRENDS[Number(v.k)], right = `${d1}; ${d2}`;
+      const all = ['increases; increases', 'increases; decreases', 'decreases; increases', 'decreases; decreases'];
+      return four(right, all.filter((x) => x !== right), `Stronger forces take more energy to pull molecules apart, so the enthalpy of vaporization and the normal boiling point increase. They also hold molecules in the liquid, so fewer enter the vapor and the vapor pressure decreases. Here ${p1} ${d1} and ${p2} ${d2}.`);
+    },
+  } },
+
+  // ---------------------------------------------------------------- t8-solids
+  't8-solids/SQ-10': { clone: {
+    frame: '{Metal} ({sym}) crystallizes in a {lattice} lattice with a unit cell edge length of {edge} pm. What is the density of {metal}?',
+    slots: {
+      metal: { pool: DENSITY_METALS.map((m) => m[0]), why: 'A metal that really crystallizes in a body-centered or face-centered cubic lattice, with its measured edge length from the course table (vanadium, 305 pm, in the guide).' },
+      Metal: { from: (v) => cap(v.metal), why: 'The same name with a capital letter.' },
+      sym: { from: (v) => DENSITY_METALS.find((m) => m[0] === v.metal)[1], why: 'Its symbol.' },
+      lattice: { from: (v) => DENSITY_METALS.find((m) => m[0] === v.metal)[2], why: 'Its lattice.' },
+      edge: { from: (v) => String(DENSITY_METALS.find((m) => m[0] === v.metal)[3]), why: 'Its edge length in pm.' },
+    },
+    guide: { metal: 'vanadium', Metal: 'Vanadium', sym: 'V', lattice: 'body-centered cubic', edge: '305' },
+    solve: (v) => {
+      const e = DENSITY_METALS.find((m) => m[0] === v.metal), n = CELLS[v.lattice].n, M = acsMass(e[1]), cm = e[3] * 1e-10, rho = (n * M) / (6.022e23 * cm ** 3);
+      const at = (k) => (rho * k) / n;
+      const wrong = [
+        [1, 'counted one atom per unit cell'], [4, 'counted four atoms per unit cell'], [2, 'counted two atoms per unit cell'], [8, 'counted all 8 corner atoms as whole atoms'],
+      ].filter(([k]) => k !== n).map(([k]) => gcm3(at(k)));
+      wrong.splice(2, 0, gcm3(rho / (n * n)));
+      return four(gcm3(rho), wrong.slice(0, 3),
+        `A ${v.lattice} cell holds ${n} atoms. Edge ${v.edge} pm = ${v.edge}×10⁻¹⁰ cm, so the cell volume is (${v.edge}×10⁻¹⁰ cm)³ = ${sf(cm ** 3, 3)} cm³. Mass in one cell = ${n} atoms × ${fx(M, 2)} g·mol⁻¹ ÷ 6.022×10²³ atoms·mol⁻¹ = ${sf((n * M) / 6.022e23, 3)} g. Density = ${sf((n * M) / 6.022e23, 3)} g ÷ ${sf(cm ** 3, 3)} cm³ = ${gcm3(rho)}.`);
+    },
+  } },
+  't8-solids/PQ-26': { clone: {
+    frame: '{Metal} metal crystallizes in a {lattice} unit cell. How many {metal} atoms are in one unit cell?',
+    slots: {
+      metal: { pool: CELL_METALS.map((m) => m[0]), why: 'A metal with a known cubic unit cell (aluminum, face-centered cubic, in the guide).' },
+      Metal: { from: (v) => cap(v.metal), why: 'The same name with a capital letter.' },
+      lattice: { from: (v) => CELL_METALS.find((m) => m[0] === v.metal)[1], why: 'Its real unit cell.' },
+    },
+    guide: { metal: 'aluminum', Metal: 'Aluminum', lattice: 'face-centered cubic' },
+    solve: (v) => {
+      const c = CELLS[v.lattice], parts = { 'simple cubic': '8 corners × 1/8 = 1', 'body-centered cubic': '8 corners × 1/8 + 1 center = 2', 'face-centered cubic': '8 corners × 1/8 + 6 faces × 1/2 = 4' }[v.lattice];
+      return four(String(c.n), c.wrong.slice(0, 3).map(([x]) => String(x)),
+        `A ${v.lattice} cell: ${parts} atoms per unit cell. Atoms at corners are shared by 8 cells and atoms on faces by 2, so they count as fractions; only an atom wholly inside counts as 1.`);
+    },
+  } },
+  't8-solids/PQ-27': { clone: null, cloneWhy: 'The question gives one named substance, osmium(VIII) oxide, with its measured melting point, boiling point, appearance and conductivity. Another substance would need melting and boiling points and solution behavior the guide does not give, so the guide question stays as it is.' },
+
+  // ---------------------------------------------------------------- t8-phase-diagrams
+  't8-phase-diagrams/SQ-11': { clone: {
+    frame: "A pure substance is initially at {T} K and {P1} torr. What happens to the substance when the pressure is increased to {P2} torr at constant temperature? (In the phase diagram the starting point lies in the gas region and the end point, at the same temperature, lies in the liquid region.)",
+    slots: {
+      T: { num: [300, 450, 0], why: 'Any temperature: the figure sentence, not the number, says the change runs from gas to liquid.' },
+      P1: { num: [100, 650, 0], why: 'A starting pressure below the end pressure.' },
+      P2: { num: [700, 1200, 0], why: 'A higher pressure, as the stem says it is increased.' },
+    },
+    guide: { T: '365', P1: '545', P2: '760' },
+    explain: (v) => `The substance starts as a gas at ${v.P1} torr and ${v.T} K. Raising the pressure at constant temperature moves the point straight up the diagram out of the gas region into the liquid region, so the gas condenses and becomes a liquid.`,
+  } },
+  't8-phase-diagrams/PQ-28': { clone: {
+    frame: "Which point corresponds to the {feat} of a substance? (In the phase diagram, point A is where the three lines meet, point B is where the solid-liquid line crosses the 1 atm line, point C is where the liquid-gas line crosses the 1 atm line, and point D is the upper end of the liquid-gas line.)",
+    slots: { feat: { pool: Object.keys(PD_POINTS), why: 'One of the four special points the stem names (normal boiling point in the guide); the stem describes all four, so each has one answer.' } },
+    guide: { feat: 'normal boiling point' },
+    solve: (v) => {
+      const L = PD_POINTS[v.feat], text = { A: 'where the solid, liquid and gas lines meet', B: 'where the solid-liquid line crosses the 1 atm line', C: 'where the liquid-gas line crosses the 1 atm line', D: 'the upper end of the liquid-gas line' };
+      return four(`Point ${L}`, ['A', 'B', 'C', 'D'].filter((x) => x !== L).map((x) => `Point ${x}`), `The ${v.feat} is ${text[L]}: point ${L}.`);
+    },
+  } },
+  't8-phase-diagrams/PQ-29': { clone: {
+    frame: "The process described by changing the system from point A to point B is ____. (In the phase diagram point A is in the {from} region and point B is in the {to} region, at the same pressure.)",
+    slots: {
+      pr: { choice: true, pool: REGION_PAIRS, why: 'Two neighbouring regions whose change has one of the guide\'s four listed names; solid to liquid in the guide.' },
+      from: { from: (v) => v.pr.split('|')[0], why: 'The starting region.' },
+      to: { from: (v) => v.pr.split('|')[1], why: 'The end region.' },
+    },
+    guide: { pr: 'solid|liquid', from: 'solid', to: 'liquid' },
+    solve: (v) => {
+      const right = REGION_NAME[v.pr];
+      return four(right, ['condensation', 'evaporation', 'melting', 'sublimation'].filter((x) => x !== right), `Going from the ${v.from} region to the ${v.to} region is ${right}.`);
+    },
+  } },
+  't8-phase-diagrams/PQ-30': { clone: {
+    frame: 'Which arrow on the phase diagram corresponds to the particle-level phase change shown? (The picture shows {pic}. Arrow 1 goes from solid to liquid, arrow 2 from liquid to solid, arrow 3 from liquid to gas and arrow 4 from gas to solid.)',
+    slots: {
+      ar: { choice: true, pool: ['1', '2', '3', '4'], why: 'Which of the four arrows the particle picture stands for (arrow 4 in the guide).' },
+      pic: { from: (v) => { const [a, b] = ARROWS[v.ar]; return `${PIC[a]} becoming ${PIC[b]}: a ${a} becoming a ${b}`; }, why: 'The particle picture that goes with the chosen arrow, worded as the guide words it.' },
+    },
+    guide: { ar: '4', pic: 'a few widely separated particles becoming particles packed in a regular array: a gas becoming a solid' },
+    solve: (v) => {
+      const [a, b] = ARROWS[v.ar];
+      return four(v.ar, ['1', '2', '3', '4'].filter((x) => x !== v.ar), `The picture goes from ${a === 'gas' ? 'widely separated moving particles, a gas' : a === 'liquid' ? 'touching but disordered particles, a liquid' : 'particles in a regular array, a solid'} to ${b === 'gas' ? 'widely separated moving particles, a gas' : b === 'liquid' ? 'touching but disordered particles, a liquid' : 'particles in a regular array, a solid'}, which is a change from ${a} to ${b}: arrow ${v.ar}.`);
+    },
+  } },
+};
+for (const t of TOPICS_T8) for (const it of t.items) Object.assign(it, CLONES_T8[`${t.id}/${it.ref}`] ?? {});

@@ -6,7 +6,7 @@
 
 .orb-te-title-row { display: flex; }
 .orb-te-title-input {
-  flex: 1; font: inherit; font-weight: 700; font-size: 1rem; color: var(--orb-text);
+  flex: 1; font: inherit; font-weight: 700; font-size: 1.125rem; color: var(--orb-text);
   background: var(--orb-panel); border: 1px solid var(--orb-border); border-radius: 8px;
   padding: 8px 10px; box-sizing: border-box;
 }
@@ -17,10 +17,10 @@
 }
 
 .orb-te-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.orb-te-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--orb-muted); }
+.orb-te-label { font-size: 0.825rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--orb-muted); }
 
 .orb-te-input, .orb-te-select {
-  font: inherit; font-size: 0.85rem; color: var(--orb-text);
+  font: inherit; font-size: 0.975rem; color: var(--orb-text);
   background: var(--orb-panel); border: 1px solid var(--orb-border); border-radius: 7px;
   padding: 6px 8px; box-sizing: border-box; width: 100%;
 }
@@ -33,7 +33,7 @@
 .orb-te-rating-btns { display: flex; gap: 3px; }
 .orb-te-rating-btn {
   flex: 1; background: var(--orb-panel); border: 1px solid var(--orb-border); border-radius: 6px;
-  color: var(--orb-muted); font-weight: 700; font-size: 0.78rem; padding: 5px 0; cursor: pointer;
+  color: var(--orb-muted); font-weight: 700; font-size: 0.905rem; padding: 5px 0; cursor: pointer;
   font-family: inherit;
 }
 .orb-te-rating-btn:hover { border-color: var(--orb-accent); color: var(--orb-text); }
@@ -42,12 +42,12 @@
 /* ---- recurrence affordance ("Make repeating…") ---- */
 .orb-te-recur-btn {
   align-self: flex-start; background: transparent; border: 1px dashed var(--orb-border); border-radius: 7px;
-  color: var(--orb-muted); font-size: 0.78rem; font-weight: 600; padding: 5px 10px; cursor: pointer; font-family: inherit;
+  color: var(--orb-muted); font-size: 0.905rem; font-weight: 600; padding: 5px 10px; cursor: pointer; font-family: inherit;
 }
 .orb-te-recur-btn:hover { border-color: var(--orb-accent); color: var(--orb-accent); }
 
 .orb-te-recur-linked {
-  font-size: 0.82rem; color: var(--orb-muted); padding-top: 4px; border-top: 1px dashed var(--orb-border);
+  font-size: 0.945rem; color: var(--orb-muted); padding-top: 4px; border-top: 1px dashed var(--orb-border);
 }
 .orb-te-recur-link { color: var(--orb-accent); text-decoration: none; font-weight: 600; }
 .orb-te-recur-link:hover { text-decoration: underline; }
@@ -59,7 +59,7 @@
 .orb-te-recur-freqs { display: flex; gap: 4px; flex-wrap: wrap; }
 .orb-te-recur-freq-btn {
   background: var(--orb-panel-2); border: 1px solid var(--orb-border); border-radius: 7px;
-  color: var(--orb-muted); font-weight: 700; font-size: 0.78rem; padding: 6px 10px; cursor: pointer; font-family: inherit;
+  color: var(--orb-muted); font-weight: 700; font-size: 0.905rem; padding: 6px 10px; cursor: pointer; font-family: inherit;
 }
 .orb-te-recur-freq-btn:hover { border-color: var(--orb-accent); color: var(--orb-text); }
 .orb-te-recur-freq-btn.active { background: rgba(126, 200, 227, 0.16); border-color: var(--orb-accent); color: var(--orb-accent); }
@@ -67,19 +67,19 @@
 .orb-te-recur-weekdays { display: flex; gap: 4px; flex-wrap: wrap; }
 .orb-te-recur-weekday-btn {
   background: var(--orb-panel-2); border: 1px solid var(--orb-border); border-radius: 7px;
-  color: var(--orb-muted); font-weight: 700; font-size: 0.76rem; padding: 5px 9px; cursor: pointer; font-family: inherit;
+  color: var(--orb-muted); font-weight: 700; font-size: 0.885rem; padding: 5px 9px; cursor: pointer; font-family: inherit;
 }
 .orb-te-recur-weekday-btn:hover { border-color: var(--orb-accent); color: var(--orb-text); }
 .orb-te-recur-weekday-btn.active { background: rgba(126, 200, 227, 0.16); border-color: var(--orb-accent); color: var(--orb-accent); }
 
-.orb-te-recur-inline-field { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--orb-muted); }
+.orb-te-recur-inline-field { display: flex; align-items: center; gap: 6px; font-size: 0.945rem; color: var(--orb-muted); }
 .orb-te-recur-inline-field input {
-  font: inherit; font-size: 0.82rem; color: var(--orb-text); background: var(--orb-panel-2);
+  font: inherit; font-size: 0.945rem; color: var(--orb-text); background: var(--orb-panel-2);
   border: 1px solid var(--orb-border); border-radius: 6px; padding: 4px 7px; width: 60px; box-sizing: border-box;
 }
 
 .orb-te-recur-actions { display: flex; gap: 8px; }
-.orb-te-recur-hint { font-size: 0.72rem; color: var(--orb-muted); }
+.orb-te-recur-hint { font-size: 0.845rem; color: var(--orb-muted); }
 
 @media (max-width: 640px) {
   .orb-te-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }

@@ -26,7 +26,7 @@ const styles = {
     position: 'fixed', top: 0, left: 0, right: 0, zIndex: 2147483645,
     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px',
     padding: '10px 14px', background: '#1e2d42', color: '#f0ece3',
-    fontFamily: 'system-ui, -apple-system, sans-serif', fontSize: '14px',
+    fontFamily: 'system-ui, -apple-system, sans-serif', fontSize: '16px',
     boxShadow: '0 2px 10px rgba(0,0,0,.25)',
   },
   btn: {

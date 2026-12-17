@@ -374,14 +374,14 @@ export default function GameBattle({
     const winText = location.state?.winText;
     return (
       <div className={`${p}-home`}>
-        <div style={{ fontSize: '2.5rem' }}>{badge ? '🏅' : '🏆'}</div>
-        <div style={{ fontSize: '0.5rem', color: '#ffd700', textAlign: 'center', lineHeight: 1.8 }}>
+        <div style={{ fontSize: '2.625rem' }}>{badge ? '🏅' : '🏆'}</div>
+        <div style={{ fontSize: '0.625rem', color: '#ffd700', textAlign: 'center', lineHeight: 1.8 }}>
           {isTrainer ? `${trainerName || 'TRAINER'} was defeated!` : `Wild ${enemyMon.name} fainted!`}
         </div>
-        {badge   && <div style={{ fontSize: '0.4rem', color: accentColor, textAlign: 'center', lineHeight: 1.8 }}>You received the {badge}!</div>}
-        {winText && <div style={{ fontSize: '0.35rem', color: '#aaa', textAlign: 'center', lineHeight: 1.8, margin: '4px 0' }}>{winText}</div>}
+        {badge   && <div style={{ fontSize: '0.525rem', color: accentColor, textAlign: 'center', lineHeight: 1.8 }}>You received the {badge}!</div>}
+        {winText && <div style={{ fontSize: '0.475rem', color: '#aaa', textAlign: 'center', lineHeight: 1.8, margin: '4px 0' }}>{winText}</div>}
         {logs.length > 0 && logIdx < logs.length && (
-          <div style={{ fontSize: '0.4rem', color: '#ffd700', textAlign: 'center' }}>{logs[logIdx]}</div>
+          <div style={{ fontSize: '0.525rem', color: '#ffd700', textAlign: 'center' }}>{logs[logIdx]}</div>
         )}
         <button className={`${p}-home-btn`} onClick={() => {
           if (logs.length > 0) navigate(overworldPath);
@@ -395,8 +395,8 @@ export default function GameBattle({
   if (phase === PHASE.CATCH && caught) {
     return (
       <div className={`${p}-home`}>
-        <div style={{ fontSize: '2.5rem' }}>🎉</div>
-        <div style={{ fontSize: '0.5rem', color: accentColor, textAlign: 'center' }}>{enemyMon.name} added to party!</div>
+        <div style={{ fontSize: '2.625rem' }}>🎉</div>
+        <div style={{ fontSize: '0.625rem', color: accentColor, textAlign: 'center' }}>{enemyMon.name} added to party!</div>
         <button className={`${p}-home-btn`} onClick={() => navigate(overworldPath)}>CONTINUE ▶</button>
       </div>
     );
@@ -408,8 +408,8 @@ export default function GameBattle({
     if (aliveParty.length === 0) {
       return (
         <div className={`${p}-home`}>
-          <div style={{ fontSize: '0.5rem', color: '#f44336', textAlign: 'center', lineHeight: 1.8 }}>All {gameName} fainted!</div>
-          <div style={{ fontSize: '0.4rem', color: '#aaa', textAlign: 'center', lineHeight: 1.8 }}>You white out and lose half your money...</div>
+          <div style={{ fontSize: '0.625rem', color: '#f44336', textAlign: 'center', lineHeight: 1.8 }}>All {gameName} fainted!</div>
+          <div style={{ fontSize: '0.525rem', color: '#aaa', textAlign: 'center', lineHeight: 1.8 }}>You white out and lose half your money...</div>
           <button className={`${p}-home-btn`} onClick={() => {
             updateSave(s => ({ ...s, money: Math.floor((s.money || 0) / 2) }));
             navigate(overworldPath);
@@ -419,8 +419,8 @@ export default function GameBattle({
     }
     return (
       <div className={`${p}-home`} style={{ gap: 8 }}>
-        <div style={{ fontSize: '0.5rem', color: '#f44336', textAlign: 'center', lineHeight: 1.8 }}>{playerMon.name} fainted!</div>
-        <div style={{ fontSize: '0.4rem', color: '#e0e0e0', textAlign: 'center' }}>Choose next {gameName}:</div>
+        <div style={{ fontSize: '0.625rem', color: '#f44336', textAlign: 'center', lineHeight: 1.8 }}>{playerMon.name} fainted!</div>
+        <div style={{ fontSize: '0.525rem', color: '#e0e0e0', textAlign: 'center' }}>Choose next {gameName}:</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%' }}>
           {aliveParty.map(mon => (
             <button key={mon.uid} className={`${p}-home-btn`} onClick={() => {
@@ -446,7 +446,7 @@ export default function GameBattle({
             style={{ width: 200, height: 200, objectFit: 'contain' }}
           />
         )}
-        <div style={{ fontSize: '0.45rem', color: '#e0e0e0', textAlign: 'center', lineHeight: 1.8, maxWidth: 260 }}>
+        <div style={{ fontSize: '0.575rem', color: '#e0e0e0', textAlign: 'center', lineHeight: 1.8, maxWidth: 260 }}>
           {location.state?.introText}
         </div>
         <button className={`${p}-home-btn`} onClick={() => startNewChallenge()}>
@@ -515,7 +515,7 @@ export default function GameBattle({
       <div className={`${p}-battle`} data-phase="bag">
         {battleField}
         <div className={`${p}-command-panel`}>
-          <div style={{ fontSize: '0.4rem', color: '#aaa', marginBottom: 6 }}>Choose an item:</div>
+          <div style={{ fontSize: '0.525rem', color: '#aaa', marginBottom: 6 }}>Choose an item:</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             {['pokeball','greatball','ultraball','masterball'].map(id => {
               const item = itemsMap[id]; const qty = save?.bag?.[id] || 0;
@@ -540,7 +540,7 @@ export default function GameBattle({
       <div className={`${p}-battle`} data-phase="mon">
         {battleField}
         <div className={`${p}-command-panel`}>
-          <div style={{ fontSize: '0.4rem', color: '#aaa', marginBottom: 6 }}>
+          <div style={{ fontSize: '0.525rem', color: '#aaa', marginBottom: 6 }}>
             {save?.party?.some(m => m.uid !== playerMon.uid && m.hp > 0) ? `Switch ${gameName}:` : 'Party:'}
           </div>
           <div className={`${p}-party-list`} style={{ padding: 0 }}>
@@ -583,12 +583,12 @@ export default function GameBattle({
       <div className={`${p}-textbox`}>
         <div>{enemyMon.name} used {challengeMove?.name}!</div>
         {challengeMove?.challenge?.enemyText && (
-          <div style={{ fontSize: '0.4rem', color: '#aaa', marginTop: 4 }}>
+          <div style={{ fontSize: '0.525rem', color: '#aaa', marginTop: 4 }}>
             {challengeMove.challenge.enemyText}
           </div>
         )}
         {challengeMove?.challenge?.playerPrompt && (
-          <div style={{ fontSize: '0.45rem', color: '#ffd700', marginTop: 6, fontStyle: 'italic' }}>
+          <div style={{ fontSize: '0.575rem', color: '#ffd700', marginTop: 6, fontStyle: 'italic' }}>
             ? {challengeMove.challenge.playerPrompt}
           </div>
         )}
@@ -645,7 +645,7 @@ export default function GameBattle({
                   <strong>{def.command || def.name}</strong>
                   <span className={`${p}-move-hint`}>{def.hint}</span>
                   {showTutorial === slot.id && def.challenge?.tutorialText && (
-                    <div style={{ color: '#7ec8e3', fontSize: '0.35rem', marginTop: 4, lineHeight: 1.6 }}>
+                    <div style={{ color: '#7ec8e3', fontSize: '0.475rem', marginTop: 4, lineHeight: 1.6 }}>
                       {def.challenge.tutorialText}
                     </div>
                   )}

@@ -26,6 +26,9 @@ Known nested CLAUDE.md files:
 - SPA data layer stays client-side: localStorage or static JSON files by default; Firestore (`src/firebase.js`, per-sub-app `*Firestore.js` files) for signed-in cloud sync — this already existed before any serverless functions did.
 - As of 2026-07-22: narrow serverless webhook endpoints are allowed, living in `api/` (see "Backend / serverless functions" below). Still no traditional always-on server for the main site — `server/` is a separate, local-only, manually-run Flask dev tool for the Google Photos page, not part of the deployed site.
 - Deployed to Vercel. `vercel.json` handles SPA routing rewrites (Vercel resolves `api/*` functions before applying those rewrites, so the two don't conflict).
+- (2026-12-17) **Run vitest from `C:\Projects\astral-project` with a CAPITAL `C:`.** From the lowercase `c:\...` path the VS Code
+  terminal uses, every test file fails to load with `Cannot read properties of undefined (reading 'config')` (vitest loads twice).
+  Bash's `/c/...` path hits this too; use PowerShell `Set-Location "C:\Projects\astral-project"; npx vitest run`.
 
 ---
 

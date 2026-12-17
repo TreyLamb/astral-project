@@ -22,7 +22,7 @@
 
   font-family: Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: var(--cd-ink);
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 
@@ -51,14 +51,14 @@
 }
 
 .cdash-head h1 {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   font-weight: 300;
   margin: 0;
   color: var(--cd-ink);
 }
 
 .cdash-synced {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: var(--cd-ink-soft);
 }
 
@@ -75,7 +75,7 @@
 
 .cdash-alert > strong {
   color: var(--cd-danger);
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .cdash-alert ul {
@@ -89,7 +89,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.25rem 0;
-  font-size: 0.98rem;
+  font-size: 1.105rem;
 }
 
 .cdash-alert-course {
@@ -100,7 +100,7 @@
 .cdash-alert-when {
   margin-left: auto;
   color: var(--cd-danger);
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   white-space: nowrap;
 }
 
@@ -118,7 +118,7 @@
   background: var(--cd-surface);
   padding: 0.7rem 1rem;
   margin-bottom: 1rem;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: var(--cd-ink-soft);
 }
 
@@ -163,12 +163,12 @@
 
 .cdash-card-body h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.275rem;
   font-weight: 700;
 }
 
 .cdash-card-term {
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: var(--cd-ink-soft);
 }
 
@@ -179,7 +179,7 @@
 }
 
 .cdash-next-label {
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--cd-ink-soft);
@@ -187,14 +187,14 @@
 }
 
 .cdash-next-name {
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.35;
 }
 
 .cdash-next-meta {
   display: flex;
   gap: 0.75rem;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: var(--cd-ink-soft);
   margin-top: 0.25rem;
 }
@@ -206,13 +206,13 @@
 
 .cdash-clear {
   color: var(--cd-success);
-  font-size: 0.95rem;
+  font-size: 1.075rem;
 }
 
 .cdash-card-foot {
   margin-top: auto;
   padding-top: 0.6rem;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: var(--cd-ink-soft);
 }
 
@@ -235,7 +235,7 @@
 
 .cdash-rail-head h3 {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -244,7 +244,7 @@
 
 .cdash-rail-head select {
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   padding: 0.15rem 0.3rem;
   color: var(--cd-ink);
   background: var(--cd-surface);
@@ -254,7 +254,7 @@
 
 .cdash-rail-empty {
   color: var(--cd-ink-soft);
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   padding: 0.5rem 0;
 }
 
@@ -263,7 +263,7 @@
 .cdash-day-head {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-weight: 700;
   color: var(--cd-ink-soft);
   border-bottom: 1px solid var(--cd-line);
@@ -288,7 +288,7 @@
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--cd-ink-soft);
@@ -297,7 +297,7 @@
 .cdash-item-course { font-weight: 700; }
 
 .cdash-item-name {
-  font-size: 0.98rem;
+  font-size: 1.105rem;
   line-height: 1.35;
   color: var(--cd-link);
 }
@@ -306,7 +306,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: var(--cd-ink-soft);
   margin-top: 0.15rem;
 }
@@ -314,7 +314,7 @@
 .cdash-pill {
   border-radius: 999px;
   padding: 0 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   font-weight: 700;
   color: #fff;
 }
@@ -332,7 +332,7 @@
   margin-top: 1.5rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--cd-line);
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   color: var(--cd-ink-soft);
 }
 
@@ -359,7 +359,7 @@
 
 .syl-tab {
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 700;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
@@ -377,9 +377,9 @@
 .syl-tab-flag { color: var(--cd-warn); margin-left: 0.3rem; }
 
 .syl-title { border-left: 4px solid; padding-left: 0.85rem; margin-bottom: 1.25rem; }
-.syl-title h2 { margin: 0; font-size: 1.35rem; }
+.syl-title h2 { margin: 0; font-size: 1.475rem; }
 
-.syl-facts { display: flex; gap: 1rem; flex-wrap: wrap; color: var(--cd-ink-soft); font-size: 0.95rem; }
+.syl-facts { display: flex; gap: 1rem; flex-wrap: wrap; color: var(--cd-ink-soft); font-size: 1.075rem; }
 
 .syl-cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 @media (max-width: 900px) { .syl-cols { grid-template-columns: 1fr; } }
@@ -394,7 +394,7 @@
 
 .syl-block h3 {
   margin: 0 0 0.6rem;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -407,23 +407,23 @@
 
 .syl-conflict { border-left: 4px solid var(--cd-warn); }
 .syl-conflict h3 { color: var(--cd-warn); }
-.syl-conflict-note { margin: 0 0 0.5rem; color: var(--cd-ink-soft); font-size: 0.95rem; }
+.syl-conflict-note { margin: 0 0 0.5rem; color: var(--cd-ink-soft); font-size: 1.075rem; }
 
-.syl-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.syl-table { width: 100%; border-collapse: collapse; font-size: 1.105rem; }
 .syl-table th, .syl-table td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--cd-line); vertical-align: top; }
-.syl-table thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cd-ink-soft); }
+.syl-table thead th { font-size: 0.905rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cd-ink-soft); }
 .syl-table tfoot th { border-top: 2px solid var(--cd-line); border-bottom: 0; }
 .syl-num { text-align: right; white-space: nowrap; }
 
 /* A weight is easier to feel as a bar than as a number. */
 .syl-bar { display: block; height: 4px; width: var(--w); border-radius: 2px; opacity: 0.75; margin-bottom: 0.15rem; margin-left: auto; }
 
-.syl-sub { font-size: 0.88rem; color: var(--cd-ink-soft); line-height: 1.4; margin-top: 0.15rem; }
+.syl-sub { font-size: 1.005rem; color: var(--cd-ink-soft); line-height: 1.4; margin-top: 0.15rem; }
 
 .syl-chip {
   display: inline-block;
   margin-left: 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -433,15 +433,15 @@
   color: var(--cd-ink-soft);
 }
 
-.syl-curve { margin: 0.6rem 0 0; font-size: 0.95rem; line-height: 1.5; color: var(--cd-ink); }
+.syl-curve { margin: 0.6rem 0 0; font-size: 1.075rem; line-height: 1.5; color: var(--cd-ink); }
 
 .syl-scale { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.3rem; }
-.syl-scale-row { display: flex; justify-content: space-between; gap: 0.4rem; padding: 0.25rem 0.45rem; border: 1px solid var(--cd-line); border-radius: 3px; font-size: 0.92rem; }
+.syl-scale-row { display: flex; justify-content: space-between; gap: 0.4rem; padding: 0.25rem 0.45rem; border: 1px solid var(--cd-line); border-radius: 3px; font-size: 1.045rem; }
 .syl-scale-grade { font-weight: 700; }
 .syl-scale-min { color: var(--cd-ink-soft); }
 
-.syl-dl { margin: 0; font-size: 0.98rem; }
-.syl-dl dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cd-ink-soft); margin-top: 0.5rem; }
+.syl-dl { margin: 0; font-size: 1.105rem; }
+.syl-dl dt { font-size: 0.905rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cd-ink-soft); margin-top: 0.5rem; }
 .syl-dl dt:first-child { margin-top: 0; }
 .syl-dl dd { margin: 0.1rem 0 0; line-height: 1.5; }
 .syl-dl a { color: var(--cd-link); }
@@ -468,7 +468,7 @@
 
 .cdash-heavy h3 {
   margin: 0 0 0.6rem;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -489,7 +489,7 @@
 
 .cdash-heavy-pts {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.175rem;
   min-width: 3.2rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -499,7 +499,7 @@
 
 .cdash-heavy-meta {
   display: block;
-  font-size: 0.88rem;
+  font-size: 1.005rem;
   color: var(--cd-ink-soft);
   margin-top: 0.1rem;
 }

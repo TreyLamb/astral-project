@@ -18,7 +18,7 @@
   position: absolute;
   top: 8px;
   left: 8px;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   color: #6a6486;
   opacity: 0.75;
 }
@@ -55,7 +55,7 @@
   border: none;
   background: transparent;
   color: #b8b2d1;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 600;
   cursor: pointer;
   min-height: 40px;
@@ -68,7 +68,7 @@
 
 .aq-score-wentout {
   color: #ffd166;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-weight: 700;
   margin-top: 0.5rem;
 }
@@ -88,7 +88,7 @@
   border: none;
   background: transparent;
   color: #b8b2d1;
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   font-weight: 600;
   cursor: pointer;
   min-height: 29px;
@@ -102,7 +102,7 @@
 .aq-dash-handcache {
   display: inline-block;
   margin-left: 0.4rem;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -127,7 +127,7 @@
 
 .aq-book-tag {
   flex-shrink: 0;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -168,7 +168,7 @@
 }
 
 .aq-live-book-closed {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   color: #6ee89a;
@@ -188,7 +188,7 @@
   height: 30px;
   border-radius: 0.25rem;
   color: #fff;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -199,7 +199,7 @@
 .aq-chat-icon-btn {
   border: none;
   background: transparent;
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   cursor: pointer;
   padding: 0 0.25rem;
 }
@@ -209,7 +209,7 @@
   border: 1px solid #7c5cff;
   border-radius: 0.5rem;
   padding: 0.4rem 0.6rem;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   margin-top: 0.4rem;
 }
 
@@ -227,7 +227,7 @@
   border-radius: 0.5rem;
   color: #f4f2fb;
   padding: 0.45rem 0.6rem;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   cursor: pointer;
 }
 
@@ -238,7 +238,7 @@
 }
 
 .aq-player-dash-heading {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   font-weight: 700;
   text-align: center;
 }
@@ -287,13 +287,13 @@
 }
 
 .aq-player-dash-recap-name {
-  font-size: 1.05rem;
+  font-size: 1.175rem;
   font-weight: 700;
   margin-bottom: 0.35rem;
 }
 
 .aq-player-dash-recap-score {
-  font-size: 1.35rem;
+  font-size: 1.475rem;
   font-weight: 800;
   color: #6ee89a;
   margin-bottom: 0.5rem;
@@ -301,14 +301,14 @@
 
 .aq-player-dash-recap-none {
   color: #6a6486;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
 }
 
 .aq-player-dash-recap-breakdown {
   list-style: none;
   margin: 0 0 0.5rem;
   padding: 0;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #b8b2d1;
   display: flex;
   flex-direction: column;
@@ -316,7 +316,7 @@
 }
 
 .aq-player-dash-recap-total {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 700;
   border-top: 1px solid #3a3454;
   padding-top: 0.5rem;
@@ -328,7 +328,7 @@
   color: #ffb8b8;
   padding: 0.85rem 1rem;
   border-radius: 0.6rem;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   text-align: center;
 }
 
@@ -338,7 +338,7 @@
   color: #ffb8b8;
   padding: 0.75rem 1rem;
   border-radius: 0.6rem;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   text-align: center;
 }
 
@@ -348,7 +348,7 @@
   color: #b8ffc8;
   padding: 0.75rem 1rem;
   border-radius: 0.6rem;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   text-align: center;
 }
 
@@ -371,7 +371,7 @@
   border: none;
   background: #2a2440;
   color: #cbb8ff;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   font-weight: 700;
   padding: 0.6rem 1rem;
   border-radius: 0.6rem;
@@ -380,7 +380,7 @@
 }
 
 .aq-player-score-preview .aq-score-tab {
-  font-size: 0.68rem;
+  font-size: 0.805rem;
   padding: 0.4rem 0.5rem;
   min-height: 29px;
   border-radius: 0.4rem;
@@ -392,7 +392,7 @@
 }
 
 .aq-score-total {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
   line-height: 1;
   margin-top: 0.3rem;
@@ -400,7 +400,7 @@
 
 .aq-score-caption {
   color: #b8b2d1;
-  font-size: 0.65rem;
+  font-size: 0.775rem;
   margin-top: 0.2rem;
 }
 
@@ -418,7 +418,7 @@
 }
 
 .aq-book-label {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #b8b2d1;
   margin-bottom: 0.5rem;
 }
@@ -462,7 +462,7 @@
 }
 
 .aq-slot-plus {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
 }
 
 .aq-slot-content {
@@ -473,12 +473,12 @@
 }
 
 .aq-slot-number {
-  font-size: 1.1rem;
+  font-size: 1.225rem;
   font-weight: 700;
 }
 
 .aq-slot-type {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   opacity: 0.85;
 }
 
@@ -488,7 +488,7 @@
   color: #f4f2fb;
   border: 2px solid #7c5cff;
   padding: 0.85rem;
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .aq-player-section {
@@ -514,7 +514,7 @@
 }
 
 .aq-section-title {
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #b8b2d1;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -533,11 +533,11 @@
 }
 
 .aq-stepper-label {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
 }
 
 .aq-stepper-hint {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #8a84a8;
 }
 
@@ -554,7 +554,7 @@
   border: 2px solid #7c5cff;
   background: transparent;
   color: #f4f2fb;
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -570,7 +570,7 @@
 .aq-stepper-value {
   min-width: 1.75rem;
   text-align: center;
-  font-size: 1.15rem;
+  font-size: 1.275rem;
   font-weight: 600;
 }
 
@@ -584,14 +584,14 @@
   border-radius: 0.75rem;
   padding: 1rem;
   color: #f4f2fb;
-  font-size: 1rem;
+  font-size: 1.125rem;
   cursor: pointer;
   min-height: 44px;
 }
 
 .aq-toggle-hint {
   color: #8a84a8;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 
 .aq-toggle-on {
@@ -607,7 +607,7 @@
   width: 100%;
   background: #7c5cff;
   color: #fff;
-  font-size: 1.15rem;
+  font-size: 1.275rem;
 }
 
 .aq-submit:disabled {
@@ -639,7 +639,7 @@
 }
 
 .aq-picker-section-label {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #8a84a8;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -675,7 +675,7 @@
   border: 2px solid #3a3454;
   background: #14121f;
   color: #f4f2fb;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   cursor: pointer;
 }
 
@@ -687,7 +687,7 @@
   border: 2px solid #3a3454;
   background: #14121f;
   color: #f4f2fb;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   font-weight: 600;
   cursor: pointer;
   padding: 0;
@@ -711,7 +711,7 @@
 .aq-picker-actions .aq-btn {
   flex: 1;
   padding: 0.75rem;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   min-height: 40px;
 }
 

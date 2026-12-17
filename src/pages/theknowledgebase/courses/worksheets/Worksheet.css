@@ -44,13 +44,13 @@
 }
 
 .wks-heading-1 {
-  font-size: 1.15rem;
+  font-size: 1.275rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid var(--tkb-accent);
 }
 
 .wks-heading-2 {
-  font-size: 0.95rem;
+  font-size: 1.075rem;
   color: var(--tkb-ink-soft);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -134,7 +134,7 @@
   background: transparent;
   color: var(--tkb-ink-soft);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   font-style: italic;
   padding: 0 0.2rem;
 }
@@ -161,7 +161,7 @@
   color: var(--tkb-ink);
   font: inherit;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -221,7 +221,7 @@
   justify-content: center;
   color: var(--wks-amber);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 /* --- answer key reveal (session-only toggle, see WorksheetViewer.jsx) --- */
@@ -245,7 +245,7 @@
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
   cursor: pointer;
 }
 .wks-chip:hover { border-color: var(--tkb-accent); }
@@ -272,7 +272,7 @@
   margin-top: 0.4rem;
   padding-top: 0.4rem;
   border-top: 1px dashed var(--wks-rule);
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   line-height: 1.45;
   color: var(--tkb-ink-soft);
 }
@@ -282,14 +282,14 @@
 .wks-derived-tag {
   display: inline-block;
   margin-left: 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-style: italic;
   opacity: 0.75;
 }
 .wks-official-tag {
   display: inline-block;
   margin-left: 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-style: italic;
   color: var(--wks-green);
   opacity: 0.9;
@@ -307,7 +307,7 @@
   margin-bottom: 0.2rem;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   font-weight: 600;
   color: var(--wks-amber);
   border: 1px solid var(--wks-amber);
@@ -340,7 +340,7 @@
 }
 .wks-known-wrong-note {
   margin-top: 0.3rem;
-  font-size: 0.74rem;
+  font-size: 0.865rem;
   font-weight: 600;
   color: var(--wks-red);
 }

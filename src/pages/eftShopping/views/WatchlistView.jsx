@@ -125,7 +125,7 @@ function ItemPicker({ items, onPick, onClose }) {
                 </button>
               </li>
             ))}
-            {q && !list.length ? <li style={{ color: 'var(--eft-text-faint)', fontSize: 12 }}>no matches</li> : null}
+            {q && !list.length ? <li style={{ color: 'var(--eft-text-faint)', fontSize: 14 }}>no matches</li> : null}
           </ul>
         </div>
       </div>
@@ -239,7 +239,7 @@ export default function WatchlistView() {
                         </button>
                         <input
                           className="eft-input"
-                          style={{ width: 110, fontSize: 11 }}
+                          style={{ width: 110, fontSize: 13 }}
                           value={row.match || ''}
                           placeholder="match text"
                           onChange={(e) => patchRow(row.id, { match: e.target.value })}

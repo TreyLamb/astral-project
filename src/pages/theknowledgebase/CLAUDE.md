@@ -858,3 +858,12 @@ results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` p
   included; a shortfall shows on the label. Fixed real questions (Exam 2 review) say they have no generator. `ChemDrillRunner.jsx`, `ChemResources.jsx`.
 - (2026-12-06) **Periodic table alternates:** one entry each in `PERIODIC_TABLES` (`ChemResources.jsx`), file in `public/chem/`; an outside
   table shows its licence `credit` (CC BY-SA needs it); only ship a table whose licence is confirmed on its file page, else ask first.
+- (2026-12-07) **Practice exam order:** every style's a/b/c questions stay together, in a/b/c order, and the styles are shuffled
+  as blocks on each restart (`practiceExam/index.js`). Enforced by `practiceExam/order.test.js`. Trey: *"it definitely does not have
+  the first 2 questions paired. they are not the same type of question at all."*
+- (2026-12-07) **ACS final: every question is a real guide question or a version of ONE named guide question with only its
+  marked slots changed, proven by tests on every build, never by sampling.** Trey: *"I want to know with 100% surety every
+  single question is based on a real ACS question."* Plan and status: `courses/chem/acsFinal/ACS-FOUNDATION-PLAN.md`.
+  Until it is built, treat every generated ACS question as unproven. A version never changes which quantity is unknown and
+  never flips highest/lowest. **Trey's choice (2026-12-07): the practice exam and Quick Review / Exam prep are left alone**
+  (*"leave practice exam and quick review alone"*); this standard is for the ACS final bank only.

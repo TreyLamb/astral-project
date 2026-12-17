@@ -96,7 +96,7 @@ read closely, not skim.
   row and "too large" essentially never — there is no evidence the other direction needs guarding.
 
 **The reference implementation is `/EFTsh`** (`EftShopping.css`): `.eft-app` sets its own
-`font-size: 17.5px` on the page's root container rather than leaving everything at the browser
+`font-size: 19.5px` (17.5px before the 2026-12-17 +2px change) on the page's root container rather than leaving everything at the browser
 default and hoping component-level `rem`s land somewhere reasonable. New tools should do the
 same — set a real base size on the page's own top-level wrapper, not just on scattered leaf
 elements — and Trey has explicitly signed off on EFT's resulting scale as "good" after iterating
@@ -113,6 +113,24 @@ smaller text on a DESKTOP monitor because a phone-safe size got shipped as the o
 **Check this specifically before calling a layout done**: don't just glance at the headers and
 nav — read a paragraph of the page's actual body content out loud at 100% zoom. If it's not
 comfortable, the layout isn't done regardless of how the header looks.
+
+- (2026-12-17) **Every text size on the site went up 2px** (Trey: *"across the whole website size up all text by 2px per
+  item"*). The floors above move with it: body 18px (1.125rem), meta 15.6px (0.975rem), chips 14px (0.875rem). `body` is
+  18px in `src/index.css`; `/EFTsh`'s root is 19.5px. Write new CSS at this scale.
+
+---
+
+## 1d. A list's stretchy column goes LAST, never first (2026-12-17)
+
+Trey, on `/EFTsh/list`: *"there's a big ass gap in the middle of the screen, i do not understand why agents design this
+way even though i get mad at them for it but they continue to."* The cause, every time: a row built as
+`grid-template-columns: minmax(0, 1fr) 58px 118px 196px`. The NAME column takes all the spare width, so on a 1920px
+screen the numbers land ~1,000px from the names they belong to.
+
+- Size the name column to its content (cap it around 400px; ellipsis past that), put the numbers right after it, and
+  give the leftover width to the LAST column (stations, notes) or to more useful columns.
+- A list of short rows fits the left ~3/4 of a wide screen; the right quarter does something useful.
+- Enforced by `src/pages/shared/rowLayout.test.js` (a "row" class whose only stretchy column is the first one fails).
 
 ---
 

@@ -32,10 +32,12 @@ import cv2
 import numpy as np
 
 import ammo
+import dogtags
 import flea
 import labels
 import learned
 import matcher
+import modrank
 import nicknames
 import prices
 import render
@@ -48,6 +50,7 @@ except Exception:  # noqa: BLE001
 HERE = pathlib.Path(__file__).parent
 CONFIG = HERE / "config.local.json"
 SCANS = HERE / "cache" / "scans"
+THIN_OFFERS = 10   # a flea sample with this many offers or fewer is priced at its cheapest listing and marked ~
 DEFAULTS = {
     "mode": "pve",                 # which economy's prices: pve | regular
     "hotkey": "ctrl+shift+enter",  # whole screen. Swallowed by Windows, the game never sees it
@@ -64,6 +67,9 @@ DEFAULTS = {
     "smart_depth": 8,              # smart estimate = the Nth-cheapest unit on offer (lower = nearer the lowest listing)
     "flea_basis": "smart",         # which flea number to use: smart | low = cheapest listing | avg | mid = halfway
     "bag_mode": False,             # False: what ONE of each item is worth. True: counts, slots and a bag total
+    "show_rank_all": False,        # True: a mod's rank against ALL guns shows after its normal rank, e.g. A/B (C)
+    "hide_carry": True,            # True: backpacks, tactical rigs and secure containers are left out (their contents still show)
+    "hide_ammo": True,             # True: loose rounds, ammo packs and grenade rounds are left out (Trey, 2026-12-16)
     "show_numbers": True,          # draw the number tags on the screenshot
     "manual": {},                  # {item id: {"price": n, "name": ...}} - prices you set by hand
     "ammo_tiers": {},              # {round name: "S".."D"} - ammo tiers you pinned by hand
@@ -191,19 +197,32 @@ def scan_boxes(screen, boxes, cfg, catalog):
         named, texts = labels.detect(crop, catalog, index, texts)
         labels.assign_counts(named, texts)
         found = list(named)
-        big = bw * bh > 1100 * 800   # a whole screen: the picture-only back-up is slow and the labels suffice
+        # A whole screen: the picture-only back-up is slow there. It was any box over 1100x800 until 2026-12-16, which
+        # left a dragged 1216x821 box of rigs and bags with no back-up at all (two "42" teas and two pates lost).
+        big = bw * bh > 0.7 * screen.shape[0] * screen.shape[1]
         for it in ([] if big else matcher.scan_hybrid(crop, catalog, cfg["cell"], cfg["min_score"])):
             rect = (it["x"], it["y"], it["wpx"], it["hpx"])
             if any(matcher._overlap(rect, (k["x"], k["y"], k["wpx"], k["hpx"])) > 0.30 for k in named):
                 continue                                    # already identified by its label
-            if texts and not labels.has_label_near(it, texts):
-                continue                                    # no printed name there: an empty slot
             if texts and it["score"] < 0.88:
                 continue    # the name was not recognised AND the picture is not convincing: not worth a guess
+            if texts and not labels.has_label_near(it, texts):
+                more = labels.reread_label(crop, it)        # a tiny label the area-wide read skipped ("TP")
+                if not any(labels.names_item(m[4], it, index) for m in more):
+                    continue                                # an empty slot, or a label naming something else
+                found.append(it)
+                continue
             lab = labels.label_near(it, texts) if texts else None
             if lab and not labels.label_agrees(lab, it):
                 continue    # the tile's own label names something else ("Sait" over a can of salt, not a foregrip)
             found.append(it)
+        extra = labels.unclaimed_labels(crop, found) if texts else []
+        if extra:
+            more, _ = labels.detect(crop, catalog, index, extra)
+            labels.assign_counts(more, texts)
+            found += [it for it in more if not any(
+                matcher._overlap((it["x"], it["y"], it["wpx"], it["hpx"]), (k["x"], k["y"], k["wpx"], k["hpx"])) > 0.30
+                for k in found)]
         for it in found:
             it["region"] = n
             it["px"] = (bx + it["x"], by + it["y"])
@@ -292,9 +311,25 @@ def value_items(items, price_book, cfg):
     sure = cfg["sure_score"]
     manual = cfg.get("manual", {})
     pinned_ammo = cfg.get("ammo_tiers", {})
+    if cfg.get("hide_carry", True):   # bags and rigs carry the loot; they are not loot. Dropped here, so the
+        # list, the tally and the screenshot overlay (which only draws rows) all agree.
+        items = [i for i in items if not (prices.lookup(price_book, i["id"], i["name"]).get("carry")
+                                          or modrank.is_carry(i["id"]))]
+    items = [i for i in items if not dogtags.is_own(i)]
+    if cfg.get("hide_ammo", True):   # Trey, 2026-12-16: "ammo prices dont need included at all", like bags and rigs
+        items = [i for i in items if not (prices.lookup(price_book, i["id"], i["name"]).get("ammo")
+                                          or ammo.tier_for(i["name"]))]
     groups = {}
     for it in items:
-        g = groups.setdefault(it["id"], {"its": [], "name": it["name"], "short": it["short"], "id": it["id"]})
+        gid, name, short = it["id"], it["name"], it["short"]
+        if dogtags.is_dogtag(name):   # one row per level (and Prestige tier): BEAR or USEC does not matter
+            p, lvl = dogtags.prestige_of(it), it.get("level")
+            gid = f"dogtag-p{p}-L{lvl or 'unread'}"
+            name = f"Dog tag, level {lvl if lvl else 'not read'}" + (f", Prestige {p}" if p else "")
+            short = "Dogtag"
+        it["row"] = gid
+        g = groups.setdefault(gid, {"its": [], "name": name, "short": short, "id": gid,
+                                    "dogtag": (dogtags.prestige_of(it), it.get("level")) if dogtags.is_dogtag(it["name"]) else None})
         g["its"].append(it)
     rows = []
     for gid, g in groups.items():
@@ -319,7 +354,8 @@ def value_items(items, price_book, cfg):
                "age": (round((time.time() - rec["at"]) / 60) if rec.get("at") else None),
                "listings": rec.get("n"), "source": rec.get("source"), "nick": nicknames.get(gid),
                "reason": (mine or {}).get("reason", ""), "reasonNote": (mine or {}).get("note", ""),
-               "traderName": rec.get("traderName"), "qty": len(its), "weak": weak,
+               "traderName": rec.get("traderName"), "traderPrice": rec.get("trader"),
+               "qty": len(its), "weak": weak,
                "twins": sorted({t for i in its for t in i.get("twins", ())})}
         tier = ammo.tier_for(g["name"], pinned_ammo)
         if score < sure and not mine and not (tier and tier[2] == "manual"):
@@ -329,10 +365,19 @@ def value_items(items, price_book, cfg):
         else:
             if mine:
                 unit, basis = mine["price"], "manual"
+            elif g["dogtag"]:
+                p, lvl = g["dogtag"]
+                unit, basis = (dogtags.value(lvl, p), "dogtag") if lvl else (None, None)
+                row.update(traderName="Therapist", traderPrice=unit)
             else:
                 flea, trader = pick_flea(rec, cfg.get("flea_basis", "smart"), int(cfg.get("smart_depth", 8))), rec.get("trader")
                 unit = flea if flea else trader
                 basis = "money" if rec.get("money") else ("flea" if flea else ("trader" if trader else None))
+                # Trey, 2026-12-13: a sample of THIN_OFFERS or fewer offers is too few to find a cluster in (a SCAR
+                # rail read 71k off 10 offers when it sold for 29k), so use the cheapest listing and mark it rough.
+                if (basis == "flea" and not rec.get("source") and rec.get("low")
+                        and rec.get("n") is not None and rec["n"] <= THIN_OFFERS):
+                    unit, row["thin"] = rec["low"], True
             qty = 0
             for i in its:
                 if rec.get("stack") and "count" in i:
@@ -348,9 +393,25 @@ def value_items(items, price_book, cfg):
                        total=round((unit or 0) * qty),
                        value=round((unit or 0) * counted) if unit is not None else None,
                        perSlot=round((unit or 0) * counted / span) if unit else None)
+            # The row still VALUES at the flea price; this only marks that a trader would pay more for it.
+            row["traderBeats"] = basis == "flea" and bool(rec.get("trader")) and rec["trader"] > unit
         row.setdefault("total", 0)
         row.setdefault("perSlot", None)
+        row.setdefault("traderBeats", False)
+        row.setdefault("thin", False)
         rows.append(row)
+    # Weapon-mod ranks (modrank.py): stat rank / true rank. Alternatives are priced from the feed alone, at your
+    # flea basis; reading the learned-price file once per alternative would make a scan crawl.
+    basis, depth, memo = cfg.get("flea_basis", "smart"), int(cfg.get("smart_depth", 8)), {}
+
+    def market(iid):
+        if iid not in memo:
+            memo[iid] = pick_flea(prices.lookup(price_book, iid, ""), basis, depth)
+        return memo[iid]
+    got = modrank.ranks([r["id"] for r in rows], market)
+    for r in rows:
+        r["rank"], r["trueRank"] = got.get(r["id"], (None, None))
+        r["rankAll"] = modrank.rank_all(r["id"]) if r["rank"] and cfg.get("show_rank_all") else None
     by = render.effective_grade(cfg["grade_by"], cfg.get("bag_mode"))
     render.sort_and_number(rows, by)
     return render.decorate(rows, cfg["tiers"], by)
@@ -369,6 +430,11 @@ def summarize(rows):
 
 def fmt(n):
     return "-" if n is None else f"{n:,}"
+
+
+def fmt_row(row, key):
+    """A value from a thin flea sample is rough: ~ in front of it."""
+    return ("~" if row.get("thin") and row.get(key) is not None else "") + fmt(row.get(key))
 
 
 def print_table(rows, tot, mode, scanned, bag=False):
@@ -419,9 +485,22 @@ def run_scan(screen, cfg, catalog, boxes=None):
         read_stacks(screen, items, book)
     except Exception as e:  # noqa: BLE001 - a missing OCR must not cost the whole scan
         print("  stack counts unavailable:", e)
+    try:
+        dogtags.read_levels(screen, items, _ocr())
+    except Exception as e:  # noqa: BLE001
+        print("  dog tag levels unavailable:", e)
     rows = value_items(items, book, cfg)
     return {"rows": rows, "tot": summarize(rows), "scanned": age_text(book), "items": items,
             "took": time.time() - t0, "boxes": boxes}
+
+
+def add_picture(prev, res, cfg):
+    """A right-drag: the new picture's items join the scan already showing and every row is valued again over all
+    of them, so there is one list and one total, and an item seen in both pictures keeps one number. Both results
+    carry `shots` (screen, items, boxes), one per picture, for drawing."""
+    items = prev["items"] + res["items"]
+    rows = value_items(items, prices.load(cfg["mode"]), cfg)
+    return {**res, "rows": rows, "tot": summarize(rows), "items": items, "shots": prev["shots"] + res["shots"]}
 
 
 def learn_from_flea(screen, captures, cfg, boxes, t0):
@@ -471,8 +550,10 @@ def do_scan(screen, cfg, catalog, boxes=None, save=True):
 # --- drag a box ---------------------------------------------------------------------------------
 
 def pick_area(screen, parent=None):
-    """Freeze the screen, let the user drag a box. -> (x, y, w, h) or None.
+    """Freeze the screen, let the user drag a box. -> ((x, y, w, h) or None, add).
 
+    `add` is True for a RIGHT-button drag: that picture joins the scan already showing instead of replacing it
+    (Trey, 2026-12-17: one scan sometimes needs two pictures, and tabbing out to click a button is not an option).
     With a `parent` Tk window the overlay is a Toplevel of it (the panel's own event loop keeps
     running); without one it makes its own root."""
     import tkinter as tk
@@ -507,15 +588,17 @@ def pick_area(screen, parent=None):
     box = canvas.create_rectangle(0, 0, 0, 0, outline="#4be37a", width=2)
     label = canvas.create_text(0, 0, fill="#ffffff", font=("Segoe UI", 10, "bold"), anchor="nw", text="")
     hint = canvas.create_text(W // 2, 22, fill="#ffffff", font=("Segoe UI", 12, "bold"),
-                              text="Drag a box round the items to scan   -   Esc cancels")
-    state = {"start": None, "result": None}
+                              text="Drag a box round the items to scan   -   RIGHT-drag adds it to the last scan"
+                                   "   -   Esc cancels")
+    state = {"start": None, "result": None, "add": False}
 
     def move(e):
         canvas.coords(vline, e.x, 0, e.x, H)
         canvas.coords(hline, 0, e.y, W, e.y)
 
-    def press(e):
-        state["start"] = (e.x, e.y)
+    def press(e, add=False):
+        state["start"], state["add"] = (e.x, e.y), add
+        canvas.itemconfigure(box, outline="#ffd24a" if add else "#4be37a")
         canvas.delete(hint)
 
     def drag(e):
@@ -527,7 +610,7 @@ def pick_area(screen, parent=None):
         dim(x0, y0, x1, y1)
         canvas.coords(box, x0, y0, x1, y1)
         canvas.coords(label, x0 + 4, max(0, y0 - 20))
-        canvas.itemconfigure(label, text=f"{x1 - x0} x {y1 - y0}")
+        canvas.itemconfigure(label, text=("ADD to last scan   " if state["add"] else "") + f"{x1 - x0} x {y1 - y0}")
 
     def release(e):
         if state["start"]:
@@ -541,6 +624,9 @@ def pick_area(screen, parent=None):
     canvas.bind("<ButtonPress-1>", press)
     canvas.bind("<B1-Motion>", drag)
     canvas.bind("<ButtonRelease-1>", release)
+    canvas.bind("<ButtonPress-3>", lambda e: press(e, add=True))
+    canvas.bind("<B3-Motion>", drag)
+    canvas.bind("<ButtonRelease-3>", release)
     root.bind("<Escape>", lambda _e: root.destroy())
     root.focus_force()
     root.after(80, root.focus_force)
@@ -549,7 +635,7 @@ def pick_area(screen, parent=None):
         parent.wait_window(root)
     else:
         root.mainloop()
-    return state["result"]
+    return state["result"], state["add"]
 
 
 # --- hotkeys ------------------------------------------------------------------------------------

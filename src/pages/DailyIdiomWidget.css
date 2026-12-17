@@ -27,7 +27,7 @@
 
 .wg-day {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.575rem;
   letter-spacing: 0.15em;
   font-weight: bold;
   color: #0096c7;
@@ -35,13 +35,13 @@
 
 .wg-remaining {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 0.55rem;
+  font-size: 0.675rem;
   letter-spacing: 0.15em;
   color: #2d6a80;
 }
 
 .wg-char {
-  font-size: 1.0rem;
+  font-size: 1.125rem;
   color: #ffffff;
   letter-spacing: 0.15em;
   line-height: 1;
@@ -51,21 +51,21 @@
 
 .wg-pinyin {
   font-family: 'Noto Sans', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
   color: #00d4ff;
   letter-spacing: 0.04em;
   text-transform: lowercase;
 }
 
 .wg-rom-label {
-  font-size: 0.55rem;
+  font-size: 0.675rem;
   color: #2d6a80;
   letter-spacing: 0.2em;
   margin-right: 4px;
 }
 
 .wg-meaning {
-  font-size: 0.7rem;
+  font-size: 0.825rem;
   font-weight: 600;
   color: #caf0f8;
   line-height: 1.4;
@@ -91,13 +91,13 @@
 }
 
 .wg-char-han {
-  font-size: 2.1rem;
+  font-size: 2.225rem;
   color: #ffffff;
   line-height: 1;
 }
 
 .wg-char-meaning {
-  font-size: 0.6rem;
+  font-size: 0.725rem;
   color: #caf0f8;
   font-family: 'Share Tech Mono', monospace;
   letter-spacing: 0.05em;
@@ -113,7 +113,7 @@
 
 .wg-tag {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 0.45rem;
+  font-size: 0.575rem;
   letter-spacing: 0.1em;
   color: #0096c7;
   background: rgba(0, 150, 199, 0.15);

@@ -13,7 +13,7 @@
   padding: 8px 9px;
   color: var(--orb-text);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 .orb-areasel-new input:focus { outline: none; }
 
@@ -25,7 +25,7 @@
   border-radius: 8px;
   color: var(--orb-text);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.905rem;
   font-weight: 700;
   padding: 8px 10px;
   cursor: pointer;

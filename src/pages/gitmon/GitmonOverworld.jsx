@@ -465,7 +465,7 @@ export default function GitmonOverworld() {
               );
             })}
             {(save.party || []).length === 0 && (
-              <div style={{ color: '#aaa', fontSize: 13 }}>No Gitmon yet. Choose a starter!</div>
+              <div style={{ color: '#aaa', fontSize: 15 }}>No Gitmon yet. Choose a starter!</div>
             )}
           </div>
         </div>
@@ -537,7 +537,7 @@ export default function GitmonOverworld() {
 
           {loc.endOfPhase && (
             <div style={{
-              fontSize: 13, color: '#7ec8e3', border: '1px solid rgba(126,200,227,0.4)',
+              fontSize: 15, color: '#7ec8e3', border: '1px solid rgba(126,200,227,0.4)',
               borderRadius: 3, padding: '6px 10px', lineHeight: 1.8, marginTop: 4,
             }}>
               → MERGE CITY (5 km)

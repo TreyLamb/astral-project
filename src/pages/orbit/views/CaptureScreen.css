@@ -10,9 +10,9 @@
 }
 
 .orb-capscreen-head { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
-.orb-capscreen-back { color: var(--orb-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+.orb-capscreen-back { color: var(--orb-muted); text-decoration: none; font-weight: 600; font-size: 1.025rem; }
 .orb-capscreen-back:hover { color: var(--orb-text); }
-.orb-capscreen-flash { color: var(--orb-accent); font-weight: 700; font-size: 0.85rem; }
+.orb-capscreen-flash { color: var(--orb-accent); font-weight: 700; font-size: 0.975rem; }
 
 .orb-capscreen-form { display: flex; flex-direction: column; gap: 12px; }
 
@@ -22,11 +22,11 @@
   display: flex; align-items: center; gap: 12px;
   padding: 13px 15px; cursor: pointer;
   background: var(--orb-panel); border: 1px solid var(--orb-border); border-radius: 12px;
-  color: var(--orb-text); font-weight: 600; font-size: 0.92rem;
+  color: var(--orb-text); font-weight: 600; font-size: 1.045rem;
 }
 .orb-capscreen-calcheck:hover { border-color: var(--orb-accent); }
 .orb-capscreen-calcheck input { width: 20px; height: 20px; flex: none; accent-color: var(--orb-accent); cursor: pointer; }
-.orb-capscreen-calcheck-hint { color: var(--orb-muted); font-size: 0.78rem; padding: 0 4px; margin-top: -4px; }
+.orb-capscreen-calcheck-hint { color: var(--orb-muted); font-size: 0.905rem; padding: 0 4px; margin-top: -4px; }
 
 .orb-capscreen-title {
   width: 100%;
@@ -37,14 +37,14 @@
   padding: 22px 18px;
   color: var(--orb-text);
   font: inherit;
-  font-size: 1.4rem;
+  font-size: 1.525rem;
   font-weight: 700;
 }
 .orb-capscreen-title:focus { outline: none; border-color: var(--orb-accent); }
 .orb-capscreen-title::placeholder { color: var(--orb-muted); font-weight: 500; }
 
 .orb-capscreen-note {
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   color: var(--orb-warn);
   background: rgba(245, 169, 127, 0.1);
   border: 1px solid rgba(245, 169, 127, 0.3);
@@ -59,7 +59,7 @@
   border-radius: 9px;
   color: var(--orb-muted);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.945rem;
   padding: 7px 14px;
   cursor: pointer;
   font-family: inherit;
@@ -76,7 +76,7 @@
   padding: 14px;
 }
 
-.orb-capscreen-hint { font-size: 0.8rem; color: var(--orb-muted); }
+.orb-capscreen-hint { font-size: 0.925rem; color: var(--orb-muted); }
 
 /* Collapsed Area/Parent rows now use the shared CollapsedField component
    (see Orbit.css .orb-collapsed-field*) — no CaptureScreen-local styling. */
@@ -86,7 +86,7 @@
 
 /* min-width:0 is load-bearing — grid items default to min-width:auto, which
    stops a native date input shrinking and blows out the row. */
-.orb-capscreen-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 0.75rem; color: var(--orb-muted); font-weight: 600; }
+.orb-capscreen-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 0.875rem; color: var(--orb-muted); font-weight: 600; }
 .orb-capscreen-field select,
 .orb-capscreen-field input {
   width: 100%;
@@ -97,13 +97,13 @@
   padding: 8px 9px;
   color: var(--orb-text);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.975rem;
 }
 .orb-capscreen-field select:focus,
 .orb-capscreen-field input:focus { outline: none; border-color: var(--orb-accent); }
 .orb-capscreen-field select:disabled { opacity: 0.5; }
 
-.orb-capscreen-submit { width: 100%; padding: 16px; font-size: 1rem; border-radius: 14px; }
+.orb-capscreen-submit { width: 100%; padding: 16px; font-size: 1.125rem; border-radius: 14px; }
 
 /* Details stays a plain column at every width now — .orb-capscreen-fieldgrid
    owns the columns, so the axis steppers no longer need a span override. */
@@ -118,8 +118,8 @@
   /* 1.4rem text in 22px of padding is a desktop hero input. On a phone with
      the keyboard up (~40% of the screen) it alone pushed the details section
      below the fold. Still comfortably the biggest thing on the screen. */
-  .orb-capscreen-title { font-size: 1.1rem; padding: 14px; border-radius: 12px; }
-  .orb-capscreen-calcheck { padding: 10px 12px; font-size: 0.85rem; }
+  .orb-capscreen-title { font-size: 1.225rem; padding: 14px; border-radius: 12px; }
+  .orb-capscreen-calcheck { padding: 10px 12px; font-size: 0.975rem; }
   .orb-capscreen-calcheck input { width: 18px; height: 18px; }
   .orb-capscreen-details { padding: 12px; gap: 10px; }
 

@@ -713,6 +713,7 @@ export default function HideoutView() {
       <div className="eft-station-grid">
         {visible.map(({ key, station, progress, cand, off, current, target, max, mini }) => {
           const solo = prefs.soloStation === key;
+          const isLater = (prefs.laterStations || []).includes(key);
 
           // Mini: one line, at the bottom. Either finished (maxed, until the
           // level changes) or parked by hand. Still fully operable — the level
@@ -828,13 +829,23 @@ export default function HideoutView() {
               </div>
 
               <div className="eft-station-headrow">
+                <button
+                  type="button"
+                  className={`eft-chip${isLater ? ' eft-is-planned' : ''}`}
+                  title={isLater ? 'Later: the goal defaults to max. Tap to make it Earlier (goal defaults to the next level).' : 'Earlier: the goal defaults to the next level. Tap to make it Later (goal defaults to max).'}
+                  onClick={() => setPref('laterStations', isLater
+                    ? (prefs.laterStations || []).filter((k) => k !== key)
+                    : [...(prefs.laterStations || []), key])}
+                >
+                  {isLater ? 'Later' : 'Earlier'}
+                </button>
                 <span className="eft-label">Target</span>
                 <select
                   className="eft-select"
                   value={targets[key] ?? ''}
                   onChange={(e) => setTarget(key, e.target.value === '' ? null : Number(e.target.value))}
                 >
-                  <option value="">Next ({Math.min(max, current + 1)})</option>
+                  {isLater ? null : <option value="">Next ({Math.min(max, current + 1)})</option>}
                   {Array.from({ length: max + 1 }, (_, n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}

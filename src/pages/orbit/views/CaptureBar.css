@@ -22,7 +22,7 @@
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
 }
 
-.orb-capbar-icon { flex: none; color: var(--orb-accent); font-size: 1.1rem; font-weight: 700; }
+.orb-capbar-icon { flex: none; color: var(--orb-accent); font-size: 1.225rem; font-weight: 700; }
 
 .orb-capbar-input {
   flex: 1 1 auto;
@@ -32,13 +32,13 @@
   outline: none;
   color: var(--orb-text);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1.075rem;
 }
 .orb-capbar-input::placeholder { color: var(--orb-muted); }
 
 .orb-capbar-count {
   flex: none;
-  font-size: 0.72rem;
+  font-size: 0.845rem;
   font-weight: 700;
   color: var(--orb-muted);
   white-space: nowrap;
@@ -56,7 +56,7 @@
   height: 30px;
   color: var(--orb-muted);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 1.025rem;
 }
 .orb-capbar-close:hover { color: var(--orb-text); border-color: var(--orb-accent); }
 
@@ -73,5 +73,5 @@
     transition: bottom 0.15s ease-out;
   }
   .orb-capbar { padding: 10px; border-radius: 16px; }
-  .orb-capbar-count { font-size: 0.65rem; }
+  .orb-capbar-count { font-size: 0.775rem; }
 }
