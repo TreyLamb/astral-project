@@ -2,6 +2,8 @@
 // Key (p. 35): SQ 1C 2D 3B 4C 5D 6B 7A 8C 9C 10A 11A. PQ 1A 2B 3D 4A 5A 6A 7A 8C 9A 10D 11B 12D 13B 14D 15A
 // 16C 17A 18A 19B 20B 21D 22A 23D 24A 25C 26B 27D 28B 29C 30B.
 // Constants are the ACS datasheet's: h = 6.626×10⁻³⁴ J·s, c = 2.998×10⁸ m·s⁻¹, R_H = 2.18×10⁻¹⁸ J.
+// Figures drawn from the guide: SQ-2 energy-level diagram, PQ-6 early (Bohr) atom, PQ-16 orbital-diagram pairs;
+// the transition style also deals diagram questions and the hund style draws its orbital pairs.
 
 import { el, BY_SYM, sci, sf, fx, pickN, shuffled, chg, cap, supDigits } from './common.js';
 
@@ -168,7 +170,47 @@ const stylePhoton = {
 // ------------------------------------------------------------------------------------------------
 // Absorption and emission
 
+// The guide's early atom model: a nucleus and three circular orbits (the n = 3 orbit is the frame, labelled beneath).
+const BOHR = {
+  kind: 'particles', W: 130, H: 130, species: {
+    bohr: { parts: [{ r: 40, fill: 'light' }, { r: 14, fill: 'light' }, { r: 1.8, fill: 'dark' }, { dy: 24, r: 0.01, fill: 'light', t: 'n = 1', size: 10 }, { dy: 52, r: 0.01, fill: 'light', t: 'n = 2', size: 10 }] },
+  },
+  boxes: [{ frame: 'circle', label: 'n = 3', items: [{ sp: 'bohr', n: 1 }], at: [[65, 65]] }],
+};
 const dEn = (a, b) => (1 / Math.min(a, b) ** 2 - 1 / Math.max(a, b) ** 2);
+
+// SQ-2's frame: three drawn levels E1 < E2 < E3 and four arrows between them; the gaps are read off the drawing.
+const DIAGRAM_WANTS = [
+  ['the absorption of the shortest wavelength of light', 'up', 'max'], ['the absorption of the longest wavelength of light', 'up', 'min'],
+  ['the emission of the shortest wavelength of light', 'down', 'max'], ['the emission of the longest wavelength of light', 'down', 'min'],
+  ['the absorption of the highest energy photon', 'up', 'max'], ['the emission of the lowest energy photon', 'down', 'min'],
+  ['the emission of the highest frequency light', 'down', 'max'], ['the absorption of the lowest frequency light', 'up', 'min'],
+];
+const LV = ['', '₁', '₂', '₃'];
+function diagramTransition(h) {
+  const [want, dir, ext] = h.pick(DIAGRAM_WANTS);
+  const y2 = h.pick([0.25, 0.3, 0.35, 0.4, 0.6, 0.65, 0.7, 0.75]);
+  const yOf = [0, 1, y2, 0];
+  const gap = ([a, b]) => Math.abs(yOf[a] - yOf[b]);
+  const all = [[1, 2], [1, 3], [2, 3], [2, 1], [3, 1], [3, 2]];
+  for (let t = 0; t < 40; t++) {
+    const arrows = pickN(h, all, 4);
+    const ok = arrows.filter(([a, b]) => (dir === 'up' ? a < b : a > b));
+    if (ok.length < 2) continue;
+    const vals = ok.map(gap);
+    const target = ext === 'max' ? Math.max(...vals) : Math.min(...vals);
+    if (vals.filter((v) => Math.abs(v - target) < 1e-9).length > 1) continue;
+    const best = ok[vals.findIndex((v) => Math.abs(v - target) < 1e-9)];
+    const f = ([a, b]) => `E${LV[a]} to E${LV[b]}`;
+    return {
+      stem: `In the energy diagram, transitions between energy levels are denoted by arrows. Which transition corresponds to ${want}?`,
+      figure: { kind: 'levels', levels: [{ t: 'E₃', y: 0 }, { t: 'E₂', y: y2 }, { t: 'E₁', y: 1 }], arrows: arrows.map(([a, b]) => ({ from: 3 - a, to: 3 - b })), caption: 'Energy increases upward.' },
+      right: f(best), wrong: arrows.filter((x) => x !== best).map(f),
+      explanation: `${dir === 'up' ? 'Absorption means the electron moves UP (an upward arrow)' : 'Emission means the electron moves DOWN (a downward arrow)'}, so only ${ok.map(f).join(' and ')} qualify.\nThe photon's energy is the length of the arrow: the ${ext === 'max' ? 'LONGEST' : 'SHORTEST'} qualifying arrow is ${f(best)}. A higher energy means a higher frequency and a SHORTER wavelength; a lower energy means a LONGER wavelength.\n\nThe arrows of the wrong direction are the other kind of transition, whatever their length.`,
+    };
+  }
+  return null;
+}
 const styleTransition = {
   id: 'transition', title: 'Comparing electron transitions (absorption vs emission, energy, wavelength)',
   ladder: [
@@ -179,6 +221,7 @@ const styleTransition = {
     'A drop all the way to n = 1 is a bigger gap than any drop that ends at n = 2 or higher.',
   ],
   gen(h, p) {
+    if (!p && h.rng() < 0.3) return diagramTransition(h);
     const kinds = [
       ['the largest emission of energy', 'down', 'max'], ['the highest frequency emission line', 'down', 'max'], ['the longest wavelength emission line', 'down', 'min'],
       ['the absorption of the shortest wavelength of light', 'up', 'max'], ['the absorption of the lowest energy photon', 'up', 'min'], ['the smallest emission of energy', 'down', 'min'],
@@ -400,6 +443,18 @@ const styleIonConfig = {
 // ------------------------------------------------------------------------------------------------
 // Paramagnetism and orbital diagrams
 
+// Two three-box p diagrams, one above the other: each box a line with its arrows above it, as the guide draws them.
+function orbitalPair(top, bottom) {
+  const atoms = [], bonds = [], notes = [];
+  [top, bottom].forEach((cells, r) => cells.forEach((c, k) => {
+    const y = r * 2.4, x0 = k * 2.1;
+    atoms.push({ x: x0, y }, { x: x0 + 1.8, y });
+    bonds.push([atoms.length - 2, atoms.length - 1, 1]);
+    if (c) notes.push({ x: x0 + 0.9, y: y - 0.75, t: c, size: 17 });
+  }));
+  return { kind: 'mol', scale: 20, atoms, bonds, notes, alt: 'two orbital diagrams' };
+}
+
 const PARA = ['Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Ca', 'Mg', 'Na', 'K', 'O', 'N', 'C', 'F', 'Ne', 'Ar', 'Al', 'P', 'S', 'Cl'];
 const PARA_IONS = [['Fe', 3], ['Fe', 2], ['Sc', 3], ['Zn', 2], ['Cu', 1], ['Cu', 2], ['Ti', 4], ['Ti', 3], ['Co', 3], ['Co', 2], ['Ni', 2], ['Mn', 2], ['Cr', 3], ['V', 3], ['Ca', 2], ['Mg', 2], ['K', 1], ['Na', 1], ['Al', 3], ['O', -2], ['N', -3], ['Cl', -1]];
 const styleParamagnetic = {
@@ -467,12 +522,15 @@ const styleHund = {
     const [at, n] = h.pick([['carbon', 2], ['silicon', 2], ['nitrogen', 3], ['phosphorus', 3], ['oxygen', 4], ['sulfur', 4]]);
     const box = (arr) => `[${arr.map((b) => b || '  ').join('][')}]`;
     const ground = (dir) => (n <= 3 ? Array.from({ length: 3 }, (_, i) => (i < n ? dir : '')) : ['↑↓', dir, dir]);
-    const rightA = box(ground('↑')), rightB = box(n <= 3 ? ground('↓') : ['↓↑', '↓', '↓']);
-    const paired = box(n <= 3 ? ['↑↓', n === 3 ? '↑' : '', ''] : ['↑↓', '↑↓', '']);
-    const opposite = box(n <= 3 ? ['↑', '↓', n === 3 ? '↑' : ''] : ['↑↓', '↑', '↓']);
-    const lopsided = box(n <= 3 ? ['', '↑↑'.slice(0, 1), n >= 2 ? '↑' : ''] : ['↑↓', '', '↑↓']);
+    const aA = ground('↑'), aB = n <= 3 ? ground('↓') : ['↓↑', '↓', '↓'];
+    const aPaired = n <= 3 ? ['↑↓', n === 3 ? '↑' : '', ''] : ['↑↓', '↑↓', ''];
+    const aOpposite = n <= 3 ? ['↑', '↓', n === 3 ? '↑' : ''] : ['↑↓', '↑', '↓'];
+    const aLopsided = n <= 3 ? ['', '↑', n >= 2 ? '↑' : ''] : ['↑↓', '', '↑↓'];
+    const rightA = box(aA), rightB = box(aB), paired = box(aPaired), opposite = box(aOpposite), lopsided = box(aLopsided);
+    const slate = [[aA, aB], [aPaired, aA], [aOpposite, aA], [aB, aPaired], [aLopsided, aPaired]];
     return {
       stem: `Which pair of orbital diagrams are equivalent for the ground state p valence electrons of ${at}?`,
+      choiceFigs: Object.fromEntries(slate.map(([x, y]) => [`${box(x)} and ${box(y)}`, orbitalPair(x, y)])),
       right: `${rightA} and ${rightB}`, wrong: [`${paired} and ${rightA}`, `${opposite} and ${rightA}`, `${rightB} and ${paired}`, `${lopsided} and ${paired}`].filter((w) => w !== `${rightA} and ${rightB}`),
       explanation: `${cap(at)} has ${n} p valence electrons. Hund's rule: one electron per orbital with parallel spins before pairing${n > 3 ? ' (the fourth electron must pair)' : ''}. All-up and all-down are the same arrangement, so ${rightA} and ${rightB} are equivalent ground states.\n\nPairing early or giving the single electrons opposite spins raises the energy.`,
     };
@@ -926,9 +984,10 @@ export const TOPICS_T2 = [
     id: 't2-transitions', acs: 2, sq: 'SQ-2', title: 'Absorption and emission: comparing transitions', sections: ['6-2'],
     styles: [styleTransition],
     items: [
-      { ref: 'SQ-2', stem: 'An energy diagram shows three levels, E₁ (lowest), E₂ and E₃ (highest), with E₂ and E₃ closer together than E₁ and E₂. Transitions between levels are shown by arrows. Which transition corresponds to the absorption of the shortest wavelength of light?', choices: ['E₂ to E₁', 'E₂ to E₃', 'E₃ to E₂', 'E₁ to E₃'], answer: 'D',
-        clone: null, cloneWhy: 'The stem describes one diagram of three labelled levels and asks for the biggest upward jump; it has no number or substance to change, and rewording the diagram or flipping what is asked (longest wavelength, emission) would be a different question with a different answer.',
-        style: 'transition', explanation: 'Absorption means the electron moves UP (an upward arrow): only E₂ to E₃ and E₁ to E₃ qualify.\nThe shortest wavelength is the highest energy, the biggest gap: E₁ to E₃.\nE₂ to E₁ and E₃ to E₂ are emissions (downward).' },
+      { ref: 'SQ-2', stem: 'In the energy diagram, transitions between energy levels are denoted by arrows. Which transition corresponds to the absorption of the shortest wavelength of light?',
+        figure: { kind: 'levels', levels: [{ t: 'E₃', y: 0 }, { t: 'E₂', y: 0.36 }, { t: 'E₁', y: 1 }], arrows: [{ from: 2, to: 0 }, { from: 1, to: 0 }, { from: 0, to: 1 }, { from: 1, to: 2 }], caption: 'Energy increases upward.' },
+        choices: ['E₂ to E₁', 'E₂ to E₃', 'E₃ to E₂', 'E₁ to E₃'], answer: 'D', style: 'transition', explanation: 'Absorption means the electron moves UP (an upward arrow): only E₂ to E₃ and E₁ to E₃ qualify.\nThe shortest wavelength is the highest energy, the biggest gap: E₁ to E₃.\nE₂ to E₁ and E₃ to E₂ are emissions (downward).',
+        clone: null, cloneWhy: 'The stem describes one diagram of three labelled levels and asks for the biggest upward jump; it has no number or substance to change, and rewording the diagram or flipping what is asked (longest wavelength, emission) would be a different question with a different answer.' },
       { ref: 'PQ-4', stem: 'Which electronic transition in a hydrogen atom is associated with the largest emission of energy?', choices: ['n = 2 to n = 1', 'n = 2 to n = 3', 'n = 2 to n = 4', 'n = 3 to n = 2'], answer: 'A',
         clone: {
           frame: 'Which electronic transition in a hydrogen atom is associated with the largest emission of energy?',
@@ -997,9 +1056,10 @@ export const TOPICS_T2 = [
           },
         },
         style: 'quantum-numbers', explanation: 'ℓ = 0 allows only mℓ = 0 (mℓ runs from −ℓ to +ℓ), so n = 4, ℓ = 0, mℓ = −1 is not allowed. The other three sets obey ℓ ≤ n − 1 and −ℓ ≤ mℓ ≤ +ℓ.' },
-      { ref: 'PQ-6', stem: 'The picture at the right is an early model for the atom.\nFigure: a central nucleus with three circular orbits around it, labelled n = 1, n = 2 and n = 3.\nThis model differs from the current model because in the current model', choices: ['electrons do not move in orbits.', 'energy levels are not quantized.', 'electron orbits are ellipses, not circles.', 'electrons exhibit only particle-like behavior.'], answer: 'A',
-        clone: null, cloneWhy: 'A conceptual comparison of the early orbit model with the current model: no number or substance appears in the stem or the choices, and the figure (three orbits) does not follow any value, so any other wording would be a different question.',
-        style: 'consistent-n', explanation: 'The Bohr model puts electrons on fixed circular orbits. The quantum-mechanical model keeps quantized energy levels but describes electrons as waves occupying orbitals (probability regions), not paths, and electrons show both wave and particle behavior.' },
+      { ref: 'PQ-6', stem: 'The picture at the right is an early model for the atom. This model differs from the current model because in the current model',
+        figure: BOHR,
+        choices: ['electrons do not move in orbits.', 'energy levels are not quantized.', 'electron orbits are ellipses, not circles.', 'electrons exhibit only particle-like behavior.'], answer: 'A', style: 'consistent-n', explanation: 'The Bohr model puts electrons on fixed circular orbits. The quantum-mechanical model keeps quantized energy levels but describes electrons as waves occupying orbitals (probability regions), not paths, and electrons show both wave and particle behavior.',
+        clone: null, cloneWhy: 'A conceptual comparison of the early orbit model with the current model: no number or substance appears in the stem or the choices, and the figure (three orbits) does not follow any value, so any other wording would be a different question.' },
       { ref: 'PQ-7', stem: 'Which set of quantum numbers is correct and consistent with n = 4?', choices: ['ℓ = 3, mℓ = −3, ms = +½', 'ℓ = 4, mℓ = +2, ms = −½', 'ℓ = 2, mℓ = +3, ms = +½', 'ℓ = 3, mℓ = −3, ms = +1'], answer: 'A',
         clone: {
           frame: 'Which set of quantum numbers is correct and consistent with n = {n}?',
@@ -1272,7 +1332,7 @@ export const TOPICS_T2 = [
           },
         },
         style: 'paramagnetic', explanation: 'Ti⁴⁺ = [Ar] (no unpaired), Fe²⁺ = [Ar] 3d⁶ (four unpaired), Zn = [Ar] 4s²3d¹⁰ (none). Only Fe²⁺.' },
-      { ref: 'PQ-16', stem: 'Which of these orbital diagram pairs are equivalent for the ground state p valence electrons of carbon? (Each diagram shows the three 2p boxes.)', choices: ['[↑↓][  ][  ] and [↑↑][  ][  ]', '[↑][↓][  ] and [↑↑][  ][  ]', '[↓][↓][  ] and [↑][↑][  ]', '[↑][↑][  ] and [↑↓][  ][  ]'], answer: 'C',
+      { ref: 'PQ-16', choiceFigures: [orbitalPair(['↑↓', '', ''], ['↑↑', '', '']), orbitalPair(['↑', '↓', ''], ['↑↑', '', '']), orbitalPair(['↓', '↓', ''], ['↑', '↑', '']), orbitalPair(['↑', '↑', ''], ['↑↓', '', ''])], stem: 'Which of these orbital diagram pairs are equivalent for the ground state p valence electrons of carbon? (Each diagram shows the three 2p boxes.)', choices: ['[↑↓][  ][  ] and [↑↑][  ][  ]', '[↑][↓][  ] and [↑↑][  ][  ]', '[↓][↓][  ] and [↑][↑][  ]', '[↑][↑][  ] and [↑↓][  ][  ]'], answer: 'C',
         clone: {
           frame: 'Which of these orbital diagram pairs are equivalent for the ground state p valence electrons of {at}? (Each diagram shows the three {sh} boxes.)',
           slots: {

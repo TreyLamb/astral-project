@@ -99,6 +99,8 @@ export function realQuestion(topic, item) {
     explanation: `${explanation}\n\nThis is the real question from the ACS study guide, ${CH_NAME[topic.acs]} ${item.ref} (answer ${letter(correctIndex)}).`,
     errors: null,
     whys: null,
+    figure: item.figure ?? null,
+    choiceFigures: item.choiceFigures ?? null,
     acs: { topic: topic.id, real: true, ref: item.ref },
     acsSource: `Real question: ${guideRef(topic, item.ref)}`,
   }), style.ladder);
@@ -166,6 +168,9 @@ export function siblingQuestion(topic, style, seed, avoid, parents = gateParents
       section: topic.sections[0],
       stem: g.stem,
       ...c,
+      figure: g.figure ?? null,
+      // A style whose options are pictures returns `choiceFigs`, keyed by the option's text.
+      choiceFigures: g.choiceFigs ? c.choices.map((v) => g.choiceFigs[v] ?? null) : null,
       explanation: `${g.explanation}\n\nA version of the ACS study guide's ${CH_NAME[topic.acs]} ${near.item.ref}, with new substances or numbers.`,
       acs: { topic: topic.id, real: false, style: style.id, parent: near.item.ref },
       acsSource: `Close to ${guideRef(topic, near.item.ref)} (not yet rebuilt word for word)`,

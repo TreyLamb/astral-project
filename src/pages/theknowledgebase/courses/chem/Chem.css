@@ -116,6 +116,26 @@
 }
 .chq-choice:hover { border-color: var(--tkb-accent); }
 .chq-letter { display: inline-block; min-width: 1.6em; font-weight: 700; color: var(--tkb-ink-soft); }
+
+/* Figures (views/ChemFigure.jsx). SVG ink is currentColor, so it follows the theme. On a phone a
+   figure shrinks to the column width rather than scrolling sideways. */
+.chq-fig { margin: 0 0 .9em; color: var(--tkb-ink); overflow-x: auto; }
+.chq-fig-svg { max-width: 100%; height: auto; display: block; }
+.chq-fig-row { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.chq-fig-panel-wrap { display: flex; align-items: center; gap: .6rem; }
+.chq-fig-sep { font-size: 1.4em; color: var(--tkb-ink-soft); }
+.chq-fig-cell { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.chq-fig-cell figcaption { font-size: .8em; color: var(--tkb-ink-soft); text-align: center; max-width: 16em; }
+.chq-fig-legend { display: flex; flex-direction: column; gap: .2rem; font-size: .8em; }
+.chq-fig-legend span { display: inline-flex; align-items: center; gap: .3rem; }
+.chq-fig-caption { font-size: .8em; color: var(--tkb-ink-soft); margin: .3rem 0 0; }
+.chq-fig-compact { margin: 0; }
+.chq-fig-right { outline: 2px solid var(--tkb-correct); border-radius: 6px; padding: .2rem; }
+.chq-fig-wrong { outline: 2px solid var(--tkb-wrong); border-radius: 6px; padding: .2rem; }
+.chq-choices-figs { flex-direction: row; flex-wrap: wrap; }
+.chq-choices-figs > li { flex: 1 1 14em; }
+.chq-choices-figs .chq-choice { display: flex; align-items: center; gap: .5rem; min-height: 100%; }
+.chq-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .chq-hint { color: var(--tkb-ink-soft); font-size: .8em; margin: 0; }
 
 /* --- summary --- */

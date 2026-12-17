@@ -811,6 +811,8 @@ Add under a ## Environment / Tooling section.\n\n## Shell & editing on this mach
 8. **No letter hotkeys for answering.** Tap or click only. No hotkey ever fires on a Ctrl/Cmd/Alt chord (Ctrl+C was answering
    questions).
 9. Hotkeys are ignored while typing in an input or the Notes panel.
+9a. (2026-12-08) **No key ever ends, finishes or quits a test.** Esc may close an open panel, nothing more; ending a run is
+   a button only. Trey hit Esc mid-test and lost the run: *"NOT SUPPOSED TO HAPPEN. REMOVE THAT NOW."*
 10. A results screen that shows every question, his answer, the right answer and the explanation.
 11. The course reference sheet opens mid-run where the course has one.
 12. A direct, obvious way to START a test from the place he will look for it. A study page that lists templates with no start

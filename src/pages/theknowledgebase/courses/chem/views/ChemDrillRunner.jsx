@@ -11,6 +11,7 @@ import { ConceptContent } from './ChemConceptView';
 import { conceptPageFor } from '../concepts';
 import { chemHints } from '../engine/hints';
 import ChemStem, { inline } from './ChemStem';
+import ChemFigure from './ChemFigure';
 import { allChemTemplates } from '../engine/generator';
 import { buildPracticeSet, practiceSource, FIXED_SHEET_NOTE } from '../engine/practice';
 import { buildPracticeExam, styleVariants, styleOfQuestion } from '../practiceExam/index.js';
@@ -214,11 +215,11 @@ export default function ChemDrillRunner({ practice = null }) {
       if (e.key === 'ArrowRight') { e.preventDefault(); setIdx((i) => Math.min(questions.length - 1, i + 1)); return; }
       // NO letter hotkeys for answers (Trey, 2026-11-02, said it before: a stray key or Ctrl+C
       // answered the question). Answers are tap/click only.
-      // Escape closes the reference first if it is open, and only ends the run otherwise -
-      // ending a 40-question drill because you wanted to shut a panel is not recoverable.
+      // Escape only closes the reference sheet and never ends the run: a stray Esc lost a whole test.
       if (e.key === 'Escape') {
+        if (!showRef) return;
         e.preventDefault();
-        if (showRef) setShowRef(false); else finish(answers);
+        setShowRef(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -294,6 +295,17 @@ export default function ChemDrillRunner({ practice = null }) {
               return (
                 <div key={i} className={a.correct ? 'chq-miss chq-hit' : 'chq-miss'}>
                   <div className="chq-miss-stem"><span className="chq-miss-n">{i + 1}</span><ChemStem text={q.stem} className="chq-stem-inline" /></div>
+                  {q.figure && <ChemFigure figure={q.figure} />}
+                  {q.choiceFigures && (
+                    <div className="chq-fig-row">
+                      {q.choiceFigures.map((f, j) => (
+                        <figure key={j} className={'chq-fig-cell' + (j === q.correctIndex ? ' chq-fig-right' : j === a.picked ? ' chq-fig-wrong' : '')}>
+                          <ChemFigure figure={f} compact />
+                          <figcaption>{LETTERS[j]}. {q.choices[j]}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                   <p className="chq-miss-line">
                     {a.correct
                       ? <span className="chq-miss-good">You: {q.choices[q.correctIndex]}</span>
@@ -411,11 +423,14 @@ export default function ChemDrillRunner({ practice = null }) {
       <div className="chq-main">
       <div className="chq-card">
         {q.acsSource && <p className="chq-acs-source">{q.acsSource}</p>}
+        {q.figure && <ChemFigure figure={q.figure} />}
         <ChemStem text={q.stem} />
         <button className="chq-btn chq-ghost chq-check-toggle" onClick={() => setChecking((v) => !v)}>
           Check each answer: {checking ? 'on' : 'off'}
         </button>
-        <ol className="chq-choices">
+        {/* Picture options: the text names what the picture shows, so it is for screen readers only
+            until the results screen, or it would answer the question for him. */}
+        <ol className={'chq-choices' + (q.choiceFigures ? ' chq-choices-figs' : '')}>
           {q.choices.map((c, i) => (
             <li key={i}>
               <button
@@ -424,7 +439,10 @@ export default function ChemDrillRunner({ practice = null }) {
                   : (answers[idx]?.picked === i ? ' chq-choice-picked' : ''))}
                 onClick={() => submit(i)}
               >
-                <span className="chq-letter">{LETTERS[i]}</span>{inline(c, i)}
+                <span className="chq-letter">{LETTERS[i]}</span>
+                {q.choiceFigures?.[i]
+                  ? (<><ChemFigure figure={q.choiceFigures[i]} compact /><span className="chq-sr-only">{c}</span></>)
+                  : inline(c, i)}
               </button>
             </li>
           ))}
@@ -444,7 +462,7 @@ export default function ChemDrillRunner({ practice = null }) {
           : <button className="chq-btn chq-primary" onClick={() => finish(answers)}>Finish test</button>}
       </div>
 
-      <p className="chq-hint">Tap an answer · ← / → to move · H for a hint · R for the reference sheet · Esc to end</p>
+      <p className="chq-hint">Tap an answer · ← / → to move · H for a hint · R for the reference sheet</p>
       </div>
 
       {/* Side panel: on a PC it sits to the right of the question; on a phone it drops below. */}

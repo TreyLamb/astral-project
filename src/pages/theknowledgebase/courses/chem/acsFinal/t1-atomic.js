@@ -1,6 +1,8 @@
 // ACS guide, Chapter 1 Atomic Structure, pages 15-23: SQ-1..SQ-9, PQ-1..PQ-30.
 // Key (p. 23): SQ 1B 2A 3C 4A 5C 6C 7C 8D 9A. PQ 1C 2B 3A 4C 5D 6D 7B 8D 9B 10A 11C 12A 13B 14D 15C 16C
-// 17A 18C 19B 20C 21B 22D 23C 24A 25B 26D 27B 28B 29B 30D. Particle drawings are described in words.
+// 17A 18C 19B 20C 21B 22D 23C 24A 25B 26D 27B 28B 29B 30D. The guide's particle drawings (SQ-1 atom models,
+// PQ-16 ten-atom boxes) are figure data; the isotope-concept style draws its atom models while every particle
+// has at most 20 nucleons (a bigger nucleus cannot be counted by eye), and enriched-sample draws its ten-atom boxes.
 
 import { el, ELEMENTS, BY_SYM, nuc, chg, sub, pickN, shuffled, acsMass, cap, fx, supDigits as supD, subDigits as subD } from './common.js';
 
@@ -55,6 +57,50 @@ const RELATIONS = [
   ['ethanol (CH₃CH₂OH)', 'dimethyl ether (CH₃OCH₃)', 'isomers'], ['butane', 'isobutane (2-methylpropane)', 'isomers'],
   ['ethylene (C₂H₄)', 'polyethylene', 'a monomer and its polymer'],
 ];
+// Particle pictures. Atom models: a packed nucleus of open circles (protons) and grey circles (neutrons) with
+// electron dots scattered around it, as in the guide's key. Isotope mixtures: dark and open circles in a box.
+const dot = (x, y, r, fill) => ({ dx: x, dy: y, r, fill });
+const E_DOT = { parts: [dot(0, 0, 2.6, 'dark')] };
+const KEY_PANEL = {
+  kind: 'particles', boxes: [], species: { e: E_DOT, n: { parts: [dot(0, 0, 7, 'hatch')] }, p: { parts: [dot(0, 0, 7, 'bold')] } },
+  legend: [['e', 'electron'], ['n', 'neutron'], ['p', 'proton']],
+};
+// A nucleus of p protons and n neutrons packed on a hexagonal grid, the two kinds interleaved.
+function nucleus(p, n) {
+  const N = p + n, rn = N <= 8 ? 7 : N <= 14 ? 5 : N <= 20 ? 4 : 3.5, d = 2 * rn * 0.95;
+  const pts = [[0, 0]];
+  for (let k = 1; pts.length < N; k++) {
+    for (let side = 0; side < 6 && pts.length < N; side++) {
+      const c0 = [Math.cos(side * Math.PI / 3), Math.sin(side * Math.PI / 3)], c1 = [Math.cos((side + 1) * Math.PI / 3), Math.sin((side + 1) * Math.PI / 3)];
+      for (let i = 0; i < k && pts.length < N; i++) pts.push([k * d * (c0[0] + (c1[0] - c0[0]) * i / k), k * d * (c0[1] + (c1[1] - c0[1]) * i / k)]);
+    }
+  }
+  const kinds = pts.map((_, i) => (Math.floor(((i + 1) * p) / N) > Math.floor((i * p) / N) ? 'p' : 'n'));
+  const part = (i) => dot(Number(pts[i][0].toFixed(1)) + 0, Number(pts[i][1].toFixed(1)) + 0, rn, kinds[i] === 'p' ? 'bold' : 'hatch');
+  const idx = pts.map((_, i) => i);
+  return { parts: [...idx.filter((i) => kinds[i] === 'n'), ...idx.filter((i) => kinds[i] === 'p')].map(part), big: N > 20 };
+}
+const electronsAround = (e, big, phase = 0.6) => Array.from({ length: e }, (_, i) => {
+  const t = phase + i * 2.399963, R = (big ? 38 : 32) + ((i * 5) % 3) * 4;
+  return [Math.round(60 + R * 1.2 * Math.cos(t)), Math.round(52 + R * Math.sin(t))];
+});
+const atomModel = (x) => {
+  const { parts, big } = nucleus(x.p, x.n);
+  return { kind: 'particles', W: 120, H: 104, species: { N: { parts }, e: E_DOT }, boxes: [{ items: [{ sp: 'N', n: 1 }, { sp: 'e', n: x.e }], at: [[60, 52], ...electronsAround(x.e, big)] }] };
+};
+const modelPanels = (parts) => ({
+  kind: 'panels',
+  items: [...parts.map((x, i) => ({ label: `particle ${i + 1}`, fig: atomModel(x) })), { fig: KEY_PANEL }],
+});
+const tenAtoms = (na, nb) => ({
+  kind: 'particles', W: 120, H: 104,
+  species: { a: { parts: [dot(0, 0, 5, 'dark')] }, b: { parts: [dot(0, 0, 5, 'light')] } },
+  boxes: [{ items: [{ sp: 'a', n: na }, { sp: 'b', n: nb }] }],
+});
+const isoKey = (a, b) => ({
+  kind: 'particles', boxes: [], species: { a: { parts: [dot(0, 0, 5, 'dark')] }, b: { parts: [dot(0, 0, 5, 'light')] } },
+  legend: [['a', a], ['b', b]],
+});
 const PARTICLE_SETS = [[3, 3, 4], [6, 6, 7, 8], [8, 8, 9, 10], [5, 5, 6], [7, 7, 8], [4, 4, 5], [11, 12, 13], [12, 12, 13, 14], [9, 10], [10, 10, 12]];
 const styleIsotopeConcept = {
   id: 'isotope-concept', title: 'What isotopes are (definitions, terms, particle models)',
@@ -99,6 +145,7 @@ const styleIsotopeConcept = {
     const pairs = [];
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) pairs.push(`${label(i)} and ${label(j)}`);
     return {
+      ...(Math.max(...parts.map((x) => x.p + x.n)) <= 20 && { figure: modelPanels(parts) }),
       stem: `Using the descriptions of these particles, which are isotopes of the same element?\n${parts.map((x, i) => `${cap(label(i))}: ${x.p} protons, ${x.n} neutrons, ${x.e} electrons`).join('\n')}`,
       right, wrong: pairs.filter((x) => x !== right),
       explanation: `Isotopes have the same number of PROTONS and different numbers of NEUTRONS; electrons do not matter.\n${parts.map((x, i) => `${cap(label(i))}: ${x.p} p, ${x.n} n.`).join(' ')}\nOnly ${right} have the same protons and different neutrons.\n\nTwo particles with the same protons AND the same neutrons are the same isotope (one may be an ion); a different proton count is a different element.`,
@@ -498,8 +545,13 @@ const styleEnriched = {
     const pa = p ? 20 : h.pick([10, 20, 30, 40, 60, 70, 80, 90]);
     const na = pa / 10, nb = 10 - na;
     const box = (x, y) => `${x} ${supD(a)}${sy} and ${y} ${supD(b)}${sy} atoms`;
+    const pics = {};
+    const all = [[na, nb], [nb, na], [5, 5], [0, 10], [10, 0], [na + 1, nb - 1]].filter(([x, y]) => y >= 0 && x <= 10);
+    all.forEach(([x, y]) => { pics[box(x, y)] = tenAtoms(x, y); });
     return {
-      stem: `An enriched sample of ${nm} contains ${fx(pa, 1)}% ${supD(a)}${sy} and ${fx(100 - pa, 1)}% ${supD(b)}${sy}. Which ten-atom drawing shows this sample? (The guide shows four ten-atom drawings; here are their counts.)`,
+      figure: isoKey(`${supD(a)}${sy}`, `${supD(b)}${sy}`),
+      choiceFigs: pics,
+      stem: `An enriched sample of ${nm} contains ${fx(pa, 1)}% ${supD(a)}${sy} and ${fx(100 - pa, 1)}% ${supD(b)}${sy}. Which ten-atom drawing shows this sample?`,
       right: box(na, nb), wrong: [box(nb, na), box(5, 5), box(0, 10), box(10, 0), box(na + 1, nb - 1)].filter((x) => !x.includes('-')),
       explanation: `${pa}% of 10 atoms is ${na} atoms of ${supD(a)}${sy}; the other ${100 - pa}% is ${nb} atoms of ${supD(b)}${sy}.\n\nPercent abundance counts atoms, so the drawing must show the same ratio.`,
     };
@@ -803,7 +855,13 @@ export const TOPICS_T1 = [
     id: 't1-isotopes', acs: 1, sq: 'SQ-1', title: 'Isotopes', sections: ['2-3'],
     styles: [styleIsotopeConcept, styleIsotopePair, stylePNE],
     items: [
-      { ref: 'SQ-1', stem: 'Using the models of particles below, which are isotopes of the same element? (The figure shows them; here are the counts.)\nParticle 1: 3 protons, 3 neutrons, 3 electrons\nParticle 2: 3 protons, 3 neutrons, 2 electrons\nParticle 3: 3 protons, 4 neutrons, 3 electrons\nParticle 4: 4 protons, 3 neutrons, 2 electrons', choices: ['particle 1 and particle 2', 'particle 1 and particle 3', 'particle 2 and particle 4', 'particle 3 and particle 4'], answer: 'B',
+      { ref: 'SQ-1', figure: { kind: 'panels', items: [
+          { label: 'particle 1', fig: { kind: 'particles', W: 120, H: 104, species: { N: { parts: [dot(-13, -10, 7, 'hatch'), dot(12, -11, 7, 'hatch'), dot(0, 11, 7, 'hatch'), dot(0, -5, 7, 'bold'), dot(-12, 5, 7, 'bold'), dot(12, 5, 7, 'bold')] }, e: E_DOT }, boxes: [{ items: [{ sp: 'N', n: 1 }, { sp: 'e', n: 3 }], at: [[58,40], [10,10], [108,34], [42,92]] }] } },
+          { label: 'particle 2', fig: { kind: 'particles', W: 120, H: 104, species: { N: { parts: [dot(-12, -11, 7, 'hatch'), dot(12, -11, 7, 'hatch'), dot(0, 9, 7, 'hatch'), dot(0, -5, 7, 'bold'), dot(-11, 4, 7, 'bold'), dot(11, 4, 7, 'bold')] }, e: E_DOT }, boxes: [{ items: [{ sp: 'N', n: 1 }, { sp: 'e', n: 2 }], at: [[58,32], [20,6], [49,85]] }] } },
+          { label: 'particle 3', fig: { kind: 'particles', W: 120, H: 104, species: { N: { parts: [dot(0, -14, 7, 'hatch'), dot(-13, -6, 7, 'hatch'), dot(12, -6, 7, 'hatch'), dot(0, 13, 7, 'hatch'), dot(0, 0, 7, 'bold'), dot(-12, 9, 7, 'bold'), dot(12, 8, 7, 'bold')] }, e: E_DOT }, boxes: [{ items: [{ sp: 'N', n: 1 }, { sp: 'e', n: 3 }], at: [[53,36], [14,12], [107,31], [43,81]] }] } },
+          { label: 'particle 4', fig: { kind: 'particles', W: 120, H: 104, species: { N: { parts: [dot(-12, -6, 7, 'hatch'), dot(12, -6, 7, 'hatch'), dot(0, 14, 7, 'hatch'), dot(0, -14, 7, 'bold'), dot(0, 0, 7, 'bold'), dot(-11, 9, 7, 'bold'), dot(11, 8, 7, 'bold')] }, e: E_DOT }, boxes: [{ items: [{ sp: 'N', n: 1 }, { sp: 'e', n: 2 }], at: [[51,38], [10,17], [108,36]] }] } },
+          { fig: KEY_PANEL },
+        ] }, stem: 'Using the models of particles below, which are isotopes of the same element? (The figure shows them; here are the counts.)\nParticle 1: 3 protons, 3 neutrons, 3 electrons\nParticle 2: 3 protons, 3 neutrons, 2 electrons\nParticle 3: 3 protons, 4 neutrons, 3 electrons\nParticle 4: 4 protons, 3 neutrons, 2 electrons', choices: ['particle 1 and particle 2', 'particle 1 and particle 3', 'particle 2 and particle 4', 'particle 3 and particle 4'], answer: 'B',
         clone: {
           frame: 'Using the models of particles below, which are isotopes of the same element? (The figure shows them; here are the counts.)\nParticle 1: {p} protons, {n} neutrons, {p} electrons\nParticle 2: {p} protons, {n} neutrons, {e2} electrons\nParticle 3: {p} protons, {n3} neutrons, {p} electrons\nParticle 4: {p4} protons, {n} neutrons, {e2} electrons',
           slots: {
@@ -1161,7 +1219,7 @@ export const TOPICS_T1 = [
           },
         },
         style: 'avg-mass', p: {} },
-      { ref: 'PQ-16', stem: 'An enriched sample of carbon contains 20.0% ¹²C and 80.0% ¹³C. Which figure shows this sample? (The guide shows four ten-atom drawings; here are their counts.)', choices: ['8 ¹²C and 2 ¹³C atoms', '5 ¹²C and 5 ¹³C atoms', '2 ¹²C and 8 ¹³C atoms', '0 ¹²C and 10 ¹³C atoms'], answer: 'C',
+      { ref: 'PQ-16', figure: isoKey('¹²C', '¹³C'), choiceFigures: [tenAtoms(8, 2), tenAtoms(5, 5), tenAtoms(2, 8), tenAtoms(0, 10)], stem: 'An enriched sample of carbon contains 20.0% ¹²C and 80.0% ¹³C. Which figure shows this sample? (The guide shows four ten-atom drawings; here are their counts.)', choices: ['8 ¹²C and 2 ¹³C atoms', '5 ¹²C and 5 ¹³C atoms', '2 ¹²C and 8 ¹³C atoms', '0 ¹²C and 10 ¹³C atoms'], answer: 'C',
         clone: {
           frame: 'An enriched sample of {nm} contains {pa}% {iA} and {pb}% {iB}. Which figure shows this sample? (The guide shows four ten-atom drawings; here are their counts.)',
           slots: {

@@ -1,6 +1,7 @@
 # ACS final bank (acsFinal/)
 
-Built 2026-12-02 for the CHEM 1210 ACS final (Mon 2026-12-07, 1 PM; ACS first-term exam, 70 questions in 110 minutes).
+Built 2026-12-02 for the CHEM 1210 ACS final (syllabus: Mon 2026-12-07, 1 PM; Trey said on 12-08 it is the next day,
+Wed 12-09; ACS first-term exam, 70 questions in 110 minutes).
 Trey: every question must be a real ACS study-guide question or a sibling in the identical ACS frame and difficulty;
 pick one topic, pick how many questions; hints on every question.
 
@@ -54,4 +55,19 @@ the other `ch08-states-of-matter.js` templates (they deal 2 or 3 choices, or few
 ideal-conditions wording, speed-curve labels, hydrogen-bond picture, dipole-dipole compounds, lowest or highest boiling
 point, vapor pressure curves, atoms per unit cell, density from a unit cell, class of a solid, pressure change at constant
 temperature, name of a change of state, named point of a phase diagram. Of the 41 items, 12 are pinned to a generator
-(`p`), 11 are recomputed (`calc`) and 18 are conceptual with a written explanation. The guide's figures are described in words.
+(`p`), 11 are recomputed (`calc`) and 18 are conceptual with a written explanation. The guide's figures are described in
+words (not yet drawn; see Figures below).
+- Toolbox-Ch 5: figures added 2026-12-08 to every guide figure item in Toolbox-Ch 5 (Ch 3 and Ch 6 have none); drawing them exposed
+  wrong choice texts in t5 PQ-2, t4 SQ-7 and t1 SQ-1 (fixed, keys unchanged). `excess-ions` keyed 4 BaCl₂ + 4 Na₂SO₄
+  as an excess (read the product's "+ 2NaCl" as a coefficient); fixed and pinned by an independent-key test.
+- Ch 7 Bonding: every item re-checked against guide pp. 88-95 on 2026-12-08; the guide's drawings are figures (`FIG` in `t7-bonding.js`), with picture choices for SQ-5, SQ-9, PQ-8, PQ-10 and PQ-24.
+
+## Figures (2026-12-08)
+Trey: *"my test has NO figures. For questions that might have figures, put some in there."* An item may carry
+`figure` (drawn above the stem) and `choiceFigures` (one per choice, guide order); a generator may return `figure` and
+`choiceFigs: { [choiceText]: fig }`. Figures are plain JSON (saved runs live in localStorage), drawn by
+`views/ChemFigure.jsx` (kinds: mol, panels, mb, phase, vp, particles, cell, mo, overlap, levels, boxes, cylinder).
+Draw what the guide draws, including lone pairs it leaves off. The test renders every figure of every real item and
+25 siblings per style. Preview PNGs before shipping: a figure that renders is not the same as a figure that is right.
+Open: Ch 8's figures (Maxwell-Boltzmann curves, vapor pressure curves, unit cells, phase diagram, H-bond picture) are
+still words; `ChemFigure` already has the `mb`, `vp`, `cell` and `phase` kinds for them.
