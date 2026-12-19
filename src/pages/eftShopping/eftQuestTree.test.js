@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import snapshot from './data/questTree.json';
 import {
   buildQuestTree, questStatuses, prerequisitesOf, tickQuest, untickQuest, searchTreeQuests, layoutQuestLanes,
-  NODE_W, NODE_H,
+  lockReasons, counterCount, NODE_W, NODE_H,
 } from './eftQuestTree';
 
 const q = (id, after = [], extra = {}) => ({ id, name: id, trader: 'Prapor', level: 1, after, kappa: false, ...extra });
@@ -11,17 +11,24 @@ const done = (id) => ({ id, on: 'complete' });
 
 const toy = {
   modes: {
-    pve: [
-      q('a'),
-      q('b', [done('a')]),
-      q('c', [done('b')]),
-      q('d', [{ id: 'b', on: 'active' }]),
-      q('x'),
-      { ...q('e'), after: undefined, routes: [[done('a')], [done('x')]] },
-      q('f', [done('c')], { faction: 'BEAR', take: [{ items: ['bear-item'], count: 1, fir: true }] }),
-      q('f', [done('c')], { faction: 'USEC', take: [{ items: ['usec-item'], count: 1, fir: true }] }),
-      q('high', [], { level: 30 }),
-    ],
+    pve: {
+      quests: [
+        q('a'),
+        q('b', [done('a')]),
+        q('c', [done('b')]),
+        q('d', [{ id: 'b', on: 'active' }]),
+        q('x'),
+        { ...q('e'), after: undefined, routes: [[done('a')], [done('x')]] },
+        q('f', [done('c')], { faction: 'BEAR', take: [{ items: ['bear-item'], count: 1, fir: true }] }),
+        q('f', [done('c')], { faction: 'USEC', take: [{ items: ['usec-item'], count: 1, fir: true }] }),
+        q('high', [], { level: 30 }),
+        q('ll2', [], { loyalty: [{ trader: 'Prapor', ll: 2 }] }),
+        q('p1'),
+        q('p2'),
+        q('cnt', [], { counter: { group: 'g1', need: 2 } }),
+      ],
+      counters: { g1: { trader: 'Prapor', ll: 1, groups: [['a'], ['x'], ['p1', 'p2']], sure: true } },
+    },
   },
 };
 
@@ -48,26 +55,54 @@ describe('quest tree logic', () => {
     expect(questStatuses(tree, []).get('e')).toBe('locked');
     expect(questStatuses(tree, ['a']).get('e')).toBe('open');
     expect(questStatuses(tree, ['x']).get('e')).toBe('open');
-    expect([...prerequisitesOf(tree, 'e')]).toEqual([]);
+    expect([...prerequisitesOf(tree, 'e').required]).toEqual([]);
   });
 
   it('gates by player level only when a level is set', () => {
-    expect(questStatuses(tree, [], 0).get('high')).toBe('open');
-    expect(questStatuses(tree, [], 10).get('high')).toBe('locked');
-    expect(questStatuses(tree, [], 30).get('high')).toBe('open');
+    expect(questStatuses(tree, [], { level: 0 }).get('high')).toBe('open');
+    expect(questStatuses(tree, [], { level: 10 }).get('high')).toBe('locked');
+    expect(questStatuses(tree, [], { level: 30 }).get('high')).toBe('open');
   });
 
-  it('ticking a deep quest ticks every quest before it', () => {
+  it('gates by trader loyalty, reading a level never set as 1', () => {
+    expect(questStatuses(tree, []).get('ll2')).toBe('locked');
+    expect(questStatuses(tree, [], { loyalty: { Prapor: 2 } }).get('ll2')).toBe('open');
+    const s = questStatuses(tree, []);
+    expect(lockReasons(tree, s, [], 'll2')).toEqual(['Needs Prapor loyalty level 2 (you have 1).']);
+  });
+
+  it('opens a quest-count gate on any N of the pool, counting a BEAR/USEC pair once', () => {
+    expect(questStatuses(tree, ['a']).get('cnt')).toBe('locked');
+    expect(questStatuses(tree, ['a', 'x']).get('cnt')).toBe('open');
+    expect(questStatuses(tree, ['x', 'p2']).get('cnt')).toBe('open');
+    expect(counterCount(tree, new Set(['p1', 'p2']), 'g1')).toBe(1);
+    expect(questStatuses(tree, ['p1', 'p2']).get('cnt')).toBe('locked');
+    const s = questStatuses(tree, ['a']);
+    expect(lockReasons(tree, s, ['a'], 'cnt')).toEqual(["Needs 2 of Prapor's loyalty level 1 quests finished, any of them (1 so far)."]);
+  });
+
+  it('never ticks a specific quest for a quest-count gate: it names no quest', () => {
+    const { done: next, added, started } = tickQuest(tree, [], 'cnt');
+    expect(next).toEqual(['cnt']);
+    expect(added).toEqual([]);
+    expect(started).toEqual([]);
+  });
+
+  it('ticking a deep quest ticks every quest that had to be finished before it', () => {
     const { done: next, added } = tickQuest(tree, [], 'c');
     expect(new Set(next)).toEqual(new Set(['a', 'b', 'c']));
     expect(new Set(added)).toEqual(new Set(['a', 'b']));
   });
 
-  it('ticks a quest that only had to be accepted, since a later quest being done puts it behind you', () => {
-    expect(new Set(prerequisitesOf(tree, 'd'))).toEqual(new Set(['a', 'b']));
+  it('offers, but does not tick, a quest that only had to be accepted (it may still be running)', () => {
+    expect([...prerequisitesOf(tree, 'd').required]).toEqual(['a']);
+    expect([...prerequisitesOf(tree, 'd').started]).toEqual(['b']);
+    const { added, started } = tickQuest(tree, [], 'd');
+    expect(added).toEqual(['a']);
+    expect(started).toEqual(['b']);
   });
 
-  it('unticking a quest unticks the quests that needed it', () => {
+  it('unticking a quest unticks the quests that needed it finished', () => {
     const { done: next, removed } = untickQuest(tree, ['a', 'b', 'c', 'x'], 'a');
     expect(next).toEqual(['x']);
     expect(new Set(removed)).toEqual(new Set(['b', 'c']));
@@ -79,11 +114,20 @@ describe('quest tree logic', () => {
     expect(buildQuestTree(toy).quests.filter((x) => x.id === 'f')).toHaveLength(1);
   });
 
+  it('hides a quest only the other faction gets', () => {
+    const one = { ...toy, modes: { pve: { ...toy.modes.pve, quests: [...toy.modes.pve.quests, q('bearonly', [], { faction: 'BEAR' })] } } };
+    expect(buildQuestTree(one, { faction: 'USEC' }).byId.has('bearonly')).toBe(false);
+    expect(buildQuestTree(one, { faction: 'BEAR' }).byId.has('bearonly')).toBe(true);
+  });
+
   it('finds quests by part of their name, starts-with first', () => {
     expect(searchTreeQuests(tree, 'hig').map((x) => x.id)).toEqual(['high']);
     expect(searchTreeQuests(tree, '')).toEqual([]);
   });
 });
+
+const MAX_LOYALTY = { Prapor: 4, Therapist: 4, Skier: 4, Peacekeeper: 4, Mechanic: 4, Ragman: 4, Jaeger: 4, Fence: 4,
+  Lightkeeper: 4, Ref: 4, 'BTR Driver': 4 };
 
 describe('quest tree data (data/questTree.json)', () => {
   for (const mode of ['pve', 'regular']) {
@@ -94,47 +138,75 @@ describe('quest tree data (data/questTree.json)', () => {
         expect(tree.quests.length).toBeGreaterThan(450);
         let ticked = [];
         for (let round = 0; round < 100; round += 1) {
-          const open = [...questStatuses(tree, ticked, 99)].filter(([, s]) => s === 'open').map(([id]) => id);
+          const open = [...questStatuses(tree, ticked, { level: 99, loyalty: MAX_LOYALTY })]
+            .filter(([, s]) => s === 'open').map(([id]) => id);
           if (!open.length) break;
           ticked = [...ticked, ...open];
         }
         const stuck = tree.quests.filter((x) => !ticked.includes(x.id)).map((x) => x.name);
         expect(stuck).toEqual([]);
       });
+
+      it(`${mode} ${faction}: no quest of the other faction shows`, () => {
+        expect(tree.quests.filter((x) => x.faction && x.faction !== faction).map((x) => x.name)).toEqual([]);
+      });
     }
   }
 
   const tree = buildQuestTree(snapshot, { mode: 'pve', faction: 'USEC' });
+  const byName = (n) => tree.quests.find((x) => x.name === n);
 
-  it('starts a fresh save with open quests at the main traders and nothing done', () => {
-    const s = questStatuses(tree, [], 1);
-    expect([...s.values()].includes('done')).toBe(false);
-    for (const trader of ['Prapor', 'Therapist', 'Skier']) {
-      expect(tree.quests.some((x) => x.trader === trader && s.get(x.id) === 'open')).toBe(true);
+  it('every quest-count gate points at a pool that exists, with quests in it', () => {
+    for (const x of tree.quests.filter((y) => y.counter)) {
+      expect(tree.counters[x.counter.group]?.groups.length, x.name).toBeGreaterThanOrEqual(x.counter.need);
     }
   });
 
-  it('a fresh level 1 save opens the 1.0 starting quests and only a handful of others', () => {
-    // Before the game file's unlock order was used, tarkov.dev's story counters left 168 quests open at level 1.
-    const s = questStatuses(tree, [], 1);
-    const open = tree.quests.filter((x) => s.get(x.id) === 'open').map((x) => x.name);
-    for (const n of ['First in Line', 'Shooting Cans', 'Burning Rubber', 'Saving the Mole']) expect(open).toContain(n);
-    expect(open.length).toBeLessThan(30);
+  it('a fresh level 1 save opens only quests with no loyalty or quest-count gate', () => {
+    const s = questStatuses(tree, [], { level: 1 });
+    const open = tree.quests.filter((x) => s.get(x.id) === 'open');
+    expect(open.length).toBeGreaterThan(5);
+    for (const x of open) {
+      expect(x.counter, x.name).toBeUndefined();
+      expect((x.loyalty || []).every((g) => g.ll <= 1), x.name).toBe(true);
+    }
   });
 
-  it('ticking Collector ticks the chains behind it and nothing after it', () => {
-    const collector = tree.quests.find((x) => x.name === 'Collector');
-    expect(collector.take).toHaveLength(44);
-    const { done: next } = tickQuest(tree, [], collector.id);
-    for (const id of ['shooter-born-in-heaven', 'sew-it-good-part-1', 'chemical-part-1', 'the-tarkov-shooter-part-1',
-      'acquaintance', 'introduction']) expect(next).toContain(id);
-    for (const id of next) expect(prerequisitesOf(tree, id).has(collector.id)).toBe(false);
+  // Trey, 2026-12-18: "I don't have Big Sale finished but this quest tree says that because I've done Fuel Crisis, Big
+  // Sale is done." The old game file's pre-1.1 link (Fuel Crisis after Big Sale) is gone.
+  it('Fuel Crisis opens without Big Sale, and ticking it never ticks Big Sale', () => {
+    const fuel = byName('Fuel Crisis');
+    expect(questStatuses(tree, [], { level: 1 }).get(fuel.id)).toBe('open');
+    const { added, started } = tickQuest(tree, [], fuel.id);
+    expect([...added, ...started]).not.toContain('big-sale');
   });
 
-  it('ticking The Tarkov Shooter - Part 7 ticks Parts 1 to 6, even across a link that only needed Part 5 accepted', () => {
-    const p7 = tree.quests.find((x) => x.name === 'The Tarkov Shooter - Part 7');
-    const { added } = tickQuest(tree, [], p7.id);
-    for (let part = 1; part <= 6; part += 1) expect(added).toContain(`the-tarkov-shooter-part-${part}`);
+  // Trey, 2026-12-18: "same with Tarkov Shooter 3 being checked as done just because I'm on the Huntsman Path quest."
+  it('ticking a Huntsman Path quest never ticks The Tarkov Shooter', () => {
+    for (const hp of tree.quests.filter((x) => x.name.startsWith('The Huntsman Path'))) {
+      const { added, started } = tickQuest(tree, [], hp.id);
+      expect([...added, ...started].filter((id) => id.startsWith('the-tarkov-shooter')), hp.name).toEqual([]);
+    }
+  });
+
+  it('Big Sale waits for Ragman loyalty level 2 and two of his level 2 quests, and says so', () => {
+    const big = byName('Big Sale');
+    const s = questStatuses(tree, [], { level: 15, loyalty: { Ragman: 2 } });
+    expect(s.get(big.id)).toBe('locked');
+    expect(lockReasons(tree, s, [], big.id, { level: 15, loyalty: { Ragman: 2 } }).join(' ')).toMatch(/2 of Ragman's loyalty level 2 quests/);
+  });
+
+  it('ticking The Tarkov Shooter - Part 7 ticks Part 6, and every earlier part is either ticked or offered', () => {
+    const p7 = byName('The Tarkov Shooter - Part 7');
+    const { added, started } = tickQuest(tree, [], p7.id);
+    expect(added).toContain('the-tarkov-shooter-part-6');
+    for (let part = 1; part <= 6; part += 1) expect([...added, ...started]).toContain(`the-tarkov-shooter-part-${part}`);
+    for (const id of started) expect(added).not.toContain(id);
+  });
+
+  it('ticking a Jaeger quest ticks Introduction, the quest that unlocks Jaeger', () => {
+    const jaegerQuest = tree.quests.find((x) => x.trader === 'Jaeger' && x.linkSource === 'trader unlock');
+    expect(tickQuest(tree, [], jaegerQuest.id).added).toContain('introduction');
   });
 
   it('lays every quest out once, inside the canvas, with no two boxes overlapping', () => {
@@ -155,5 +227,6 @@ describe('quest tree data (data/questTree.json)', () => {
         expect(n.y + NODE_H).toBeLessThanOrEqual(lane.y + lane.height);
       }
     }
+    expect(layout.edges.filter((e) => tree.byId.get(e.to).linkSource === 'trader unlock')).toEqual([]);
   });
 });

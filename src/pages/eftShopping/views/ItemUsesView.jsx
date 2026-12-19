@@ -5,6 +5,7 @@ import { Panel, ItemCell, fmtRub } from '../EftBits';
 import { buildCraftIndex } from '../eftCraftGraph';
 import { buildQuestIndex } from '../eftQuestLogic';
 import { buildItemUsesIndex, searchItemUses } from '../eftItemUses';
+import { barterSig } from '../eftKeepLists';
 import barterSnapshot from '../data/barterSnapshot.json';
 import gearCatalog from '../data/gearCatalog.json';
 import itemNames from '../data/itemNames.json';
@@ -52,8 +53,32 @@ function applyFilters(rec, filters) {
   return { ...rec, uses: { ...rec.uses, craft: craftRows, hideout: hideoutRows }, tags };
 }
 
+// The star puts a craft or barter on My Crafts, where its keep number lives (eftKeepLists.js).
+function Star({ on, onClick, what }) {
+  return (
+    <button type="button" className={`eft-chip eft-chip-btn eft-uses-star${on ? ' eft-is-on' : ''}`} onClick={onClick}
+      aria-pressed={on} title={on ? `On My Crafts: click to remove this ${what}` : `Add this ${what} to My Crafts`}>
+      {on ? '★ Mine' : '☆ Add to mine'}
+    </button>
+  );
+}
+
 function Detail({ rec }) {
+  const { myCrafts, myBarters, update, showToast } = useEft();
   const { hideout, craft, quest, barter, gear } = rec.uses;
+  const craftOn = (id) => (myCrafts || []).some((e) => e.id === id);
+  const barterOn = (id) => (myBarters || []).some((e) => e.id === id);
+  const toggleCraft = (row) => {
+    const on = craftOn(row.craftId);
+    update('myCrafts', (prev) => (on ? prev.filter((e) => e.id !== row.craftId) : [...prev, { id: row.craftId, runs: null }]));
+    showToast(on ? `Removed the ${row.outputName} craft from My Crafts` : `${row.outputName} craft added to My Crafts: set its keep number there`);
+  };
+  const toggleBarter = (row) => {
+    const on = barterOn(row.barterId);
+    const sig = barterSig({ trader: row.trader, level: row.level, get: { itemId: row.getItemId, name: row.getName } });
+    update('myBarters', (prev) => (on ? prev.filter((e) => e.id !== row.barterId) : [...prev, { id: row.barterId, sig, runs: null }]));
+    showToast(on ? `Removed the ${row.getName} barter from My Crafts` : `${row.getName} barter added to My Crafts: set its keep number there`);
+  };
   return (
     <div className="eft-uses-detail">
       {hideout.map((row, i) => (
@@ -68,6 +93,7 @@ function Detail({ rec }) {
           <span className="eft-chip eft-is-craft">Craft</span>
           {row.role === 'tool' ? 'Tool for' : 'Made into'} {row.outputName} at {row.stationName} (lvl {row.level})
           {row.count ? ` · ${row.count} needed` : ''}
+          <Star on={craftOn(row.craftId)} onClick={() => toggleCraft(row)} what="craft" />
         </div>
       ))}
       {quest.map((row, i) => (
@@ -81,6 +107,7 @@ function Detail({ rec }) {
         <div key={`b${i}`} className="eft-uses-detail-row">
           <span className="eft-chip eft-is-trader">Barter</span>
           Pay {row.count}x to {row.trader} LL{row.level} → get {row.getName}
+          <Star on={barterOn(row.barterId)} onClick={() => toggleBarter(row)} what="barter" />
         </div>
       ))}
       {gear ? (

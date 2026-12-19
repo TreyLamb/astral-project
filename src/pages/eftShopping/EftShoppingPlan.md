@@ -145,10 +145,10 @@ Marker tooltips are now built by `map/eftMarkerTip.js` rather than injecting `ma
 raw — mapgenie writes descriptions in wiki markdown and they were rendering with the
 asterisks and full URLs still in them.
 
-## Stash sell list (PLANNED 2026-12-17, not built; design still being agreed with Trey)
+## Stash sell list (planned 2026-12-17, built 2026-12-18: steps below)
 Trey: *"take a picture of my tarkov stash and have the website give me a list of things I can comfortably sell. It
 should take into account future quests, a list of items I frequently barter, items I use in crafting, items I need for
-hideout upgrade."* Proposed shape: the `tools/eftscan` scanner reads the stash (Tally mode) and hands the counts to a new
+hideout upgrade."* Proposed shape: the `trey-ops/eft/eftscan` scanner reads the stash (Tally mode) and hands the counts to a new
 Sell page on /EFTsh, which decides (the site holds his progress and already has `searchItemNeeds`' safe-to-sell check).
 His requirements so far, verbatim where quoted:
 - **Quest tree.** *"if I don't have certain quests unlocked it shouldn't show me other quests that are locked behind that
@@ -166,7 +166,7 @@ His requirements so far, verbatim where quoted:
   only 11 quests where the wiki flags 174, so use tarkov.dev for which quests exist and what they give, and check the
   disagreements by hand.
 - Found-in-raid copies carry a small circled check in the tile's bottom-right corner (seen in his saved scans); the
-  scanner does not read it yet.
+  scanner reads it since 2026-12-18 (see step 4 below).
 - **Answers, 2026-12-18.** "Picture" means a screenshot on his PC through the scanner, never a phone photo, so no
   in-browser scanner. Quest progress is ticked in the NEW tree we build (no TarkovTracker import). Collector and
   Lightkeeper are optional toggles: *"for some, like collector, toggle it ON early and maybe for lighthouse, I've never
@@ -182,6 +182,28 @@ His requirements so far, verbatim where quoted:
   and open quests show until "Show locked quests" is on; ticking a quest ticks every quest before it; unticking clears
   the quests that needed it; an Undo bar covers both; search finds locked quests; your level, faction (BEAR/USEC) and a
   trader filter. Data and its traps: the 2026-12-18 rule in `CLAUDE.md` and the story in `LESSONS.md`.
-  **Still to build, in order:** (2) My crafts and My barters lists with a keep-number per starred craft or barter;
-  (3) the Sell page (quest needs minus items a quest gives you, Collector and Lightkeeper switches, hideout, crafts,
-  barters); (4) the scanner: one-click hand-off, reading the found-in-raid check mark, filling "have" counts.
+  Pushed 2026-12-18 (cf51d38), then **rebuilt the same day** on the TarkovTracker overlay after Trey's Big Sale and
+  Tarkov Shooter reports (not pushed yet): loyalty level per trader on each lane, counters as "have/need", lock reasons
+  on hover. The "?" popup on the tree now uses the tree's own links (it walked the wiki chain and ticked extras).
+- **Built 2026-12-18 (not pushed yet): steps 2-4.**
+  (2) **My Crafts** `/EFTsh/mycrafts` (`views/MyCraftsView.jsx`, `eftKeepLists.js`): his crafts and barters (seeded:
+  11 crafts, 1 barter, 4 notes with no current recipe), search to add, a "Keep for N runs" number on each (blank =
+  all), the totals, and a star on every craft and barter row of Item Uses. Tests: `eftKeepLists.test.js`.
+  (3) **Sell** `/EFTsh/sell` (`views/SellView.jsx`, `eftSellLogic.js`): holds back hideout goals, quest hand-ins of
+  unticked quests minus items given at start (Collector and Lightkeeper switches, both on), the keep numbers, then
+  "any one of these" hand-ins from the cheapest match; prices what is left (found-in-raid copies at flea or trader,
+  the rest trader only). Tests: `eftSellLogic.test.js`.
+  (4) **Scanner hand-off**: "Send to Sell page" in the scanner opens `/EFTsh/sell#scan=<base64url JSON>`; the page
+  saves the scan, fills hideout "have" counts from rows the scanner was sure of (Undo), and lists unsure rows to
+  check by eye. The found-in-raid mark reader is in the scanner (trey-ops `eft/eftscan`, its README).
+- **Queued 2026-12-18 ("later"): fill the quest tree from a quest-list screenshot.** Trey: *"a tool that reviews my
+  quests screenshots and automatically updates my quest tree for me with all the quests that I would have had to have
+  finished in order to be actively on those given quests."* Reuse, do not rebuild: the map's reader
+  (`map/questScreenshot.js`, Tesseract.js in the browser, free, no key) and `readQuestNames` in `map/eftQuestLayer.js`
+  already turn a pasted screenshot into quest names; the tree's `prerequisitesOf` gives what came before. Traps to
+  handle: the map matches names against its own quest list, so map them onto the tree's ids (wiki slug or `td-<id>`);
+  the active quests themselves are NOT done; and a quest that only had to be ACCEPTED (an "active" link) is not
+  proof it was finished, so tick only what a "complete" link chain requires and show the rest for him to confirm,
+  with the usual Undo.
+- **2026-12-18: the bag scanner moved to `trey-ops/eft/eftscan`** (removed from this repo's git, old folder deleted
+  after a file-by-file check, Desktop / Start menu / taskbar shortcuts repointed).

@@ -45,3 +45,14 @@ sources then created a loop: BSG had reordered The Survivalist Path after the ga
 pointed back up the new chain and **98 quests could never open**. The build now skips any game-file link that would
 close a loop, and a test replays a whole wipe from a fresh save to prove every quest can be reached. Ten quests still
 have only the unnamed counter and no known unlock quest; they carry a "Story" tag instead of a guessed link.
+
+**Same day, that approach turned out to be wrong.** Trey: *"I don't have Big Sale finished but this quest tree says
+that because I've done Fuel Crisis, so Big Sale is done ... Something is inaccurate, making me question the rest of the
+tree"*, then *"same with Tarkov Shooter 3 being checked as done just because I'm on the Huntsman Path quest."* The game
+file was from before patch 1.1.0 (3 August 2026), which replaced most side-quest chains with loyalty level plus a
+counter: "finish any N of this trader's loyalty-level-L quests". Big Sale really needs 2 of Ragman's LL2 quests, any of
+them; the old file said "after Fuel Crisis". Of the 106 links the file added, the wiki agreed with only 10. The second
+bug was separate: the tick walked "active" links (the earlier quest only had to be accepted), so ticking a Huntsman Path
+quest ticked Tarkov Shooter Part 3. The fix: the TarkovTracker data overlay, which lists the quests in each counter
+pool; counters shown as "have/need" and never ticked; trader loyalty set on each lane; active-only links offered with an
+"I finished it too" button. A fresh level 1 save now opens 36 quests (Fence, BTR Driver and event quests included).

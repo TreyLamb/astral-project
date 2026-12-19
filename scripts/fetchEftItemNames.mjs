@@ -37,7 +37,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data', 'itemNames.json');
 
 // 2026-12-14: the live game's names. sp-tarkov/server master still printed the Daniel Defense grip as "DD M-LOK"
-// where the game now prints "DD VFG", so the bag scanner could not read it. Same source as tools/eftscan/modrank.py.
+// where the game now prints "DD VFG", so the bag scanner could not read it. Same source as trey-ops/eft/eftscan/modrank.py.
 const SPT = 'https://raw.githubusercontent.com/SP-Tushonka/server-csharp/5.0x-dev/Libraries/'
   + 'SPTushonka.Server.Assets/SPT_Data/database';
 const LFS = 'https://lfs.sp-tushonka.com/sp-tushonka/server-csharp/objects';

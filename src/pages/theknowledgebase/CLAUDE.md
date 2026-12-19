@@ -334,9 +334,9 @@ The ASVAB deck was polluted by bulk import and **Trey stopped using the tool** (
    **Why, stated on its own footing:** these are third-party commercial test-prep products Trey
    has no licence to redistribute, and the AFOQT deck is a general-purpose question bank rather
    than his personal study notes. That reasoning stands regardless of who can reach the site.
-   ⚠️ This rule used to be justified with "this site deploys publicly to Vercel." **That premise
-   was wrong — Trey's GitHub repo and Vercel deployment are both PRIVATE** (confirmed
-   2026-09-02). The rule survives the correction; the stated reason did not.
+   ⚠️ This rule used to be justified with "this site deploys publicly to Vercel." A 2026-09-02 note
+   called the repo PRIVATE, but **on 2026-12-18 `gh repo view` showed the astral-project GitHub repo is
+   PUBLIC** (trey-ops is the private one). The rule stands on the licence reason above either way.
 
    🔴 **SCOPE — do not carry this rule into `courses/`.** Course material is Trey's own enrolled
    coursework, for himself and people studying with him, and a study guide *cannot be written*

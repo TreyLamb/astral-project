@@ -152,9 +152,9 @@ every wipe" treatment quests already get, for the same reason:
 ### EFT PRICES: read `src/pages/eftShopping/PRICES.md` before touching prices
 
 - (2026-12-10) **Never quote, rank or sort by the flea AVERAGE.** Trey: *"we don't go off the average it's wrong 90% of
-  the time."* Use the smart price (`smart_price` in `tools/eftscan/prices.py`, the scanner's default basis), and the
+  the time."* Use the smart price (`smart_price` in `trey-ops/eft/eftscan/prices.py`, the scanner's default basis), and the
   cheapest listing as the second figure when one helps. A table that shows "flea average" is wrong by construction.
-- (2026-12-13) **A thin flea sample (10 or fewer offers) is priced at its cheapest listing and visibly marked rough** (`~` on the value and the number, dashed box; `THIN_OFFERS` in tools/eftscan/scanner.py, pinned in test_tally.py). Trey: *"Show cheapest with some formatting ... to show it's not super accurate based on the low data."*
+- (2026-12-13) **A thin flea sample (10 or fewer offers) is priced at its cheapest listing and visibly marked rough** (`~` on the value and the number, dashed box; `THIN_OFFERS` in trey-ops/eft/eftscan/scanner.py, pinned in test_tally.py). Trey: *"Show cheapest with some formatting ... to show it's not super accurate based on the low data."*
 
 🔴 **There IS a public, unauthenticated, live flea-price API covering PVP, PVE and season, and it
 is the upstream tarkov.dev itself consumes** —
@@ -271,8 +271,19 @@ It finds his exact loop without being told about it, and there is a test asserti
   real inventory item does. That cut is exact, not a threshold, and leaves
   4,137. The printed count is the canary.
 - (2026-12-18) **Quest tree `/EFTsh/quests`** (`eftQuestTree.js`, `views/QuestTreeView.jsx`, `npm run eft:questtree`):
-  which quests exist, hand-ins and items given at the start come from tarkov.dev's static json; the **unlock order comes
-  from SP-Tushonka's `quests.json`**, because tarkov.dev shows 1.0 story gates only as unnamed counters (168 quests open
-  at level 1 without it). Never add a game-file link that closes a loop (BSG reorders chains; one locked 98 quests). Tested:
-  every quest reachable from a fresh save, and a fresh level 1 save opens fewer than 30. Ticks are the shared `questsDone`.
+  quests, links, loyalty and items given at the start come from tarkov.dev's static json plus the **TarkovTracker data
+  overlay** (code MIT, data CC BY-NC 4.0), which names the quests behind each "N of trader T's loyalty-level-L quests"
+  counter. (Rewritten 2026-12-18) **Never take unlock links from a game file older than patch 1.1.0** (SP-Tushonka's
+  `quests.json` made Fuel Crisis tick Big Sale and Huntsman Path tick Tarkov Shooter Part 3). A counter is shown as
+  "have/need" and never ticks a named quest; an "active" link is offered ("I finished it too"), never ticked. Tested in
+  `eftQuestTree.test.js` (both of Trey's cases, every quest reachable). Ticks are the shared `questsDone`.
+- (2026-12-18) **The bag scanner lives in the private trey-ops repo, `trey-ops/eft/eftscan`**, never back in this public
+  repo (Trey: *"yes move it to trey-ops"*). It still reads this folder's item, price and ammo data and writes
+  `data/itemNicknames.json`; its `astral.py` finds this repo as trey-ops' sibling folder (or `ASTRAL_DIR`).
+- (2026-12-18) **Sell `/EFTsh/sell` and My Crafts `/EFTsh/mycrafts`** (`eftSellLogic.js`, `eftKeepLists.js`): a stash
+  scan is sold only after holding back the Shopping List's hideout goals, the hand-ins of quests not ticked on the
+  Quest Tree (minus items a quest gives at start), and each craft or barter's own keep number (blank = keep all). A
+  found-in-raid need takes only found-in-raid copies; other copies are valued at a trader (the flea needs found in
+  raid). The scanner sends `#scan=<base64url JSON>` (`decodeScan`; built by trey-ops `eft/eftscan`: change both or
+  neither). Only rows the scanner was sure of are sold or fill hideout "have" counts. Tests: `eftSellLogic.test.js`.
 - (2026-12-17) **The `/EFTsh/list` hideout list has exactly three columns, Total, Level 2, Level 3**: an item only level 2 or only level 3 wants goes in that column, everything else (several levels, level 1, level 4+) is summed under Total (`levelSections`, tested from a fresh save). A row is picture, name, need, have; hovering the picture or name shows "Station - lvlX" lines. **Check any EFT page against a save with unbuilt stations, never a fresh browser's defaults** (that hid a Level 1 column; `LESSONS.md`).

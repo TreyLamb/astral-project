@@ -152,7 +152,25 @@ function ChainBranch({ node, onOpen, depth = 0 }) {
  * live in the lazily-fetched detail file, so this shows the index-level facts
  * immediately and fills the prose in when it arrives.
  */
-export function QuestDetail({ index, questId, items, done, onToggleDone, onOpen, onClose }) {
+function QuestNameList({ label, quests, onOpen }) {
+  if (!quests.length) return null;
+  return (
+    <>
+      <div className="eft-label" style={{ marginTop: 10 }}>{label}</div>
+      <ul className="eft-quest-chain">
+        {quests.map((q) => (
+          <li key={q.id}>
+            <button type="button" className="eft-quest-chainlink" onClick={() => onOpen(q.id)}>{q.name}</button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+// `unlock` comes from the quest tree page: its links are current (patch 1.1.0 and later), where the wiki's
+// `previous` chain still carries pre-1.1 links that tick quests the game no longer requires.
+export function QuestDetail({ index, questId, items, done, onToggleDone, onOpen, onClose, unlock }) {
   // Stored with the id it belongs to, so "still loading" is derived from a
   // mismatch rather than tracked as a second piece of state that has to be
   // flipped on inside the effect.
@@ -184,7 +202,19 @@ export function QuestDetail({ index, questId, items, done, onToggleDone, onOpen,
 
   const doneSet = new Set(done);
   const isDone = doneSet.has(questId);
-  const openPrereqs = prereqs.filter((id) => !doneSet.has(id));
+  const openPrereqs = (unlock ? unlock.required.map((q) => q.id) : prereqs).filter((id) => !doneSet.has(id));
+  const markEarlier = openPrereqs.length ? (
+    <button
+      type="button"
+      className="eft-btn eft-btn-sm"
+      onClick={() => onToggleDone(openPrereqs, true)}
+      title={unlock
+        ? 'Marks every quest that had to be finished before this one as completed'
+        : 'Marks every quest above this one in the chain as completed'}
+    >
+      Mark {openPrereqs.length} earlier quest{openPrereqs.length === 1 ? '' : 's'} done
+    </button>
+  ) : null;
 
   return (
     <div
@@ -202,7 +232,7 @@ export function QuestDetail({ index, questId, items, done, onToggleDone, onOpen,
               {quest.trader ? <span className="eft-chip eft-is-trader">{quest.trader}</span> : null}
               {quest.map ? <span className="eft-chip">{quest.map}</span> : null}
               <span className="eft-chip eft-is-level">
-                {gateLabel(quest, 'Level')}
+                {unlock ? unlock.label : gateLabel(quest, 'Level')}
               </span>
               {quest.kappa ? <span className="eft-chip eft-is-kappa">Required for Kappa</span> : null}
             </div>
@@ -217,31 +247,41 @@ export function QuestDetail({ index, questId, items, done, onToggleDone, onOpen,
         <div className="eft-questmodal-body">
           <section className="eft-questsec">
             <h4>How you unlock it</h4>
-            <div className="eft-quest-gate">
-              {gate.map((line, i) => (
-                <GateLine key={`${line.kind}-${line.text}-${i}`} line={line} onOpen={onOpen} />
-              ))}
-            </div>
-            {tree.previous.length ? (
+            {unlock ? (
               <>
-                <div className="eft-label" style={{ marginTop: 10 }}>Chain leading here</div>
-                <ul className="eft-quest-chain">
-                  {tree.previous.map((node) => (
-                    <ChainBranch key={node.quest.id} node={node} onOpen={onOpen} />
+                <div className="eft-quest-gate">
+                  {unlock.reasons.length
+                    ? unlock.reasons.map((text) => <span key={text} className="eft-chip">{text}</span>)
+                    : <span className="eft-chip eft-is-met">{isDone ? 'Done' : 'Open now'}</span>}
+                </div>
+                <QuestNameList label="Has to be finished first" quests={unlock.required} onOpen={onOpen} />
+                <QuestNameList
+                  label="Only had to be started (not ticked for you)"
+                  quests={unlock.started}
+                  onOpen={onOpen}
+                />
+                {markEarlier}
+              </>
+            ) : (
+              <>
+                <div className="eft-quest-gate">
+                  {gate.map((line, i) => (
+                    <GateLine key={`${line.kind}-${line.text}-${i}`} line={line} onOpen={onOpen} />
                   ))}
-                </ul>
-                {openPrereqs.length ? (
-                  <button
-                    type="button"
-                    className="eft-btn eft-btn-sm"
-                    onClick={() => onToggleDone(openPrereqs, true)}
-                    title="Marks every quest above this one in the chain as completed"
-                  >
-                    Mark {openPrereqs.length} earlier quest{openPrereqs.length === 1 ? '' : 's'} done
-                  </button>
+                </div>
+                {tree.previous.length ? (
+                  <>
+                    <div className="eft-label" style={{ marginTop: 10 }}>Chain leading here</div>
+                    <ul className="eft-quest-chain">
+                      {tree.previous.map((node) => (
+                        <ChainBranch key={node.quest.id} node={node} onOpen={onOpen} />
+                      ))}
+                    </ul>
+                    {markEarlier}
+                  </>
                 ) : null}
               </>
-            ) : null}
+            )}
           </section>
 
           {quest.items?.length ? (

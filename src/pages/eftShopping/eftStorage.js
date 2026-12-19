@@ -10,7 +10,7 @@
 import {
   SEED_RAID_KITS, SEED_MED_BASELINE, SEED_AMMO_GROUPS, SEED_AMMO_NOTES,
   SEED_FRUGAL, SEED_MED_NOTES, SEED_WATCHLIST, SEED_FOOD_TIER,
-  SEED_LOOT_CALC, SEED_SIGHTS, SEED_MY_LIST,
+  SEED_LOOT_CALC, SEED_SIGHTS, SEED_MY_LIST, SEED_MY_CRAFTS, SEED_MY_BARTERS,
 } from './data/eftSeeds';
 
 const P = 'eftsh_';
@@ -36,6 +36,9 @@ export const STORE_KEYS = {
   craftGraph: `${P}craftgraph_v1`,
   questsDone: `${P}questsdone_v1`,
   myList: `${P}mylist_v1`,
+  myCrafts: `${P}mycrafts_v1`,
+  myBarters: `${P}mybarters_v1`,
+  stash: `${P}stash_v1`,
 };
 
 export const DEFAULTS = {
@@ -92,6 +95,9 @@ export const DEFAULTS = {
     // Quest tree (/EFTsh/quests): show quests still locked behind ones you have not done, and the trader filter.
     questTreeLocked: false,
     questTreeTrader: 'all',
+    // Sell page: hold back Collector's and the Lightkeeper's hand-ins (Trey: Collector "toggle it ON early").
+    sellCollector: true,
+    sellLightkeeper: true,
   },
   watchlist: SEED_WATCHLIST,
   raidKits: SEED_RAID_KITS,
@@ -131,6 +137,13 @@ export const DEFAULTS = {
   // carries across raids, `raid` is wiped between them, and `value` is the
   // separate right-hand column of "what is this worth".
   myList: SEED_MY_LIST,
+  // The crafts and barters he runs: [{ id, runs, from? }] (barters also carry `sig`, see eftKeepLists.js).
+  // runs = how many runs' worth of ingredients to keep; null = keep all of them.
+  myCrafts: SEED_MY_CRAFTS,
+  myBarters: SEED_MY_BARTERS,
+  // The last stash scan the bag scanner sent: { at, mode, shots, rows: [{ itemId, count, fir, sure }], receivedAt,
+  // haveFill: { changed, prev, undone? } } (see eftSellLogic.js). null until the first scan arrives.
+  stash: null,
 };
 
 /**

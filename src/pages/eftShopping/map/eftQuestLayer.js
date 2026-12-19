@@ -11,7 +11,7 @@ import { normQuest, markerQuestName } from '../eftMarkerQuests.js';
 
 // The reader confuses i / l / 1 / | and o / 0 in the game font, so both sides are folded before comparing:
 // "Is This a Reference?" read as "ls This a Reference?" was dropped outright (2026-11-29), because its first
-// word never matched. The bag scanner (tools/eftscan/labels.py `fold`) needed the same fix for the same font.
+// word never matched. The bag scanner (trey-ops/eft/eftscan/labels.py `fold`) needed the same fix for the same font.
 const fold = (s) => s.replace(/[il1|!]/g, 'l').replace(/0/g, 'o');
 // The reader drops the space before a part number: "Broadcast- Part2" (2026-11-29). Left fused, "part2" still
 // matched "part" and the 2 was never seen, so Part 1 won the tie. A number glued to the end of a word of three or

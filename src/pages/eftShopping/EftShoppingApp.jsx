@@ -27,6 +27,8 @@ import CraftTreeView from './views/CraftTreeView';
 import QuestTreeView from './views/QuestTreeView';
 import CraftLoopsView from './views/CraftLoopsView';
 import ItemUsesView from './views/ItemUsesView';
+import MyCraftsView from './views/MyCraftsView';
+import SellView from './views/SellView';
 import SpaceView from './views/SpaceView';
 import Boundary from '../../components/errors/Boundary';
 
@@ -46,6 +48,8 @@ const TABS = [
   { to: '/crafts', label: 'Craft Tree' },
   { to: '/loops', label: 'Craft Loops' },
   { to: '/uses', label: 'Item Uses' },
+  { to: '/mycrafts', label: 'My Crafts' },
+  { to: '/sell', label: 'Sell' },
   { to: '/space', label: 'Stash Space' },
   { to: '/list', label: 'Shopping List' },
   { to: '/order', label: 'Build Order' },
@@ -428,6 +432,8 @@ export default function EftShoppingApp() {
             <Route path="crafts" element={<CraftTreeView />} />
             <Route path="loops" element={<CraftLoopsView />} />
             <Route path="uses" element={<ItemUsesView />} />
+            <Route path="mycrafts" element={<MyCraftsView />} />
+            <Route path="sell" element={<Boundary title="The sell list stopped working."><SellView /></Boundary>} />
             <Route path="space" element={<SpaceView />} />
             <Route path="list" element={<ShoppingListView />} />
             <Route path="order" element={<BuildOrderView />} />

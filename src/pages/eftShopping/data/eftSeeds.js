@@ -228,6 +228,43 @@ export const SEED_FRUGAL = [
   { id: 'f9', item: 'CALOK',                 makes: 'AHF1-M injector (Super-coagulant)', rule: '', extra: '' },
 ];
 
+// --- My crafts / My barters (/EFTsh/mycrafts) ------------------------------
+// Started from his own notes above, so he confirms rather than builds the list. `id` is the game's recipe id
+// (hideoutSnapshot.json) or the barter snapshot's id; `runs` stays blank (= keep all) until he sets it, because the
+// number is his and differs per craft. Pinned by eftKeepLists.test.js: every id must still resolve.
+
+export const SEED_MY_CRAFTS = [
+  { id: '5d8a1a7d7a3dfe597c2e459e', runs: null, from: 'Frugal: CAR → Salewa' },
+  { id: '619eb0eb56579138ec08fed8', runs: null, from: 'Frugal: CAR → CMS kit' },
+  { id: '600ab99ce4022c380a726090', runs: null, from: 'Frugal: CALOK → fresh CALOK' },
+  { id: '5ed9fd73f6626f08ef0efec6', runs: null, from: 'Frugal: painkillers → morphine' },
+  { id: '5d5c21aed582a50066024610', runs: null, from: 'Frugal: bandages → IFAK' },
+  { id: '5ede0135f7db6021ee400dfe', runs: null, from: 'Frugal: soap + shampoo + meds → Vaseline' },
+  { id: '5d8f614c9ea122564c316462', runs: null, from: 'Medstation notes: Ibuprofen + Golden Star → Propital' },
+  { id: '615c3d27966c85458e4c49cf', runs: null, from: 'Medstation notes: IFAK → AFAK' },
+  { id: '5d78d8a03fe9fc21602e16be', runs: null, from: 'Medstation notes: splints → Grizzly' },
+  { id: '5ede0053879619077751cff1', runs: null, from: 'Medstation notes: make new Surv kits' },
+  { id: '5e13301cc7049d4d9738e1a7', runs: null, from: 'Buy below: Augmentin, craft meds non-stop' },
+];
+
+export const SEED_MY_BARTERS = [
+  {
+    id: 'therapist-ll1-bottle-of-water-0-6l-19',
+    sig: 'Therapist|1|5448fee04bdc2dbc018b4567',
+    runs: null,
+    from: 'Buy below: hydrogen peroxide → water at Therapist',
+  },
+];
+
+// Notes from his lists that name a craft or barter the current game data does not have. Shown on the page so he
+// can find the right one himself rather than the note silently vanishing.
+export const UNMATCHED_KEEP_NOTES = [
+  'Frugal: CHEESE → syringes (no current craft makes syringes from it)',
+  'Frugal: Poxeram (red toothpaste) → red splints (no current splint craft uses Poxeram)',
+  'Frugal: CALOK → AHF1-M injector (no current craft makes the AHF1-M)',
+  'Ongoing list: Zibbo and Crickent lighters "trade for fuel" (no barter in the snapshot pays fuel for a lighter)',
+];
+
 // --- Medstation running notes (Sheet6, MEDSTATION column) ----------------
 
 export const SEED_MED_NOTES = [
