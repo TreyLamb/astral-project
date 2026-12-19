@@ -47,21 +47,9 @@ was built). `crafts` is no longer in the snapshot's `gaps` list.
   much more likely to mislead than checking `/wiki/<Item name>`'s own
   "Crafting" section.
 
-- **Second confirmed SPT erratum, 2026-09-19**: Trey noticed the craft tree
-  showing the Surv12 field surgical kit's Medstation-level-3 recipe consuming
-  a Surv12 itself as an input. Checked live `production.json`
-  (`5ede0053879619077751cff1`, still wrong upstream as of this date) against
-  the item's own wiki "Crafting" section: two separate errors, not one — the
-  real input is a **CMS surgical kit** x1 (5d02778e86f774203e7dedbe), not
-  another Surv12, AND the splint is **Aluminum splint** x1
-  (5af0454c86f7746bf20992e8), not "Immobilizing splint" x2
-  (544fb3364bdc2d34748b456a) — a different item, not just a wrong count. Fixed
-  in the same `KNOWN_ERRATA` array. ⚠️ **A recipe eating its own output is not
-  automatically a bug** — scanning all of `production.json` for
-  self-referencing recipes turned up two more (CALOK-B hemostatic applicator,
-  Digital secure DSP radio transmitter) and both check out exactly against
-  their own wiki pages: they're legitimate "recharge a used copy into a fresh
-  one" mechanics, real in-game. Don't "fix" those.
+- **Second SPT erratum (2026-09-19)**: Surv12's Medstation 3 recipe (in `KNOWN_ERRATA`; story in `LESSONS.md`).
+  ⚠️ **A recipe eating its own output is not automatically a bug**: CALOK-B and the DSP radio transmitter really do
+  recharge a used copy into a fresh one. Don't "fix" those.
 
 ---
 
@@ -282,4 +270,9 @@ It finds his exact loop without being told about it, and there is a test asserti
   (Customs) and orgs (TERRAGROUP); none of those have a short name and every
   real inventory item does. That cut is exact, not a threshold, and leaves
   4,137. The printed count is the canary.
-- (2026-12-17) **The `/EFTsh/list` hideout list is one SUMMED row per item, split by level only where levels do not overlap**: an item several levels want goes under Total, the rest under their one level (`levelSections` in `eftHideoutLogic.js`, tested). One column per section; a row is picture, name, need, have; stations live only in the tooltip (Trey cut the second line as "too much").
+- (2026-12-18) **Quest tree `/EFTsh/quests`** (`eftQuestTree.js`, `views/QuestTreeView.jsx`, `npm run eft:questtree`):
+  which quests exist, hand-ins and items given at the start come from tarkov.dev's static json; the **unlock order comes
+  from SP-Tushonka's `quests.json`**, because tarkov.dev shows 1.0 story gates only as unnamed counters (168 quests open
+  at level 1 without it). Never add a game-file link that closes a loop (BSG reorders chains; one locked 98 quests). Tested:
+  every quest reachable from a fresh save, and a fresh level 1 save opens fewer than 30. Ticks are the shared `questsDone`.
+- (2026-12-17) **The `/EFTsh/list` hideout list has exactly three columns, Total, Level 2, Level 3**: an item only level 2 or only level 3 wants goes in that column, everything else (several levels, level 1, level 4+) is summed under Total (`levelSections`, tested from a fresh save). A row is picture, name, need, have; hovering the picture or name shows "Station - lvlX" lines. **Check any EFT page against a save with unbuilt stations, never a fresh browser's defaults** (that hid a Level 1 column; `LESSONS.md`).

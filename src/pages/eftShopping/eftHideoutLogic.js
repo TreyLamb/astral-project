@@ -252,27 +252,29 @@ export const countAtLevel = (row, level) =>
 export const levelsInRows = (rows) =>
   [...new Set(rows.flatMap((r) => r.sources.map((s) => s.level)))].sort((a, b) => a - b);
 
+/** The only levels that ever get a column of their own; every other item is summed under Total. */
+export const OWN_COLUMN_LEVELS = [2, 3];
+
 /**
- * The hideout list's sections. A row is already the sum over every level that wants the item.
- * Trey, 2026-12-17: one summed list, split by level only where the levels do not overlap. So an item
- * more than one level number wants goes under Total; an item only one level wants goes under that level.
+ * The hideout list's sections, never more than Total, Level 2 and Level 3. A row is already the sum
+ * over every level that wants the item. Trey, 2026-12-17: one summed list, split by level only where
+ * the levels do not overlap, and the columns are exactly "Total, Level 2, Level 3" (no Level 1, which
+ * appeared once a station on his real save was still unbuilt). An item only level 2 or only level 3
+ * wants gets that level's column; everything else, including level 1 and level 4+ only, is Total.
  */
 export function levelSections(rows) {
   const total = [];
-  const byLevel = new Map();
+  const byLevel = new Map(OWN_COLUMN_LEVELS.map((lv) => [lv, []]));
   for (const row of rows) {
     const levels = levelsInRows([row]);
-    if (levels.length > 1) total.push(row);
-    else {
-      if (!byLevel.has(levels[0])) byLevel.set(levels[0], []);
-      byLevel.get(levels[0]).push(row);
-    }
+    if (levels.length === 1 && byLevel.has(levels[0])) byLevel.get(levels[0]).push(row);
+    else total.push(row);
   }
   const sections = total.length
-    ? [{ key: 'total', title: 'Total', note: 'wanted at more than one level, counts added together', rows: total }]
+    ? [{ key: 'total', title: 'Total', note: 'wanted at more than one level, or at level 1 or 4+, counts added together', rows: total }]
     : [];
-  for (const level of [...byLevel.keys()].sort((a, b) => a - b)) {
-    sections.push({ key: `level-${level}`, title: `Level ${level}`, level, note: `only level ${level} upgrades want these`, rows: byLevel.get(level) });
+  for (const [level, levelRows] of byLevel) {
+    if (levelRows.length) sections.push({ key: `level-${level}`, title: `Level ${level}`, level, note: `only level ${level} upgrades want these`, rows: levelRows });
   }
   return sections;
 }

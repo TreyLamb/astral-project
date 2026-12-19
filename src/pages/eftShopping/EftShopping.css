@@ -4265,13 +4265,15 @@
   background: var(--eft-bg-2);
   border: 1px solid var(--eft-line);
   border-radius: var(--eft-r-sm);
-  overflow: hidden;
 }
 
+/* The column does not clip (the hover box below must be able to leave it), so its
+   head and last row carry the rounded corners themselves. */
 .eft-hcol-head {
   display: flex;
   align-items: baseline;
   gap: 10px;
+  border-radius: var(--eft-r-sm) var(--eft-r-sm) 0 0;
   padding: 9px 12px;
   background: var(--eft-panel-2);
   border-bottom: 1px solid var(--eft-line);
@@ -4310,9 +4312,40 @@
 }
 .eft-hrow:nth-child(even) { background: rgba(255, 250, 230, 0.028); }
 .eft-hrow:hover { background: var(--eft-panel-2); }
+.eft-hrow:last-child { border-radius: 0 0 var(--eft-r-sm) var(--eft-r-sm); }
 .eft-hrow.eft-is-done .eft-hrow-name { color: var(--eft-text-faint); text-decoration: line-through; }
 
-.eft-hrow-item { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.eft-hrow-item { position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; }
+
+/* What the item is for, one "Station - lvlX" per line, on hovering its picture or name (not the
+   counter, so it never covers the next row's buttons). A short delay stops it flashing while the
+   mouse sweeps down the list. */
+.eft-hrow-tip {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  background: var(--eft-raised);
+  border: 1px solid var(--eft-line-bright);
+  border-radius: var(--eft-r-xs);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  color: var(--eft-text);
+  font-size: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s, visibility 0.1s;
+}
+.eft-hrow-item:hover .eft-hrow-tip {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.15s;
+}
 
 /* Long names wrap rather than cut off: the name has the row to itself. */
 .eft-hrow-name {
@@ -5044,3 +5077,97 @@
   cursor: pointer;
 }
 .eft-ql-suggest button:hover { background: rgba(34, 230, 255, 0.12); }
+
+/* --- Quest tree (/EFTsh/quests, views/QuestTreeView.jsx) ------------------------------------------------------------ */
+.eft-qt { display: flex; flex-direction: column; gap: 8px; min-height: 420px; }
+.eft-qt-hint { margin: 12px 0; font-size: 16px; color: var(--eft-text-dim); }
+.eft-qt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.eft-qt-search { position: relative; flex: 0 1 380px; min-width: 240px; }
+.eft-qt-search .eft-input { width: 100%; box-sizing: border-box; }
+.eft-qt-results {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 40;
+  width: max(100%, 480px); max-height: 60vh; overflow: auto;
+  margin: 0; padding: 4px; list-style: none;
+  background: var(--eft-raised); border: 1px solid var(--eft-line-bright); border-radius: var(--eft-r-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.eft-qt-results li { display: flex; align-items: center; gap: 8px; padding: 2px; }
+.eft-qt-result {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  padding: 5px 8px; background: none; border: 0; border-radius: var(--eft-r-xs);
+  color: var(--eft-text); font: inherit; text-align: left; cursor: pointer;
+}
+.eft-qt-result:hover { background: var(--eft-fill-neutral); }
+.eft-qt-result-name { font-size: 16px; }
+.eft-qt-result-meta { font-size: 14px; color: var(--eft-text-dim); }
+.eft-qt-field { display: inline-flex; align-items: center; gap: 6px; font-size: 15.8px; color: var(--eft-text-dim); }
+.eft-qt-level { width: 72px; }
+.eft-qt-check { cursor: pointer; }
+.eft-qt-check input { width: 18px; height: 18px; accent-color: var(--eft-tan); }
+.eft-qt-counts { font-size: 15.8px; color: var(--eft-text-dim); }
+.eft-qt-counts b { color: var(--eft-text); font-weight: 600; }
+.eft-qt-undo {
+  display: flex; align-items: center; gap: 10px; align-self: flex-start;
+  padding: 6px 10px; font-size: 16px;
+  background: var(--eft-fill-gold); border: 1px solid var(--eft-line-bright); border-radius: var(--eft-r-sm);
+}
+.eft-qt-canvas {
+  position: relative; flex: 1; min-height: 0; overflow: hidden;
+  background: var(--eft-bg-2); border: 1px solid var(--eft-line); border-radius: var(--eft-r-sm);
+  cursor: grab; touch-action: none; user-select: none;
+}
+.eft-qt-canvas:active { cursor: grabbing; }
+.eft-qt-surface { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.eft-qt-lane { position: absolute; left: 0; border-top: 1px solid var(--eft-line); pointer-events: none; }
+.eft-qt-lane.eft-is-alt { background: rgba(210, 205, 185, 0.035); }
+.eft-qt-lane-name {
+  position: absolute; top: 10px; left: 12px; box-sizing: border-box; padding-right: 14px;
+  display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere;
+  font-family: var(--eft-cond); font-size: 17px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--eft-tan-bright);
+}
+.eft-qt-lane-name small { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--eft-text-faint); }
+.eft-qt-edges { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
+.eft-qt-edge { fill: none; stroke: var(--eft-line-bright); stroke-width: 1.6; }
+.eft-qt-edge.eft-is-anyof { stroke-dasharray: 6 4; }
+.eft-qt-edge.eft-is-done { stroke: var(--eft-green); opacity: 0.7; }
+.eft-qt-edge.eft-is-cross { opacity: 0.3; }
+.eft-qt-edge.eft-is-lit { stroke: var(--eft-gold); stroke-width: 2.6; opacity: 1; }
+.eft-qt-node {
+  position: absolute; display: flex; align-items: stretch; box-sizing: border-box; overflow: hidden;
+  background: var(--eft-panel); border: 1px solid var(--eft-line-bright); border-left-width: 4px; border-radius: var(--eft-r-xs);
+}
+.eft-qt-node.eft-is-open { border-left-color: var(--eft-gold); }
+.eft-qt-node.eft-is-done {
+  border-left-color: var(--eft-green);
+  background: linear-gradient(var(--eft-fill-green), var(--eft-fill-green)), var(--eft-panel);
+}
+.eft-qt-node.eft-is-locked { border-style: dashed; border-left-style: solid; opacity: 0.62; }
+.eft-qt-node.eft-is-sel { outline: 2px solid var(--eft-gold); outline-offset: 2px; overflow: visible; }
+.eft-qt-hit { flex: 1; min-width: 0; display: flex; align-items: stretch; cursor: pointer; }
+.eft-qt-hit:hover { background: rgba(210, 205, 185, 0.07); }
+.eft-qt-hit:hover .eft-qt-name { color: var(--eft-tan-bright); }
+.eft-qt-hit:has(input:focus-visible) { outline: 2px solid var(--eft-gold); outline-offset: -2px; }
+.eft-qt-tick { display: flex; align-items: center; justify-content: center; flex: 0 0 40px; }
+.eft-qt-tick input { width: 20px; height: 20px; accent-color: var(--eft-green); cursor: pointer; }
+.eft-qt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 30px 6px 0; }
+.eft-qt-name {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  color: var(--eft-text); font-size: 16px; line-height: 1.2;
+}
+.eft-qt-info {
+  position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--eft-bg-2); border: 1px solid var(--eft-line-bright); border-radius: 50%;
+  color: var(--eft-text-dim); font: inherit; font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer;
+}
+.eft-qt-info::before { content: ''; position: absolute; inset: -7px; }
+.eft-qt-info:hover, .eft-qt-info:focus-visible { color: var(--eft-tan-bright); border-color: var(--eft-gold); }
+.eft-qt-meta { display: flex; align-items: center; gap: 6px; font-size: 13.6px; color: var(--eft-text-dim); white-space: nowrap; }
+.eft-qt-tag { padding: 0 5px; border: 1px solid var(--eft-line-bright); border-radius: 3px; font-size: 12.5px; }
+.eft-qt-tag.eft-is-kappa { color: var(--eft-violet); border-color: var(--eft-violet); }
+.eft-qt-zoom { position: absolute; bottom: 8px; right: 8px; z-index: 5; display: flex; gap: 4px; }
+.eft-qt-empty {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: 20px; font-size: 17px; color: var(--eft-text-dim); text-align: center; pointer-events: none;
+}

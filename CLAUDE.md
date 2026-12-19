@@ -33,7 +33,8 @@ code or a test where you can. Say in your reply which file got the rule.
 
 ## Rules for the whole website
 - **Reuse before build.** Find the existing version first (repo, git history, his Drive), extend it, never fork a second
-  one; sibling features match. Shared pieces to use:
+  one; sibling features match. (2026-12-18) Something community sites already have (a quest tree) starts from their
+  open-source code, permissive licence credited in a comment, with ours built on top. Shared pieces to use:
   | Need | Use |
   |---|---|
   | A quiz, drill or test | AFOQT `src/pages/theknowledgebase/afoqt/views/DrillRunner.jsx` / `ExamRunner.jsx` pattern (see the TKB CLAUDE.md rule for what every runner must have) |

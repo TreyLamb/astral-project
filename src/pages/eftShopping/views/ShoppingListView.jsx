@@ -460,11 +460,10 @@ function Row({ row, setHave, openItem }) {
 /**
  * The derived hideout list under the hand-built lists (Trey picked this layout, 2026-12-17).
  *
- * One SUMMED row per item, split by level only where levels do not overlap (levelSections): Total
- * for items several levels want, then one column per level for the rest. The sections sit side by
- * side as columns, so a row is just picture, name, need and the have counter, with no wide gap
- * between the name and its numbers. Which stations want an item is in the row's tooltip; Trey had
- * the second line that spelled it out removed as too much.
+ * One SUMMED row per item in exactly three columns, Total, Level 2 and Level 3 (levelSections).
+ * The sections sit side by side, so a row is just picture, name, need and the have counter, with no
+ * wide gap between the name and its numbers. Which stations want an item shows on hovering it; Trey
+ * had a second line that spelled it out removed as too much.
  */
 function HideoutList({ rows, setHave, openItem, sort }) {
   const [openOnly, setOpenOnly] = useState(true);
@@ -523,9 +522,13 @@ function HideoutList({ rows, setHave, openItem, sort }) {
               <p className="eft-hcol-note">{sec.note}</p>
               <ul className="eft-hcol-list">
                 {sec.rows.map((row) => (
-                  <li key={row.itemId} className={`eft-hrow${row.done ? ' eft-is-done' : ''}`}
-                    title={row.sources.map((s) => `${s.stationName} level ${s.level}: ${s.count}`).join('\n')}>
+                  <li key={row.itemId} className={`eft-hrow${row.done ? ' eft-is-done' : ''}`}>
                     <div className="eft-hrow-item">
+                      {/* Trey, 2026-12-17: hovering an item shows what it is for, just "name - lvlX". */}
+                      <span className="eft-hrow-tip">
+                        {[...row.sources].sort((a, b) => a.level - b.level || a.stationName.localeCompare(b.stationName))
+                          .map((s) => <span key={`${s.stationName}-${s.level}`}>{s.stationName} - lvl{s.level}</span>)}
+                      </span>
                       <img className="eft-lrow-icon" src={itemIcon(row.itemId)} alt="" loading="lazy"
                         onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
                       {/* FIR rides inside the name text, so the name gets the whole width and the

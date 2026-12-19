@@ -53,6 +53,7 @@
     "afrotc:pubs": "node scripts/afrotcPubs.mjs",
     "eft:gamespots": "node scripts/buildEftGameSpots.mjs",
     "eft:questmaps": "node scripts/buildEftQuestMaps.mjs",
+    "eft:questtree": "node scripts/buildEftQuestTree.mjs",
     "eft:tiles": "node --no-warnings scripts/backupEftTiles.mjs"
   },
   "dependencies": {

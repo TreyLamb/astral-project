@@ -24,6 +24,7 @@ import SettingsView from './views/SettingsView';
 import FleaView from './views/FleaView';
 import MapView from './views/MapView';
 import CraftTreeView from './views/CraftTreeView';
+import QuestTreeView from './views/QuestTreeView';
 import CraftLoopsView from './views/CraftLoopsView';
 import ItemUsesView from './views/ItemUsesView';
 import SpaceView from './views/SpaceView';
@@ -40,6 +41,7 @@ const STALE_AFTER_MS = 24 * 60 * 60 * 1000;
 
 const TABS = [
   { to: '', label: 'Hideout/Quest' },
+  { to: '/quests', label: 'Quest Tree' },
   { to: '/map', label: 'Map' },
   { to: '/crafts', label: 'Craft Tree' },
   { to: '/loops', label: 'Craft Loops' },
@@ -422,6 +424,7 @@ export default function EftShoppingApp() {
                 site. A map that cannot draw should cost you the map, not the
                 tool around it. */}
             <Route path="map" element={<Boundary title="The map stopped working."><MapView /></Boundary>} />
+            <Route path="quests" element={<Boundary title="The quest tree stopped working."><QuestTreeView /></Boundary>} />
             <Route path="crafts" element={<CraftTreeView />} />
             <Route path="loops" element={<CraftLoopsView />} />
             <Route path="uses" element={<ItemUsesView />} />

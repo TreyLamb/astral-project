@@ -144,3 +144,44 @@ reasoning, the three matcher guards, and the 13 keys SPT's locale is missing: ro
 Marker tooltips are now built by `map/eftMarkerTip.js` rather than injecting `marker.desc`
 raw — mapgenie writes descriptions in wiki markdown and they were rendering with the
 asterisks and full URLs still in them.
+
+## Stash sell list (PLANNED 2026-12-17, not built; design still being agreed with Trey)
+Trey: *"take a picture of my tarkov stash and have the website give me a list of things I can comfortably sell. It
+should take into account future quests, a list of items I frequently barter, items I use in crafting, items I need for
+hideout upgrade."* Proposed shape: the `tools/eftscan` scanner reads the stash (Tally mode) and hands the counts to a new
+Sell page on /EFTsh, which decides (the site holds his progress and already has `searchItemNeeds`' safe-to-sell check).
+His requirements so far, verbatim where quoted:
+- **Quest tree.** *"if I don't have certain quests unlocked it shouldn't show me other quests that are locked behind that
+  quest. So I should be able to go down a tree clicking one by one what I've done, or look down the tree for one I've
+  done and it auto completes everything before it."* Only unlocked quests show; ticking one reveals what it unlocks;
+  finding a deeper quest and ticking it marks every quest before it done.
+- **Items a quest gives you are not required.** *"some quests GIVE the required items when you start them. If the item is
+  given it shouldn't be marked as required by this tool."* tarkov.dev's quest file (`json.tarkov.dev/pve/tasks`, free, no
+  key) has `startRewards`: 63 of 502 PvE quests give items at start, 13 of them the very item you plant or hand over.
+- **The scan fills his "have" counts** *"if the scanner is not making mistakes"*: only rows the scanner is sure of.
+- Two new lists: **My crafts** (seed: the Frugal list) and **My barters** (seed: Buy-below rows that name a barter).
+- Data found 2026-12-17: `questIndex.json` (fandom wiki) has 912 quests, 415 of them not in tarkov.dev's current list
+  (event, seasonal-mode, removed); its `previous` links form the tree (531 quests, chains up to 33 deep, one dead link
+  "Tour"). tarkov.dev and the wiki disagree on about 32 unlock links each way, and tarkov.dev's `kappaRequired` flags
+  only 11 quests where the wiki flags 174, so use tarkov.dev for which quests exist and what they give, and check the
+  disagreements by hand.
+- Found-in-raid copies carry a small circled check in the tile's bottom-right corner (seen in his saved scans); the
+  scanner does not read it yet.
+- **Answers, 2026-12-18.** "Picture" means a screenshot on his PC through the scanner, never a phone photo, so no
+  in-browser scanner. Quest progress is ticked in the NEW tree we build (no TarkovTracker import). Collector and
+  Lightkeeper are optional toggles: *"for some, like collector, toggle it ON early and maybe for lighthouse, I've never
+  done those before so I don't know."* Collector is on from the start (its 44 hand-ins are found-in-raid collectibles
+  picked up all wipe); Lightkeeper was recommended on (his 14 PvE quests plant only about ten stash items).
+- **Answers, 2026-12-18 (second).** Keep-amount is **a number he sets on each starred craft or barter** (*"give me a #
+  place to set a threshold. it will be different per item-craft/barter"*), no global default. The quest tree is
+  **borrowed from an existing open-source one, then checkboxes added** (*"multiple sites already have quest trees ...
+  borrow code from what you can to save time"*): TarkovKappaNavi's `TaskFlowView` (MIT, React, trader swimlanes,
+  columns by unlock depth, pan/zoom/pinch) was picked over mcserep/tarkov-graph (BSD-3, one giant Cytoscape graph, two
+  heavy libraries) and TarkovTracker (GPL-3, no tree view).
+- **Built 2026-12-18 (not pushed yet): step 1, the quest tree** at `/EFTsh/quests` (tab "Quest Tree"). Only done
+  and open quests show until "Show locked quests" is on; ticking a quest ticks every quest before it; unticking clears
+  the quests that needed it; an Undo bar covers both; search finds locked quests; your level, faction (BEAR/USEC) and a
+  trader filter. Data and its traps: the 2026-12-18 rule in `CLAUDE.md` and the story in `LESSONS.md`.
+  **Still to build, in order:** (2) My crafts and My barters lists with a keep-number per starred craft or barter;
+  (3) the Sell page (quest needs minus items a quest gives you, Collector and Lightkeeper switches, hideout, crafts,
+  barters); (4) the scanner: one-click hand-off, reading the found-in-raid check mark, filling "have" counts.

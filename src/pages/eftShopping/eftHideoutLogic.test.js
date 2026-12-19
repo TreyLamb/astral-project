@@ -255,6 +255,25 @@ describe('levelSections', () => {
     }
   });
 
+  // Trey, 2026-12-17: "it should be total, level 2, level 3", never a Level 1 (his real save has
+  // unbuilt stations, which the level-1-start case above could not show) and never a Level 4+.
+  it('never has a column besides Total, Level 2 and Level 3, even from a fresh save to max level', () => {
+    for (const aim of [3, 99]) {
+      const fresh = Object.fromEntries(stations.map((s) => [stationKey(s), 0]));
+      const to = Object.fromEntries(stations.map((s) => [stationKey(s), Math.min(aim, maxLevelOf(s))]));
+      const p = pendingLevels(stations, { ...base, levels: fresh, targets: to, scope: 'all' });
+      const all = buildShoppingList(p, items, {}).rows;
+      expect(levelsInRows(all)).toContain(1);
+      const secs = levelSections(all);
+      expect(secs.map((s) => s.title)).toEqual(['Total', 'Level 2', 'Level 3']);
+      expect(secs.flatMap((s) => s.rows)).toHaveLength(all.length);
+      for (const r of secs[0].rows) {
+        const lv = levelsInRows([r]);
+        expect(lv.length > 1 || ![2, 3].includes(lv[0])).toBe(true);
+      }
+    }
+  });
+
   it('a level section holds only items no other level wants, and comes after Total in level order', () => {
     expect(sections.map((s) => s.title)).toEqual(['Total', 'Level 2', 'Level 3']);
     for (const s of sections.filter((x) => x.level)) {

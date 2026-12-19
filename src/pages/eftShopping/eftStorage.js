@@ -49,6 +49,8 @@ export const DEFAULTS = {
   inventory: {},
   profile: {
     playerLevel: 1,
+    // 'BEAR' | 'USEC' | null. A few quests differ by faction; the quest tree shows the player's own version.
+    faction: null,
     // { [traderNormalizedName]: loyaltyLevel }
     traders: {},
     // { [skillName]: level }
@@ -87,6 +89,9 @@ export const DEFAULTS = {
     // Shopping-list panels minimized by hand ('ongoing', 'raid', 'value', 'hideout'). Persisted, like
     // minimizedStations: a panel you closed stays closed next visit.
     listClosed: [],
+    // Quest tree (/EFTsh/quests): show quests still locked behind ones you have not done, and the trader filter.
+    questTreeLocked: false,
+    questTreeTrader: 'all',
   },
   watchlist: SEED_WATCHLIST,
   raidKits: SEED_RAID_KITS,

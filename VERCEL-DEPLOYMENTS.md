@@ -1,6 +1,6 @@
 # Vercel Deployment Storage — recurring manual prune
 
-**Last checked:** 2026-09-14 — 30 deployments remaining, 111 deleted that run.
+**Last checked:** 2026-12-18 — 3 deployments remaining, 0 deleted that run.
 
 **Check this every couple of days.** If the date above is under ~2 days old, skip it — it has
 already been done and there is nothing to see. If it is older, run the commands below.

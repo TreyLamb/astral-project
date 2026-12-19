@@ -221,6 +221,11 @@ its top bar renders, so suppressing the site nav made it a dead end. Any early
 - (2026-11-23) **A long filter or category list gets a Favorites group at the top**, filled by right-clicking an item.
   Favourites stay in their home group too (marked ★), so a tick in either place is the same filter.
 
+- (2026-12-18) **A box or card with a checkbox ticks when clicked ANYWHERE on it**, not only on the little square (Trey, on
+  the EFT quest tree: *"i want the WHOLE button to count as checking the box"*). Its details open from a small round "?"
+  in the top-right corner, kept outside the label. On a pannable canvas a drag that starts on a box pans and must not
+  tick it. Pattern: `QuestNode` in `src/pages/eftShopping/views/QuestTreeView.jsx`.
+
 - 2026-11-30 (Trey: "the gray text you're using on this white background is impossible to read", then: "it was just the ONE section i menteioned was bad you didnt need to remake the whole damn thing"): **Change ONLY what he points at.** When he names one section, element or line, fix that and leave the rest of the page exactly as it was; do not restyle, recolour or rebuild the whole file. He liked the overall look. Text on white cards (the finals cards) is near-black, never pale gray. Before a global change (a shared colour variable, a theme), say so and ask.
 
 - 2026-11-30 (Trey: "WHY DID YOU JUST RE-OPEN THE WHITE VERSION"): **Open a page in his browser only the FIRST time it is built, or when he asks.** After an edit or rebuild, say it is updated and where; do not reopen it (I reopened the finals brief on every edit). A page he asked to be dark or light stays that way; ask which file he means before changing a theme.
