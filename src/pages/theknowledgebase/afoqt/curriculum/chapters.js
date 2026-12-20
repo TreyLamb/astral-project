@@ -267,10 +267,10 @@ export const CHAPTERS = [
   {
     id: 'av-03-stalls',
     track: 'aviation', subtest: 'AI', order: 17,
-    title: 'Stalls, spins and load factor',
-    summary: 'A stall is an angle, not a speed. Everything else in this chapter follows from that.',
-    minutes: 12, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
-    concepts: ['stall-aerodynamics', 'spin-mechanics', 'load-factor', 'maneuvering-speed'],
+    title: 'Flight maneuvers, stalls, spins and load factor',
+    summary: 'Turns, climbs and descents; then why a stall is an angle, not a speed, and what a bank does to the load.',
+    minutes: 18, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    concepts: ['flight-maneuvers', 'stall-aerodynamics', 'spin-mechanics', 'load-factor', 'maneuvering-speed'],
   },
   {
     id: 'av-04-instruments',

@@ -131,6 +131,45 @@ nose into the airflow to add drag on the other side).
 
 ---
 
+## Working the controls: what each input does
+
+The test asks this in every direction: the input, what the surfaces do, what the aircraft does, and about which axis.
+Learn the one table and you can answer all of them.
+
+| Input | Surface | Aircraft | Axis |
+|---|---|---|---|
+| Stick or wheel **left** | **Left aileron up**, right aileron down | Rolls left | Longitudinal |
+| Stick or wheel **right** | **Right aileron up**, left aileron down | Rolls right | Longitudinal |
+| Stick or wheel **back** | Elevator trailing edge **up**, tail pushed down | Nose up | Lateral |
+| Stick or wheel **forward** | Elevator trailing edge **down**, tail lifted | Nose down | Lateral |
+| **Left** rudder pedal | Rudder trailing edge **left** | Nose yaws left | Vertical |
+| **Right** rudder pedal | Rudder trailing edge **right** | Nose yaws right | Vertical |
+
+> **The aileron rises on the side the wing goes down.** A raised aileron spoils lift on that wing, so that wing drops.
+> To lower the RIGHT aileron, move the stick LEFT.
+
+**Working it backwards.** "To lower the nose" = push forward. "To raise the left aileron" = stick left. "To deflect the
+rudder right" = right pedal.
+
+**Trim tabs move opposite to their surface.** The air pushes the tab one way and the tab pushes its surface the other.
+An elevator trim tab deflected **down** holds the elevator **up**, which holds the nose **up**. A rudder trim tab
+deflected left holds the rudder right. The tab exists to take the pressure off the pilot's hands (Barron's Test 1).
+
+**Surfaces that do two jobs:**
+
+| Name | Where | Does the job of |
+|---|---|---|
+| **Elevons** | Trailing edge of a delta wing or flying wing | Elevator (move together) and ailerons (move opposite) |
+| **Ruddervators** | The two halves of a V-tail | Elevator (together) and rudder (opposite) |
+| **Stabilator** | The whole horizontal tail, one piece | Elevator: the entire surface pivots |
+| **Flaperons** | Trailing edge of the wing | Ailerons that can also droop together as flaps |
+
+**What actually turns the aircraft.** Banking tilts the lift. The **horizontal part of lift** pulls the aircraft around
+the turn. The rudder does not turn the aircraft; it only cancels adverse yaw so the turn is coordinated. Adverse yaw is
+always **away from the turn** (the rising wing's lowered aileron makes more drag), and rudder **into** the turn fixes it.
+
+---
+
 ## Before you move on
 
 - [ ] Aileron/roll/longitudinal, elevator/pitch/lateral, rudder/yaw/vertical — without pausing.
@@ -138,3 +177,5 @@ nose into the airflow to add drag on the other side).
 - [ ] Flaps are trailing edge; slats and slots are leading edge.
 - [ ] You can say what dihedral and washout each buy you.
 - [ ] Cowling is around the engine; empennage is the tail; a winglet reduces drag.
+- [ ] Any control input to its surfaces, its motion and its axis, and back again.
+- [ ] A trim tab moves opposite to its surface; elevons, ruddervators, stabilator and flaperons by name.

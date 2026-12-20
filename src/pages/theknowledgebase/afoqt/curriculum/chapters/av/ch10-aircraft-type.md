@@ -109,6 +109,30 @@ That single rule lets you decode a designation you have never seen.
 
 ---
 
+## Decoding a full designation
+
+A designation has up to six parts, read in this order:
+
+| Part | Example | Meaning |
+|---|---|---|
+| **Status prefix** (optional) | **Y**F-22, **X**B-70 | **X** experimental, **Y** prototype |
+| **Modified mission** (optional) | **K**C-135 | What the airframe was changed to do |
+| **Basic mission** | K**C**-135 | What it was built as |
+| **Vehicle type** (optional) | UH-1, MQ-9, CV-22 | **H** helicopter, **Q** remotely piloted, **V** VTOL/STOL |
+| **Design number** | KC-**135** | Which design |
+| **Series letter** | KC-135**R** | Which version of that design (A, then B, then C...) |
+
+**Two more modifier letters:** **W** = weather reconnaissance (WC-130J), **V** = staff or VIP transport (VC-25A, the
+President's aircraft). Like H, the letter V does double duty: VIP as a modifier, VTOL as the vehicle type (CV-22B).
+
+**Building one:** a cargo aircraft modified as a tanker is **KC-** (modifier first, never CK-). A search-and-rescue
+helicopter is **HH-60**. A remotely piloted reconnaissance aircraft is **RQ-4**. A prototype fighter is **YF-22**.
+
+**Worked:** EC-130H = a cargo airframe modified with special electronics. EA-18G = an attack airframe modified with
+special electronics. AC-130J = a cargo airframe modified for attack, the gunship.
+
+---
+
 ## Before you move on
 
 - [ ] You read a designation **right to left**, and the letter touching the number is the type.
@@ -116,3 +140,5 @@ That single rule lets you decode a designation you have never seen.
 - [ ] **Q = remotely piloted.** This is one of ten official questions.
 - [ ] The mission letters A, B, C, E, F, H, K, Q, R, T, U, V, X, Y.
 - [ ] You can name what a C-130, C-17, C-5, B-52, B-2, A-10, E-3 and T-38 each are.
+- [ ] Every part of a designation, including status prefixes, the design number and the series letter.
+- [ ] Build a designation from a description.

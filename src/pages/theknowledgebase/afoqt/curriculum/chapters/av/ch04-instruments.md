@@ -114,6 +114,48 @@ Two memory aids, both examinable:
 
 ---
 
+## Failures, instrument by instrument
+
+The test asks what ONE instrument shows after ONE failure, so learn the full grid:
+
+| Failure | Airspeed indicator | Altimeter | Vertical speed indicator |
+|---|---|---|---|
+| **Pitot inlet blocked, drain open** | Drops to **zero** | Normal | Normal |
+| **Pitot inlet and drain both blocked** | Acts like an altimeter: **reads high in a climb, low in a descent**, frozen in level flight | Normal | Normal |
+| **Static port blocked** | Reads **low in a climb, high in a descent** | **Freezes** at the altitude where it blocked | Reads **zero** |
+| **Alternate static source** (unpressurized cabin) | Reads a little **high** | Reads a little **high** | Shows a **momentary climb** |
+| **Vacuum pump failure** | Normal | Normal | Normal - the **attitude and heading indicators** fail instead |
+
+**Working backwards (diagnosis):** altimeter stuck and VSI at zero = static port. Airspeed at zero with everything else
+fine = pitot inlet. Airspeed climbing in a climb = pitot inlet and drain. Attitude and heading indicators failing while
+the electric turn coordinator works = vacuum pump.
+
+## Compass errors, applied (Northern Hemisphere)
+
+| Heading | Turning | Accelerating | Decelerating |
+|---|---|---|---|
+| **North** | Compass **lags**: first shows a turn the **opposite** way | No error | No error |
+| **South** | Compass **leads**: shows **more** turn than made | No error | No error |
+| **East or West** | About correct | Shows a turn **toward north** | Shows a turn **toward south** |
+
+Rolling out by the compass: **undershoot north** (stop before it reaches north), **overshoot south** (let it pass).
+
+## Numbers worth doing in your head
+
+- **Standard-rate turn = 3 degrees per second**, a full circle in 2 minutes. A 90-degree turn takes 30 seconds; 180 takes
+  1 minute.
+- **True airspeed rises about 2% per 1,000 feet:** 150 knots indicated at 6,000 feet is about 150 + 12% = 168 knots true.
+- **About 1,000 feet per inch of mercury.** Fly from a 30.15 area into a 29.85 area without resetting and the altimeter
+  reads 300 feet **too high**: you are lower than it says. *High to low (or hot to cold), look out below.*
+- **Pressure altitude = field elevation + (29.92 - altimeter setting) x 1,000.** A 2,000-foot field with 30.12 set:
+  2,000 - 200 = 1,800 feet.
+- **Colder than standard air:** the aircraft is **lower** than indicated.
+- A free **heading indicator drifts** from gyroscopic precession: reset it to the compass about every 15 minutes in
+  straight, unaccelerated flight.
+- The **turn coordinator** shows rate of **roll** and rate of turn; the older turn-and-slip shows rate of turn only.
+
+---
+
 ## Before you move on
 
 - [ ] You can sort all six instruments into pitot-static or gyroscopic without hesitating.
@@ -122,3 +164,5 @@ Two memory aids, both examinable:
 - [ ] IAS → CAS → TAS → GS, and what each correction is for.
 - [ ] 29.92 inHg, 15 °C, 2 °C per 1,000 ft.
 - [ ] Variation is the *earth*; deviation is the *aircraft*. ANDS and UNOS.
+- [ ] The full failure grid, and the failure you would diagnose from a set of readings.
+- [ ] Compass errors by heading; standard-rate turn times; the true-airspeed and altimeter rules of thumb.

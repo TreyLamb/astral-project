@@ -99,6 +99,19 @@ import './av/ch08-weather.js';
 import './av/ch09-vspeeds-rotary.js';
 import './av/ch10-aircraft-type.js';
 import './av/ch11-navigation.js';
+// Applied Aviation Information, added 2026-12-20 (Pilot composite 29 on the real test): scenarios, cause and effect and
+// quick calculations on top of the definition bank above. Shared builder: ./av/applied.js.
+import './av/ch01b-controls.js';
+import './av/ch02b-forces.js';
+import './av/ch03b-maneuvers.js';
+import './av/ch04b-instruments.js';
+import './av/ch05b-powerplant.js';
+import './av/ch06b-airports.js';
+import './av/ch07b-airspace.js';
+import './av/ch08b-weather.js';
+import './av/ch09b-arcs-rotary.js';
+import './av/ch10b-mds.js';
+import './av/ch11b-navigation.js';
 
 // --- Instrument Comprehension (Phase 6) ------------------------------------
 // The only subtest with FOUR options. Bank is inverted and the viewer always looks north -

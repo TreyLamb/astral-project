@@ -128,6 +128,63 @@ The colours are asked as a group, so learn them as a group:
 
 ---
 
+## The wind and the runway
+
+**Pick the runway whose heading is closest to where the wind comes FROM.** Wind 340 at an airport with runways 09/27 and
+18/36: use runway 36.
+
+**Headwind and crosswind components**, by the angle between the wind and the runway:
+
+| Angle off the runway | Crosswind | Headwind |
+|---|---|---|
+| 0 degrees | none | all of it |
+| 30 degrees | **1/2** of the wind | about 0.9 |
+| 45 degrees | about **0.7** | about 0.7 |
+| 60 degrees | about **0.9** | 1/2 |
+| 90 degrees | **all** of it | none |
+
+Runway 27, wind 300 at 20 knots: 30 degrees off, so about 10 knots of crosswind and about 17 knots of headwind.
+
+**The far end, with letters:** the two ends differ by 18, and **L and R swap** because the pilot faces the other way.
+16R is 34L. C stays C.
+
+## Pattern headings, worked
+
+Runway heading H. Upwind and final fly H; downwind flies **H + 180**. In **left** traffic every turn is left, so
+crosswind is **H - 90** and base is **H + 90**. In **right** traffic, crosswind is H + 90 and base is H - 90.
+
+Runway 27, left traffic: upwind 270, crosswind 180, downwind 090, base 360, final 270.
+
+**Pattern altitude** is usually **1,000 feet above the field** for light aircraft (1,500 for large and turbine aircraft).
+The altimeter reads MSL, so add the field elevation: a 4,300-foot field has a 5,300-foot pattern.
+
+## Light-gun signals (radio failure)
+
+| Signal | On the ground | In the air |
+|---|---|---|
+| **Steady green** | Cleared for takeoff | Cleared to land |
+| **Flashing green** | Cleared to taxi | Return for landing (a steady green will follow) |
+| **Steady red** | Stop | Give way to other aircraft and continue circling |
+| **Flashing red** | Taxi clear of the runway in use | Airport unsafe - do not land |
+| **Flashing white** | Return to the starting point on the airport | (not used) |
+| **Alternating red and green** | Exercise extreme caution | Exercise extreme caution |
+
+## Reading the approach lights
+
+**PAPI - count the white lights:** 4 white = well high; 3 white 1 red = slightly high; **2 and 2 = on the glide path**;
+1 white 3 red = slightly low; 4 red = well low. **VASI:** red over white on path, white over white high, red over red low.
+
+## More airport facts that get asked
+
+- **Beacons:** white-green = civil land airport; two quick whites then green = military; white-yellow = water airport;
+  green-yellow-white = heliport. A beacon running in **daylight** often means weather below VFR minimums (ceiling under
+  1,000 feet or visibility under 3 miles).
+- **X on a runway** = closed. **Amber** runway edge lights = the last 2,000 feet of an instrument runway.
+- **Position lights:** red left wingtip, green right, white tail. Red on your right and green on your left = it is
+  coming at you. Only white = it is going away.
+
+---
+
 ## Before you move on
 
 - [ ] You can decode any runway number to a heading and back, and explain the L/C/R suffix.
@@ -137,3 +194,6 @@ The colours are asked as a group, so learn them as a group:
 - [ ] Runway edge **white**, taxiway edge **blue**, taxiway centreline **green**.
 - [ ] Red on the left wingtip, green on the right.
 - [ ] The three sign colour schemes and what each does.
+- [ ] Pick the runway for a wind and estimate its crosswind and headwind parts.
+- [ ] The heading of every pattern leg for left and right traffic; pattern altitude in MSL.
+- [ ] Every light-gun signal on the ground and in the air; PAPI by counting whites.

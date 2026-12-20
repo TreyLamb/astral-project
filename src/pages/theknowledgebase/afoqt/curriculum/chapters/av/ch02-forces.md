@@ -108,6 +108,40 @@ speed.** Three components:
 
 ---
 
+## Lift and drag as ratios
+
+Three proportions answer a whole family of "what happens if" questions without a calculator:
+
+| Change | Lift (same angle of attack) | Parasite drag | Induced drag (level flight) |
+|---|---|---|---|
+| **Double the airspeed** | x4 | x4 | x1/4 |
+| **Triple the airspeed** | x9 | x9 | x1/9 |
+| **Half the airspeed** | x1/4 | x1/4 | x4 |
+| **Half the air density** | x1/2 | | |
+| **Double the wing area** | x2 | | |
+
+- Lift and parasite drag go with the **square** of airspeed.
+- Induced drag goes with **one over** the square of airspeed: a fast wing needs little angle of attack, so it makes weak
+  vortices.
+- Density and wing area are **not** squared: double either and lift doubles.
+
+## Cause and effect, as the test asks it
+
+- **Flaps down:** more lift **and** more drag. The aircraft can fly slower and descend more steeply without speeding up.
+- **A heavy aircraft needs a longer runway:** it must reach a higher speed to make enough lift, and the same thrust
+  accelerates more mass more slowly (Barron's Test 1).
+- **High altitude makes a wing or rotor less efficient:** the air is less dense, and lift is proportional to density.
+- **Take off and land into the wind:** the wing needs airspeed; a headwind supplies some of it, so the ground roll is
+  shorter.
+- **Floating in the flare** is ground effect cutting induced drag. An overloaded aircraft can lift off in ground effect
+  and then sink back as it climbs out of it.
+- **Wake turbulence** is worst behind an aircraft that is **heavy, clean and slow**. The vortices sink and drift, so stay
+  **above** a larger aircraft's path and land **beyond** its touchdown point.
+- **More angle of attack** (below the stall) means more lift and more induced drag.
+- **Best glide** is flown at the speed of the best lift-to-drag ratio.
+
+---
+
 ## Before you move on
 
 - [ ] The four forces and what each opposes, instantly.
@@ -116,3 +150,4 @@ speed.** Three components:
 - [ ] Induced drag is worst **slow**; parasite drag is worst **fast**.
 - [ ] You can name form, skin friction and interference drag as the three parasite components.
 - [ ] Ground effect *reduces induced drag*; winglets do the same thing by another means.
+- [ ] Lift and parasite drag go with speed squared; induced drag with one over speed squared.

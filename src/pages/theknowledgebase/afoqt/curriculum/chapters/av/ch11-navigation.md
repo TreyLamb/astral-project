@@ -116,6 +116,50 @@ of the retina has no rod cells, so a dim light disappears if you stare straight 
 
 ---
 
+## Navigation, worked
+
+- **True to magnetic:** "east is least, west is best". True 130 with 10 degrees east variation = magnetic 120; with 10
+  west = 140. Going from magnetic back to true, reverse it.
+- **Then deviation** from the compass card: magnetic 120, card says minus 2 -> fly 118 on the compass.
+- **VOR radials point AWAY from the station.** On the 090 radial you are **east** of the VOR; to fly to it, track 270.
+- **Groundspeed** = true airspeed minus a headwind (plus a tailwind). 140 knots into a 20-knot headwind = 120 knots; 60
+  nautical miles then takes 30 minutes.
+- **Fuel** = burn rate x time. 10 gallons per hour for 2.5 hours = 25 gallons (plus the reserve: 30 minutes by day VFR,
+  45 at night).
+- **Zulu (UTC):** add the offset to local time. 1400 MST (UTC minus 7) = 2100Z. 1500Z in EDT (UTC minus 4) = 1100.
+
+## Landing illusions: which way each one pushes you
+
+| Situation | Feels | Pilot tends to fly |
+|---|---|---|
+| Upsloping runway | Too high | **Low** approach |
+| Downsloping runway | Too low | High approach |
+| Narrow runway | Too high | **Low** approach |
+| Wide runway | Too low | High approach |
+| Featureless terrain, water, night ("black hole") | Too high | **Low** approach |
+| Rain on the windscreen | Too high | **Low** approach |
+| Flying into fog | Nose pitching up | **Steepens** the approach |
+
+## More illusions by name
+
+- **The leans:** after an unnoticed slow bank, leveling the wings feels like banking the other way.
+- **Coriolis illusion:** an abrupt head movement in a prolonged turn - an overwhelming tumbling sensation.
+- **Inversion illusion:** an abrupt climb-to-level change feels like tumbling backward.
+- **Elevator illusion:** an updraft feels like a climb (the pilot pushes over).
+- **Autokinesis:** a fixed light stared at in the dark seems to move.
+
+## Hypoxia by cause, and the rules
+
+- Altitude = **hypoxic**. Carbon monoxide or recent **blood donation** = **hypemic**. **G-forces** or cold = **stagnant**.
+  **Alcohol** or drugs = **histotoxic**. Fast breathing under stress, tingling fingers = **hyperventilation** (slow the
+  breathing).
+- **Oxygen:** crew above 12,500 feet for more than 30 minutes, crew above 14,000 at all times, and every occupant must be
+  provided oxygen above 15,000.
+- **Alcohol:** 8 hours "bottle to throttle" **and** below 0.04 percent blood alcohol.
+- **Scuba diving:** wait at least 12 hours (24 after a dive needing a controlled ascent): decompression sickness.
+
+---
+
 ## Before you move on
 
 - [ ] Pilotage, dead reckoning and radio navigation, distinguished.
@@ -125,3 +169,5 @@ of the retina has no rod cells, so a dim light disappears if you stare straight 
 - [ ] Isogonic joins equal variation; agonic is zero; isobar is pressure.
 - [ ] The four hypoxias by cause, and 12,500 ft / 30 minutes.
 - [ ] The three illusions, and that the instruments always win.
+- [ ] True, magnetic and compass headings both ways; VOR radial to position and inbound course.
+- [ ] Groundspeed, time, fuel and Zulu time; each landing illusion and which way it pushes the approach.

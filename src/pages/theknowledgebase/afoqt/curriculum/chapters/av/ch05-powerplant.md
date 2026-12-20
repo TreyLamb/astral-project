@@ -108,6 +108,53 @@ exactly what a negative ammeter says is not happening.
 
 ---
 
+## The engine as a sequence
+
+- **Four strokes:** intake (piston down, mixture drawn in), compression (valves closed, piston up), power (spark has
+  fired, gases force the piston down), exhaust (exhaust valve open, piston up). There is no "ignition stroke".
+- **Turbojet sections:** inlet -> compressor -> combustion chamber -> turbine -> exhaust nozzle. The turbine drives the
+  compressor; the exhaust makes the thrust. A **ramjet** has no compressor or turbine, so it cannot start from a standstill
+  (Barron's Test 1).
+
+## Engine situations
+
+- **Carburetor ice, first sign:** a drop in **RPM** with a fixed-pitch propeller; a drop in **manifold pressure** with a
+  constant-speed propeller. Most likely on **humid** days between about **20 and 70 F**.
+- **Applying carburetor heat:** the RPM **drops** first (warm air is less dense). If ice was there, it then **rises** as
+  the ice melts. If it only drops, there was no ice.
+- **Climbing:** lean the mixture - the thinner air makes the same fuel flow too **rich**.
+- **Detonation:** hot cylinders, too lean, too low a grade of fuel. Fix it by enriching, reducing power and cooling.
+- **Wrong fuel grade unavailable:** use the next **higher** grade, never lower.
+- **Oil pressure** must rise within about **30 seconds** of start, or shut down.
+- **A "hot mag":** magnetos make their own spark and are switched off by grounding; a broken ground wire can let a hand-
+  turned propeller start the engine. Treat every propeller as live.
+- **Constant-speed propeller:** the **propeller control sets RPM**; the throttle sets manifold pressure.
+
+## The left-turning tendencies, by situation
+
+| Situation | Tendency |
+|---|---|
+| Slow, nose high, full power - one blade bites more air | **P-factor** |
+| Raising the tail of a taildragger on the takeoff roll | **Gyroscopic precession** |
+| Prop wash corkscrewing onto the left side of the fin | **Spiraling slipstream** |
+| The aircraft rolling opposite the propeller (Newton's third law) | **Torque** |
+
+All four push the nose left, so the fix is always **right rudder**, more of it at higher power and lower speed.
+
+**The mirror rule.** "Left" is only true for a propeller that turns **clockwise as seen from the cockpit**, the usual
+American direction. Turn the propeller the other way and **every tendency reverses**: torque rolls right, P-factor,
+slipstream and precession yaw right, and the fix becomes **left rudder**. Remember what kind of motion each one is:
+
+| Tendency | Kind of motion | Clockwise propeller | Counter-clockwise propeller |
+|---|---|---|---|
+| Torque | **Roll** | Left | Right |
+| P-factor | Yaw | Left | Right |
+| Spiraling slipstream | Yaw | Left | Right |
+| Precession (raising the tail) | Yaw | Left | Right |
+| The correction | Rudder | **Right** rudder | **Left** rudder |
+
+---
+
 ## Before you move on
 
 - [ ] Turbojet / turbofan / turboprop / turboshaft, by where the power ends up.
@@ -116,3 +163,6 @@ exactly what a negative ammeter says is not happening.
 - [ ] Carb ice forms in **warm humid** air, and injection is immune to it.
 - [ ] All four left-turning tendencies by name, and which one needs a *changing* attitude.
 - [ ] A minus ammeter means the charging system is not keeping up.
+- [ ] The four strokes and the five turbojet sections in order, forward and backward.
+- [ ] Carburetor ice signs and the carburetor-heat RPM response; each left-turning tendency by situation.
+- [ ] Which tendency rolls and which yaw, and the mirror rule for a propeller turning the other way.

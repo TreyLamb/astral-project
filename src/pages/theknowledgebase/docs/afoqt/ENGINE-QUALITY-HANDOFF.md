@@ -38,7 +38,7 @@ So this is a standing standard for **every subtest and every future engine-built
 
 | Subtest | Topics | Topics that CANNOT deal a full run of distinct questions | Notes |
 |---|---|---|---|
-| AI (Aviation Information) | 50 | **50 of 50** | ~670 distinct questions across all 64 generators, 8 to 22 per topic. Almost all definition/recall ("The red line" -> a description). |
+| AI (Aviation Information) | 51 | **51 of 51** (2026-12-20) | 112 generators: the 64 fact-engine recall ones plus 48 applied ones (`templates/av/applied.js` + `ch01b`-`ch11b`). 21 are parametric and never run out; the rest supply 1,209 distinct questions (`subtestInventory('AI')`). Every topic still repeats inside a 100-question run on that ONE topic, because the old recall generators (8-22 stems each) supply most of a narrow run. Best: flight-maneuvers 98/100. Thinnest: airfoil-geometry 20, spin-mechanics 22, maneuvering-speed 32, airframe-families 34. |
 | PS (Physical Science) | 30 | **30 of 30** | unscored subtest |
 | WK (Word Knowledge) | 28 | 26 | item-pool based; some topics have very few words |
 | VA (Verbal Analogies) | 12 | 10 | |
@@ -61,7 +61,7 @@ Scores (percentiles): Verbal 81 (strong); Pilot 29, ABM 27, Quantitative 36, CSO
 
 ## Worklist (do NOT start all of it at once; Trey wants it done in order, with him reviewing)
 
-1. **Aviation Information (Pilot composite, his stated priority).** It is not "filled out as possible". Build breadth per topic (target: a 100-question run on any AI topic has no repeats) and
+1. **Aviation Information (Pilot composite, his stated priority).** 2026-12-20: 48 applied generators built (cause and effect, scenarios, instrument failures, runway and wind math, pattern, light gun, cruising altitudes, right of way, weather and density-altitude math, arcs, MDS decoding, navigation math, maneuvers, propeller direction), with lesson sections in all 11 chapters and `templates/av/applied.test.js` pinning their variety. ✂️ Still owed: the topics at the bottom of `ENGINE-AUDIT.md` (airfoil-geometry, spin-mechanics, maneuvering-speed, airframe-families, four-forces, special-use airspace, VFR minimums, airspace-classes) need their own applied generators, and the recall rows need more question forms per fact. Original brief: It is not "filled out as possible". Build breadth per topic (target: a 100-question run on any AI topic has no repeats) and
    add question KINDS beyond definition/recall: cause and effect ("what happens to the altimeter if the static port blocks"), scenarios, instrument interpretation, calculations (crosswind, runway heading,
    density altitude, fuel, weight and balance), compare, "which is NOT", regulations and numbers, airspace and chart symbols, weather, human factors. Source from the FAA Pilot's Handbook of Aeronautical Knowledge
    (public domain) and calibrate against the Barron's aviation chapters (G:\My Drive, OCR damage: eyeball any number). The fact engine is `engine/facts.js`; read its rules in `src/pages/theknowledgebase/CLAUDE.md` first.

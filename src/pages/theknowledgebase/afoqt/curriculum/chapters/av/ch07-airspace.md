@@ -100,7 +100,40 @@ Two details that get tested:
 
 - It applies to your **course**, not your heading. A strong crosswind can have you pointing well
   off your course, and the rule follows the course.
-- It only begins **above 3,000 feet above the surface**.
+- It only begins **above 3,000 feet above the surface**. Below that, the rule asks nothing of you.
+- It uses the **magnetic** course. Given a true course, convert first: **east is least, west is best**
+  (subtract east variation, add west). True course 175 with 8 degrees east variation is magnetic **167**: easterly,
+  so odd + 500. Had you used 175 you would also get easterly, but true course **185** with 8 east is magnetic **177**,
+  and there the true course points at the wrong half of the compass.
+
+---
+
+## Rules with numbers
+
+**VFR weather minimums, the full set you need:**
+
+| Where | Visibility | Cloud clearance |
+|---|---|---|
+| Class B | 3 miles | Clear of clouds |
+| Class C, D, E below 10,000 MSL | 3 miles | 500 below, 1,000 above, 2,000 horizontal |
+| Class E at or above 10,000 MSL | **5 miles** | **1,000 below, 1,000 above, 1 mile horizontal** |
+| Class G, day, below 1,200 AGL | 1 mile | Clear of clouds |
+
+**Entering Class C or D:** two-way radio contact means the controller answers **using your call sign**. "Aircraft
+calling, stand by" does not count. Class B needs an explicit clearance. The **Mode C veil** is 30 nautical miles around
+the primary Class B airport.
+
+**Speed limits:** 250 knots indicated below 10,000 feet MSL; **200 knots** within 4 nautical miles of the primary airport
+of Class C or D at or below 2,500 feet AGL, and beneath a Class B shelf.
+
+**Minimum safe altitudes:** over a congested area, **1,000 feet above the highest obstacle within 2,000 feet**; elsewhere
+500 feet above the surface; over open water or sparse areas, 500 feet from any person, vessel, vehicle or structure.
+
+**Right of way, one more detail:** an aircraft towing or refueling another has the right of way over all other
+engine-driven aircraft, airships included.
+
+**VFR cruising altitudes, worked:** course 095 -> odd + 500 -> 5,500, 7,500, 9,500. Course 254 -> even + 500 -> 4,500,
+6,500, 8,500. Course 180 exactly is westerly (even). Whole thousands (6,000) are IFR altitudes.
 
 ---
 
@@ -112,3 +145,6 @@ Two details that get tested:
 - [ ] The right-of-way order from distress down to aeroplane, and "turn right" in all three
       geometry cases.
 - [ ] **East is odd + 500, west is even + 500**, above 3,000 AGL, by **course**.
+- [ ] The VFR minimums table, the speed limits and the minimum safe altitudes.
+- [ ] A course to its VFR cruising altitude and an altitude to the courses it fits.
+- [ ] A TRUE course converted to magnetic before the rule; nothing required below 3,000 feet AGL.

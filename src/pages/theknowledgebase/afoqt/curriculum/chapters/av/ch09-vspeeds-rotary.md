@@ -97,6 +97,38 @@ would simply spin the other way.
 
 ---
 
+## Reading an airspeed indicator
+
+Given the arcs, every V-speed is an arc end: white 45-100, green 52-140, yellow 140-175, red line 175 means **Vso 45,
+Vfe 100, Vs1 52, Vno 140, Vne 175**. The flap range is the white arc, the normal range the green arc, and the caution
+range (smooth air only) the yellow arc.
+
+**Turbulence:** slow to **Va or below**, so a gust stalls the wing before it can break it. Va gets **lower** as the
+aircraft gets lighter. Larger aircraft add **V1** (takeoff decision speed, before Vr) and **V2** (takeoff safety speed).
+
+## Helicopter controls and aerodynamics, applied
+
+| Control | Does |
+|---|---|
+| **Cyclic** | Tilts the rotor disc; the helicopter moves the way it tilts |
+| **Collective** | Changes all main-blade pitch together: up = climb, down = descend. The throttle twists on its grip |
+| **Pedals** | Change tail-rotor pitch to yaw the nose |
+
+- **More collective = more torque.** In a helicopter whose rotor turns counterclockwise (seen from above), the nose swings
+  right, so the pilot adds **left pedal**.
+- **Autorotation:** collective down; air flowing up through the rotor during the descent keeps it turning after an engine
+  failure. The pilot flares to cushion the landing.
+- **Effective translational lift:** around 16-24 knots the rotor flies out of its own downwash into clean air and becomes
+  more efficient.
+- **In ground effect:** within about one rotor diameter of the surface, a hover takes less power.
+- **Dissymmetry of lift:** the advancing blade meets the air faster than the retreating blade; flapping evens it out.
+  Too fast, and the retreating blade stalls.
+- **Gyroscopic precession:** a force on the disc takes effect 90 degrees later in the rotation.
+- **Coriolis effect:** a blade flapping up moves its mass toward the hub and speeds up, like a skater pulling in her arms.
+- The pilot in command of a helicopter usually sits on the **right**.
+
+---
+
 ## Before you move on
 
 - [ ] All eleven V-speeds, cold.
@@ -105,3 +137,5 @@ would simply spin the other way.
 - [ ] You can draw the four markings and say which V-speed each boundary is.
 - [ ] Collective / cyclic / pedals, and which does what.
 - [ ] Autorotation, translational lift, retreating blade stall, vortex ring state.
+- [ ] Read any V-speed or range off a described airspeed indicator.
+- [ ] Cyclic, collective and pedals; torque and the pedal that counters it; autorotation and translational lift.

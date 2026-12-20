@@ -127,6 +127,71 @@ result is a **longer takeoff roll and a reduced rate of climb**.
 
 ---
 
+## Weather as numbers
+
+- **Standard lapse rate:** about **2 degrees C per 1,000 feet**. A 20 C sea-level day is about 8 C at 6,000 feet.
+- **Freezing level:** surface temperature divided by 2, in thousands of feet. 14 C at the surface puts 0 C about 7,000 feet
+  up.
+- **Cloud base:** the temperature-dew point spread closes about **2.5 C (4.4 F) per 1,000 feet**. Spread 10 C -> bases
+  about 4,000 feet above the ground.
+
+## Stable versus unstable air
+
+| | Stable | Unstable |
+|---|---|---|
+| Clouds | Stratiform (layers) | Cumuliform (heaps) |
+| Precipitation | Steady | Showers |
+| Air | Smooth | Turbulent |
+| Visibility | Poor (haze, smoke) | Good, outside the showers |
+
+The **smoothest flight** is in **cool, dry** air (an official OATTS item).
+
+## Fronts and pressure
+
+- **Cold front:** fast and steep - a narrow line of cumulonimbus, heavy showers, gusts. After it: colder, pressure
+  rising, wind shifting, clearer.
+- **Warm front:** slow and shallow - a wide area of stratus, steady rain, low ceilings and fog; freezing rain is possible
+  in the cold air underneath.
+- **Occluded front:** a faster cold front has caught a warm front.
+- Northern Hemisphere: **clockwise and outward around a high**, counterclockwise and inward around a low.
+
+## Fog by situation
+
+| Situation | Fog |
+|---|---|
+| Clear, calm night, moist air over land | **Radiation** |
+| Wind carrying warm moist air over a cold surface (coasts) | **Advection** |
+| Wind pushing moist air up rising terrain | **Upslope** |
+| Rain falling through cooler air | **Precipitation-induced** |
+| Cold air moving over warmer water | **Steam** |
+
+## Icing, storms and microbursts
+
+- **Clear ice:** large supercooled drops, freezes slowly into a hard glossy sheet. **Rime:** small drops, freezes
+  instantly, rough and milky. **Freezing rain** means warmer air lies **above**.
+- **A thunderstorm needs** moisture, unstable air and a lifting action. Stages: **cumulus** (updrafts), **mature** (rain
+  reaches the ground, up and down drafts, most violent), **dissipating** (downdrafts).
+- **Microburst on approach:** first a **headwind** (airspeed up), then the **downdraft**, then a **tailwind** (airspeed
+  drops sharply) - just when the aircraft is low and slow.
+
+## Density altitude, cause and effect
+
+**High, hot and humid** all raise density altitude, and so does falling pressure. Higher density altitude always means
+**worse performance**: longer takeoff roll, lower climb rate, less power. Cold, dry, high-pressure air is the opposite.
+Density altitude is **pressure altitude corrected for nonstandard temperature**.
+
+### Working it out
+
+1. **Standard (ISA) temperature** is **15 C at sea level** and falls about **2 C per 1,000 feet**. At 6,000 feet it
+   is 15 - 12 = **3 C**.
+2. Compare the real temperature with that standard.
+3. Add about **120 feet of density altitude per degree above standard** (subtract per degree below).
+
+Example: pressure altitude 5,000 feet, 25 C. Standard there is 5 C, so the day is 20 degrees hot.
+20 x 120 = 2,400, so density altitude is about **7,400 feet**. Using 15 C as standard at altitude is the classic slip.
+
+---
+
 ## Before you move on
 
 - [ ] High = descending air = good weather. Low = rising = bad. Instantly.
@@ -136,3 +201,6 @@ result is a **longer takeoff roll and a reduced rate of climb**.
 - [ ] The **mature** stage is the dangerous one, and rain on the ground is the tell.
 - [ ] Clear ice versus rime ice; frost is a **roughness** problem, not a weight one.
 - [ ] Hot, high and **humid** all worsen performance — and you can say why humid does.
+- [ ] Lapse rate, freezing level and cloud base in your head.
+- [ ] Stable versus unstable air; each front; each fog by situation; the microburst sequence.
+- [ ] Standard temperature at any altitude, and density altitude at about 120 feet per degree above standard.

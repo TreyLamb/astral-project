@@ -25,6 +25,14 @@ and know exactly where to pick up. Update it at the end of every working block.
 > `calibratedAgainst` is left off on purpose. **Next: finish the debrief** - ask him, subtest by subtest, what else felt unfamiliar (a 5-7% miss
 > means other gaps are likely), then audit each against the lesson list.
 >
+> **2026-12-20: Aviation Information learning material built out for the January retake.** Trey asked for the "physical aviation" part
+> finished, reviewed, tested and pushed (read as Aviation Information, the Pilot-composite subtest; Physical Science is in no composite). Built 48
+> applied generators (`templates/av/applied.js` shared builder, `ch01b`-`ch11b` chapter files) and a new lesson section in every one of the 11
+> aviation chapters (chapter 3 is now "Flight maneuvers, stalls, spins and load factor" with the new concept `flight-maneuvers`). AI is now 112
+> generators: 21 parametric, the rest 1,209 distinct questions. Checks: selftest 8000 on every `ai-` generator, coverage both ways, 3,767 AFOQT
+> tests. ✂️ Not done: every AI topic still repeats inside a 100-question run on that one topic (see `ENGINE-QUALITY-HANDOFF.md` worklist 1 for
+> the thinnest); next step after the push is Haiku research for new AI material, then the other subtests.
+>
 > **2026-10-25 (same debrief, second half).** Trey: no unit conversions he did not already know in his head (maybe feet to miles); "work load" questions
 > on worker speeds and headcount that he still missed even though the bank had one; he did badly on the PILOT-related sections (Pilot = MK + TR + IC + AI) and wants
 > general aviation knowledge up. **Findings:** (1) AR had ONE work-rate generator (~64 stems) and a code comment claiming work-rate is in "no official AFOQT

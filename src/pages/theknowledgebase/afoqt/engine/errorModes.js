@@ -230,6 +230,30 @@ export const ERROR_LABELS = {
   'wrong-variant': 'used the wrong posts-and-gaps rule for the shape',
   'forgot-the-fixed-cost': 'left out the fixed charge',
   'forgot-the-tip': 'split the bill before adding the tip',
+
+  // --- Aviation Information, applied questions (templates/av/*b-*.js, 2026-12-20) ----------
+  'effect-reversed': 'had the effect running the wrong way',
+  'assumed-no-effect': 'assumed it would make no difference',
+  'wrong-surface': 'picked the wrong control surface or the wrong axis',
+  'wrong-instrument': 'picked the wrong instrument or system',
+  'wrong-case': 'applied the rule for a different case',
+  'similar-situation': 'matched it to a similar but different situation',
+  'opposite-end': 'used the opposite end of the runway',
+  'swapped-components': 'swapped the headwind and crosswind parts',
+  'ignored-the-angle': 'used the whole wind and ignored the angle',
+  'linear-not-squared': 'scaled it in proportion when it goes with the square',
+  'applied-it-backwards': 'applied the correction the wrong way round',
+  'wrong-hemisphere': 'used the altitudes for the other half of the compass',
+  'forgot-the-500': 'left off the extra 500 feet',
+  'wrong-leg': 'gave the heading of a different leg of the pattern',
+  'wrong-arc-end': 'read the other end of the arc or a different mark',
+  'wrong-letter-position': 'read a letter in the wrong position',
+  'wrong-step': 'put the steps in the wrong order',
+  'wrong-offset': 'used the wrong time-zone offset',
+  'arithmetic-slip': 'slipped in the arithmetic',
+  'wrong-rule-of-thumb': 'used the wrong rule-of-thumb number',
+  'used-true-course': 'used the true course where the rule wants the magnetic one',
+  'wrong-starting-point': 'worked from the wrong starting number',
 };
 
 export const labelFor = (id) => ERROR_LABELS[id] ?? id;
