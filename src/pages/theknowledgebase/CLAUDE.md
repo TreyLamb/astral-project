@@ -818,6 +818,10 @@ Add under a ## Environment / Tooling section.\n\n## Shell & editing on this mach
 12. A direct, obvious way to START a test from the place he will look for it. A study page that lists templates with no start
    button is a dead end.
 13. Works on his iPhone in Safari at phone width: tap targets, no hover-only controls.
+14. (2026-12-20) **Every new quiz, exam or drill runs on the shared runner, `quiz/QuizRunner.jsx`.** Its features are flags in
+   `quiz/quizDefaults.js` (one file: change a default there, or name an override in a course's or quiz's `flags`). Every
+   question carries a `topic` (results rank misses by topic) and a `source` (`quiz/questionFormat.js`). Chapter weighting
+   belongs to an exam's definition, not the runner. `quizSurfaces.test.js` fails on a new runner built anywhere else.
 
 (2026-12-06) **CHEM tests: a HELP ME button on every question** opens Perplexity in a new tab with the question, its choices
 and a 4-sentence ask to be taught it (foundations first, then the steps, never just the answer): `helpUrl` in

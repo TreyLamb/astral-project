@@ -1,6 +1,6 @@
 # BIOL 1610 (College Biology I, Utah Valley University, Spring 2027): project document
 
-**Stage:** Defining (2026-12-14). Nothing is built yet. This file is the plan and the requirement list; read it first in
+**Stage:** Phase 1 built (2026-12-20): the shared quiz runner and a Biology 1610 page; no question bank yet. This file is the plan and the requirement list; read it first in
 any session that touches Biology 1610. The orchestrator tracks it in Drive `_Orchestrator\PORTFOLIO.md`.
 
 ## What Trey asked for (2026-12-14, his words)
@@ -89,15 +89,15 @@ on his iPhone and one on his PC.
 ### E. One default quiz runner across TKB, AFOQT and every course
 - [ ] Every existing quiz, exam and drill surface documented with every feature it has, side by side:
       `src/pages/theknowledgebase/docs/QUIZ-RUNNERS.md`.
-- [ ] Trey picks which features go into the default quiz from that document.
-- [ ] One shared runner built from the AFOQT `DrillRunner` / `ExamRunner` pattern (root CLAUDE.md rule), with the
+- [x] Trey picks which features go into the default quiz from that document. (2026-12-20, `docs/QUIZ-RUNNERS.md` "Decided")
+- [x] One shared runner built from the AFOQT `DrillRunner` / `ExamRunner` pattern (root CLAUDE.md rule), with the
       course-specific pieces (reference sheet, HELP ME link) as options, not as forks.
-- [ ] Biology 1610 is built on the shared runner from day one. CHEM 1210, Microbiology and AFOQT move onto it after, one
+- [x] Biology 1610 is built on the shared runner from day one. CHEM 1210, Microbiology and AFOQT move onto it after, one
       at a time, each with its tests passing (order and timing for Trey to decide).
 - [ ] The house rules every runner already owes: Back/Next and arrow keys, change an answer, a 5-7 step hint ladder that
       never states the answer, no letter hotkeys, nothing fires on Ctrl/Cmd/Alt, hotkeys off while typing, a results screen
       with every question, his answer, the right answer and the explanation, works on iPhone Safari at phone width.
-- [ ] A test that fails if a quiz surface is built outside the shared runner (so "every course has a different test"
+- [x] A test that fails if a quiz surface is built outside the shared runner (so "every course has a different test"
       cannot come back).
 
 ### F. Process
@@ -181,8 +181,20 @@ cover these, and the bank should include the book's Visual Connection questions 
 4. **The lab (BIOL 1615):** he is taking it; built once Canvas opens.
 5. **Study guides:** PDFs, built with the new `study-guide` skill.
 6. **Fix the runner defects:** done 2026-12-14 (see `docs/QUIZ-RUNNERS.md` section 3).
+7. **Default quiz features** (2026-12-20): see `docs/QUIZ-RUNNERS.md` "Decided". Chapter weighting is part of an exam's
+   definition (Phase 3), not a runner feature, so the "new chapters weighted about double" lines above become each
+   cumulative exam's `weights`.
+
+## Phase 1, what was built (2026-12-20, branch `claude/shared-quiz-runner-bky32o`, not pushed to main)
+
+- `theknowledgebase/quiz/`: `quizDefaults.js` (locked rules, default flags, course rules), `questionFormat.js` (the
+  question format; `topic` and `source` required), `buildRun.js`, `quizStore.js` (resume, miss pool), `notation.js`,
+  `QuizRunner.jsx` + `.css`, `quiz.test.js`; `theknowledgebase/quizSurfaces.test.js`.
+- `courses/biol1610/`: `course.js` (college + science: HELP ME and the reference sheet), `quizzes.js`, `bank/ch01.js`
+  (7 Biology 2e chapter 1 Review Questions, wording checked against the LibreTexts copy; a runner check, not the bank),
+  `BiologyReference.jsx` (genetic code and metric prefixes, a starter), `Biol1610Page.jsx`, `Biol1610Quiz.jsx`.
+  Routes `/TKB/courses/biol1610` and `/TKB/courses/biol1610/quiz/:quizId`; a Biology 1610 button on the courses page.
 
 ## Open questions for Trey
 
-1. **Default quiz features:** yes or no to each line of the proposed default in `docs/QUIZ-RUNNERS.md` (also listed in chat
-   2026-12-14).
+1. What a Biology reference sheet should hold (the starter has the genetic code and metric prefixes).

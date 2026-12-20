@@ -109,4 +109,25 @@ deck.
 ## Decided
 
 - 2026-12-14: fix every defect in section 3 (done).
-- Waiting: Trey's yes or no on each "Proposed default" line.
+- 2026-12-20: Trey decided the default quiz (his words: *"a set of default triggers/features that go into each quiz and then a
+  set of toggle features so that the ability is hardcoded and if I want to add or take away, I can go into the flags"*).
+  Built as the shared runner `quiz/QuizRunner.jsx`; the defaults are ONE file, `quiz/quizDefaults.js`.
+  - **Locked, not flags:** Back/Next and arrow keys; change any answer until finished; no letter hotkeys, nothing on
+    Ctrl/Cmd/Alt, keys off while typing; no key ends a quiz; results with every question, his answer, the right answer
+    and the explanation; iPhone Safari at phone width.
+  - **Default on, a flag can turn each off:** Practice/Exam switch, which drives right/wrong on tap (practice on, exam
+    off), the 5-7 step hint ladder (practice on, exam off) and the timer (practice off, exam on); pick question count and
+    chapters; question grid; flag for later; why each wrong choice is wrong (results); Copy question and Copy question and
+    answer on misses; source on every question; missed questions come back (until right on 3 separate days); resume after
+    a refresh; figures and super/subscript notation; **misses ranked by topic** (Trey: *"That's how we track progress ...
+    every engine should build around that"*, so `topic` is a required field in `quiz/questionFormat.js`, with an optional
+    mistake type per choice); **reference sheet for every science course** (Biology included); **HELP ME for every college
+    course**, in practice mode.
+  - **Off by default, a quiz turns each on:** "Stuck? N more on this topic", read aloud (shared voice engine).
+  - **Not runner features:** new-chapter weighting is set when an exam is defined (a quiz's `weights`), not a flag
+    (Trey: *"an architectural choice that needs to be decided when the exam is created"*). AFOQT extras (Word Knowledge
+    cheat mode, word bank, test-out and mastery gates) stay in AFOQT code.
+  - **How to change a feature:** for every quiz, edit `DEFAULT_FLAGS`; for one course or quiz, add the flag to its
+    `flags` (a misspelt flag throws). Tests: `quiz/quiz.test.js`; `quizSurfaces.test.js` fails if a new quiz screen is
+    built outside `quiz/` (the five runners in section 1 are listed as known exceptions until each is moved).
+  - First user: Biology 1610 (`courses/biol1610/`). CHEM, AFOQT and the rest move over later, one at a time.

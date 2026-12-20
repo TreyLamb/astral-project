@@ -40,6 +40,9 @@ export default function CoursesDashboard() {
           <button className="crs-btn secondary" onClick={() => navigate('/TKB/courses/chem/quick')}>
             ⚡ Quick review
           </button>
+          <button className="crs-btn" onClick={() => navigate('/TKB/courses/biol1610')}>
+            🧬 Biology 1610
+          </button>
           <button className="crs-btn" onClick={() => navigate('/TKB/courses/dashboard')}>
             📊 Canvas dashboard
           </button>

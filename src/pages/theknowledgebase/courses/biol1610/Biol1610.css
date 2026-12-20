@@ -1,0 +1,19 @@
+/* Biology 1610 page and its reference sheet. Every class is bio-. */
+.bio-page { width: 100%; padding: 8px; box-sizing: border-box; color: var(--tkb-ink); display: flex; flex-direction: column; gap: .8rem; }
+.bio-top { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.bio-title { margin: 0; font-size: 1.6rem; }
+.bio-note { color: var(--tkb-ink-soft); margin: 0; font-size: 1rem; }
+.bio-quizzes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
+.bio-card { background: var(--tkb-surface); border: 1px solid var(--tkb-border); border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.bio-card h2 { margin: 0; font-size: 1.2rem; }
+.bio-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.bio-btn { font: inherit; min-height: 44px; padding: .45rem .9rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--tkb-border); background: var(--tkb-surface); color: var(--tkb-ink); }
+.bio-btn.bio-primary { background: var(--tkb-accent); border-color: var(--tkb-accent); color: #fff; }
+.bio-btn.bio-ghost { background: none; color: var(--tkb-ink-soft); }
+
+.bio-ref h3 { margin: .8em 0 .4em; }
+.bio-ref-note { color: var(--tkb-ink-soft); margin: 0 0 .5em; }
+.bio-ref-scroll { overflow-x: auto; }
+.bio-codons, .bio-prefixes { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bio-codons th, .bio-codons td, .bio-prefixes td { border: 1px solid var(--tkb-border); padding: .3em .5em; vertical-align: top; white-space: nowrap; }
