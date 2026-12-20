@@ -217,3 +217,32 @@ scenarioFamily({
       x: 'Bank the wings and lift tilts. Its horizontal component pulls the aircraft around the turn; its vertical component still holds the weight up.' },
   ],
 });
+
+// Landing gear arrangements. Barron's aviation chapter teaches conventional (tailwheel) versus tricycle gear and the bank
+// had no question on it (found 2026-12-20). PHAK ch. 3 "Landing Gear".
+scenarioFamily({
+  id: 'ai-landing-gear',
+  band: 2,
+  name: 'Landing gear: tailwheel versus tricycle, fixed versus retractable',
+  concepts: ['airframe-structure'],
+  items: [
+    { v: 'gear:conventional', ask: ['Landing gear with two main wheels and a small third wheel under the tail is called', 'A "taildragger" has which type of landing gear?', 'What is conventional landing gear?'],
+      a: 'Conventional (tailwheel) landing gear', w: [['Tricycle landing gear', 'similar-situation', 'tricycle gear puts the third wheel under the NOSE'], ['Tandem landing gear', 'similar-situation', 'tandem gear has main wheels in a line fore and aft'], ['Retractable landing gear', 'similar-situation', 'retractable describes whether it folds away, not its layout'], ['Skid landing gear', 'similar-situation', 'skids are for helicopters']],
+      x: 'Conventional gear = two main wheels plus a tailwheel. Tricycle gear = two main wheels plus a nosewheel.' },
+    { v: 'gear:tricycle', ask: ['Which landing gear arrangement puts the third wheel under the nose?', 'Most modern trainers sit level on the ground on two main wheels and a nosewheel. What is this gear called?'],
+      a: 'Tricycle landing gear', w: [['Conventional landing gear', 'similar-situation', 'conventional gear has a TAILwheel'], ['Tandem landing gear', 'similar-situation', 'tandem wheels are in a line'], ['Float gear', 'similar-situation', 'floats are for water'], ['Skid landing gear', 'similar-situation', 'skids are for helicopters']],
+      x: 'Tricycle gear: the nosewheel is ahead of the center of gravity, which keeps the aircraft straight on the ground.' },
+    { v: 'gear:ground-loop', ask: ['Which kind of airplane is most prone to a ground loop on landing?', 'Why is a tailwheel airplane prone to ground looping?'],
+      a: 'A tailwheel airplane, because its center of gravity is behind the main wheels', w: [['A tricycle-gear airplane, because its center of gravity is ahead of the main wheels', 'effect-reversed', 'a CG ahead of the main wheels is what keeps the tricycle STRAIGHT'], ['Any airplane with retractable gear', 'similar-situation', 'retractable gear changes drag, not ground stability'], ['A seaplane on floats', 'similar-situation', 'the question is about wheels on a runway'], ['A tailwheel airplane, because its nose is too low', 'similar-situation', 'its nose is HIGH; the cause is the CG behind the main gear']],
+      x: 'With the CG behind the main wheels, any swerve tends to swing the tail around further: a ground loop. A tricycle\'s CG ahead of the main wheels straightens a swerve out.' },
+    { v: 'gear:s-turns', ask: ['Why does a tailwheel airplane often taxi in gentle S-turns?', 'A taildragger pilot weaves left and right while taxiing. Why?'],
+      a: 'Its high nose blocks the view straight ahead', w: [['To cool the brakes', 'similar-situation', 'the reason is what the pilot cannot see'], ['To counter P-factor', 'similar-situation', 'P-factor is a high-power, high-angle-of-attack effect'], ['To keep the engine cool', 'similar-situation', 'the weave is about visibility'], ['To lower the tail', 'similar-situation', 'the tail is already down']],
+      x: 'Sitting tail-low, the nose blocks the view ahead, so the pilot S-turns to look past it.' },
+    { v: 'gear:tricycle-advantage', ask: ['Which is an advantage of tricycle landing gear over a tailwheel?', 'Compared with a taildragger, what does a nosewheel airplane gain?'],
+      a: 'Better forward visibility and better directional stability on the ground', w: [['Better on rough, unimproved fields', 'similar-situation', 'that is the TAILwheel\'s advantage'], ['Less weight and less drag', 'similar-situation', 'that is also the tailwheel design\'s advantage'], ['A greater tendency to ground loop', 'effect-reversed', 'that is the tailwheel\'s weakness'], ['A nose-high attitude on the ground', 'similar-situation', 'that describes the taildragger']],
+      x: 'Tricycle: level on the ground, good view, CG ahead of the mains for stability, easier braking. Tailwheel: lighter, less drag, better propeller clearance on rough fields.' },
+    { v: 'gear:retractable', ask: ['Why do faster aircraft retract their landing gear after takeoff?', 'What is gained by folding the landing gear away in flight?'],
+      a: 'Less parasite drag', w: [['Less induced drag', 'similar-situation', 'induced drag comes from making lift; gear makes PARASITE drag'], ['A lower stall speed', 'similar-situation', 'gear does not change the stall speed'], ['More lift from the wing', 'similar-situation', 'the wing is unchanged'], ['A forward center of gravity', 'similar-situation', 'the reason is drag, not balance']],
+      x: 'Extended gear is pure parasite (form) drag. Retracting it lets the aircraft fly faster on the same power; the cost is weight and complexity.' },
+  ],
+});

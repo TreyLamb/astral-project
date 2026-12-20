@@ -170,6 +170,18 @@ always **away from the turn** (the rising wing's lowered aileron makes more drag
 
 ---
 
+## Landing gear
+
+| Arrangement | Layout | Good at | Weak at |
+|---|---|---|---|
+| **Conventional (tailwheel, "taildragger")** | Two main wheels + a tailwheel | Lighter, less drag, propeller clearance on rough, unimproved fields | Center of gravity **behind** the main wheels, so it is prone to **ground loops**; the high nose blocks the view ahead, so it taxis in **S-turns** |
+| **Tricycle** | Two main wheels + a **nosewheel** | Sits level: good forward view, center of gravity **ahead** of the main wheels keeps it straight, easier braking | A little heavier, a little more drag |
+
+**Fixed or retractable** is a separate question from the layout. Extended gear is pure **parasite drag**, so faster
+aircraft retract it after takeoff.
+
+---
+
 ## Before you move on
 
 - [ ] Aileron/roll/longitudinal, elevator/pitch/lateral, rudder/yaw/vertical — without pausing.
@@ -179,3 +191,4 @@ always **away from the turn** (the rising wing's lowered aileron makes more drag
 - [ ] Cowling is around the engine; empennage is the tail; a winglet reduces drag.
 - [ ] Any control input to its surfaces, its motion and its axis, and back again.
 - [ ] A trim tab moves opposite to its surface; elevons, ruddervators, stabilator and flaperons by name.
+- [ ] Tailwheel versus tricycle gear: which ground loops, which sees ahead, and why gear retracts.

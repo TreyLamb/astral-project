@@ -110,3 +110,42 @@ scenarioFamily({
       x: 'Total drag is lowest where induced and parasite drag cross: the maximum lift-to-drag ratio (L/D max). That speed gives the best glide and the best range.' },
   ],
 });
+
+// High-speed flight. Barron's AFOQT Practice Test #1 asks for the Mach number by its definition, and the bank had no
+// Mach content at all (found 2026-12-20 by the research pass). Numbers: PHAK ch. 5 "High Speed Flight" (subsonic below
+// Mach 0.75, transonic 0.75-1.20, supersonic 1.20-5.00, hypersonic above 5.00; the speed of sound varies with temperature).
+const REGIME5 = ['Subsonic', 'Transonic', 'Supersonic', 'Hypersonic', 'Critical'];
+const regime = (v, ask, aIdx, x) => ({
+  v, ask, a: REGIME5[aIdx], x,
+  w: REGIME5.filter((_, i) => i !== aIdx).map((o) => [o, o === 'Critical' ? 'similar-situation' : 'wrong-case', o === 'Critical' ? 'critical Mach is one number, not a speed range' : 'the bands are below 0.75, 0.75-1.20, 1.20-5.00 and above 5.00']),
+});
+scenarioFamily({
+  id: 'ai-high-speed',
+  band: 3,
+  name: 'Mach number, the speed of sound and high-speed flight',
+  concepts: ['high-speed-flight'],
+  items: [
+    { v: 'mach:definition', ask: ['The ratio of an aircraft\'s speed to the speed of sound in the air around it is its', 'What is an aircraft\'s Mach number?', 'True airspeed divided by the local speed of sound gives'],
+      a: 'Mach number', w: [['Critical Mach number', 'similar-situation', 'that is the Mach at which airflow somewhere on the aircraft first reaches Mach 1'], ['Lift-to-drag ratio', 'similar-situation', 'L/D compares two forces, not two speeds'], ['Compressibility factor', 'similar-situation', 'compressibility is the effect that appears near Mach 1, not the ratio'], ['Mach angle', 'similar-situation', 'the Mach angle is the angle of the shock cone']],
+      x: 'Mach number = true airspeed / local speed of sound. Mach 1 is the speed of sound; Mach 2 is twice it. Named after the physicist Ernst Mach.' },
+    { v: 'mach:temperature', ask: ['An aircraft holds the same true airspeed while climbing into much colder air. What happens to its Mach number?', 'Same true airspeed, colder air: what does the Mach number do?'],
+      a: 'It increases, because sound travels slower in colder air', w: [['It decreases, because sound travels faster in colder air', 'effect-reversed', 'sound is SLOWER in cold air'], ['It does not change; Mach depends only on true airspeed', 'assumed-no-effect', 'Mach divides by the local speed of sound, which changes with temperature'], ['It increases, because colder air is denser', 'similar-situation', 'the answer is right but the reason is temperature, not density'], ['It decreases, because the engines make less thrust', 'similar-situation', 'thrust does not enter the ratio']],
+      x: 'The speed of sound depends on the air temperature: colder air, slower sound. At the same true airspeed, a smaller speed of sound means a higher Mach number. That is why jets at altitude cruise near their Mach limit.' },
+    { v: 'speed-of-sound', ask: ['The speed of sound in the atmosphere depends mainly on', 'What decides how fast sound travels through the air an aircraft flies in?'],
+      a: 'The air temperature', w: [['The air pressure', 'similar-situation', 'pressure alone does not change it; temperature does'], ['The aircraft\'s weight', 'wrong-instrument', 'the aircraft has nothing to do with it'], ['The humidity alone', 'similar-situation', 'humidity has only a tiny effect'], ['The wind speed', 'similar-situation', 'wind moves the air, it does not change sound speed in it']],
+      x: 'The speed of sound varies with temperature: about 661 knots at sea level on a standard 15 C day, less in the cold air higher up.' },
+    regime('regime:transonic', ['Flight from about Mach 0.75 to Mach 1.20, where some of the airflow is supersonic and some is not, is called', 'Which speed range is about Mach 0.75 to 1.20?'], 1, 'Transonic: Mach 0.75-1.20, mixed subsonic and supersonic flow over the aircraft. Subsonic is below 0.75, supersonic 1.20-5.00, hypersonic above 5.00.'),
+    regime('regime:supersonic', ['Flight between about Mach 1.20 and Mach 5.00 is called', 'An aircraft cruising at Mach 2 is in which speed range?'], 2, 'Supersonic: Mach 1.20-5.00, all of the airflow faster than sound.'),
+    regime('regime:hypersonic', ['Flight above about Mach 5 is called', 'Which speed range lies above Mach 5.00?'], 3, 'Hypersonic: above Mach 5.00.'),
+    regime('regime:subsonic', ['Flight below about Mach 0.75, where all of the airflow stays slower than sound, is called', 'A light trainer at 120 knots is in which speed range?'], 0, 'Subsonic: below Mach 0.75, every part of the airflow slower than sound.'),
+    { v: 'critical-mach', ask: ['The free-stream Mach number at which the airflow somewhere on the aircraft first reaches the speed of sound is called the', 'What is the critical Mach number?'],
+      a: 'Critical Mach number', w: [['Mach 1', 'similar-situation', 'local flow over the curved wing reaches Mach 1 BEFORE the aircraft itself does'], ['Never-exceed speed (Vne)', 'similar-situation', 'Vne is an airspeed limit on the indicator'], ['Mach angle', 'similar-situation', 'that is the shock cone angle'], ['Transonic limit', 'similar-situation', 'the transonic range is a band, not this single point']],
+      x: 'Air speeds up over the curved upper wing, so some of it reaches Mach 1 while the aircraft is still subsonic. The aircraft\'s Mach number at that moment is the critical Mach number; above it shock waves form.' },
+    { v: 'shock', ask: ['An aircraft accelerates past its critical Mach number and shock waves form on the wing. What results?', 'What does flying above the critical Mach number do to drag?'],
+      a: 'A sharp rise in drag (wave drag), with possible buffet and control changes', w: [['A drop in drag, because the air is compressed', 'effect-reversed', 'shock waves ADD drag'], ['No change; shock waves only make noise', 'assumed-no-effect', 'the drag rise is the main effect'], ['A rise in induced drag only', 'similar-situation', 'induced drag is a low-speed, high-lift drag'], ['A lower stall speed', 'similar-situation', 'stall speed is not what changes']],
+      x: 'Shock waves cause wave drag, a steep drag rise near Mach 1, and can separate the airflow behind them: buffet and changes in control feel.' },
+    { v: 'sweep', ask: ['Why do high-speed jets have swept wings?', 'What does sweeping a wing back buy a fast jet?'],
+      a: 'It delays compressibility effects to a higher Mach number', w: [['It raises the lift at low speed', 'effect-reversed', 'sweep actually costs low-speed lift'], ['It lowers the stall speed', 'effect-reversed', 'swept wings need higher landing speeds'], ['It reduces induced drag at slow speed', 'similar-situation', 'that is what a long, straight, high-aspect-ratio wing does'], ['It makes the aircraft lighter', 'similar-situation', 'sweep is about airflow, not weight']],
+      x: 'The air "sees" only the part of its speed at right angles to the swept leading edge, so the wing reaches its critical Mach number later. The cost: less lift at low speed and higher landing speeds.' },
+  ],
+});

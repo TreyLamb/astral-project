@@ -262,7 +262,7 @@ export const CHAPTERS = [
     title: 'The four forces and the wing',
     summary: 'Lift, weight, thrust, drag - then the shape of an airfoil and the angle that decides everything.',
     minutes: 14, bands: [1, 2, 3], prereqs: [], testOutPass: 4,
-    concepts: ['four-forces', 'airfoil-geometry', 'lift-and-drag', 'drag-types', 'wing-performance'],
+    concepts: ['four-forces', 'airfoil-geometry', 'lift-and-drag', 'drag-types', 'wing-performance', 'high-speed-flight'],
   },
   {
     id: 'av-03-stalls',

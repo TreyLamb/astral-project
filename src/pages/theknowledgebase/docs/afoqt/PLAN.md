@@ -33,6 +33,13 @@ and know exactly where to pick up. Update it at the end of every working block.
 > tests. ✂️ Not done: every AI topic still repeats inside a 100-question run on that one topic (see `ENGINE-QUALITY-HANDOFF.md` worklist 1 for
 > the thinnest); next step after the push is Haiku research for new AI material, then the other subtests.
 >
+> **2026-12-20 (later): research pass done.** Two Haiku agents searched for anything new; findings, checked against the
+> official pamphlet and Barron's, are in Drive `_ResearchLibrary/AFOQT_Retake_2027/`. Form T is still current. Two real
+> Aviation Information gaps were found and filled: **Mach number** (a Barron's Practice Test 1 item; new concept
+> `high-speed-flight`, family `ai-high-speed`, chapter 2 lesson section) and **tailwheel versus tricycle gear**
+> (`ai-landing-gear`, chapter 1). ⚠ The pamphlet airforce.com serves is the old Form S edition. ✂️ Not built:
+> weather reports (METAR, TAF, PIREP, SIGMET, AIRMET), named by one uncited prep site and absent from Barron's.
+>
 > **2026-10-25 (same debrief, second half).** Trey: no unit conversions he did not already know in his head (maybe feet to miles); "work load" questions
 > on worker speeds and headcount that he still missed even though the bank had one; he did badly on the PILOT-related sections (Pilot = MK + TR + IC + AI) and wants
 > general aviation knowledge up. **Findings:** (1) AR had ONE work-rate generator (~64 stems) and a code comment claiming work-rate is in "no official AFOQT

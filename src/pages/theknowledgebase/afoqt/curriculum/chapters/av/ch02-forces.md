@@ -142,6 +142,23 @@ Three proportions answer a whole family of "what happens if" questions without a
 
 ---
 
+## High-speed flight and the Mach number
+
+**Mach number = true airspeed / the local speed of sound.** Mach 1 is the speed of sound. (Barron's asks this by its
+definition.)
+
+- The speed of sound depends on the **air temperature**: about 661 knots at sea level on a standard day, **slower in
+  colder air**. So at the same true airspeed, a jet climbing into cold air flies at a **higher** Mach number.
+- Speed ranges (PHAK): **subsonic** below Mach 0.75 · **transonic** 0.75-1.20 (some airflow supersonic, some not) ·
+  **supersonic** 1.20-5.00 · **hypersonic** above 5.00.
+- **Critical Mach number:** air speeds up over the curved upper wing, so some of it reaches Mach 1 while the aircraft
+  is still subsonic. The aircraft's Mach number at that moment is its critical Mach number. Above it, **shock waves**
+  form: a steep drag rise (**wave drag**), buffet and changes in control feel.
+- **Swept wings** delay those effects to a higher Mach number. The cost is less lift at low speed and higher landing
+  speeds.
+
+---
+
 ## Before you move on
 
 - [ ] The four forces and what each opposes, instantly.
@@ -151,3 +168,4 @@ Three proportions answer a whole family of "what happens if" questions without a
 - [ ] You can name form, skin friction and interference drag as the three parasite components.
 - [ ] Ground effect *reduces induced drag*; winglets do the same thing by another means.
 - [ ] Lift and parasite drag go with speed squared; induced drag with one over speed squared.
+- [ ] Mach number, why cold air raises it, the four speed ranges, critical Mach and why wings sweep.
