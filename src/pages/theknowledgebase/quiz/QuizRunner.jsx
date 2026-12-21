@@ -1,7 +1,7 @@
 // The ONE quiz, exam and drill runner (biol1610/PROJECT.md section E). Built from the AFOQT
 // DrillRunner/ExamRunner pattern and the CHEM runner's course pieces. Which features a quiz gets is
 // decided in quizDefaults.js, never here; a course or a quiz only names its overrides.
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { resolveFlags, RUN_DEFAULTS } from './quizDefaults';
 import { buildRun, chaptersIn } from './buildRun';
@@ -86,13 +86,16 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
   const startFlags = resolveFlags(course, quiz, 'practice');
   const fixedMode = startFlags.modeSwitch ? null : (quiz.mode ?? 'practice');
 
-  const [restored, setRestored] = useState(() => {
-    if (nested || !startFlags.resume) return null;
-    const s = loadRun(quizKey);
+  const setupFirst = params.get('setup') === '1';
+  const savedRun = () => {
+    const s = nested || !startFlags.resume ? null : loadRun(quizKey);
     if (!s || s.done || !Array.isArray(s.ids)) return null;
     const qs = s.ids.map((id) => byId.get(id));
     return qs.every(Boolean) ? { ...s, questions: qs } : null;
-  });
+  };
+  const [restored, setRestored] = useState(() => (setupFirst ? null : savedRun()));
+  // "Choose options" opens the start screen even with a run unfinished; the screen offers to resume it.
+  const [pending] = useState(() => (setupFirst ? savedRun() : null));
 
   const [mode, setMode] = useState(() => fixedMode ?? (nested ? 'practice' : restored?.mode ?? params.get('mode') ?? quiz.mode ?? 'practice'));
   const [count, setCount] = useState(() => Number(params.get('count')) || quiz.count || RUN_DEFAULTS.count);
@@ -110,34 +113,37 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
   }), [bank, course, quiz]);
 
   const [questions, setQuestions] = useState(() => restored?.questions ?? practiceSet?.questions
-    ?? (params.get('setup') === '1' ? null : draw(count, chapters, mode)));
+    ?? (setupFirst ? null : draw(count, chapters, mode)));
   const [answers, setAnswers] = useState(() => restored?.answers ?? Array(questions?.length ?? 0).fill(null));
   const [idx, setIdx] = useState(restored?.idx ?? 0);
   const [flagged, setFlagged] = useState(() => restored?.flagged ?? []);
   const [done, setDone] = useState(false);
   const [showAll, setShowAll] = useState(true);
   const [showRef, setShowRef] = useState(false);
-  const [hintN, setHintN] = useState(0);
+  const [hint, setHint] = useState({ idx: 0, n: 0 });
+  const hintN = hint.idx === idx ? hint.n : 0;
   const [stuck, setStuck] = useState(null);
-  const startedAt = useRef(restored?.startedAt ?? Date.now());
-  const [now, setNow] = useState(Date.now());
+  const [startedAt, setStartedAt] = useState(() => restored?.startedAt ?? Date.now());
+  const [now, setNow] = useState(() => Date.now());
+  const [endedAt, setEndedAt] = useState(null);
 
-  useEffect(() => { setHintN(0); stopSpeaking(); }, [idx]);
+  useEffect(() => { stopSpeaking(); }, [idx]);
   useEffect(() => () => stopSpeaking(), []);
 
   useEffect(() => {
     if (nested || !flags.resume || !questions) return;
     if (done) { clearRun(quizKey); return; }
-    saveRun(quizKey, { ids: questions.map((q) => q.id), answers, idx, flagged, mode, startedAt: startedAt.current, done: false });
-  }, [nested, flags.resume, questions, answers, idx, flagged, mode, done, quizKey]);
+    saveRun(quizKey, { ids: questions.map((q) => q.id), answers, idx, flagged, mode, startedAt, done: false });
+  }, [nested, flags.resume, questions, answers, idx, flagged, mode, done, quizKey, startedAt]);
 
   const limitMs = flags.timer && mode === 'exam' && questions
     ? (quiz.minutes ?? questions.length * RUN_DEFAULTS.examMinutesPerQuestion) * 60000
     : null;
-  const elapsed = now - startedAt.current;
+  const elapsed = now - startedAt;
 
   const finish = useCallback(() => {
     setDone(true);
+    setEndedAt(Date.now());
     stopSpeaking();
     if (!nested && flags.missesReturn) recordMisses(course.id, questions, answers, RUN_DEFAULTS.missClearDays);
   }, [nested, flags.missesReturn, course.id, questions, answers]);
@@ -149,6 +155,7 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
   }, [flags.timer, done, questions]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the clock running out is what ends the run
     if (limitMs != null && !done && elapsed >= limitMs) finish();
   }, [limitMs, elapsed, done, finish]);
 
@@ -176,7 +183,18 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
     setIdx(0);
     setFlagged([]);
     setDone(false);
-    startedAt.current = Date.now();
+    setStartedAt(Date.now());
+    setNow(Date.now());
+  };
+
+  const resumePending = () => {
+    setRestored(pending);
+    setMode(pending.mode);
+    setQuestions(pending.questions);
+    setAnswers(pending.answers);
+    setIdx(pending.idx ?? 0);
+    setFlagged(pending.flagged ?? []);
+    setStartedAt(pending.startedAt);
     setNow(Date.now());
   };
 
@@ -194,6 +212,12 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
       <div className="qz-runner">
         <header className="qz-top"><span className="qz-pill">{quiz.title}</span></header>
         <div className="qz-card qz-setup">
+          {pending && (
+            <div className="qz-alert">
+              You have an unfinished run of this quiz: {pending.answers.filter(Boolean).length} of {pending.questions.length} answered.{' '}
+              <button className="qz-btn" onClick={resumePending}>Resume it</button>
+            </div>
+          )}
           {startFlags.modeSwitch && (
             <fieldset className="qz-field">
               <legend>Mode</legend>
@@ -261,7 +285,7 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
         <header className="qz-top">
           <span className="qz-pill">{quiz.title}</span>
           <h2 className="qz-score">{right} / {questions.length}</h2>
-          <span className="qz-note">{Math.round((right / questions.length) * 100)}% · {clock(Date.now() - startedAt.current)}</span>
+          <span className="qz-note">{Math.round((right / questions.length) * 100)}% · {clock(endedAt - startedAt)}</span>
         </header>
 
         {flags.topicRanking && (
@@ -439,7 +463,7 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
               <div className="qz-hints">
                 {q.hints.slice(0, hintN).map((h, i) => <p key={i} className="qz-hint">💡 {rt(h)}</p>)}
                 {hintN < q.hints.length && (
-                  <button className="qz-btn qz-ghost" onClick={() => setHintN((n) => n + 1)}>
+                  <button className="qz-btn qz-ghost" onClick={() => setHint({ idx, n: hintN + 1 })}>
                     {hintN === 0 ? 'Hint' : 'Next hint'} ({hintN + 1}/{q.hints.length})
                   </button>
                 )}

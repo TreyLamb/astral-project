@@ -5,8 +5,9 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const PAGES = path.resolve(__dirname, '..');
+const PAGES = fileURLToPath(new URL('..', import.meta.url));
 const AREAS = ['theknowledgebase', 'afrotc', 'shared', 'lang', 'dlab'];
 const KNOWN_OLD_RUNNERS = [
   'theknowledgebase/afoqt/views/DiagnosticRunner.jsx',

@@ -189,7 +189,8 @@ cover these, and the bank should include the book's Visual Connection questions 
 
 - `theknowledgebase/quiz/`: `quizDefaults.js` (locked rules, default flags, course rules), `questionFormat.js` (the
   question format; `topic` and `source` required), `buildRun.js`, `quizStore.js` (resume, miss pool), `notation.js`,
-  `QuizRunner.jsx` + `.css`, `quiz.test.js`; `theknowledgebase/quizSurfaces.test.js`.
+  `QuizRunner.jsx` + `.css`, `quiz.test.js`, `QuizRunner.render.test.js` (taps through practice, exam, the start
+  screen and resume in jsdom); `theknowledgebase/quizSurfaces.test.js`. Not yet tried by hand on an iPhone or PC.
 - `courses/biol1610/`: `course.js` (college + science: HELP ME and the reference sheet), `quizzes.js`, `bank/ch01.js`
   (7 Biology 2e chapter 1 Review Questions, wording checked against the LibreTexts copy; a runner check, not the bank),
   `BiologyReference.jsx` (genetic code and metric prefixes, a starter), `Biol1610Page.jsx`, `Biol1610Quiz.jsx`.
