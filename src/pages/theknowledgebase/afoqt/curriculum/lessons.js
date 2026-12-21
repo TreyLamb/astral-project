@@ -24,6 +24,7 @@ import ch13 from './chapters/mk/ch13-probability-stats.md?raw';
 import tr01 from './chapters/tr/ch01-table-reading.md?raw';
 import av01 from './chapters/av/ch01-anatomy.md?raw';
 import av02 from './chapters/av/ch02-forces.md?raw';
+import av02b from './chapters/av/ch02b-controls.md?raw';
 import av03 from './chapters/av/ch03-stalls.md?raw';
 import av04 from './chapters/av/ch04-instruments.md?raw';
 import av05 from './chapters/av/ch05-powerplant.md?raw';
@@ -99,6 +100,7 @@ export const LESSONS = {
   'tr-01-table-reading': tr01,
   'av-01-anatomy': av01,
   'av-02-forces': av02,
+  'av-02b-controls': av02b,
   'av-03-stalls': av03,
   'av-04-instruments': av04,
   'av-05-powerplant': av05,

@@ -53,10 +53,52 @@ function figureFor(children) {
 // through and hand everything else to the default, so the sanitiser still does its real job on
 // any http/javascript URL a lesson might ever contain.
 const lessonUrlTransform = (url, key, node) =>
-  (url.startsWith('figure:') ? url : defaultUrlTransform(url, key, node));
+  (url.startsWith('figure:') || url.startsWith('youtube:') ? url : defaultUrlTransform(url, key, node));
+
+// A lesson is a curriculum of public sources (2026-12-20), so it embeds two more things on a line of their own:
+//
+//     ![Watch 1:10-3:40: the four forces (Channel name)](youtube:VIDEO_ID?start=70&end=220)
+//     ![Figure 4-1. The four forces (FAA PHAK, page 4-2)](/afoqt/av/ch02/phak-4-1.png)
+//
+// The clip plays only the stretch named, and a link opens the same stretch on YouTube for a phone that will not play embeds.
+function mediaFor(children) {
+  const kids = Children.toArray(children);
+  if (kids.length !== 1 || !isValidElement(kids[0])) return null;
+  const { src, alt = '' } = kids[0].props ?? {};
+  if (typeof src !== 'string' || src.startsWith('figure:')) return null;
+  if (src.startsWith('youtube:')) {
+    const [id, query = ''] = src.slice(8).split('?');
+    const q = new URLSearchParams(query);
+    return { kind: 'video', id, start: q.get('start') ?? '0', end: q.get('end'), alt };
+  }
+  return { kind: 'image', src, alt };
+}
+
+function Media({ m }) {
+  if (m.kind === 'image') {
+    return (
+      <figure className="afq-lesson-media">
+        <img src={m.src} alt={m.alt} loading="lazy" />
+        <figcaption>{m.alt}</figcaption>
+      </figure>
+    );
+  }
+  const params = `start=${m.start}${m.end ? `&end=${m.end}` : ''}&rel=0`;
+  return (
+    <figure className="afq-lesson-media">
+      <div className="afq-lesson-video">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${m.id}?${params}`} title={m.alt} loading="lazy"
+          allow="encrypted-media; picture-in-picture" allowFullScreen />
+      </div>
+      <figcaption>{m.alt} <a href={`https://www.youtube.com/watch?v=${m.id}&t=${m.start}s`} target="_blank" rel="noreferrer">Open on YouTube</a></figcaption>
+    </figure>
+  );
+}
 
 const lessonComponents = {
   p(props) {
+    const media = mediaFor(props.children);
+    if (media) return <Media m={media} />;
     const hit = figureFor(props.children);
     if (!hit) return <p>{props.children}</p>;
     const Component = getFigure(hit.id);
@@ -223,7 +265,8 @@ export default function ChapterView() {
 
       {open && lesson && (
         <article className="afq-lesson">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={lessonComponents}
+          {/* skipHtml: the aviation curricula carry <!-- span/page --> notes for the term-order checker. */}
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={lessonComponents} skipHtml
             urlTransform={lessonUrlTransform}>{lesson}</ReactMarkdown>
           {!st.lessonRead && (
             <button

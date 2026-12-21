@@ -605,6 +605,12 @@
 .afq-fig-chip-on em { color: rgba(255, 255, 255, .8); }
 
 .afq-figure-missing { color: var(--tkb-wrong); font-weight: 600; }
+.afq-lesson-media { margin: 1rem 0; }
+.afq-lesson-media img { display: block; max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.afq-lesson-media figcaption { font-size: .9rem; color: var(--tkb-ink-soft); margin-top: .35rem; }
+.afq-lesson-media figcaption a { margin-left: .4rem; }
+.afq-lesson-video { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.afq-lesson-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; }
 
 /* Centred, and wider than it was. It had `max-width: 74ch` with no auto margin, so on a desktop
    display it was a narrow column pinned to the left edge with dead space beside it - and on a

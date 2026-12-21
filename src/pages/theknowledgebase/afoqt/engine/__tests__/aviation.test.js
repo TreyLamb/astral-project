@@ -51,9 +51,9 @@ const contentWords = (s) =>
 const overlap = (a, b) => [...contentWords(a)].filter((w) => contentWords(b).has(w));
 
 describe('the aviation fact base', () => {
-  it('carries a substantial body of facts across eleven chapters', () => {
+  it('carries a substantial body of facts across twelve chapters', () => {
     expect(facts.length).toBeGreaterThan(350);
-    expect(chapters).toHaveLength(11);
+    expect(chapters).toHaveLength(12);   // av-02b-controls split from av-01 on 2026-12-20
     expect(templates.length).toBeGreaterThan(55);
   });
 

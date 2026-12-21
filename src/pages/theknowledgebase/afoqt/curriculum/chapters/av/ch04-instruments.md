@@ -1,168 +1,95 @@
-# Flight instruments and what fails
+# Flight instruments
 
-The six-pack splits into **two groups of three**, and almost every question in this chapter is
-answerable the moment you know which group an instrument belongs to.
+A viewing and reading list. The clips are Embry-Riddle Aeronautical University's ground-school videos on each group of
+instruments, plus FlightInsight and Pilot Institute; the readings are chapter 8 of the FAA **Pilot's Handbook of
+Aeronautical Knowledge** (FAA-H-8083-25C), which is where the FAA teaches student pilots these same instruments.
 
-| Runs on **air pressure** | Runs on a **gyroscope** |
-|---|---|
-| Airspeed indicator | Attitude indicator |
-| Altimeter | Heading indicator |
-| Vertical speed indicator | Turn coordinator |
+## Step 1. Air pressure and the standard atmosphere
+Three of the instruments measure air pressure, so start with what it is and its "standard" values.
 
-A blockage kills instruments from the left column. A vacuum failure kills the right. That is the
-whole failure table, and it falls out of one fact.
+<!-- span: chapter-4-principles-flight | Air is very light, but it has mass and is affected by the | Pressure Altitude -->
+**Read:** [Pilot's Handbook 4-3, "Atmospheric Pressure"](https://www.faa.gov/sites/faa.gov/files/06_phak_ch4_0.pdf#page=3), from the second paragraph ("Air is very light") to the end of the section.
 
----
+**New words:** atmospheric pressure, standard atmosphere, inches of mercury, millibar, lapse rate
 
-## The pitot-static three
+## Step 2. The pitot-static system and its three instruments
+![Watch 0:01-7:50: pitot tube, static port, altimeter, vertical speed indicator and airspeed indicator (Embry-Riddle)](youtube:kdFGbUouE_4?start=1&end=470)
 
-- **Altimeter** — height from **static** pressure alone.
-- **Vertical speed indicator** — rate of climb from how *fast* static pressure is changing.
-- **Airspeed indicator** — the **difference** between ram air (pitot) and static pressure.
+![Figure 8-1. Pitot-static system and instruments. (FAA Pilot's Handbook, page 8-2)](/afoqt/av/av-04-instruments/phak-8-1.png)
 
-Note the asymmetry: the airspeed indicator is the **only** instrument that touches the pitot tube
-at all. Everything else needs static only.
+<!-- span: chapter-8-flight-instruments | Pitot-Static Flight Instruments | Altimeter@2 -->
+**Read:** [Pilot's Handbook 8-1 and 8-2, "Pitot-Static Flight Instruments"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=1).
 
-Two probes:
+**Mentioned before it is taught:** MSL (step 3)
 
-- **Pitot tube** — faces *forward into* the airflow, senses ram pressure.
-- **Static port** — sits *flush* with the fuselage, senses undisturbed ambient pressure.
+**New words:** pitot-static system, pitot tube, static port, pitot heat, altimeter, kollsman window, altimeter setting, vertical speed indicator, airspeed indicator, ram air, static pressure, dynamic pressure, alternate static source
 
-### ⭐ The failure table
+## Step 3. Types of altitude
+<!-- span: chapter-8-flight-instruments | Types of Altitude | Vertical Speed Indicator (VSI) -->
+**Read:** [Pilot's Handbook 8-6 and 8-7, "Types of Altitude"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=6).
 
-| Failure | What is lost |
-|---|---|
-| **Blocked pitot tube** | **Airspeed indicator only** |
-| **Blocked static port** | **All three** — altimeter, airspeed, VSI |
-| **Vacuum pump failure** | Attitude indicator and heading indicator |
+True airspeed, which the reading lists as one use of pressure altitude, is two steps on.
 
-Details worth having:
+**Mentioned before it is taught:** true airspeed (step 5)
 
-- With a **blocked pitot** (drain included), the airspeed indicator starts behaving like an
-  altimeter — reading *higher* as you climb.
-- With a **blocked static**, the altimeter freezes at the blockage altitude and the VSI reads zero.
-  The **alternate static source** draws from inside the cabin instead; cabin pressure is slightly
-  lower, so the altimeter then reads a little **high** and the airspeed a little **fast**.
-- **Pitot heat** exists to stop the probe icing in visible moisture.
-- The **turn coordinator is usually electric**, deliberately wired apart from the vacuum system,
-  so it survives a vacuum failure and gives you a backup.
+ATIS, which this section mentions, is the recorded weather and runway broadcast an airport puts out; it comes back in the airports chapter.
 
----
+**New words:** atis, msl, agl, indicated altitude, pressure altitude, true altitude, absolute altitude, density altitude
 
-## The gyroscopic three
+## Step 4. The altimeter in detail
+<!-- span: chapter-8-flight-instruments | Altimeter@2 | Types of Altitude -->
+**Read:** [Pilot's Handbook 8-3 to 8-7, "Altimeter" through "Altimeter Operation"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=3).
 
-- **Attitude indicator** — pitch **and** bank against an artificial horizon.
-- **Heading indicator** — a steady heading, but the gyro drifts, so it must be **realigned against
-  the magnetic compass** every fifteen minutes or so.
-- **Turn coordinator** — **rate of turn and coordination**, and *no pitch information at all*. Its
-  face says so in print, because the little aircraft symbol looks like an attitude indicator and
-  is not one. The **inclinometer** is the ball at the bottom: *step on the ball*.
+**Mentioned before it is taught:** traffic pattern (the circuit flown around an airport to land; taught in the airports chapter), ATC (air traffic control; taught in the airports chapter)
 
-Two gyroscopic properties get asked by name:
+## Step 5. Airspeed and its four names
+<!-- span: chapter-8-flight-instruments | Vertical Speed Indicator (VSI) | Figure 8-8. Single engine airspeed indicator (ASI). -->
+<!-- span: chapter-8-flight-instruments | installation error and instrument error. Although | Airspeed Indicator Markings -->
+**Read:** [Pilot's Handbook 8-7 to 8-10, "Vertical Speed Indicator" and "Airspeed Indicator"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=7), stopping at "Airspeed Indicator Markings". The colored markings get their own chapter later.
 
-- **Rigidity in space** — a spinning rotor holds its orientation while the aircraft moves around it.
-- **Precession** — a force applied to a spinning rotor takes effect **90° later** in the rotation.
+![Watch 2:40-5:45: indicated, calibrated and true airspeed, and groundspeed (FlightInsight)](youtube:HE7HX7KTmfA?start=160&end=345)
 
-The **Kollsman window** is the small window on the altimeter where the local pressure setting goes.
+Equivalent airspeed has no clip; the [Pilot's Handbook glossary, "Equivalent airspeed"](https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf#page=11) defines it in one sentence.
 
----
+<!-- page: aopa-mixed-units.txt | One of the challenging things | In most cases this doesn -->
+Knots are nautical miles per hour. Read the first five paragraphs of [AOPA, "Training and Safety Tip: Making sense of mixed units" (William E. Dubois, 2025)](https://www.aopa.org/news-and-media/all-news/2025/august/19/training-and-safety-tip-making-sense-of-mixed-units) for how a nautical mile compares with an ordinary statute mile.
 
-## The airspeed chain
+**New words:** indicated airspeed, calibrated airspeed, true airspeed, equivalent airspeed, groundspeed, knots, nautical mile, statute mile
 
-Four speeds, each one a correction on the last. Learn them as a chain and the order answers the
-question:
+## Step 6. When the pitot or static line is blocked
+![Watch 3:21-6:02: what each instrument does when the pitot tube or the static port is blocked (Pilot Institute)](youtube:FDkOI_CJGZ0?start=201&end=362)
 
-**IAS → CAS → TAS → GS**
+<!-- span: chapter-8-flight-instruments | Blockage of the Pitot-Static System | -- 11 of 28 -- -->
+**Read:** [Pilot's Handbook 8-10 and 8-11, "Blockage of the Pitot-Static System"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=10).
 
-| | Correction applied |
-|---|---|
-| **Indicated (IAS)** | None — the raw dial reading |
-| **Calibrated (CAS)** | Instrument and installation error |
-| **True (TAS)** | Air density — altitude and temperature |
-| **Groundspeed (GS)** | Wind |
+![Figure 8-10. Blocked pitot system with clear static system. (FAA Pilot's Handbook, page 8-11)](/afoqt/av/av-04-instruments/phak-8-10.png)
 
-*(**Equivalent airspeed** is CAS corrected for compressibility, which only matters fast and high.)*
+![Figure 8-11. Blocked static system. (FAA Pilot's Handbook, page 8-12)](/afoqt/av/av-04-instruments/phak-8-11.png)
 
-> **Rule of thumb: TAS runs about 2% higher than IAS per 1,000 feet.** The dial under-reads as the
-> air thins, so at 10,000 feet you are going about 20% faster than it says.
+## Step 7. The gyroscopic instruments
+![Watch 0:01-7:55: the gyroscope, then the attitude indicator, heading indicator and turn coordinator (Embry-Riddle)](youtube:hVsx4XWafXg?start=1&end=475)
 
-Standard atmosphere numbers, all three asked directly:
+<!-- span: chapter-8-flight-instruments | Gyroscopic Flight Instruments | Attitude and Heading Reference System (AHRS) -->
+**Read:** [Pilot's Handbook 8-15 to 8-20, "Gyroscopic Flight Instruments" through "Heading Indicator"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=15).
 
-- **29.92 inches of mercury** (= 1013.2 mb) at sea level
-- **15 °C** at sea level
-- **about 2 °C per 1,000 feet** of temperature lapse
+![Figure 8-18. A gyro stays rigid in space whatever its base does. (FAA Pilot's Handbook, page 8-15)](/afoqt/av/av-04-instruments/phak-8-18.png)
 
----
+![Figure 8-19. Precession of a gyroscope. (FAA Pilot's Handbook, page 8-16)](/afoqt/av/av-04-instruments/phak-8-19.png)
 
-## Compass errors
+The heading indicator is set from the magnetic compass, which is the next step.
 
-The magnetic compass is the only direction instrument that needs **no power of any kind**, which
-is why it is still there. It also lies in four different ways.
+**Mentioned before it is taught:** magnetic compass (step 8), magnetic north (step 8)
 
-| Error | Cause |
-|---|---|
-| **Variation** | True north and magnetic north are in different places |
-| **Deviation** | The aircraft's *own* metal and electrics — unique to that airframe, hence the correction card beside the compass |
-| **Dip** | The field pulls the card down toward the pole — this is what causes the two below |
-| **Acceleration / turning error** | Consequences of dip |
+**New words:** gyroscope, rigidity in space, gyroscopic precession, attitude indicator, heading indicator, inclinometer, standard rate turn, vacuum pump
 
-Two memory aids, both examinable:
+## Step 8. The magnetic compass and its errors
+<!-- span: chapter-8-flight-instruments | Magnetic Compass | Outside Air Temperature (OAT) Gauge -->
+**Read:** [Pilot's Handbook 8-23 to 8-28, "Magnetic Compass" and "Magnetic Compass Induced Errors"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=23).
 
-- **ANDS** — **A**ccelerate **N**orth, **D**ecelerate **S**outh. On easterly or westerly headings,
-  speeding up shows a turn toward north; slowing shows one toward south.
-- **UNOS** — **U**ndershoot **N**orth, **O**vershoot **S**outh when rolling out of a turn.
+![Watch 0:15-3:52: dip, turning errors and acceleration errors, with the memory aids (Embry-Riddle)](youtube:X5nDWlqfxKU?start=15&end=232)
 
----
+![Figure 8-36. Northerly and southerly turning errors. (FAA Pilot's Handbook, page 8-26)](/afoqt/av/av-04-instruments/phak-8-36.png)
 
-## Failures, instrument by instrument
+The compass section mentions VFR and IFR flight. The handbook glossary defines both: ["Visual flight rules"](https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf#page=33) and ["Instrument flight rules"](https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf#page=16).
 
-The test asks what ONE instrument shows after ONE failure, so learn the full grid:
-
-| Failure | Airspeed indicator | Altimeter | Vertical speed indicator |
-|---|---|---|---|
-| **Pitot inlet blocked, drain open** | Drops to **zero** | Normal | Normal |
-| **Pitot inlet and drain both blocked** | Acts like an altimeter: **reads high in a climb, low in a descent**, frozen in level flight | Normal | Normal |
-| **Static port blocked** | Reads **low in a climb, high in a descent** | **Freezes** at the altitude where it blocked | Reads **zero** |
-| **Alternate static source** (unpressurized cabin) | Reads a little **high** | Reads a little **high** | Shows a **momentary climb** |
-| **Vacuum pump failure** | Normal | Normal | Normal - the **attitude and heading indicators** fail instead |
-
-**Working backwards (diagnosis):** altimeter stuck and VSI at zero = static port. Airspeed at zero with everything else
-fine = pitot inlet. Airspeed climbing in a climb = pitot inlet and drain. Attitude and heading indicators failing while
-the electric turn coordinator works = vacuum pump.
-
-## Compass errors, applied (Northern Hemisphere)
-
-| Heading | Turning | Accelerating | Decelerating |
-|---|---|---|---|
-| **North** | Compass **lags**: first shows a turn the **opposite** way | No error | No error |
-| **South** | Compass **leads**: shows **more** turn than made | No error | No error |
-| **East or West** | About correct | Shows a turn **toward north** | Shows a turn **toward south** |
-
-Rolling out by the compass: **undershoot north** (stop before it reaches north), **overshoot south** (let it pass).
-
-## Numbers worth doing in your head
-
-- **Standard-rate turn = 3 degrees per second**, a full circle in 2 minutes. A 90-degree turn takes 30 seconds; 180 takes
-  1 minute.
-- **True airspeed rises about 2% per 1,000 feet:** 150 knots indicated at 6,000 feet is about 150 + 12% = 168 knots true.
-- **About 1,000 feet per inch of mercury.** Fly from a 30.15 area into a 29.85 area without resetting and the altimeter
-  reads 300 feet **too high**: you are lower than it says. *High to low (or hot to cold), look out below.*
-- **Pressure altitude = field elevation + (29.92 - altimeter setting) x 1,000.** A 2,000-foot field with 30.12 set:
-  2,000 - 200 = 1,800 feet.
-- **Colder than standard air:** the aircraft is **lower** than indicated.
-- A free **heading indicator drifts** from gyroscopic precession: reset it to the compass about every 15 minutes in
-  straight, unaccelerated flight.
-- The **turn coordinator** shows rate of **roll** and rate of turn; the older turn-and-slip shows rate of turn only.
-
----
-
-## Before you move on
-
-- [ ] You can sort all six instruments into pitot-static or gyroscopic without hesitating.
-- [ ] Blocked **pitot** = airspeed only. Blocked **static** = all three.
-- [ ] Vacuum failure = attitude and heading; the turn coordinator survives because it is electric.
-- [ ] IAS → CAS → TAS → GS, and what each correction is for.
-- [ ] 29.92 inHg, 15 °C, 2 °C per 1,000 ft.
-- [ ] Variation is the *earth*; deviation is the *aircraft*. ANDS and UNOS.
-- [ ] The full failure grid, and the failure you would diagnose from a set of readings.
-- [ ] Compass errors by heading; standard-rate turn times; the true-airspeed and altimeter rules of thumb.
+**New words:** vfr, ifr, true north, magnetic north, isogonic line, agonic line, true course, magnetic course, compass north, magnetic compass, magnetic variation, compass deviation, magnetic dip, turning error, acceleration error, ands, unos

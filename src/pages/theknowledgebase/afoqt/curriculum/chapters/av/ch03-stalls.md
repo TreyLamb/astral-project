@@ -1,242 +1,96 @@
 # Flight maneuvers, stalls, spins and load factor
 
-This chapter is built around one sentence, and if you take nothing else from it, take this:
+A viewing and reading list. Readings are the FAA **Pilot's Handbook of Aeronautical Knowledge** (FAA-H-8083-25C)
+chapter 5 and the FAA **Airplane Flying Handbook** (FAA-H-8083-3C) chapter 5, which is the FAA's book on how pilots
+fly the airplane. Clips come from flight schools and instructors; watch only between the times given.
 
-> ## A stall is an **angle**, not a speed.
+## Step 1. What turns an airplane
+![Watch 0:04-1:54: banking tilts the lift, and the sideways part of it turns the airplane (flight-club)](youtube:7tWOyOu-QG4?start=4&end=114)
 
-A wing stalls when it exceeds its **critical angle of attack** — full stop. Not when it gets
-slow. Not when the nose is high. An aircraft can stall at any airspeed, in any attitude, at any
-power setting, pointed straight at the ground.
+<!-- span: chapter-5-aerodynamics-flight | Forces in Turns | Forces in Climbs -->
+**Read:** [Pilot's Handbook 5-22, "Forces in Turns"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=22).
 
-Every planted wrong answer in this chapter trades on people believing a stall means "flying too slowly."
+**New words:** centripetal force, horizontal component of lift, vertical component of lift
 
----
+## Step 2. Climbs and descents
+![Watch 0:06-2:30: what has to change for an airplane to climb (flight-club)](youtube:PvjQGhBkJW0?start=6&end=150)
 
-## What actually happens
+<!-- span: chapter-5-aerodynamics-flight | Forces in Climbs | Stalls -->
+**Read:** [Pilot's Handbook 5-23 and 5-24, "Forces in Climbs" and "Forces in Descents"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=23).
 
-Past the critical angle, the smooth airflow over the upper surface **separates** — it breaks
-away instead of following the curve — and the lift collapses.
+![Figure 5-36. Changes in lift during climb entry. (FAA Pilot's Handbook, page 5-23)](/afoqt/av/av-03-stalls/phak-5-36.png)
 
-The warnings, in order:
+![Figure 5-37. Changes in speed during climb entry. (FAA Pilot's Handbook, page 5-24)](/afoqt/av/av-03-stalls/phak-5-37.png)
 
-1. **Buffet** — separated air striking the tail shakes the airframe.
-2. **The stall warning** — a vane or tab on the leading edge triggers a few knots before the stall.
+**New words:** excess thrust, climb angle
 
-The recovery is one thing and one thing only: **reduce the angle of attack**. Lower the nose.
-Adding power helps you recover *afterwards*, but power alone does not un-stall a wing.
+## Step 3. Coordinated turns, slips and skids
+![Watch 0:41-2:04: a coordinated turn, a skid, a slip, and the instrument that shows them (JxJ Aviation)](youtube:iGLJ7zdJAJY?start=41&end=124)
 
-**Stall speed** is a real number but read the small print: it is the speed at which a wing reaches
-its critical angle *in level flight at a specified weight*. Change either and the number changes.
+The clip starts at 0:41 on purpose: just before it, the narrator says the rudder turns the airplane. It does not; the tilted lift from step 1 does, and the rudder only keeps the turn coordinated.
 
-**Stall strips** are small leading-edge wedges that force the wing **root** to stall before the
-tip — same purpose as washout, so the ailerons still work while the root has let go.
+![Figure 5-35. Normal, slipping, and skidding turns at a constant altitude. (FAA Pilot's Handbook, page 5-22)](/afoqt/av/av-03-stalls/phak-5-35.png)
 
----
+**New words:** coordinated turn, slip, skid, turn coordinator
 
-## Spins
+## Step 4. The stall
+![Watch 0:00-3:25: what a stall is, and why it is an angle, not a speed (King Schools)](youtube:D1J1oUP-aKA?start=0&end=205)
 
-A spin is an **aggravated stall** with a corkscrew descent. It needs **two ingredients together**:
+![Watch 0:56-2:15: what happens to the lift and the nose when the wing stalls (flight-club)](youtube:ZuGPcvC4vbw?start=56&end=135)
 
-1. The wing must be **stalled**, and
-2. There must be **yaw** — one wing more stalled than the other.
+<!-- span: chapter-5-aerodynamics-flight | Stalls | The stalling speed of a particular aircraft is not a fixed value -->
+**Read:** [Pilot's Handbook 5-25, "Stalls"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=25), the first four paragraphs, stopping at "The stalling speed of a particular aircraft is not a fixed value". The rest of that section comes back two steps later.
 
-Uncoordinated flight near the stall is the classic setup, which is why the base-to-final skidding
-turn is the accident that keeps happening.
+![Figure 5-5. Coefficients of lift and drag at various angles of attack. (FAA Pilot's Handbook, page 5-5)](/afoqt/av/av-03-stalls/phak-5-5.png)
 
-**Recovery**, in order — and the order is the point:
+![Figure 5-8. Critical angle of attack and stall. (FAA Airplane Flying Handbook, chapter 5)](/afoqt/av/av-03-stalls/afh-5-8.png)
 
-> Power **idle** · Ailerons **neutral** · **Full opposite rudder** · Then elevator **forward**.
+![Watch 5:19-5:51: the stall warning sensor on a real wing (FLY8MA)](youtube:uyUGxyn8xAU?start=319&end=351)
 
-Rudder first. Break the stall while still yawing and you have simply started a new spin.
+**New words:** stall strip, stall warning, stall horn
 
-### Spin or spiral dive?
+## Step 5. Spins
+![Watch 0:00-3:35: a spin is a stall that keeps rotating (flight-club)](youtube:4LX2amQ7lzo?start=0&end=215)
 
-They look similar and the fix is opposite, so know the tell:
+<!-- span: afh-ch5 | Developed Phase | Recovery Phase -->
+**Read:** [Airplane Flying Handbook 5-24, "Developed Phase"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf#page=24), one short paragraph.
 
-| | Airspeed | Wing |
-|---|---|---|
-| **Spin** | Low, roughly constant | **Stalled** |
-| **Spiral dive** | **Rising rapidly** | Not stalled |
+![Figure 5-16. Spin entry and recovery. (FAA Airplane Flying Handbook, chapter 5)](/afoqt/av/av-03-stalls/afh-5-16.png)
 
-In a spiral dive, pulling back only tightens it and loads the airframe. Watch the airspeed.
+![Watch 3:10-5:45: the PARE spin recovery, step by step (Gold Seal Flight Training)](youtube:MuMZ53iX0VU?start=190&end=345)
 
-### Slip and skid
+![Figure 5-17. Spin recovery template. (FAA Airplane Flying Handbook, chapter 5)](/afoqt/av/av-03-stalls/afh-5-17.png)
 
-- **Slip** — the aircraft moves toward the **inside** of the turn.
-- **Skid** — it slides toward the **outside**. This is the dangerous one near the stall.
+The throttle, which the PARE clip says to close first, is the lever that sets the engine's power.
 
----
+**New words:** spin, autorotation, incipient phase, developed phase, spiral dive, throttle
+## Step 6. Load factor
+![Watch 0:00-2:30: load factor and "G" in a banked turn (flight-club)](youtube:8mvXSYUzIF4?start=0&end=150)
 
-## Load factor, where the numbers are exact
+<!-- span: chapter-5-aerodynamics-flight | Load Factors | Load Factors and Flight Maneuvers -->
+**Read:** [Pilot's Handbook 5-33 to 5-36, "Load Factors" through "Load Factors and Stalling Speeds"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=33).
 
-**Load factor** is the load the wings carry divided by the actual weight of the aircraft. In level
-flight it is 1.0 G.
+![Figure 5-52. Two forces cause load factor during turns. (FAA Pilot's Handbook, page 5-35)](/afoqt/av/av-03-stalls/phak-5-52.png)
 
-Bank the aircraft and it rises, by `1 / cos(bank)`:
+![Figure 5-53. Angle of bank changes load factor in level flight. (FAA Pilot's Handbook, page 5-35)](/afoqt/av/av-03-stalls/phak-5-53.png)
 
-| Bank angle | Load factor | Stall speed increase |
-|---|---|---|
-| 30° | 1.15 G | +7% |
-| 45° | 1.41 G | +19% |
-| **60°** | **2.0 G** | **+41%** |
+![Watch 0:00-3:05: why the stall speed rises with load factor (FlightInsight)](youtube:QB9Tuwq424M?start=0&end=185)
 
-**Memorise the 60° row.** It is exact, it is clean, and it is the one that gets asked. cos 60° =
-0.5, so the load factor is exactly 2.
+![Figure 5-54. Load factor changes stall speed. (FAA Pilot's Handbook, page 5-36)](/afoqt/av/av-03-stalls/phak-5-54.png)
 
-The stall-speed column follows a different rule: stall speed rises with the **square root** of
-load factor. At 2 G that is √2 ≈ 1.41 — hence 41% higher.
+**New words:** load factor, g, limit load factor, accelerated stall, maneuvering speed, va
 
-That is what an **accelerated stall** is: a stall that happens well above the published stall
-speed, because you increased the load factor rather than reduced the speed.
+## Step 7. Maneuvering speed and the V-g diagram
+![Watch 0:27-1:18: load factor and angle of attack at cruise speed (FlightInsight)](youtube:Hv0NoDaOPEM?start=27&end=78)
 
----
+![Watch 1:28-4:30: the same pull at a slower speed, and why maneuvering speed changes with weight (FlightInsight)](youtube:Hv0NoDaOPEM?start=88&end=270)
 
-## Maneuvering speed
+![Figure 5-55. Typical Vg diagram. (FAA Pilot's Handbook, page 5-38)](/afoqt/av/av-03-stalls/phak-5-55.png)
 
-**Va** is the highest speed at which a full, abrupt control input will **stall the wing before it
-breaks anything**. Below Va the wing gives up first, which is the safe failure.
+**New words:** vg diagram
 
-> ⚠ **Va goes DOWN as the aircraft gets lighter.** That is the counter-intuitive part and it is
-> exactly why it gets asked. A lighter aircraft is accelerated to a damaging load factor more
-> easily, so its protective speed is lower.
+## Step 8. An accelerated stall, flown
+![Watch 0:43-2:28: an accelerated stall in a steep turn (MzeroA Flight Training)](youtube:c3DwpAFt_SU?start=43&end=148)
 
-On entering severe turbulence, the correct action is to **slow to maneuvering speed**.
+**New words:** steep turn
 
-**Limit load factor** is a different thing: the greatest load the airframe is certified to carry
-without permanent deformation.
-
----
-
-## Flight maneuvers
-
-Barron's: **all controlled flight is four fundamental maneuvers - straight-and-level, turns, climbs and descents.**
-Everything else is built from them.
-
-### Turns
-
-| Class | Bank | What the aircraft does |
-|---|---|---|
-| **Shallow** | under about 20 degrees | Rolls back toward level on its own (lateral stability) |
-| **Medium** | about 20 to 45 degrees | Holds the bank |
-| **Steep** | 45 degrees or more | **Overbanking tendency**: the bank keeps increasing, so hold a little opposite aileron |
-
-- To hold altitude in a turn, add **back pressure**: lift is tilted, so the wing must make more total lift for its
-  vertical part to still equal the weight.
-- **More bank at the same speed:** faster rate of turn, smaller radius.
-- **More speed at the same bank:** slower rate of turn, larger radius (and the same load factor).
-- **Slip and skid:** ball to the **inside** of the turn = slip; ball to the **outside** = skid. Step on the ball.
-
-| Change in a level turn | Rate of turn | Radius | Load factor | Stall speed |
-|---|---|---|---|---|
-| More bank, same speed | Up | Down | Up | Up |
-| Less bank, same speed | Down | Up | Down | Down |
-| More speed, same bank | Down | Up | Same | Same |
-| Less speed, same bank | Up | Down | Same | Same |
-
-Rate and radius always move **opposite** ways. Load factor and stall speed move only with **bank**.
-
-**The ball, worked both ways.** The ball sits on the side the aircraft is sliding toward.
-
-| Turn | Ball | Name | Cause | Fix |
-|---|---|---|---|---|
-| Left | Left (inside) | Slip | Too little left rudder for the bank | Left rudder |
-| Left | Right (outside) | Skid | Too much left rudder | Right rudder |
-| Right | Right (inside) | Slip | Too little right rudder | Right rudder |
-| Right | Left (outside) | Skid | Too much right rudder | Left rudder |
-
-The same picture shows on the turn coordinator, the turn-and-slip indicator or a plain inclinometer.
-
-### Rules of thumb with numbers
-
-- **Standard-rate bank:** about **true airspeed / 10 + 7**. At 120 knots: 12 + 7 = **19 degrees**. (FAA Instrument
-  Flying Handbook.)
-- **Leading a level-off:** start about **10% of the vertical speed** before the altitude. Climbing at 1,000 feet per
-  minute to 6,000 feet, begin at **5,900**; descending at 500 feet per minute to 4,000, begin at **4,050**.
-- **Descent time:** altitude to **lose** divided by the rate. 9,500 to 5,500 at 500 feet per minute: 4,000 / 500 =
-  **8 minutes**. Subtract first; dividing the starting altitude is the planted wrong answer.
-
-### Climbs
-
-| Climb | Gives you | Use it to |
-|---|---|---|
-| **Vx, best angle** | Most altitude per **distance** | Clear an obstacle after takeoff |
-| **Vy, best rate** | Most altitude per **minute** | Reach altitude soonest |
-| **Normal (cruise) climb** | A little faster than Vy | Engine cooling, easier control, a view over the nose |
-
-A climb is limited by the **thrust (power) available**, not by lift.
-
-As altitude increases, **Vx increases and Vy decreases** (indicated). They meet at the **absolute ceiling**, where the
-aircraft can no longer climb at all.
-
-### Descents
-
-| Descent | What it is |
-|---|---|
-| **Partial power** | The normal en route descent, about 400-500 feet per minute |
-| **Minimum safe airspeed** | Nose high, power on, steep, no faster than 1.3 times the landing-configuration stall speed, for obstacles before a short runway |
-| **Glide** | Little or no power; gravity keeps the aircraft moving |
-
-**Power and pitch:** at a given pitch attitude, the **power** decides whether the aircraft climbs, descends or stays level.
-
-**Forward slip:** too high on final with no flaps? Aileron one way, opposite rudder, nose yawed off the runway heading.
-The fuselage meets the air sideways and the aircraft comes down steeply **without gaining airspeed**. (A sideslip, by
-contrast, keeps the nose on the runway heading to cancel crosswind drift.)
-
-### Approaches and landings
-
-- **Crab:** wings level, nose turned into the wind so the aircraft tracks the centerline; straightened just before
-  touchdown.
-- **Sideslip (wing-low):** upwind wing lowered, opposite rudder keeps the nose straight down the runway.
-- **Go-around:** if the approach is unsafe (an aircraft on the runway), full power, stop the descent, climb, then bring
-  the flaps up in stages.
-
----
-
-## What moves the stall speed
-
-The **critical angle of attack** does not move. The **speed** at which the wing reaches it does.
-
-| Change | Stall speed |
-|---|---|
-| More weight | **Up** |
-| Steeper bank, more load factor | **Up** (with the square root of load factor) |
-| Forward center of gravity | **Up** (more tail-down force for the wing to carry) |
-| Frost, ice or snow on the wing | **Up** |
-| Flaps extended | **Down** |
-| Less weight | **Down** |
-| Aft center of gravity | **Down** (but less stable, harder to recover) |
-| Higher altitude | **Indicated** stall speed **unchanged** |
-
-## Load factor, worked
-
-- Load factor in a level turn **depends only on the bank angle** - not the aircraft, its speed, the air or the altitude
-  (Barron's Test 2).
-- **60 degrees = 2 G**, so a 3,000-pound aircraft is carried as if it weighed 6,000 pounds and a 180-pound pilot feels
-  like 360.
-- At **about 75 degrees** the load factor is **about 4 G**, and the stall speed **doubles** (the square root of 4 is 2).
-- Stall speed at 60 degrees: wings-level stall speed x 1.41. A 50-knot stall becomes about 71 knots.
-
-## Spin recovery, in order: PARE
-
-1. **P**ower to idle.
-2. **A**ilerons neutral.
-3. **R**udder: full, **opposite** the rotation.
-4. **E**levator: briskly **forward** to break the stall.
-
-Then neutralize the rudder and recover from the dive. A spin needs **a stalled wing and yaw**. If instead the airspeed is
-**rising** in a tightening descending turn, it is a **spiral dive**: power off, level the wings, **then** ease the nose up.
-
----
-
-## Before you move on
-
-- [ ] "A stall is an angle, not a speed" is automatic, and you can say what recovery requires.
-- [ ] A spin needs a **stall AND yaw**; recovery is opposite rudder *then* forward elevator.
-- [ ] You can tell a spin from a spiral dive by the airspeed.
-- [ ] **60° of bank = 2.0 G and +41% stall speed.** Exactly.
-- [ ] Va is the abrupt-control limit, and it **decreases** with weight.
-- [ ] The four fundamental maneuvers; shallow, medium and steep turns; Vx versus Vy; the three descents.
-- [ ] What raises and lowers the stall speed, and that the critical angle of attack never moves.
-- [ ] PARE, and how a spiral dive differs from a spin.
-- [ ] What more bank or more speed does to rate, radius, load factor and stall speed; the ball and its rudder fix in
-      either turn; standard-rate bank, level-off lead and descent time.

@@ -250,94 +250,103 @@ export const CHAPTERS = [
   {
     id: 'av-01-anatomy',
     track: 'aviation', subtest: 'AI', order: 15,
-    title: 'Aircraft anatomy and the controls',
-    summary: 'Name the parts, and know which surface moves the aircraft about which axis.',
-    minutes: 14, bands: [1, 2, 3], prereqs: [], testOutPass: 4,
-    concepts: ['airframe-structure', 'primary-control-surfaces', 'axes-of-flight',
-      'secondary-control-surfaces', 'trim-devices'],
+    title: 'Parts of the airplane and its three axes',
+    summary: 'Name the parts you can point at, and the three lines the airplane turns about.',
+    minutes: 30, bands: [1], prereqs: [], testOutPass: 4,
+    concepts: ['airframe-structure', 'axes-of-flight'],
   },
   {
     id: 'av-02-forces',
     track: 'aviation', subtest: 'AI', order: 16,
     title: 'The four forces and the wing',
     summary: 'Lift, weight, thrust, drag - then the shape of an airfoil and the angle that decides everything.',
-    minutes: 14, bands: [1, 2, 3], prereqs: [], testOutPass: 4,
+    minutes: 70, bands: [1, 2, 3], prereqs: [], testOutPass: 4,
     concepts: ['four-forces', 'airfoil-geometry', 'lift-and-drag', 'drag-types', 'wing-performance', 'high-speed-flight'],
   },
   {
-    id: 'av-03-stalls',
+    // Split from av-01 on 2026-12-20: the handbook explains every control with airfoil, camber, angle of attack and stall,
+    // so the controls are taught after the forces chapter, never before it.
+    id: 'av-02b-controls',
     track: 'aviation', subtest: 'AI', order: 17,
+    title: 'Flight controls, flaps and trim',
+    summary: 'Which surface moves the airplane about which axis, then the flaps and slats that change the wing, and trim.',
+    minutes: 80, bands: [2, 3], prereqs: [], testOutPass: 4,
+    concepts: ['primary-control-surfaces', 'secondary-control-surfaces', 'trim-devices'],
+  },
+  {
+    id: 'av-03-stalls',
+    track: 'aviation', subtest: 'AI', order: 18,
     title: 'Flight maneuvers, stalls, spins and load factor',
     summary: 'Turns, climbs and descents; then why a stall is an angle, not a speed, and what a bank does to the load.',
-    minutes: 18, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    minutes: 55, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
     concepts: ['flight-maneuvers', 'stall-aerodynamics', 'spin-mechanics', 'load-factor', 'maneuvering-speed'],
   },
   {
     id: 'av-04-instruments',
-    track: 'aviation', subtest: 'AI', order: 18,
+    track: 'aviation', subtest: 'AI', order: 19,
     title: 'Flight instruments and what fails',
     summary: 'Three run on air pressure and three run on gyros. Knowing which answers every failure question.',
-    minutes: 14, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    minutes: 65, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
     concepts: ['pitot-static-instruments', 'gyroscopic-instruments', 'instrument-failures',
       'airspeed-types', 'magnetic-compass'],
   },
   {
     id: 'av-05-powerplant',
-    track: 'aviation', subtest: 'AI', order: 19,
+    track: 'aviation', subtest: 'AI', order: 20,
     title: 'Engines and propellers',
     summary: 'Which engine is which, the four strokes in order, and the four left-turning tendencies by name.',
-    minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    minutes: 105, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
     concepts: ['engine-types', 'four-stroke-cycle', 'induction-and-fuel', 'propeller-effects',
       'engine-instruments'],
   },
   {
     id: 'av-06-airports',
-    track: 'aviation', subtest: 'AI', order: 20,
+    track: 'aviation', subtest: 'AI', order: 21,
     title: 'Airports, markings and the pattern',
     summary: 'Runway numbering is a rule you can apply, not a fact to memorise. The light colours are a set.',
-    minutes: 15, bands: [2, 3, 4], prereqs: [], testOutPass: 5,
+    minutes: 95, bands: [2, 3, 4], prereqs: [], testOutPass: 5,
     concepts: ['runway-numbering', 'traffic-pattern', 'airport-markings', 'airport-lighting'],
   },
   {
     id: 'av-07-airspace',
-    track: 'aviation', subtest: 'AI', order: 21,
+    track: 'aviation', subtest: 'AI', order: 22,
     title: 'Airspace, right of way and altitudes',
     summary: 'The most rule-shaped chapter here, and therefore the most reliably scoreable.',
-    minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    minutes: 60, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
     concepts: ['airspace-classes', 'special-use-airspace', 'vfr-minimums', 'right-of-way',
       'cruising-altitudes'],
   },
   {
     id: 'av-08-weather',
-    track: 'aviation', subtest: 'AI', order: 22,
+    track: 'aviation', subtest: 'AI', order: 23,
     title: 'Weather and performance',
     summary: 'Weather is one of the four official sections. Density altitude is the part people get backwards.',
-    minutes: 15, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    minutes: 95, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
     concepts: ['atmosphere-and-pressure', 'fronts-and-systems', 'clouds-and-fog',
       'icing-and-turbulence', 'density-altitude'],
   },
   {
     id: 'av-09-vspeeds-rotary',
-    track: 'aviation', subtest: 'AI', order: 23,
+    track: 'aviation', subtest: 'AI', order: 24,
     title: 'V-speeds and rotary-wing',
     summary: 'Pure flashcard territory - a fixed list with fixed meanings, plus the arcs that draw them.',
-    minutes: 12, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    minutes: 65, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
     concepts: ['v-speeds', 'airspeed-indicator-arcs', 'rotorcraft-controls', 'rotorcraft-aerodynamics'],
   },
   {
     id: 'av-10-aircraft-type',
-    track: 'aviation', subtest: 'AI', order: 24,
+    track: 'aviation', subtest: 'AI', order: 25,
     title: 'Aircraft type and the MDS system',
     summary: 'Two of the ten official questions are here, and almost no commercial guide covers it.',
-    minutes: 12, bands: [2, 3, 4], prereqs: [], testOutPass: 5,
+    minutes: 30, bands: [2, 3, 4], prereqs: [], testOutPass: 5,
     concepts: ['mds-mission-letters', 'mds-decoding', 'airframe-families'],
   },
   {
     id: 'av-11-navigation',
-    track: 'aviation', subtest: 'AI', order: 25,
+    track: 'aviation', subtest: 'AI', order: 26,
     title: 'Navigation and the pilot',
     summary: 'The TVMDC chain converts both ways. Then hypoxia and the illusions, which are asked.',
-    minutes: 14, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
+    minutes: 120, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
     concepts: ['navigation-methods', 'magnetic-vs-true', 'navaids', 'time-and-charts',
       'aeromedical-factors'],
   },
@@ -351,7 +360,7 @@ export const CHAPTERS = [
   // confident, which is exactly the failure a four-out-of-five gate would wave through.
   {
     id: 'ic-01-instruments',
-    track: 'instruments', subtest: 'IC', order: 26,
+    track: 'instruments', subtest: 'IC', order: 27,
     title: 'Instrument Comprehension - the method',
     summary: 'The pointer is inverted and you are always looking north. Those two facts are most of the subtest.',
     minutes: 10, bands: [1, 2, 3, 4], prereqs: [], testOutPass: 5,
@@ -365,7 +374,7 @@ export const CHAPTERS = [
   // would pass exactly the candidate this chapter exists for.
   {
     id: 'bc-01-block-counting',
-    track: 'blocks', subtest: 'BC', order: 27,
+    track: 'blocks', subtest: 'BC', order: 28,
     title: 'Block Counting - the method',
     summary: 'Faces touch, corners do not. Count above, below, alongside - then see into the pile.',
     minutes: 9, bands: [1, 2, 3, 4], prereqs: [], testOutPass: 5,
@@ -388,7 +397,7 @@ export const CHAPTERS = [
   // word-problem translation is an Arithmetic Reasoning skill wearing a math hat.
   {
     id: 'ar-01-translation',
-    track: 'reasoning', subtest: 'AR', order: 28,
+    track: 'reasoning', subtest: 'AR', order: 29,
     title: 'Turning words into arithmetic',
     summary: 'The whole subtest in one chapter: name the unknown, write the sentence as an equation, and answer the question that was actually asked.',
     // 5/5 to test out. Everything downstream is this skill applied to a topic, so passing here
@@ -399,7 +408,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ar-02-rates',
-    track: 'reasoning', subtest: 'AR', order: 29,
+    track: 'reasoning', subtest: 'AR', order: 30,
     title: 'Rate, time and distance',
     summary: 'One formula, four rearrangements. The traps are the inverse relationship and the average speed that is not an average.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -408,7 +417,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ar-03-proportion',
-    track: 'reasoning', subtest: 'AR', order: 30,
+    track: 'reasoning', subtest: 'AR', order: 31,
     title: 'Proportion, scale and similar figures',
     summary: 'Set the ratio up with matching units on top, and the arithmetic takes care of itself. Set it up inverted and every answer is plausible.',
     minutes: 12, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -417,7 +426,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ar-04-percent-context',
-    track: 'reasoning', subtest: 'AR', order: 31,
+    track: 'reasoning', subtest: 'AR', order: 32,
     title: 'Percent in context',
     summary: 'Percent of a percent, percent back to a count, and the discount question that is really a counting question.',
     minutes: 12, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -426,7 +435,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ar-05-averages',
-    track: 'reasoning', subtest: 'AR', order: 32,
+    track: 'reasoning', subtest: 'AR', order: 33,
     title: 'Averages, totals and combined work',
     summary: 'Every average question is really a total question. Recover the total first and the rest is one step.',
     minutes: 22, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -435,7 +444,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ar-06-counting-measure',
-    track: 'reasoning', subtest: 'AR', order: 33,
+    track: 'reasoning', subtest: 'AR', order: 34,
     title: 'Counting, area and volume in words',
     summary: 'Fenceposts, and the geometry the AF puts in its own Arithmetic Reasoning syllabus rather than in Math Knowledge.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -454,7 +463,7 @@ export const CHAPTERS = [
   // one item, a memorised root earns every word built on it.
   {
     id: 'wk-01-method',
-    track: 'vocabulary', subtest: 'WK', order: 34,
+    track: 'vocabulary', subtest: 'WK', order: 35,
     title: 'The method, and the twelve-second clock',
     summary: 'Five steps, and the two signals fast enough to use: connotation, and noticing when the question asked for the opposite.',
     minutes: 10, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -462,7 +471,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-02-roots',
-    track: 'vocabulary', subtest: 'WK', order: 35,
+    track: 'vocabulary', subtest: 'WK', order: 36,
     title: 'Latin and Greek roots',
     summary: 'The only Word Knowledge strategy that works on a word you have never seen.',
     minutes: 14, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -470,7 +479,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-03-affixes',
-    track: 'vocabulary', subtest: 'WK', order: 36,
+    track: 'vocabulary', subtest: 'WK', order: 37,
     title: 'Prefixes and suffixes',
     summary: 'Prefixes change the meaning, suffixes change the part of speech. Both are worth more than any single word.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -478,7 +487,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-04-confusables',
-    track: 'vocabulary', subtest: 'WK', order: 37,
+    track: 'vocabulary', subtest: 'WK', order: 38,
     title: 'Words that are mistaken for each other',
     summary: 'Every official item names one of these. They are the highest-yield thing in the subtest.',
     // 5/5 to test out. A confusable pair is worth two items and a candidate who has them
@@ -488,7 +497,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-05-vocab-people-speech',
-    track: 'vocabulary', subtest: 'WK', order: 38,
+    track: 'vocabulary', subtest: 'WK', order: 39,
     title: 'Core vocabulary I - people and speech',
     summary: 'Words for character and for how people talk and write. The densest cluster on the real subtest.',
     minutes: 15, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -496,7 +505,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-06-vocab-change-degree',
-    track: 'vocabulary', subtest: 'WK', order: 39,
+    track: 'vocabulary', subtest: 'WK', order: 40,
     title: 'Core vocabulary II - change, degree and judgment',
     summary: 'Words for things getting bigger, smaller, better or worse, and for approving and condemning.',
     minutes: 15, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -520,7 +529,7 @@ export const CHAPTERS = [
   // than anywhere else in the curriculum - there is no easier chapter downstream to catch it.
   {
     id: 'wk-07-vocab-deception-truth',
-    track: 'vocabulary', subtest: 'WK', order: 40,
+    track: 'vocabulary', subtest: 'WK', order: 41,
     title: 'High-tier vocabulary I - deception and truth',
     summary: 'Words for lying, misleading and moral character, including the sound-alike pairs the official items lean on hardest.',
     minutes: 16, bands: [4, 5], prereqs: [], testOutPass: 5,
@@ -528,7 +537,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-08-vocab-praise-blame',
-    track: 'vocabulary', subtest: 'WK', order: 41,
+    track: 'vocabulary', subtest: 'WK', order: 42,
     title: 'High-tier vocabulary II - praise, blame and scorn',
     summary: 'Approval and condemnation at GRE level. The cluster where connotation alone often answers the question.',
     minutes: 16, bands: [4, 5], prereqs: [], testOutPass: 5,
@@ -536,7 +545,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-09-vocab-temperament-mood',
-    track: 'vocabulary', subtest: 'WK', order: 42,
+    track: 'vocabulary', subtest: 'WK', order: 43,
     title: 'High-tier vocabulary III - temperament and mood',
     summary: 'What someone is like and how they feel, built around five near-identical pairs that mean different things.',
     minutes: 16, bands: [4, 5], prereqs: [], testOutPass: 5,
@@ -544,7 +553,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-10-vocab-clarity-expression',
-    track: 'vocabulary', subtest: 'WK', order: 43,
+    track: 'vocabulary', subtest: 'WK', order: 44,
     title: 'High-tier vocabulary IV - clarity and expression',
     summary: 'How clearly something is said, how sharp a mind is, and the named forms writing and speech take.',
     minutes: 16, bands: [4, 5], prereqs: [], testOutPass: 5,
@@ -552,7 +561,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-11-vocab-abundance-harm',
-    track: 'vocabulary', subtest: 'WK', order: 44,
+    track: 'vocabulary', subtest: 'WK', order: 45,
     title: 'High-tier vocabulary V - abundance, scarcity and harm',
     summary: 'Too much, too little, healthy and harmful - and the bank’s densest run of near-opposite decoys.',
     minutes: 16, bands: [4, 5], prereqs: [], testOutPass: 5,
@@ -560,7 +569,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-12-vocab-rigor-pace',
-    track: 'vocabulary', subtest: 'WK', order: 45,
+    track: 'vocabulary', subtest: 'WK', order: 46,
     title: 'High-tier vocabulary VI - rigour, obligation and pace',
     summary: 'How strictly a rule binds and how fast things move. Closes with proscribe/prescribe and ascetic/aesthetic.',
     minutes: 16, bands: [4, 5], prereqs: [], testOutPass: 5,
@@ -584,7 +593,7 @@ export const CHAPTERS = [
     // The taught chapters (wk-05..wk-13) keep their curriculum and are unaffected - those are 22
     // curated words each with a real lesson, and that is what a lesson is good for.
     id: 'wk-20-vocab-pool',
-    track: 'vocabulary', subtest: 'WK', order: 47,
+    track: 'vocabulary', subtest: 'WK', order: 48,
     pool: true,
     title: 'Extended word pool',
     summary: 'Breadth, not instruction. High-confidence GRE-tier words that exist to keep drills from repeating - there is nothing here to read.',
@@ -593,7 +602,7 @@ export const CHAPTERS = [
   },
   {
     id: 'wk-13-vocab-power-defiance',
-    track: 'vocabulary', subtest: 'WK', order: 46,
+    track: 'vocabulary', subtest: 'WK', order: 47,
     title: 'High-tier vocabulary VII - power, authority and defiance',
     summary: 'Who holds power and how it is formally gained or given up, and who challenges, undermines or abuses it.',
     minutes: 16, bands: [4, 5], prereqs: [], testOutPass: 5,
@@ -623,7 +632,7 @@ export const CHAPTERS = [
   // does to the other (chapter 3) or what one means relative to the other (chapter 4).
   {
     id: 'va-01-method',
-    track: 'analogies', subtest: 'VA', order: 40,
+    track: 'analogies', subtest: 'VA', order: 41,
     title: 'The two formats, and what makes a pair wrong',
     summary: 'Pick the whole matching pair - the format this app drills. Then the check that catches a same-category trap.',
     minutes: 8, bands: [2, 3], prereqs: [], testOutPass: 4,
@@ -631,7 +640,7 @@ export const CHAPTERS = [
   },
   {
     id: 'va-02-structure',
-    track: 'analogies', subtest: 'VA', order: 41,
+    track: 'analogies', subtest: 'VA', order: 42,
     title: 'Part to whole, member to category, part to part, and sequence',
     summary: 'The single biggest cluster in real items - about 3 in 10. A part must be the same KIND of part; a category must be the right level, not too broad or too narrow; two co-equal parts of one whole are a different relation again, and so is "this comes before that."',
     minutes: 14, bands: [2, 3], prereqs: [], testOutPass: 4,
@@ -640,7 +649,7 @@ export const CHAPTERS = [
   },
   {
     id: 'va-03-cause-consequence',
-    track: 'analogies', subtest: 'VA', order: 42,
+    track: 'analogies', subtest: 'VA', order: 43,
     title: 'Cause to effect, and doer to action',
     summary: 'The effect must be direct, not a downstream side effect; the action must be the defining task, not an occasional one.',
     minutes: 11, bands: [2, 3], prereqs: [], testOutPass: 4,
@@ -648,7 +657,7 @@ export const CHAPTERS = [
   },
   {
     id: 'va-04-meaning-degree',
-    track: 'analogies', subtest: 'VA', order: 43,
+    track: 'analogies', subtest: 'VA', order: 44,
     title: 'Synonym, antonym and degree',
     summary: 'Same meaning, opposite meaning, or same direction at a different intensity - and telling a degree pair from a plain synonym pair. Every word here is plain on purpose - see the chapter lesson.',
     minutes: 13, bands: [2, 3], prereqs: [], testOutPass: 4,
@@ -663,7 +672,7 @@ export const CHAPTERS = [
   },
   {
     id: 'va-05-defining-traits',
-    track: 'analogies', subtest: 'VA', order: 44,
+    track: 'analogies', subtest: 'VA', order: 45,
     title: 'What defines it',
     summary: 'A person or thing paired with its defining quality, role, or the place that quality is exercised - not an incidental fact about it.',
     minutes: 11, bands: [2, 3], prereqs: [], testOutPass: 4,
@@ -675,7 +684,7 @@ export const CHAPTERS = [
   },
   {
     id: 'rc-01-method',
-    track: 'reading', subtest: 'RC', order: 50,
+    track: 'reading', subtest: 'RC', order: 51,
     title: 'Approaching the passage',
     summary: 'How to manage time, navigate line numbers, and read PME/Joint-Force prose without getting bogged down in jargon.',
     minutes: 8, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -683,7 +692,7 @@ export const CHAPTERS = [
   },
   {
     id: 'rc-02-main-idea',
-    track: 'reading', subtest: 'RC', order: 51,
+    track: 'reading', subtest: 'RC', order: 52,
     title: 'Main idea and author intent',
     summary: 'Distinguishing the thesis from supporting details, and determining what the author actually agrees with.',
     minutes: 12, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -691,7 +700,7 @@ export const CHAPTERS = [
   },
   {
     id: 'rc-03-details',
-    track: 'reading', subtest: 'RC', order: 52,
+    track: 'reading', subtest: 'RC', order: 53,
     title: 'Details and paragraph function',
     summary: 'Scanning for specific details and understanding why a paragraph is structured the way it is.',
     minutes: 10, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -699,7 +708,7 @@ export const CHAPTERS = [
   },
   {
     id: 'rc-04-vocabulary',
-    track: 'reading', subtest: 'RC', order: 53,
+    track: 'reading', subtest: 'RC', order: 54,
     title: 'Vocabulary in context',
     summary: 'Inferring word meaning from surrounding context when the word has multiple meanings.',
     minutes: 10, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -745,7 +754,7 @@ export const CHAPTERS = [
   // everything else stands alone the way most AI chapters do.
   {
     id: 'ps-01-astronomy',
-    track: 'science', subtest: 'PS', order: 54,
+    track: 'science', subtest: 'PS', order: 55,
     title: 'The solar system and the sky',
     summary: 'Planets, moons and comets; why the Earth has seasons; what causes an eclipse.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -754,7 +763,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ps-02-atomic-physics',
-    track: 'science', subtest: 'PS', order: 55,
+    track: 'science', subtest: 'PS', order: 56,
     title: 'Atoms, electrons and the periodic trends',
     summary: 'Protons, neutrons and mass number; what an electron does when it changes energy level; the trends that run across a period.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -763,7 +772,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ps-03-chemistry',
-    track: 'science', subtest: 'PS', order: 56,
+    track: 'science', subtest: 'PS', order: 57,
     title: 'States of matter and chemical change',
     summary: 'Solid, liquid, gas; how the periodic table is organised; telling a chemical change from a physical one.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -772,7 +781,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ps-04-electrical',
-    track: 'science', subtest: 'PS', order: 57,
+    track: 'science', subtest: 'PS', order: 58,
     title: 'Circuits, resistance and magnetism',
     summary: 'How current behaves in a series circuit, what changes a wire\'s resistance, and the link between electricity and magnetism.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -781,7 +790,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ps-05-light',
-    track: 'science', subtest: 'PS', order: 58,
+    track: 'science', subtest: 'PS', order: 59,
     title: 'Light, reflection and the spectrum',
     summary: 'What a light wave\'s properties actually determine, how reflection and refraction differ, and where visible light sits in the spectrum.',
     minutes: 13, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -790,7 +799,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ps-06-mechanics',
-    track: 'science', subtest: 'PS', order: 59,
+    track: 'science', subtest: 'PS', order: 60,
     title: 'Forces, friction and simple machines',
     summary: 'The from-zero chapter here, same role av-01/02 play for Aviation Information - everyday forces, not flight.',
     minutes: 13, bands: [1, 2, 3], prereqs: [], testOutPass: 4,
@@ -799,7 +808,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ps-07-sound',
-    track: 'science', subtest: 'PS', order: 60,
+    track: 'science', subtest: 'PS', order: 61,
     title: 'Sound waves and how they travel',
     summary: 'Compression and rarefaction, why sound is fastest in a solid, and what pitch actually depends on.',
     minutes: 10, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -808,7 +817,7 @@ export const CHAPTERS = [
   },
   {
     id: 'ps-08-thermodynamics',
-    track: 'science', subtest: 'PS', order: 61,
+    track: 'science', subtest: 'PS', order: 62,
     title: 'Heat, temperature and the laws of thermodynamics',
     summary: 'The three ways heat transfers, what the first law actually says, and what heating does to particles.',
     minutes: 10, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -864,7 +873,7 @@ export const CHAPTERS = [
   // real bank yet to draw a genuinely-contested example from.
   {
     id: 'sjt-01-method',
-    track: 'judgment', subtest: 'SJ', order: 62,
+    track: 'judgment', subtest: 'SJ', order: 63,
     title: 'How the subtest actually works',
     summary: 'Two questions per situation, back to back: MOST effective action, then LEAST. There is no penalty for guessing and no single "correct" answer key - your response is scored against the consensus of experienced officers.',
     minutes: 6, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -875,7 +884,7 @@ export const CHAPTERS = [
   },
   {
     id: 'sjt-02-integrity-professionalism',
-    track: 'judgment', subtest: 'SJ', order: 63,
+    track: 'judgment', subtest: 'SJ', order: 64,
     title: 'Integrity and professionalism',
     summary: 'Reporting the truth even when it is unwelcome, disclosing a personal conflict of interest before it becomes one, owning a mistake immediately rather than concealing it, and checking facts through the proper channel before acting on a suspicion.',
     minutes: 8, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -884,7 +893,7 @@ export const CHAPTERS = [
   },
   {
     id: 'sjt-03-leadership',
-    track: 'judgment', subtest: 'SJ', order: 64,
+    track: 'judgment', subtest: 'SJ', order: 65,
     title: 'Leadership',
     summary: 'Acting decisively at your actual level of authority - neither overstepping it nor abdicating it - holding a standard while reading the team\'s state honestly, sequencing safety before mission before paperwork under real pressure, and addressing a difficult personality directly and privately rather than avoiding it or confronting it in public.',
     minutes: 10, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -893,7 +902,7 @@ export const CHAPTERS = [
   },
   {
     id: 'sjt-04-resource-management',
-    track: 'judgment', subtest: 'SJ', order: 65,
+    track: 'judgment', subtest: 'SJ', order: 66,
     title: 'Resource management',
     summary: 'Ranking competing demands instead of trying to do everything or picking arbitrarily, routing a request through the correct chain rather than around it, and communicating what is actually achievable rather than over-promising or flatly refusing.',
     minutes: 8, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -902,7 +911,7 @@ export const CHAPTERS = [
   },
   {
     id: 'sjt-05-communication',
-    track: 'judgment', subtest: 'SJ', order: 66,
+    track: 'judgment', subtest: 'SJ', order: 67,
     title: 'Communication',
     summary: 'Delivering a hard message privately and specifically without embarrassing the other person, receiving criticism by seeking clarity instead of defending or deflecting, raising a genuine concern to a superior through reasoned explanation rather than staying silent or being insubordinate, and escalating to the person who can actually address it instead of accusing or acting on assumption.',
     minutes: 9, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -911,7 +920,7 @@ export const CHAPTERS = [
   },
   {
     id: 'sjt-06-innovation',
-    track: 'judgment', subtest: 'SJ', order: 67,
+    track: 'judgment', subtest: 'SJ', order: 68,
     title: 'Innovation',
     summary: 'Identifying and acting on an outdated process at the right scale of authority, and weighing a new idea\'s real upside against its real cost rather than a reflexive yes or no. The thinnest chapter in the sourced sample - see the design-record note above this array before writing its rows.',
     minutes: 6, bands: [2, 3, 4], prereqs: [], testOutPass: 4,
@@ -919,7 +928,7 @@ export const CHAPTERS = [
   },
   {
     id: 'sjt-07-mentoring',
-    track: 'judgment', subtest: 'SJ', order: 68,
+    track: 'judgment', subtest: 'SJ', order: 69,
     title: 'Mentoring',
     summary: 'Coaching a subordinate through a skill or follow-through gap instead of only directing or punishing, and making real time to develop someone without abandoning your own responsibilities.',
     minutes: 7, bands: [2, 3, 4], prereqs: [], testOutPass: 4,

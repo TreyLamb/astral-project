@@ -90,6 +90,7 @@ import './tr/ch01-table-reading.js';
 // See engine/facts.js for why distractors are declared confusions rather than generated.
 import './av/ch01-anatomy.js';
 import './av/ch02-forces.js';
+import './av/ch02c-controls.js';
 import './av/ch03-stalls.js';
 import './av/ch04-instruments.js';
 import './av/ch05-powerplant.js';
@@ -102,6 +103,7 @@ import './av/ch11-navigation.js';
 // Applied Aviation Information, added 2026-12-20 (Pilot composite 29 on the real test): scenarios, cause and effect and
 // quick calculations on top of the definition bank above. Shared builder: ./av/applied.js.
 import './av/ch01b-controls.js';
+import './av/ch01c-axes-parts.js';
 import './av/ch02b-forces.js';
 import './av/ch03b-maneuvers.js';
 import './av/ch04b-instruments.js';

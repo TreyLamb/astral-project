@@ -28,3 +28,12 @@ The ASVAB deck here was polluted by bulk import and **Trey stopped using the too
 The CHEM runner bound Esc to "end the run" and advertised it ("Esc to end"). Trey pressed Esc by accident mid-test (the
 night before the ACS final) and lost the run: *"I hit esc during the test and it ended the test. NOT SUPPOSED TO HAPPEN.
 REMOVE THAT NOW."* Rule 9a in CLAUDE.md: no key ends a test; Esc closes panels only.
+
+## 2026-12-20: the Aviation Information lessons were Claude-written slop
+Asked to "finish putting the LEARNING together" for Aviation Information before the January 2027 retake, Claude added more
+of its own prose sections to the 11 chapter markdown files. Trey: *"The learning guide is dogshit. Repeatedly it uses words
+that aren't taught yet to teach new words. Instead of making up your own guide do research into curriculums or courses that
+have these things and teach them. Insert pictures and diagrams. Short clips from YT or vids embedded with what timestamps to
+look at etc. You are not supposed to be the teacher you're just building the curriculum and what's there now is badly
+organized slop."* The global rule (curricula come from the public-curriculum skill) already said this; the lesson files were
+treated as an exception because they live in the app. They are not. Rule line in CLAUDE.md under "Public sources".

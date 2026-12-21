@@ -73,7 +73,7 @@ registerTemplate({
   subtest: 'AI',
   band: 2,
   name: 'Control input -> what the aircraft does, the surfaces, the axis',
-  concepts: ['primary-control-surfaces', 'axes-of-flight'],
+  concepts: ['primary-control-surfaces'],
   generate: (rng, h) => {
     const inp = h.pick(INPUTS);
     const c = h.pick(CONTROLLER);
@@ -122,7 +122,7 @@ registerTemplate({
   subtest: 'AI',
   band: 2,
   name: 'Wanted motion or surface position -> the control input',
-  concepts: ['primary-control-surfaces', 'axes-of-flight'],
+  concepts: ['primary-control-surfaces'],
   generate: (rng, h) => {
     const c = h.pick(CONTROLLER);
     const GOALS = [

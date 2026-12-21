@@ -1,206 +1,130 @@
 # Weather and performance
 
-**Weather is one of the four sections the official AFOQT Knowledge Check is divided into**, so it
-carries real weight. Two of the ten sampled official items are here, and both are common-sense
-questions with a physical reason behind them:
+A viewing and reading list. The clips are from Embry-Riddle, the National Weather Service and flight instructors; the
+readings are chapters 11 and 12 of the FAA **Pilot's Handbook of Aeronautical Knowledge** (FAA-H-8083-25C) and the FAA
+**Aviation Weather Handbook** (FAA-H-8083-28B), which goes further on high-altitude winds, rough air and ice.
 
-> *"Which weather condition is best for smooth flight?"* → cool and dry
-> *"It is best to land ___"* → into the wind
+## Step 1. The layers of the atmosphere
+![Watch 0:03-1:46: troposphere, tropopause, stratosphere and the layers above (Embry-Riddle)](youtube:1XtcqIv_EHs?start=3&end=106)
 
----
+<!-- span: chapter-12-weather-theory | Composition of the Atmosphere | Atmospheric Circulation -->
+**Read:** [Pilot's Handbook 12-2, "Composition of the Atmosphere"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=2).
 
-## Pressure systems: everything follows from up or down
+![Figure 12-2. Layers of the atmosphere. (FAA Pilot's Handbook, page 12-2)](/afoqt/av/av-08-weather/phak-12-2.png)
 
-| | Air motion | Rotation (northern hemisphere) | Weather |
-|---|---|---|---|
-| **High pressure** | **Descending** | Clockwise, outward | Fair — sinking air warms and dries, so cloud cannot form |
-| **Low pressure** | **Rising** | Counter-clockwise, inward | Poor — rising air cools, water condenses, you get weather |
+**New words:** troposphere, tropopause, stratosphere
 
-That is the whole logic. Sinking air = no cloud. Rising air = cloud, and often rain.
+**Mentioned before it is taught:** jet stream (step 4), clear air turbulence (step 9)
 
-Which is also why **cool and dry air flies smoothest**: it has neither the moisture to make cloud
-nor the heating that drives convection.
+## Step 2. Moisture, dew point, inversions and frost
+<!-- span: chapter-12-weather-theory | Inversion | Moisture and Temperature -->
+**Read:** [Pilot's Handbook 12-13, "Inversion"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=13).
 
-**Layers:** all weather is in the **troposphere**. The **tropopause** is the lid on top of it, and
-the **jet stream** lives there — a narrow ribbon of very strong wind flowing generally west to
-east. Above that, the **stratosphere** is stable and dry.
+<!-- span: chapter-12-weather-theory | Moisture and Temperature | Fog -->
+**Then:** [Pilot's Handbook 12-13 to 12-15, "Moisture and Temperature" through "Dew and Frost"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=13).
 
----
+**New words:** temperature inversion, relative humidity, dew point, frost
 
-## Fronts
+**Mentioned before it is taught:** radiation fog (step 5)
 
-| Front | Slope and speed | Weather |
-|---|---|---|
-| **Cold** | Steep, **fast** | Brief and violent — cumulus, thunderstorms — then rapid clearing |
-| **Warm** | Shallow, **slow** | Layered stratus, steady rain, hours of poor visibility |
-| **Stationary** | Neither air mass advances | Prolonged, unchanging conditions |
-| **Occluded** | A cold front **overtakes** a warm front, lifting the warm air off the surface | Mixed characteristics of both |
+## Step 3. High and low pressure
+![Watch 1:56-3:20: why air circulates, and which way it turns around highs and lows (Embry-Riddle)](youtube:1XtcqIv_EHs?start=116&end=200)
 
-Cold front = short and nasty. Warm front = long and grey. That contrast is the examinable part.
+![Watch 0:57-4:25: the weather a high brings and the weather a low brings (Pilot Institute)](youtube:5YfxvISIQas?start=57&end=265)
 
----
+<!-- span: chapter-12-weather-theory | Wind and Currents | Convective Currents -->
+**Read:** [Pilot's Handbook 12-7, "Wind and Currents" and "Wind Patterns"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=7).
 
-## Clouds
+<!-- span: chapter-12-weather-theory | Wind and Pressure Representation on Surface | Atmospheric Stability -->
+**Then:** [Pilot's Handbook 12-12, "Wind and Pressure Representation on Surface Weather Maps"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=12).
 
-Three shape words and two modifiers, which combine:
+**New words:** high pressure system, low pressure system, isobar
 
-- **Cirrus** — high, wispy, made of **ice crystals**. Often the first hint of an approaching warm
-  front.
-- **Stratus** — flat featureless layers, indicating **stable** air.
-- **Cumulus** — heaped and puffy, indicating **unstable** air and **turbulence**.
-- **nimbus** — this cloud is **producing precipitation**.
-- **alto-** — this cloud is at **middle** altitude (roughly 6,500–20,000 ft).
+## Step 4. The jet stream
+<!-- span: awh | 9.4 Jet Streams | 9.4.1 Direction of Wind Flow -->
+**Read:** [Aviation Weather Handbook 9-3, "Jet Streams"](https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf#page=112), the first paragraph.
 
-So *cumulonimbus* is a heaped cloud that is raining: a thunderstorm.
+**New words:** jet stream
 
----
+## Step 5. Fog
+![Watch 0:28-3:50: radiation, advection, upslope and steam fog (Pilot Institute)](youtube:_JqvZv6QGM0?start=28&end=230)
 
-## Fog, by how it forms
+<!-- span: chapter-12-weather-theory | Fog | Clouds -->
+**Read:** [Pilot's Handbook 12-15, "Fog"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=15).
 
-| Fog | Formed by |
-|---|---|
-| **Radiation** | Clear, calm nights — the ground cools the air above it to its dew point |
-| **Advection** | Moist air moving **horizontally** over a colder surface. Needs wind to persist |
-| **Upslope** | Moist air pushed **up** terrain, cooling by expansion |
-| **Steam** | Cold dry air moving over much **warmer water** |
+**Mentioned before it is taught:** stratus cloud (step 6)
 
-The **dew point** is the temperature at which air becomes saturated. When temperature and dew
-point converge to within a few degrees, expect cloud, fog or precipitation.
+**New words:** fog, radiation fog, advection fog, upslope fog, steam fog
 
-A **temperature inversion** is a layer where temperature *rises* with height — it traps haze and
-pollutants underneath.
+## Step 6. Clouds
+![Watch 0:22-4:45: cirrus, cumulus, stratus and nimbus, and the alto prefix for middle-level clouds (National Weather Service)](youtube:FMagDRCpJ14?start=22&end=285)
 
----
+<!-- span: chapter-12-weather-theory | Clouds | Ceiling -->
+**Read:** [Pilot's Handbook 12-15 to 12-17, "Clouds"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=15).
 
-## Thunderstorms and turbulence
+**Mentioned before it is taught:** wind shear (step 9)
 
-Three stages, and the middle one is the dangerous one:
+![Figure 12-22. Basic cloud types. (FAA Pilot's Handbook, page 12-16)](/afoqt/av/av-08-weather/phak-12-22.png)
 
-1. **Cumulus** — building; **updraughts only**.
-2. **Mature** — **the most dangerous stage**, when updraughts and downdraughts coexist. The tell
-   is that **precipitation reaches the ground**, which means a downdraught now exists alongside
-   the updraught, and the shear between them is what destroys aircraft.
-3. **Dissipating** — **downdraughts** dominate as the cell rains itself out.
+**New words:** cirrus cloud, cumulus cloud, stratus cloud, prefix alto, prefix or suffix nimbus, cumulonimbus
 
-Named hazards:
+## Step 7. Air masses and fronts
+![Watch 0:00-2:15: air masses, then warm, cold, stationary and occluded fronts (Embry-Riddle)](youtube:o4lg8UfY5DM?start=0&end=135)
 
-- **Wind shear** — a sudden change of wind speed or direction over a short distance.
-- **Microburst** — a small, intense column of sinking air with a violent surface outflow.
-- **Clear air turbulence** — at altitude near the jet stream, with **no cloud to warn you**.
-- **Convective turbulence** — rising columns from unevenly heated ground (the afternoon bumps).
-- **Mechanical turbulence** — wind disrupted by terrain, buildings, trees.
+<!-- span: chapter-12-weather-theory | Air Masses | Thunderstorms -->
+**Read:** [Pilot's Handbook 12-17 to 12-21, "Air Masses" and "Fronts"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=17).
 
----
+![Figure 12-24. Common chart symbology to depict weather front location. (FAA Pilot's Handbook, page 12-19)](/afoqt/av/av-08-weather/phak-12-24.png)
 
-## Icing
+![Figure 12-25. Warm front cross-section with surface weather chart depiction and associated METAR. (FAA Pilot's Handbook, page 12-19)](/afoqt/av/av-08-weather/phak-12-25.png)
 
-| Ice | Looks like | Forms from |
-|---|---|---|
-| **Clear** | Smooth, transparent, **heavy**, hard to shed | Large supercooled droplets that flow back before freezing |
-| **Rime** | White, rough, **brittle**, opaque | Small droplets freezing on contact |
-| **Mixed** | Both at once | Both |
+![Figure 12-26. Cold front cross-section with surface weather chart depiction and associated METAR. (FAA Pilot's Handbook, page 12-21)](/afoqt/av/av-08-weather/phak-12-26.png)
 
-> ⚠ **Frost must be removed before flight** — and *not* because of its weight, which is
-> negligible. It is the **roughness**. Frost disrupts the airflow enough to stop the wing lifting
-> at all on the takeoff roll.
+**New words:** air mass, warm front, cold front, stationary front, occluded front
 
----
+## Step 8. Turbulence
+<!-- span: chapter-12-weather-theory | Convective Currents | Low-Level Wind Shear -->
+**Read:** [Pilot's Handbook 12-7 to 12-10, "Convective Currents" and "Effect of Obstructions on Wind"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=7).
 
-## ⭐ Density altitude
+<!-- span: awh | 19.2.1 Convective Turbulence | 19.2.1.1 Thunderstorms -->
+<!-- span: awh | 19.2.2 Mechanical Turbulence | 19.2.2.1 Mountain Waves -->
+<!-- span: awh | 19.2.3.2 Clear-Air Turbulence (CAT) | 19.2.3.2.1 CAT Discussion -->
+**Then:** [Aviation Weather Handbook 19-2 to 19-6: "Convective Turbulence", "Mechanical Turbulence" and "Clear-Air Turbulence"](https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf#page=234).
 
-**Density altitude is pressure altitude corrected for temperature, and it is the number that
-governs how the aircraft actually performs.**
+**Mentioned before it is taught:** microburst (step 9)
 
-Three altitudes, kept straight:
+**New words:** convective turbulence, mechanical turbulence, clear air turbulence
 
-- **True altitude** — the real height above mean sea level.
-- **Pressure altitude** — what the altimeter reads with **29.92** set.
-- **Density altitude** — pressure altitude corrected for **non-standard temperature**.
+## Step 9. Thunderstorms, microbursts and wind shear
+![Watch 0:02-1:50: the cumulus, mature and dissipating stages of a thunderstorm (Aviation Weather)](youtube:RKzu-0JgKaI?start=2&end=110)
 
-**Hot, high and humid all raise density altitude**, and thin air degrades everything at once: the
-wing makes less lift, the engine draws less air, and the propeller has less to bite on. The
-result is a **longer takeoff roll and a reduced rate of climb**.
+<!-- span: chapter-12-weather-theory | Thunderstorms | Hazards -->
+**Read:** [Pilot's Handbook 12-22, "Thunderstorms"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=22).
 
-> ⚠ **Humid air is LESS dense than dry air.** This is the one people get backwards, so it is the
-> one that gets asked. A water molecule is lighter than the nitrogen or oxygen it displaces, so
-> moist air weighs *less* — which is exactly why humidity hurts performance rather than helping.
+![Figure 12-28. Life cycle of a thunderstorm. (FAA Pilot's Handbook, page 12-23)](/afoqt/av/av-08-weather/phak-12-28.png)
 
----
+![Watch 0:00-3:45: what a microburst is, and the headwind, downdraft and tailwind a pilot meets flying through one (Part Time Pilot)](youtube:ajaZA8tV7MY?start=0&end=225)
 
-## Weather as numbers
+<!-- span: chapter-12-weather-theory | Low-Level Wind Shear | Wind and Pressure Representation on Surface -->
+**Then:** [Pilot's Handbook 12-11 and 12-12, "Low-Level Wind Shear"](https://www.faa.gov/sites/faa.gov/files/14_phak_ch12.pdf#page=11).
 
-- **Standard lapse rate:** about **2 degrees C per 1,000 feet**. A 20 C sea-level day is about 8 C at 6,000 feet.
-- **Freezing level:** surface temperature divided by 2, in thousands of feet. 14 C at the surface puts 0 C about 7,000 feet
-  up.
-- **Cloud base:** the temperature-dew point spread closes about **2.5 C (4.4 F) per 1,000 feet**. Spread 10 C -> bases
-  about 4,000 feet above the ground.
+**New words:** cumulus stage, mature stage, dissipating stage, microburst, wind shear
 
-## Stable versus unstable air
+## Step 10. Ice on the airplane
+![Watch 0:00-1:00: why ice on the airframe hurts all four forces (FlightInsight)](youtube:WJjFYRUQ9OU?start=0&end=60)
 
-| | Stable | Unstable |
-|---|---|---|
-| Clouds | Stratiform (layers) | Cumuliform (heaps) |
-| Precipitation | Steady | Showers |
-| Air | Smooth | Turbulent |
-| Visibility | Poor (haze, smoke) | Good, outside the showers |
+<!-- span: awh | 20.3.1 Rime Icing | 20.3.2.1 Supercooled Large Drops (SLD) -->
+<!-- span: awh | 20.3.3 Mixed Icing | 20.3.4 Icing Factors -->
+**Read:** [Aviation Weather Handbook 20-2 and 20-3, "Rime Icing", "Clear Icing" and "Mixed Icing"](https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf#page=244).
 
-The **smoothest flight** is in **cool, dry** air (an official OATTS item).
+**New words:** rime ice, clear ice, mixed ice
 
-## Fronts and pressure
+## Step 11. Density altitude and performance
+![Watch 0:00-3:35: true, pressure and density altitude, and what heat, height and humidity do to performance (FlightInsight)](youtube:cFnQFeOZzNc?start=0&end=215)
 
-- **Cold front:** fast and steep - a narrow line of cumulonimbus, heavy showers, gusts. After it: colder, pressure
-  rising, wind shifting, clearer.
-- **Warm front:** slow and shallow - a wide area of stratus, steady rain, low ceilings and fog; freezing rain is possible
-  in the cold air underneath.
-- **Occluded front:** a faster cold front has caught a warm front.
-- Northern Hemisphere: **clockwise and outward around a high**, counterclockwise and inward around a low.
+<!-- span: chapter-11-aircraft-performance | Density Altitude | Performance -->
+**Read:** [Pilot's Handbook 11-3 to 11-5, "Density Altitude" through "Effect of Humidity on Density"](https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf#page=3).
 
-## Fog by situation
+![Figure 11-4. Density altitude chart. (FAA Pilot's Handbook, page 11-4)](/afoqt/av/av-08-weather/phak-11-4.png)
 
-| Situation | Fog |
-|---|---|
-| Clear, calm night, moist air over land | **Radiation** |
-| Wind carrying warm moist air over a cold surface (coasts) | **Advection** |
-| Wind pushing moist air up rising terrain | **Upslope** |
-| Rain falling through cooler air | **Precipitation-induced** |
-| Cold air moving over warmer water | **Steam** |
-
-## Icing, storms and microbursts
-
-- **Clear ice:** large supercooled drops, freezes slowly into a hard glossy sheet. **Rime:** small drops, freezes
-  instantly, rough and milky. **Freezing rain** means warmer air lies **above**.
-- **A thunderstorm needs** moisture, unstable air and a lifting action. Stages: **cumulus** (updrafts), **mature** (rain
-  reaches the ground, up and down drafts, most violent), **dissipating** (downdrafts).
-- **Microburst on approach:** first a **headwind** (airspeed up), then the **downdraft**, then a **tailwind** (airspeed
-  drops sharply) - just when the aircraft is low and slow.
-
-## Density altitude, cause and effect
-
-**High, hot and humid** all raise density altitude, and so does falling pressure. Higher density altitude always means
-**worse performance**: longer takeoff roll, lower climb rate, less power. Cold, dry, high-pressure air is the opposite.
-Density altitude is **pressure altitude corrected for nonstandard temperature**.
-
-### Working it out
-
-1. **Standard (ISA) temperature** is **15 C at sea level** and falls about **2 C per 1,000 feet**. At 6,000 feet it
-   is 15 - 12 = **3 C**.
-2. Compare the real temperature with that standard.
-3. Add about **120 feet of density altitude per degree above standard** (subtract per degree below).
-
-Example: pressure altitude 5,000 feet, 25 C. Standard there is 5 C, so the day is 20 degrees hot.
-20 x 120 = 2,400, so density altitude is about **7,400 feet**. Using 15 C as standard at altitude is the classic slip.
-
----
-
-## Before you move on
-
-- [ ] High = descending air = good weather. Low = rising = bad. Instantly.
-- [ ] Cold front is fast and violent; warm front is slow and grey.
-- [ ] Cirrus/stratus/cumulus, plus what *nimbus* and *alto-* add.
-- [ ] The four fogs by their formation mechanism.
-- [ ] The **mature** stage is the dangerous one, and rain on the ground is the tell.
-- [ ] Clear ice versus rime ice; frost is a **roughness** problem, not a weight one.
-- [ ] Hot, high and **humid** all worsen performance — and you can say why humid does.
-- [ ] Lapse rate, freezing level and cloud base in your head.
-- [ ] Stable versus unstable air; each front; each fog by situation; the microburst sequence.
-- [ ] Standard temperature at any altitude, and density altitude at about 120 feet per degree above standard.
+**New words:** high density altitude, humid air, cool and dry air

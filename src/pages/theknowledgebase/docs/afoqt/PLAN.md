@@ -40,6 +40,21 @@ and know exactly where to pick up. Update it at the end of every working block.
 > (`ai-landing-gear`, chapter 1). ⚠ The pamphlet airforce.com serves is the old Form S edition. ✂️ Not built:
 > weather reports (METAR, TAF, PIREP, SIGMET, AIRMET), named by one uncited prep site and absent from Barron's.
 >
+> **2026-12-21: the 12 Aviation Information lessons were rebuilt as curricula of public sources** (Trey: the old ones were
+> "badly organized slop" that used words before teaching them; rule in `../../CLAUDE.md`, story in `../../LESSONS.md`).
+> Each step is now a YouTube clip with start and end times (embedded, `youtube:ID?start=&end=` in the markdown), an exact page
+> range in an FAA handbook (PHAK, Airplane Flying Handbook, Helicopter Flying Handbook, Aviation Weather Handbook), the AIM,
+> 14 CFR on Cornell LII, NASA, DAFI 16-401 or Bowditch, and the handbook's own figures (`public/afoqt/av/<chapter>/`).
+> Chapter 1 was split: `av-02b-controls` (flight controls, trim, flaps) is new, with templates `ch02c-controls.js` and
+> `ch01c-axes-parts.js`. AI is now 116 templates (21 parametric), per `subtestInventory('AI')`. Lesson minutes were reset to
+> the real clip time plus about 4 minutes a reading (30 to 120 per chapter). **How the order is proven:** the scratchpad tools
+> are not in the repo; the checker reads every `**New words:**` line and `<!-- span -->` / `<!-- page -->` comment (hidden by
+> `skipHtml`) and fails on any term used before the step that teaches it, with `**Mentioned before it is taught:**` for the
+> few honest forward references. Gaps: no definition source for fairing; chapter 10 (MDS) clips are explainer channels whose
+> letters were checked against DAFI 16-401; the popular-names list used is DoD 4120.15-L 2004 (the current one is on a .mil
+> site that blocks downloads); METAR/TAF still not built. Sources and the reading list: Drive
+> `_LearningSources/sources/aviation.md` and `curricula/afoqt-aviation-information.md`.
+>
 > **2026-10-25 (same debrief, second half).** Trey: no unit conversions he did not already know in his head (maybe feet to miles); "work load" questions
 > on worker speeds and headcount that he still missed even though the bank had one; he did badly on the PILOT-related sections (Pilot = MK + TR + IC + AI) and wants
 > general aviation knowledge up. **Findings:** (1) AR had ONE work-rate generator (~64 stems) and a code comment claiming work-rate is in "no official AFOQT

@@ -221,6 +221,46 @@ registerFacts([
     term: 'high wing loading', gloss: 'gives a smoother ride in turbulence but a higher stall speed',
     confusions: ['av-ld-ratio', 'av-ground-effect'],
   },
+  // Wing shape (dihedral, washout, sweep, aspect ratio, wing loading) moved here from chapter 1 on 2026-12-20: each one is
+  // explained by lift, stability or the stall, which chapter 1 has not taught yet.
+  {
+    id: 'av-dihedral', chapter: 'av-02-forces', concepts: ['wing-performance'], band: 3,
+    term: 'dihedral', gloss: 'is the upward angle of the wings from root to tip, which gives lateral stability',
+    recallStem: 'What is the upward angle of the wings from root to tip called?',
+    confusions: ['av-anhedral', 'av-sweep', 'av-washout'],
+  },
+  {
+    id: 'av-anhedral', chapter: 'av-02-forces', concepts: ['wing-performance'], band: 3,
+    term: 'anhedral', gloss: 'is the downward angle of the wings from root to tip',
+    why: 'Anhedral angles DOWN from root to tip; dihedral angles UP. Dihedral is the one that gives lateral stability, which is why almost every light aircraft has it.',
+    recallStem: 'What is a downward wing angle from root to tip called?',
+    confusions: ['av-dihedral', 'av-sweep', 'av-washout'],
+  },
+  {
+    id: 'av-washout', chapter: 'av-02-forces', concepts: ['wing-performance'], band: 3,
+    term: 'washout', gloss: 'twists the wing so the tip has a lower angle of incidence than the root, so the root stalls first',
+    recallStem: 'Which wing feature makes the root stall before the tip so the ailerons stay effective?',
+    confusions: ['av-dihedral', 'av-anhedral', 'av-sweep'],
+    why: 'If the tip stalled first you would lose aileron authority exactly when you needed it. Washout guarantees the root lets go first.',
+  },
+  {
+    id: 'av-sweep', chapter: 'av-02-forces', concepts: ['wing-performance'], band: 3,
+    term: 'wing sweep', gloss: 'angles the wings rearward to delay the drag rise as an aircraft approaches the speed of sound',
+    recallStem: 'Which wing shape delays the transonic drag rise?',
+    confusions: ['av-dihedral', 'av-anhedral', 'av-aspect-ratio'],
+  },
+  {
+    id: 'av-aspect-ratio', chapter: 'av-02-forces', concepts: ['wing-performance'], band: 3,
+    term: 'the aspect ratio', gloss: 'is wingspan divided by average chord - a long thin wing has a high one and less induced drag',
+    recallStem: 'Which wing measurement is span divided by average chord?',
+    confusions: ['av-sweep', 'av-dihedral', 'av-wing-loading-ref'],
+  },
+  {
+    id: 'av-wing-loading-ref', chapter: 'av-02-forces', concepts: ['wing-performance'], band: 3,
+    term: 'wing loading', gloss: 'is aircraft weight divided by wing area',
+    recallStem: 'Which measurement is aircraft weight divided by wing area?',
+    confusions: ['av-aspect-ratio', 'av-sweep'],
+  },
 ]);
 
 export default [

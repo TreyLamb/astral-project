@@ -1,141 +1,93 @@
 # V-speeds and rotary-wing
 
-Pure flashcard territory, and the shortest path to points in the whole subtest. There is nothing
-to reason out here — a fixed list of abbreviations with fixed meanings, asked directly. Read this
-once, then drill it.
+A viewing and reading list. The airplane half is chapter 8 of the FAA **Pilot's Handbook of Aeronautical Knowledge**
+(FAA-H-8083-25C) with a flight instructor's walk-through of each speed. The helicopter half is the FAA **Helicopter
+Flying Handbook** (FAA-H-8083-21B) with clips from helicopter instructors, one of them an Army instructor pilot.
 
----
+## Step 1. The colored arcs on the airspeed indicator
+![Watch 7:46-8:09: what the green, white and yellow arcs and the red line mean (Embry-Riddle)](youtube:kdFGbUouE_4?start=466&end=489)
 
-## The V-speeds
+<!-- span: chapter-8-flight-instruments | Airspeed Indicator Markings | Other Airspeed Limitations -->
+**Read:** [Pilot's Handbook 8-9, "Airspeed Indicator Markings"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=9).
 
-**The six every pilot quotes from memory:**
+![Figure 8-8. Single engine airspeed indicator (ASI). (FAA Pilot's Handbook, page 8-9)](/afoqt/av/av-09-vspeeds-rotary/phak-8-8.png)
 
-| Speed | Meaning |
-|---|---|
-| **Vs0** | Stall speed, **landing configuration** — flaps and gear out |
-| **Vs1** | Stall speed, **clean** |
-| **Vr** | **Rotation** — raise the nosewheel on takeoff |
-| **Vx** | Best **angle** of climb — most height per unit of **distance** |
-| **Vy** | Best **rate** of climb — most height per unit of **time** |
-| **Vne** | **Never exceed** |
+**New words:** white arc, green arc, yellow arc, red line, bottom of the white arc, bottom of the green arc, Vfe, Vno, Vne
 
-> **Vx versus Vy** is asked constantly. **X for obstacle**: Vx is what clears the trees at the end
-> of the runway, gaining the most height in the least *ground*. Vy gets you high fastest but uses
-> more distance doing it.
+## Step 2. The V-speeds, one at a time
+![Watch 0:29-4:40: Vso, Vs1, Vfe, Vx, Vy, Va, Vno and Vne, with a Cessna 172 as the example (Cam Carr)](youtube:a2FYmme6KEk?start=29&end=280)
 
-**The configuration and structural limits:**
+![Watch 4:39-5:30: Vr, the speed at which a larger airplane lifts its nose for takeoff (Cam Carr)](youtube:a2FYmme6KEk?start=279&end=330)
 
-| Speed | Meaning |
-|---|---|
-| **Va** | **Maneuvering** — below this, full control deflection stalls the wing before it breaks the airframe |
-| **Vfe** | Maximum speed with **flaps extended** |
-| **Vle** | Maximum speed with the gear already **extended** |
-| **Vlo** | Maximum speed for **operating** the gear — raising or lowering it |
-| **Vno** | Maximum **structural cruising** speed — exceed only in smooth air |
+**New words:** Vx, Vy, Va, Vr
 
-> **Vle versus Vlo:** **E** for *extended* (already down), **O** for *operating* (moving). Vlo is
-> usually the **lower** of the two, because swinging the doors and legs into the airflow is harder
-> on the structure than sitting there with them down.
+## Step 3. The speeds that are not painted on the dial
+<!-- span: chapter-8-flight-instruments | Other Airspeed Limitations | Instrument Check -->
+**Read:** [Pilot's Handbook 8-9 and 8-10, "Other Airspeed Limitations"](https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf#page=9).
 
----
+**New words:** Vle, Vlo
 
-## ⭐ The arcs are the same facts, drawn
+## Step 4. How a helicopter is flown, and why it has a tail rotor
+![Figure 6-3. Helicopter flight control system. (FAA Pilot's Handbook, page 6-2)](/afoqt/av/av-09-vspeeds-rotary/phak-6-3.png)
 
-The airspeed indicator is not a separate topic — it is a picture of the list above. Every arc
-boundary **is** a V-speed, which is why learning them together is far more efficient than
-learning nine separate things.
+![Watch 0:59-4:00: the collective, the cyclic and the anti-torque pedals (Potato Pilot)](youtube:Ygu2ioUghnY?start=59&end=240)
 
-| Marking | Range | Meaning |
-|---|---|---|
-| **White arc** | **Vs0 → Vfe** | Flap operating range |
-| **Green arc** | **Vs1 → Vno** | Normal operating range |
-| **Yellow arc** | **Vno → Vne** | Caution — smooth air only |
-| **Red line** | at **Vne** | Never exceed |
+![Watch 0:00-2:15: why the body of a helicopter tries to spin, and how the tail rotor stops it (Ryan Dale)](youtube:EKLFc_mK10g?start=0&end=135)
 
-Two consequences that get asked directly:
+<!-- span: hfh_ch03 | Collective Pitch Control | Chapter Summary -->
+**Read:** [Helicopter Flying Handbook 3-2 to 3-5, "Collective Pitch Control" through "Antitorque Pedals"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch03.pdf#page=2).
 
-- The **bottom of the white arc** is the stall speed with flaps and gear **extended** (Vs0).
-- The **bottom of the green arc** is the stall speed **clean** (Vs1).
+**New words:** collective, cyclic, anti-torque pedals, twist grip throttle, tail rotor
 
-The bottom of the white arc is always lower than the bottom of the green, because flaps lower
-your stall speed. That is what flaps are for.
+**Mentioned before it is taught:** translational lift (step 6)
 
----
+## Step 5. Dissymmetry of lift
+![Watch 1:41-5:05: why the advancing blade makes more lift than the retreating blade (Helicopter Lessons in 10 Minutes or Less)](youtube:Cv74zHSLQ7A?start=101&end=305)
 
-## Rotary-wing
+<!-- span: hfh_ch02 | Dissymmetry of Lift | Translational Lift -->
+**Read:** [Helicopter Flying Handbook 2-20, "Dissymmetry of Lift"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch02.pdf#page=20).
 
-The Air Force flies helicopters, so this appears. Only the controls and a handful of named
-phenomena are ever asked.
+![Figure 2-37. The combined upward flapping (reduced lift) of the advancing blade and downward flapping (increased lift) of the retreating blade equalizes lift across the main rotor disk, counteracting dissymmetry of lift. (FAA Helicopter Flying Handbook, page 2-21)](/afoqt/av/av-09-vspeeds-rotary/hfh-2-37.png)
 
-**The controls:**
+**Mentioned before it is taught:** retreating blade stall (step 7)
 
-| Control | What it does |
-|---|---|
-| **Collective** | Changes the pitch of **all** rotor blades **together** — climb and descent |
-| **Cyclic** | **Tilts the rotor disc** — forward, back and sideways movement |
-| **Anti-torque pedals** | Vary **tail rotor** thrust — control heading |
-| **Twist grip** | Throttle, mounted on the collective — sets engine RPM |
+**New words:** dissymmetry of lift
 
-The **tail rotor** exists to oppose the **torque** of the main rotor. Without it the fuselage
-would simply spin the other way.
+## Step 6. Hovering, ground effect and translational lift
+<!-- span: hfh_ch02 | In Ground Effect (IGE) | Rotor Blade Angles -->
+**Read:** [Helicopter Flying Handbook 2-12, "In Ground Effect" and "Out of Ground Effect"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch02.pdf#page=12).
 
-**The phenomena:**
+<!-- span: hfh_ch02 | Translational Lift | Effective Translational Lift (ETL) -->
+**Then:** [Helicopter Flying Handbook 2-21, "Translational Lift"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch02.pdf#page=21).
 
-- **Autorotation** — after an engine failure, airflow *up* through the rotor keeps it turning. The
-  helicopter equivalent of gliding: the rotor becomes a windmill, and the energy stored in it is
-  spent to cushion the landing.
-- **Translational lift** — the extra efficiency gained as the helicopter accelerates forward into
-  undisturbed air.
-- **Ground effect** — hovering close to the surface needs less power.
-- **Dissymmetry of lift** — in forward flight the advancing blade sees more airflow than the
-  retreating one, so the disc is unbalanced.
-- **Retreating blade stall** — the consequence of the above, and **the thing that limits a
-  helicopter's forward speed**.
-- **Vortex ring state** (settling with power) — descending vertically into your own downwash and
-  losing lift. **Recovery is forward cyclic** to fly out into clean air; pulling more collective
-  makes it worse, which is why it catches people.
+![Figure 2-40. An airflow pattern at a speed of 10–15 knots. At this increased airspeed, the airflow continues to become more horizontal. The leading edge of the downwash pattern is being overrun and is well back under the nose of the helicopter. (FAA Helicopter Flying Handbook, page 2-22)](/afoqt/av/av-09-vspeeds-rotary/hfh-2-40.png)
 
----
+**Mentioned before it is taught:** vortex ring state (step 9)
 
-## Reading an airspeed indicator
+**New words:** hovering in ground effect, translational lift
 
-Given the arcs, every V-speed is an arc end: white 45-100, green 52-140, yellow 140-175, red line 175 means **Vso 45,
-Vfe 100, Vs1 52, Vno 140, Vne 175**. The flap range is the white arc, the normal range the green arc, and the caution
-range (smooth air only) the yellow arc.
+## Step 7. Retreating blade stall
+![Watch 0:38-3:35: what retreating blade stall is, what makes it likely, and the recovery (Helicopter Online Ground School)](youtube:-Y8GHji7cLA?start=38&end=215)
 
-**Turbulence:** slow to **Va or below**, so a gust stalls the wing before it can break it. Va gets **lower** as the
-aircraft gets lighter. Larger aircraft add **V1** (takeoff decision speed, before Vr) and **V2** (takeoff safety speed).
+<!-- span: hfh_ch11 | Retreating Blade Stall | Ground Resonance -->
+**Read:** [Helicopter Flying Handbook 11-10, "Retreating Blade Stall"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch11.pdf#page=10).
 
-## Helicopter controls and aerodynamics, applied
+**New words:** retreating blade stall
 
-| Control | Does |
-|---|---|
-| **Cyclic** | Tilts the rotor disc; the helicopter moves the way it tilts |
-| **Collective** | Changes all main-blade pitch together: up = climb, down = descend. The throttle twists on its grip |
-| **Pedals** | Change tail-rotor pitch to yaw the nose |
+## Step 8. Autorotation
+![Watch 0:38-4:50: rotor blades turned by air flowing up through them, and how the pilot enters, flares and lands (Helicopter Lessons in 10 Minutes or Less)](youtube:dCtIGYSH7Ao?start=38&end=290)
 
-- **More collective = more torque.** In a helicopter whose rotor turns counterclockwise (seen from above), the nose swings
-  right, so the pilot adds **left pedal**.
-- **Autorotation:** collective down; air flowing up through the rotor during the descent keeps it turning after an engine
-  failure. The pilot flares to cushion the landing.
-- **Effective translational lift:** around 16-24 knots the rotor flies out of its own downwash into clean air and becomes
-  more efficient.
-- **In ground effect:** within about one rotor diameter of the surface, a hover takes less power.
-- **Dissymmetry of lift:** the advancing blade meets the air faster than the retreating blade; flapping evens it out.
-  Too fast, and the retreating blade stalls.
-- **Gyroscopic precession:** a force on the disc takes effect 90 degrees later in the rotation.
-- **Coriolis effect:** a blade flapping up moves its mass toward the hub and speeds up, like a skater pulling in her arms.
-- The pilot in command of a helicopter usually sits on the **right**.
+<!-- span: hfh_ch02 | Autorotation | Autorotation (Forward Flight) -->
+**Read:** [Helicopter Flying Handbook 2-25 and 2-26, "Autorotation"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch02.pdf#page=25).
 
----
+![Figure 2-47. Blade regions during autorotational descent. (FAA Helicopter Flying Handbook, page 2-26)](/afoqt/av/av-09-vspeeds-rotary/hfh-2-47.png)
 
-## Before you move on
+**New words:** autorotation
 
-- [ ] All eleven V-speeds, cold.
-- [ ] **Vx clears the obstacle; Vy climbs fastest.**
-- [ ] **Vle** = extended, **Vlo** = operating, and Vlo is usually lower.
-- [ ] You can draw the four markings and say which V-speed each boundary is.
-- [ ] Collective / cyclic / pedals, and which does what.
-- [ ] Autorotation, translational lift, retreating blade stall, vortex ring state.
-- [ ] Read any V-speed or range off a described airspeed indicator.
-- [ ] Cyclic, collective and pedals; torque and the pedal that counters it; autorotation and translational lift.
+## Step 9. Vortex ring state
+![Watch 1:31-4:03: the helicopter settling into its own downwash (Helicopter Lessons in 10 Minutes or Less)](youtube:P30SyNldEy4?start=91&end=243)
+
+<!-- span: hfh_ch11 | Vortex Ring State | Retreating Blade Stall -->
+**Read:** [Helicopter Flying Handbook 11-9, "Vortex Ring State"](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/hfh_ch11.pdf#page=9).
+
+**New words:** vortex ring state

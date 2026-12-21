@@ -272,6 +272,12 @@ pages from universities and professionals by direct link instead of writing the 
 his enrolled courses the professor's own material stays first; public sources are linked as a supplement (for example from a
 reference sheet or lesson), never swapped in for what the class assigns.
 
+- (2026-12-20) **AFOQT lessons are curricula built from public sources, not lessons Claude writes.** Each chapter is a sequence of
+  real material (FAA handbook sections and figures, university or ground-school courses, YouTube clips with the exact start and end
+  times), with Claude's words limited to order and one-line framing. **Never use a term before the lesson has taught it.** Check
+  the order term by term. Trey: *"Repeatedly it uses words that aren't taught yet to teach new words … You are not supposed to be
+  the teacher you're just building the curriculum."*
+
 ## ℹ️ AFROTC is NOT part of TKB any more (moved 2026-10-25)
 
 Trey, 2026-10-25: *"Get all of my AFROTC stuff out of TKB AND into the AFROTC page itself."* AFROTC is coursework, not an

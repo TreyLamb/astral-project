@@ -1,171 +1,107 @@
 # The four forces and the wing
 
-Two of the Air Force's own sample questions come straight out of this chapter:
+A reading and viewing list. The clips come from flight schools (Embry-Riddle Aeronautical University, King Schools,
+FLY8MA) and the Smithsonian; the readings are NASA's Beginner's Guide and the FAA **Pilot's Handbook of Aeronautical
+Knowledge** (FAA-H-8083-25C). Watch each clip only between the times given.
 
-> *"The rearward retarding force of airplane drag is opposed by ___"* → thrust
-> *"The angle formed by the chord of an airfoil and the direction of the relative wind is called
-> the ___"* → angle of attack
+## Step 1. The four forces in balance
+![Watch 0:16-1:46: the four forces, and the shape of a wing (Smithsonian National Air and Space Museum)](youtube:zKSNudPl9UI?start=16&end=106)
 
-Both are vocabulary questions wearing physics clothing. You are not being asked to calculate
-anything — you are being asked which word names which thing.
+![Watch 0:03-0:56: lift equals weight and thrust equals drag in steady flight (Embry-Riddle)](youtube:5O-j0w-h7v0?start=3&end=56)
 
----
+![Figure 5-1. Relationship of forces acting on an aircraft. (FAA Pilot's Handbook, page 5-2)](/afoqt/av/av-02-forces/phak-5-1.png)
 
-## The four forces, as two opposing pairs
+**New words:** airfoil, air pressure, bernoulli, straight-and-level unaccelerated flight, heading, altitude, airspeed
 
-| Force | Direction | Opposed by |
-|---|---|---|
-| **Lift** | Up | Weight |
-| **Weight** | Down | Lift |
-| **Thrust** | Forward | Drag |
-| **Drag** | Rearward | Thrust |
+## Step 2. The airfoil and its angles
+![Watch 1:10-2:29: leading edge, trailing edge, chord line, relative wind, angle of attack (Embry-Riddle)](youtube:5O-j0w-h7v0?start=70&end=149)
 
-In **straight-and-level unaccelerated flight**, lift equals weight and thrust equals drag. All
-four in balance.
+![Figure 4-5. Typical airfoil section. (FAA Pilot's Handbook, page 4-7)](/afoqt/av/av-02-forces/phak-4-5.png)
 
-> ⚠ **A climb does not come from extra lift.** This is the most common wrong belief in the whole
-> subject. In a steady climb, lift is actually slightly *less* than weight. What buys you the
-> climb is **surplus thrust** — power you are not spending on going forward. A climb is a power
-> problem, not a lift problem.
+![Watch 0:03-0:56: angle of incidence versus angle of attack (flight-club)](youtube:AUmL8mIUxyc?start=3&end=56)
 
----
+**New words:** leading edge, trailing edge, chord line, flight path, relative wind, angle of attack, pitch attitude, angle of incidence
 
-## The shape of a wing
+## Step 3. How a wing makes lift
+![Watch 2:42-6:20: Newton and Bernoulli together, the venturi, what controls lift (Embry-Riddle)](youtube:5O-j0w-h7v0?start=162&end=380)
 
-| Term | What it means |
-|---|---|
-| **Airfoil** | Any surface shaped to make a useful force from moving air |
-| **Chord line** | Straight line, leading edge to trailing edge |
-| **Mean camber line** | Line drawn halfway between the upper and lower surfaces |
-| **Camber** | The curvature. More camber = more lift at a given angle |
-| **Relative wind** | The airflow as the wing meets it — always directly opposite the flight path |
-| **Centre of pressure** | The point where all the lift is considered to act |
-| **Planform** | The wing's shape seen from above |
+<!-- span: chapter-4-principles-flight | Theories in the Production of Lift | Laminar flow airfoil -->
+<!-- span: chapter-4-principles-flight | Figure 4-6. Airfoil designs. | A Third Dimension -->
+**Read:** [Pilot's Handbook 4-5 to 4-9, "Theories in the Production of Lift" through "Airfoil Behavior"](https://www.faa.gov/sites/faa.gov/files/06_phak_ch4_0.pdf#page=5).
 
----
+![Figure 4-7. Pressure distribution on an airfoil and how the center of pressure moves with angle of attack. (FAA Pilot's Handbook, page 4-8)](/afoqt/av/av-02-forces/phak-4-7.png)
 
-## ⭐ The one confusion that matters most
+![Watch 0:00-3:10: angle of attack is not the angle of the nose (FLY8MA)](youtube:zCDC4NgYyao?start=0&end=190)
 
-This pair is the most reliable trap in Aviation Information. Both are angles, both involve the
-chord line, and they mean completely different things.
+**New words:** venturi, camber, mean camber line, downwash, critical angle of attack, stall, stall speed, airflow separation
 
-| | Measured between | Changes in flight? |
-|---|---|---|
-| **Angle of ATTACK** | Chord line and the **relative wind** | **Yes** — constantly |
-| **Angle of INCIDENCE** | Chord line and the **fuselage** | **No** — fixed when the aircraft is built |
+The glossary's definitions are worth keeping next to you: [Pilot's Handbook glossary, "Stall"](https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf#page=28), and the stall speed under ["VS1"](https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf#page=34).
 
-**The tell is the relative wind.** If a question mentions it, the answer is angle of *attack*.
+## Step 4. Parasite drag
+![Watch 0:01-1:44: form, interference and skin friction drag (Embry-Riddle)](youtube:2YDKCAkigBs?start=1&end=104)
 
-And a third, thrown in to make it worse: **pitch attitude** is the angle between the aircraft and
-the *horizon*. You can be nose-high with a low angle of attack, or nose-low and fully stalled.
-Attitude is against the horizon; angle of attack is against the air.
+<!-- span: chapter-5-aerodynamics-flight | Drag@3 | Parasite Drag -->
+**Read:** [Pilot's Handbook 5-6, "Drag"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=6), the one paragraph under that heading.
 
----
+![Figure 5-7. Form drag. (FAA Pilot's Handbook, page 5-7)](/afoqt/av/av-02-forces/phak-5-7.png)
 
-## Where lift comes from — both answers are correct
+**New words:** parasite drag, induced drag, form drag, interference drag, skin friction drag
 
-The AFOQT will accept either explanation, and it asks about both, so know both:
+## Step 5. Induced drag and wingtip vortices
+![Watch 0:01-2:36: why the wingtip makes a vortex, downwash, and induced drag (flight-club)](youtube:MnB6Lqr91Yc?start=1&end=156)
 
-- **Bernoulli's principle** — air moving faster over the curved upper surface has *lower
-  pressure*, and the pressure difference lifts the wing. (The **venturi effect** is the same idea
-  in a constriction.)
-- **Newton's third law** — the wing deflects a mass of air *downward* (**downwash**), and the
-  equal and opposite reaction pushes the wing up.
+<!-- span: chapter-5-aerodynamics-flight | Wingtip Vortices | Avoiding Wake Turbulence -->
+**Read:** [Pilot's Handbook 5-8, "Wingtip Vortices" and "Formation of Vortices"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=8).
 
-They are two descriptions of one event, not competing theories.
+![Figure 5-12. Wingtip vortices. (FAA Pilot's Handbook, page 5-9)](/afoqt/av/av-02-forces/phak-5-12.png)
 
----
+<!-- page: g-winglets.txt | | Effects of Induced Drag -->
+**Then:** [NASA, "Winglets"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/winglets/), the first two sections only.
 
-## Drag comes in two families
+**New words:** wingtip vortices, wake turbulence, aspect ratio, planform
 
-This split is worth real attention, because the two behave in **opposite** ways with speed and
-that opposition is examinable.
+## Step 6. The lift-to-drag ratio
+![Watch 13:18-13:59: the total drag curve and L/D max, the best glide speed (Embry-Riddle)](youtube:5O-j0w-h7v0?start=798&end=839)
 
-**Induced drag** — the unavoidable price of making lift. It comes from the wingtip vortices.
-**Greatest at low speed**, because a slow wing needs a high angle of attack to hold you up.
+<!-- span: chapter-5-aerodynamics-flight | Lift/Drag Ratio | Drag -->
+**Read:** [Pilot's Handbook 5-5, "Lift/Drag Ratio"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=5).
 
-**Parasite drag** — the cost of shoving the airframe through the air. **Grows with the square of
-speed.** Three components:
+**New words:** lift-to-drag ratio, total drag
 
-- **Form drag** — from the *shape* of a component.
-- **Skin friction drag** — from air rubbing along the *surface*.
-- **Interference drag** — from two airflows *meeting*, typically at a wing root.
+## Step 7. Ground effect
+![Watch 0:02-2:28: a wing flies better within about one wingspan of the ground (King Schools)](youtube:JP25m4SIrJI?start=2&end=148)
 
-> Where the two curves cross is the speed of **best lift-to-drag ratio** — your best glide, and
-> your maximum range.
+![Figure 5-16. Ground effect changes airflow. (FAA Pilot's Handbook, page 5-12)](/afoqt/av/av-02-forces/phak-5-16.png)
 
----
+**New words:** ground effect, wingspan
 
-## Three effects worth naming
+## Step 8. Wing shape: aspect ratio, wing loading, dihedral, washout
+![Watch 0:07-2:10: aspect ratio (flight-club)](youtube:Q-fOYgW4Cno?start=7&end=130)
 
-- **Wingtip vortices** — high pressure under the wing escaping around the tip and spiralling.
-  They are strongest when the aircraft is **heavy, slow and clean**, which is exactly takeoff and
-  landing configuration, and is why wake turbulence separation exists.
-- **Ground effect** — within about one wingspan of the surface, the ground interrupts those
-  vortices, so **induced drag falls**. It is why an overloaded aircraft can stagger into the air
-  and then refuse to climb out of it.
-- **Boundary layer** — the thin band of air right against the skin, slowed by friction.
+![Watch 0:49-3:12: high versus low aspect ratio, and wing loading (FLY8MA)](youtube:xoztlCT3iPg?start=49&end=192)
 
----
+![Figure 5-33. Different types of wing planforms. (FAA Pilot's Handbook, page 5-21)](/afoqt/av/av-02-forces/phak-5-33.png)
 
-## Lift and drag as ratios
+![Watch 0:00-1:25: dihedral, and why it rolls the airplane back level (flight-club)](youtube:WlwxH9SuH5M?start=0&end=85)
 
-Three proportions answer a whole family of "what happens if" questions without a calculator:
+![Watch 0:00-1:20: washout, the twist that makes the root stall first (flight-club)](youtube:TlNRbQtxa7U?start=0&end=80)
 
-| Change | Lift (same angle of attack) | Parasite drag | Induced drag (level flight) |
-|---|---|---|---|
-| **Double the airspeed** | x4 | x4 | x1/4 |
-| **Triple the airspeed** | x9 | x9 | x1/9 |
-| **Half the airspeed** | x1/4 | x1/4 | x4 |
-| **Half the air density** | x1/2 | | |
-| **Double the wing area** | x2 | | |
+<!-- page: g-wing-geometry.txt -->
+**Read:** [NASA, "Wing Geometry"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/wing-geometry/), the whole page, for the names of every measurement of a wing, including anhedral.
 
-- Lift and parasite drag go with the **square** of airspeed.
-- Induced drag goes with **one over** the square of airspeed: a fast wing needs little angle of attack, so it makes weak
-  vortices.
-- Density and wing area are **not** squared: double either and lift doubles.
+**New words:** wing loading, dihedral, anhedral, washout, lateral stability, buffet
 
-## Cause and effect, as the test asks it
+## Step 9. High-speed flight: Mach number and swept wings
+![Watch 0:05-1:52: the speed of sound, Mach number, critical Mach number (flight-club)](youtube:Ntridyss88Q?start=5&end=112)
 
-- **Flaps down:** more lift **and** more drag. The aircraft can fly slower and descend more steeply without speeding up.
-- **A heavy aircraft needs a longer runway:** it must reach a higher speed to make enough lift, and the same thrust
-  accelerates more mass more slowly (Barron's Test 1).
-- **High altitude makes a wing or rotor less efficient:** the air is less dense, and lift is proportional to density.
-- **Take off and land into the wind:** the wing needs airspeed; a headwind supplies some of it, so the ground roll is
-  shorter.
-- **Floating in the flare** is ground effect cutting induced drag. An overloaded aircraft can lift off in ground effect
-  and then sink back as it climbs out of it.
-- **Wake turbulence** is worst behind an aircraft that is **heavy, clean and slow**. The vortices sink and drift, so stay
-  **above** a larger aircraft's path and land **beyond** its touchdown point.
-- **More angle of attack** (below the stall) means more lift and more induced drag.
-- **Best glide** is flown at the speed of the best lift-to-drag ratio.
+<!-- page: g-role-of-the-mach-number.txt -->
+**Read:** [NASA, "Role of the Mach Number"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/role-of-the-mach-number/).
 
----
+<!-- span: chapter-5-aerodynamics-flight | Subsonic Versus Supersonic Flow | Speed Ranges -->
+**Then:** [Pilot's Handbook 5-44, "Subsonic Versus Supersonic Flow"](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf#page=44), one section.
 
-## High-speed flight and the Mach number
+![Watch 0:00-1:25: why airliners sweep their wings (Boldmethod)](youtube:RvfX6mLAhdQ?start=0&end=85)
 
-**Mach number = true airspeed / the local speed of sound.** Mach 1 is the speed of sound. (Barron's asks this by its
-definition.)
+![Figure 5-30. Sweepback wings. (FAA Pilot's Handbook, page 5-48)](/afoqt/av/av-02-forces/phak-5-30.png)
 
-- The speed of sound depends on the **air temperature**: about 661 knots at sea level on a standard day, **slower in
-  colder air**. So at the same true airspeed, a jet climbing into cold air flies at a **higher** Mach number.
-- Speed ranges (PHAK): **subsonic** below Mach 0.75 · **transonic** 0.75-1.20 (some airflow supersonic, some not) ·
-  **supersonic** 1.20-5.00 · **hypersonic** above 5.00.
-- **Critical Mach number:** air speeds up over the curved upper wing, so some of it reaches Mach 1 while the aircraft
-  is still subsonic. The aircraft's Mach number at that moment is its critical Mach number. Above it, **shock waves**
-  form: a steep drag rise (**wave drag**), buffet and changes in control feel.
-- **Swept wings** delay those effects to a higher Mach number. The cost is less lift at low speed and higher landing
-  speeds.
-
----
-
-## Before you move on
-
-- [ ] The four forces and what each opposes, instantly.
-- [ ] A climb comes from surplus **thrust**, not extra lift.
-- [ ] Angle of attack = chord line to **relative wind**, and it changes. Incidence is fixed.
-- [ ] Induced drag is worst **slow**; parasite drag is worst **fast**.
-- [ ] You can name form, skin friction and interference drag as the three parasite components.
-- [ ] Ground effect *reduces induced drag*; winglets do the same thing by another means.
-- [ ] Lift and parasite drag go with speed squared; induced drag with one over speed squared.
-- [ ] Mach number, why cold air raises it, the four speed ranges, critical Mach and why wings sweep.
+**New words:** mach number, subsonic, supersonic, transonic, critical mach number, shock wave, wing sweep
