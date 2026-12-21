@@ -76,5 +76,5 @@ there.
 - **Vercel storage:** read `VERCEL-DEPLOYMENTS.md` `Last checked`. Under 2 days: do nothing. Older: `npm run vercel:prune --
   --status`, then `npm run vercel:prune`. **Never run `vercel remove <project-name>`** (it deletes the whole project).
 - **PC settings:** `PC-SETTINGS.md` `Last checked` under 7 days: do nothing; older: run its checks and re-stamp it.
-- **Push only when Trey says "push"**, once, after batching the fixes. Verify on the live site before saying it works.
+- **A side branch may be pushed without asking; `main` (it deploys live to Vercel) only when Trey says so** (2026-12-21). Verify on the live site before saying it works.
 - Tool output may be minimally filtered by `AiCompressionAssist/` (a dev tool; skip it in full-repo scans).
