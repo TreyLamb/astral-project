@@ -74,6 +74,41 @@ export function questHandIns(quests, { collector = true, lightkeeper = true } = 
   return out;
 }
 
+const KIND_BY_CAT = { Backpack: 'bag', Vest: 'rig', SimpleContainer: 'case' };
+const KIND_BY_GEAR = { backpack: 'bag', rig: 'rig', secureContainer: 'case' };
+const KIND_WORDS = [[/\bbackpack\b/i, 'bag'], [/\b(chest|armored) rig\b/i, 'rig'], [/\bdogtag case\b/i, 'case']];
+
+/**
+ * Bags, rigs and cases are never on the sell list (Trey, 2026-12-21: his Dogtag case was offered at 158,100).
+ * The item's category decides: BSG's own template class in spaceSnapshot.json, then gearCatalog.json's types. Both
+ * snapshots predate some items (6B45 armored rigs, the 2026 copies of the Item / Documents / Weapon cases), so an
+ * item in neither falls back to its name: the same name as a known one, or "backpack", "chest rig", "armored rig" or
+ * "dogtag case" in it. Not every name ending in "case" ("Sealed weapon case" is a crate you open, "Stolen weapon
+ * case" a quest item), so the names a case could have are not guessed at.
+ *
+ * @param containers  loadSpaceIndex().containers ({id, name, cat})
+ * @param gearItems   gearCatalog.json `items`
+ * @returns {(itemId: string, name?: string) => 'bag' | 'rig' | 'case' | null}
+ */
+export function storageKindOf(containers = [], gearItems = {}) {
+  const byId = new Map();
+  const byName = new Map();
+  const add = (id, name, kind) => {
+    if (!kind) return;
+    byId.set(id, kind);
+    if (name) byName.set(name.toLowerCase(), kind);
+  };
+  for (const c of containers) add(c.id, c.name, KIND_BY_CAT[c.cat]);
+  for (const [id, g] of Object.entries(gearItems)) add(id, g.name, (g.types || []).map((t) => KIND_BY_GEAR[t]).find(Boolean));
+  return (itemId, name = '') => {
+    if (byId.has(itemId)) return byId.get(itemId);
+    const n = name.toLowerCase();
+    if (!n) return null;
+    if (byName.has(n)) return byName.get(n);
+    return KIND_WORDS.find(([re]) => re.test(n))?.[1] || null;
+  };
+}
+
 /** Best sale per copy: a found-in-raid copy can go to the flea or a trader, any other copy only to a trader. */
 function unitPrices(price) {
   const flea = price && !price.fleaBuildPriced && price.avg24hPrice ? price.avg24hPrice : 0;
@@ -89,13 +124,20 @@ function unitPrices(price) {
  * @param args.keeps        keepCounts(...) from eftKeepLists.js (keyed by item id)
  * @param args.priceOf      (itemId) => price fields
  * @param args.nameOf       (itemId) => display name
- * @returns {{sell: object[], keep: object[], unsure: object[], total: number}}
+ * @param args.storageKind  storageKindOf(...): bags, rigs and cases are left out entirely
+ * @returns {{sell: object[], keep: object[], unsure: object[], skipped: object[], total: number}}
  */
-export function planSale({ stash = [], hideoutRows = [], questRows = [], keeps = new Map(), priceOf = () => null, nameOf = (id) => id }) {
+export function planSale({
+  stash = [], hideoutRows = [], questRows = [], keeps = new Map(), priceOf = () => null, nameOf = (id) => id,
+  storageKind = () => null,
+}) {
   const state = new Map();
   const unsure = [];
+  const skipped = [];
   for (const row of stash) {
     if (isCurrency(row.itemId)) continue;
+    const kind = storageKind(row.itemId, nameOf(row.itemId));
+    if (kind) { skipped.push({ itemId: row.itemId, name: nameOf(row.itemId), kind, count: row.count }); continue; }
     if (!row.sure) { unsure.push({ ...row, name: nameOf(row.itemId) }); continue; }
     const known = row.fir != null;
     state.set(row.itemId, {
@@ -172,7 +214,8 @@ export function planSale({ stash = [], hideoutRows = [], questRows = [], keeps =
   }
   sell.sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
   keep.sort((a, b) => a.name.localeCompare(b.name));
-  return { sell, keep, unsure, total: sell.reduce((n, r) => n + r.value, 0) };
+  skipped.sort((a, b) => a.name.localeCompare(b.name));
+  return { sell, keep, unsure, skipped, total: sell.reduce((n, r) => n + r.value, 0) };
 }
 
 /**

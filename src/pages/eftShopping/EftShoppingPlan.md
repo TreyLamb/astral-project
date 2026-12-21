@@ -196,6 +196,9 @@ His requirements so far, verbatim where quoted:
   (4) **Scanner hand-off**: "Send to Sell page" in the scanner opens `/EFTsh/sell#scan=<base64url JSON>`; the page
   saves the scan, fills hideout "have" counts from rows the scanner was sure of (Undo), and lists unsure rows to
   check by eye. The found-in-raid mark reader is in the scanner (trey-ops `eft/eftscan`, its README).
+- **2026-12-21: the Sell page skips bags, rigs and cases** (Trey's Dogtag case was offered at 158,100). They are left
+  off every list, named in one line under the summary. `storageKindOf` in `eftSellLogic.js` decides by category, names
+  only for items newer than the snapshots. Branch `claude/eft-sell-skip-containers-m0lz4j`, not on main.
 - **Queued 2026-12-18 ("later"): fill the quest tree from a quest-list screenshot.** Trey: *"a tool that reviews my
   quests screenshots and automatically updates my quest tree for me with all the quests that I would have had to have
   finished in order to be actively on those given quests."* Reuse, do not rebuild: the map's reader
