@@ -6,6 +6,10 @@
 name: EFT data refresh
 
 on:
+  # Temporary: one run on the side branch so its preview has real data (Trey, 2026-12-22). Remove before merging.
+  push:
+    branches: [claude/project-thread-ncn0i3]
+    paths: [.github/workflows/eft-data.yml]
   schedule:
     - cron: '17 9 * * *'    # daily full refresh, 09:17 UTC
     - cron: '47 */3 * * *'  # patch watch
@@ -41,7 +45,7 @@ jobs:
 
       - name: Refresh
         id: refresh
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 9 * * *' || steps.watch.outputs.changed == 'true'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.schedule == '17 9 * * *' || steps.watch.outputs.changed == 'true'
         run: node scripts/eftRefresh.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
 
       - name: Accuracy audit
