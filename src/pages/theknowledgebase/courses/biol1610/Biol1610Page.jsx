@@ -20,8 +20,9 @@ export default function Biol1610Page() {
         <h1 className="bio-title">Biology 1610</h1>
       </div>
       <p className="bio-note">
-        Chapters 1-5 and Exam 1, from every Visual Connection, Review and Critical Thinking question in Biology 2e
-        (OpenStax). Written questions: type your answer, check it against the model answer, and mark yourself.
+        Chapter quizzes and Exams 1-3, from every Visual Connection, Review and Critical Thinking question in the
+        chapters built so far of Biology 2e (OpenStax). Written questions: type your answer, check it against the
+        model answer, and mark yourself.
       </p>
       <div className="bio-quizzes">
         {QUIZZES.map((q) => (

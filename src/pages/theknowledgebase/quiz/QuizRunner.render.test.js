@@ -36,6 +36,7 @@ it('page, practice run with choice and written questions, reference, hints, resu
   const page = await mount('/TKB/courses/biol1610');
   expect(page.textContent).toMatch(/Start practice/);
   expect(page.textContent).toMatch(/Exam 1/);
+  expect(page.textContent).toMatch(/Exam 3, cumulative/);
   const div = await mount('/TKB/courses/biol1610/quiz/ch1?mode=practice&count=21');
   expect(div.textContent).toMatch(/HELP ME/);
   expect(div.textContent).toMatch(/CC BY-NC-SA 4.0/);

@@ -1,8 +1,10 @@
 # BIOL 1610 (College Biology I, Utah Valley University, Spring 2027): project document
 
-**Stage:** Exam 1 built (2026-12-22): chapters 1-5 banks (154 Biology 2e questions), five chapter quizzes and Exam 1 on
-the shared runner, on branch `claude/project-thread-ea9zqf`, not merged to main (Trey, 2026-12-22: "Keep on branch for now
-then. Let's get 50% of the exams done before thinking about merging again"). Next: Exam 2 (chapters 14-15). This file is the plan and the requirement list; read it first in
+**Stage:** Exams 1-3 built (2026-12-22): banks for chapters 1-8, 14 and 15 (304 Biology 2e questions), ten chapter
+quizzes and Exams 1-3 (each unit exam in a chapters-only and a cumulative version) on the shared runner, on branch
+`claude/project-thread-ea9zqf`, not merged to main (Trey, 2026-12-22: "Keep on branch for now then. Let's get 50% of the
+exams done before thinking about merging again"; "Roll through until we get to 50% of the exams"). Next: Exam 4
+(chapters 10-13) and the final, and the merge question. This file is the plan and the requirement list; read it first in
 any session that touches Biology 1610. The orchestrator tracks it in Drive `_Orchestrator\PORTFOLIO.md`.
 
 ## What Trey asked for (2026-12-14, his words)
@@ -232,6 +234,26 @@ in-chapter 'critical thinking questions' (or similar) and end of chapter questio
 - **Tests:** `quiz.test.js` checks the bank against the book's numbering (every question present), the written format
   and Exam 1's mix; `QuizRunner.render.test.js` now answers both kinds. Not run in the cloud session: the repo's
   dependencies were not installed there. Data and `buildRun` were checked with plain Node.
+
+## Exams 2 and 3, what was built (2026-12-22, same branch)
+
+Built the same way as Exam 1 (every Visual Connection, Review and Critical Thinking question, copied from openstax.org).
+| Chapter | Review (multiple choice) | Visual Connection | Critical Thinking | Total |
+|---|---|---|---|---|
+| 6 | 12 | 3 written | 9 | 24 |
+| 7 | 14 | 3 written | 10 | 27 |
+| 8 | 17 | 3 (2 multiple choice, 1 written) | 13 | 33 |
+| 14 | 17 | 3 written | 17 | 37 |
+| 15 | 15 | 3 written | 11 | 29 |
+| Banks so far | 155 | 30 (4 multiple choice) | 119 | 304 (159 multiple choice, 145 written) |
+
+- **Exams:** Exam 2 (chapters 14-15) chapters-only is 40 questions, not 50: the two chapters hold 32 multiple choice, so
+  40 keeps the one-fifth written mix; it goes to 50 once a second source deepens them. Exam 2 cumulative (chapters 1-5
+  and 14-15), Exam 3 (6-8) and Exam 3 cumulative (1-8, 14-15) are 50, 10 written. Cumulative versions weight their new
+  chapters double per question (`weights`), so new chapters fill about 45 percent of a run instead of their share of
+  the bank.
+- **Doubtful keys added:** ch 14 Review 6 (transformation versus transduction in "all of the above"), ch 14 Review 15
+  (DNA pol I or II), ch 15 Review 14 (methylation versus nucleotide modification). Each explanation says why.
 
 ## Open questions for Trey
 

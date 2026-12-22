@@ -68,9 +68,12 @@ describe('Biology 1610 on the shared runner', () => {
   it('every question in the bank is well formed', () => {
     expect(bankErrors(BANK)).toEqual([]);
   });
-  it('Exam 1 chapters hold every Visual Connection, Review and Critical Thinking question of Biology 2e', () => {
+  it('built chapters hold every Visual Connection, Review and Critical Thinking question of Biology 2e', () => {
     // Numbers as printed on openstax.org (2026-12-22): [visual connection count, review first-last, critical thinking first-last].
-    const BOOK = { 1: [3, 4, 15, 16, 23], 2: [3, 4, 13, 14, 19], 3: [3, 4, 20, 21, 35], 4: [3, 4, 24, 25, 43], 5: [3, 4, 20, 21, 34] };
+    const BOOK = {
+      1: [3, 4, 15, 16, 23], 2: [3, 4, 13, 14, 19], 3: [3, 4, 20, 21, 35], 4: [3, 4, 24, 25, 43], 5: [3, 4, 20, 21, 34],
+      6: [3, 4, 15, 16, 24], 7: [3, 4, 17, 18, 27], 8: [3, 4, 20, 21, 33], 14: [3, 4, 20, 21, 37], 15: [3, 4, 18, 19, 29],
+    };
     for (const [ch, [vc, r1, r2, c1, c2]] of Object.entries(BOOK)) {
       const ids = new Set(BANK.filter((q) => q.chapter === Number(ch)).map((q) => q.id));
       const want = [
@@ -82,12 +85,24 @@ describe('Biology 1610 on the shared runner', () => {
       expect(ids.size).toBe(want.length);
     }
   });
-  it('Exam 1 draws 50 questions, 10 of them written', () => {
-    const exam = QUIZZES.find((q) => q.id === 'exam1');
-    const run = buildRun({ bank: BANK, count: exam.count, chapters: exam.chapters, writtenShare: exam.writtenShare, rng: mulberry32(5) });
-    expect(run.length).toBe(50);
-    expect(new Set(run.map((q) => q.id)).size).toBe(50);
-    expect(run.filter((q) => q.format === 'written').length).toBe(10);
+  it('every exam draws its full count, a fifth of it written, from its own chapters', () => {
+    for (const exam of QUIZZES.filter((q) => q.id.startsWith('exam'))) {
+      const run = buildRun({ bank: BANK, count: exam.count, chapters: exam.chapters, weights: exam.weights ?? null, writtenShare: exam.writtenShare, rng: mulberry32(5) });
+      expect(run.length).toBe(exam.count);
+      expect(new Set(run.map((q) => q.id)).size).toBe(exam.count);
+      expect(run.filter((q) => q.format === 'written').length).toBe(exam.count / 5);
+      expect(run.every((q) => exam.chapters.includes(q.chapter))).toBe(true);
+    }
+  });
+  it('a cumulative exam draws its new chapters more often than their share of the bank', () => {
+    const exam = QUIZZES.find((q) => q.id === 'exam3-cumulative');
+    const pool = BANK.filter((q) => exam.chapters.includes(q.chapter));
+    const isNew = (q) => [6, 7, 8].includes(q.chapter);
+    let drawn = 0;
+    for (let seed = 1; seed <= 20; seed++) {
+      drawn += buildRun({ bank: BANK, count: 50, chapters: exam.chapters, weights: exam.weights, writtenShare: exam.writtenShare, rng: mulberry32(seed) }).filter(isNew).length;
+    }
+    expect(drawn / (20 * 50)).toBeGreaterThan(pool.filter(isNew).length / pool.length);
   });
   it('every chapter quiz and Exam 1 can fill a run without repeats', () => {
     for (const q of QUIZZES) expect(BANK.filter((x) => q.chapters.includes(x.chapter)).length).toBeGreaterThanOrEqual(q.count);
