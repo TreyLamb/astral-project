@@ -1,0 +1,271 @@
+{
+ "categories": {
+  "hideout": {
+   "generatedAt": "2026-12-22T15:30:13.914Z",
+   "source": "tarkov.dev-json",
+   "lastRun": {
+    "at": "2026-12-22T15:30:13.978Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 1,
+    "error": null
+   }
+  },
+  "barters": {
+   "generatedAt": "2026-12-22T15:30:14.349Z",
+   "source": "tarkov.dev-json",
+   "lastRun": {
+    "at": "2026-12-22T15:30:14.366Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 0,
+    "error": null
+   }
+  },
+  "prices": {
+   "generatedAt": "2026-12-22T15:30:15.810Z",
+   "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
+   "lastRun": {
+    "at": "2026-12-22T15:30:16.287Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 1,
+    "error": null
+   }
+  },
+  "quests": {
+   "generatedAt": "2026-12-22T15:30:22.179Z",
+   "source": "fandom-wiki",
+   "lastRun": {
+    "at": "2026-12-22T15:30:22.211Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 6,
+    "error": null
+   }
+  },
+  "questTree": {
+   "generatedAt": "2026-12-22T15:30:22.323Z",
+   "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.195 (2026-11-28T23:06:40.088Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
+   "lastRun": {
+    "at": "2026-12-22T15:30:22.484Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 0,
+    "error": null
+   }
+  },
+  "items": {
+   "generatedAt": "2026-12-22T15:30:14.715Z",
+   "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
+   "lastRun": {
+    "at": "2026-12-22T15:30:14.957Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 1,
+    "error": null
+   }
+  },
+  "gear": {
+   "generatedAt": "2026-12-22T15:30:15.334Z",
+   "source": "tarkov.dev-json",
+   "lastRun": {
+    "at": "2026-12-22T15:30:15.348Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 0,
+    "error": null
+   }
+  },
+  "ammo": {
+   "generatedAt": "2026-12-22T15:30:22.739Z",
+   "source": "eft-ammo.com",
+   "lastRun": {
+    "at": "2026-12-22T15:30:22.774Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 0,
+    "error": null
+   }
+  },
+  "space": {
+   "generatedAt": "2026-12-22T15:30:26.151Z",
+   "source": "SP-Tushonka/server-csharp templates/items.json (BSG item templates)",
+   "lastRun": {
+    "at": "2026-12-22T15:30:26.171Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 3,
+    "error": null
+   }
+  },
+  "gameSpots": {
+   "generatedAt": "2026-12-22T15:30:26.572Z",
+   "source": "questDetail.json objectives (Fandom wiki); spots from the committed map markers + gameSpots.json",
+   "lastRun": {
+    "at": "2026-12-22T15:30:28.409Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 2,
+    "error": null
+   }
+  },
+  "mapMarkers": {
+   "generatedAt": "2026-12-17T02:49:41.990Z",
+   "source": "mapgenie"
+  }
+ },
+ "errata": [
+  {
+   "id": "5e37f15386f774299f112a2e",
+   "note": "Zarya stun grenade: Workbench level 1, no RDG-2B input (SPT had level 2 with an RDG-2B)",
+   "found": true,
+   "changed": false
+  },
+  {
+   "id": "5ede0053879619077751cff1",
+   "note": "Surv12: Aluminum splint x1 and a CMS kit, not Immobilizing splint x2 and a Surv12 (SPT)",
+   "found": true,
+   "changed": false
+  }
+ ],
+ "updatedAt": "2026-12-22T13:47:12.030Z",
+ "audit": {
+  "at": "2026-12-22T15:31:14.028Z",
+  "findings": [
+   {
+    "check": "hideoutSource",
+    "level": "ok",
+    "message": "Hideout and crafts are from tarkov.dev-json."
+   },
+   {
+    "check": "errata",
+    "level": "ok",
+    "message": "2 hand fixes on file: 0 still needed, 2 already right upstream.",
+    "samples": [
+     "not needed: Zarya stun grenade: Workbench level 1, no RDG-2B input (SPT had level 2 with an RDG-2B)",
+     "not needed: Surv12: Aluminum splint x1 and a CMS kit, not Immobilizing splint x2 and a Surv12 (SPT)"
+    ]
+   },
+   {
+    "check": "fresh:hideout",
+    "level": "ok",
+    "message": "Hideout and crafts: 0 days old."
+   },
+   {
+    "check": "fresh:barters",
+    "level": "ok",
+    "message": "Barters: 0 days old."
+   },
+   {
+    "check": "fresh:prices",
+    "level": "ok",
+    "message": "Flea and trader prices: 0 days old."
+   },
+   {
+    "check": "fresh:quests",
+    "level": "ok",
+    "message": "Quests (wiki text): 0 days old."
+   },
+   {
+    "check": "fresh:questTree",
+    "level": "ok",
+    "message": "Quest tree (unlock order): 0 days old."
+   },
+   {
+    "check": "fresh:items",
+    "level": "ok",
+    "message": "Item names: 0 days old."
+   },
+   {
+    "check": "fresh:gear",
+    "level": "ok",
+    "message": "Gear catalog: 0 days old."
+   },
+   {
+    "check": "fresh:ammo",
+    "level": "ok",
+    "message": "Ammo: 0 days old."
+   },
+   {
+    "check": "fresh:space",
+    "level": "ok",
+    "message": "Item sizes (stash space): 0 days old."
+   },
+   {
+    "check": "fresh:gameSpots",
+    "level": "ok",
+    "message": "Map quest and BTR spots: 0 days old."
+   },
+   {
+    "check": "fresh:mapMarkers",
+    "level": "ok",
+    "message": "Map markers and locks: 6 days old."
+   },
+   {
+    "check": "barters",
+    "level": "ok",
+    "message": "Barters vs the live trader scan: 852 of 888 match; 7 have different inputs, 29 are not in the scan (quest-locked or changed).",
+    "samples": [
+     "Therapist LL3: LEDX Skin Transilluminator",
+     "Ragman LL3: Gruppa 99 T30 backpack (MultiCam)",
+     "Therapist LL2: Lucky Scav Junk box",
+     "Therapist LL3: Item case",
+     "Peacekeeper LL1: SIG MPX 9x19 submachine gun",
+     "Ragman LL4: Altyn helmet face shield",
+     "Ragman LL4: ANA Tactical M2 plate carrier (OD Green)",
+     "Jaeger LL3: 20/70 flechette",
+     "Jaeger LL2: 20/70 Dangerous Game Slug",
+     "Jaeger LL3: 20/70 TSS Armor Piercing Slug",
+     "Mechanic LL3: .300 Blackout CBJ",
+     "Mechanic LL2: .308 ME",
+     "Prapor LL3: 9x39mm SPP gs",
+     "Prapor LL2: 7.62x39mm PS gzh",
+     "Prapor LL2: 5.45x39mm BT gs"
+    ]
+   },
+   {
+    "check": "quests",
+    "level": "ok",
+    "message": "Quest hand-ins, tarkov.dev vs the wiki (pve): 225 of 232 agree, 36 \"any of\" hand-ins not comparable; 26 tarkov.dev quests have no wiki page in the snapshot.",
+    "samples": [
+     "The Punisher - Part 5: the wiki does not list the item tarkov.dev asks for (x1)",
+     "Fair Price - Part 1: the wiki does not list the item tarkov.dev asks for (x50000)",
+     "Compensation for Damage - Trust: the wiki does not list the item tarkov.dev asks for (x5)",
+     "Small Business - Part 1: the wiki does not list the item tarkov.dev asks for (x1)",
+     "Compensation for Damage - Wergild: the wiki does not list the item tarkov.dev asks for (x1000000)",
+     "Make Amends - Buyout: the wiki does not list the item tarkov.dev asks for (x1000000)",
+     "Make Amends - Equipment: the wiki does not list the item tarkov.dev asks for (x4)",
+     "not on the wiki snapshot: Easy Money - Part 1 [PVE ZONE]",
+     "not on the wiki snapshot: Easy Money - Part 2 [PVE ZONE]",
+     "not on the wiki snapshot: Balancing - Part 1 [PVE ZONE]",
+     "not on the wiki snapshot: Balancing - Part 2 [PVE ZONE]",
+     "not on the wiki snapshot: Surprise [PVE ZONE]"
+    ]
+   },
+   {
+    "check": "itemNames",
+    "level": "warn",
+    "message": "15 items used by recipes, barters or quests are missing from the item table.",
+    "samples": [
+     "Dogtag (Therapist barter)",
+     "Counterparty letter (Bulldogs Under The Rug)",
+     "Encrypted drive (Down the Rabbit Hole - Part 1)",
+     "Car dealership documents (Down the Rabbit Hole - Part 3)",
+     "Decommissioned stimulants (Key Component)",
+     "MS2000 Marker (quest item) (Morituri te salutant)",
+     "Sanitar's letter (Pursuit of Power)",
+     "Marked bottle of saline solution (Remedy)",
+     "Face cover (Scavenger)",
+     "Headwear (Scavenger)"
+    ]
+   }
+  ]
+ },
+ "lastPatch": {
+  "at": "2026-11-24T12:33:03.000Z",
+  "title": "Patch 1.3.5.0",
+  "source": "BSG on Steam"
+ },
+ "lastRefreshAt": "2026-12-22T15:30:28.409Z"
+}

@@ -198,6 +198,13 @@
 
 .eft-status-dot.eft-is-stale { background: var(--eft-orange); }
 .eft-status-dot.eft-is-offline { background: var(--eft-red); }
+.eft-status-stale { color: var(--eft-orange); text-decoration: none; margin-left: 6px; }
+.eft-status-stale:hover { text-decoration: underline; }
+.eft-fresh-fresh { color: var(--eft-green); }
+.eft-fresh-old, .eft-fresh-patched, .eft-fresh-unknown { color: var(--eft-orange); }
+.eft-audit-error { color: var(--eft-red); }
+.eft-audit-warn { color: var(--eft-orange); }
+.eft-audit-samples { margin: 2px 0 6px 18px; color: var(--eft-text-faint); font-size: 0.9em; }
 
 .eft-banner {
   position: relative;

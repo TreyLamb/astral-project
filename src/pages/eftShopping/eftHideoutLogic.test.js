@@ -297,16 +297,17 @@ describe('levelRequirements', () => {
     expect(stationReq.met).toBe(false);
   });
 
+  // Gear Rack L1 needs Ragman LL2. (Solar Power's Peacekeeper LL4 gate is gone from the game data as of 2026-12.)
   it('treats an unset trader as loyalty 1, matching the game and the settings UI', () => {
-    const solar = byName('Solar Power');
-    const req = levelRequirements(solar, solar.levels[0], base).find((r) => r.kind === 'trader');
+    const rack = byName('Gear Rack');
+    const req = levelRequirements(rack, rack.levels[0], base).find((r) => r.kind === 'trader');
     expect(req.have).toBe(1);
   });
 
   it('marks a trader requirement met once the profile reaches it', () => {
-    const solar = byName('Solar Power');
-    const req = levelRequirements(solar, solar.levels[0], {
-      ...base, profile: { traders: { peacekeeper: 4 }, skills: {} },
+    const rack = byName('Gear Rack');
+    const req = levelRequirements(rack, rack.levels[0], {
+      ...base, profile: { traders: { ragman: 2 }, skills: {} },
     }).find((r) => r.kind === 'trader');
     expect(req.met).toBe(true);
   });

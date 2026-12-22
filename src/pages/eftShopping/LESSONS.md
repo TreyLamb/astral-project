@@ -2,6 +2,69 @@
 
 The stories behind rules in `CLAUDE.md` here. Never loaded by itself; open it when a rule is unclear.
 
+## 2026-12-22: every EFT category moved to the freshest source, and refreshes on its own
+
+Trey asked for a list of what the EFT tools check (traders and barters, quests, hideout and crafts, item stats,
+prices, maps, patches) and for it to be as automatic as possible, after the page kept going out of date and an agent
+that "checked" for updates took shortcuts. A read of the code found every category refreshed by hand, and hideout and
+crafts built from the SPT mirror on Oct 5, which had frozen in August, so nothing from patch 1.3.0 (Oct 29) was in
+them. The fetch scripts only ever tried tarkov.dev's GraphQL API (down since July, then retired) before falling back;
+none tried tarkov.dev's static JSON export, which was up and current the whole time. Its shape was read through a page
+fetch because this cloud session's network could not reach json.tarkov.dev. The first offline audit of the committed
+data (same day) found: hideout on the frozen SPT copy, 8 of 11 categories past their age limit, 396 of 404 barters
+matching the independent trader scan, 223 of 232 comparable quest hand-ins agreeing between tarkov.dev and the wiki,
+and 10 quest items missing from the item table. tarkov.dev already had the Zarya recipe right.
+
+### The rule this replaced (moved from CLAUDE.md word for word)
+
+#### ℹ️ (old rule) EFT craft recipes come from the game files, NOT tarkov.dev
+As of 2026-08-14, `hideout/production.json` in the SPT mirror is the source for
+every hideout recipe — 204 of them, with tool requirements (not consumed),
+quest locks, `continuous` flags and game-edition gates. It is a static file
+mirror, so the craft tree works while tarkov.dev is down (it was, the day this
+was built). `crafts` is no longer in the snapshot's `gaps` list.
+
+- Recipes whose area has no build stages (the seasonal Christmas Tree, 17 of
+  them) have no station to attach to and live in the snapshot's top-level
+  `extraCrafts`. Don't "clean that up" — dropping it loses real recipes.
+- tarkov.dev is still the only source for **prices**, and it only fills crafts
+  for a station the game files had nothing for.
+- The graph itself is `src/pages/eftShopping/eftCraftGraph.js` (pure, tested);
+  the view is `views/CraftTreeView.jsx`.
+- ⚠️ **The SPT mirror can be individually wrong even while broadly current.**
+  Found 2026-08-28: Trey reported the craft tree charting RDG-2B smoke grenade
+  → Zarya stun grenade. Fetching SPT's live `production.json` at the time
+  showed that recipe *unchanged from our committed snapshot* — same wrong
+  level (2), same phantom RDG-2B input — so it wasn't our fetch/transform
+  logic, it's SPT's own data lagging a live patch on this one recipe. Cross-
+  checked against the wiki's per-item pages (Zarya's own "Crafting" section,
+  and RDG-2B's own page, which shows zero relationship to Zarya): the real
+  recipe is Workbench **level 1**, just 5x UZRGM grenade fuze + 1x Gunpowder
+  "Kite" — no RDG-2B at all. (The next link in that reported chain, Zarya →
+  23x75mm Zvezda flashbang round, checked out exactly against Zvezda's own
+  page and was left alone — not everything flagged as "old" turns out wrong.)
+  Fixed via `KNOWN_ERRATA` in `scripts/fetchEftHideout.mjs`, applied to the
+  raw SPT data on every fetch so a plain `npm run eft:snapshot` re-run can't
+  silently reintroduce it. **Also surfaced a second, separate gap**: SPT's
+  `production.json` has no recipe at all for RDG-2B smoke grenade itself
+  (the wiki has one — Lavatory level 1, chlorine + matches + duct tape +
+  toilet paper), so with the phantom Zarya link removed, RDG-2B currently has
+  zero craft ties anywhere in the snapshot. Not fixed — Trey hasn't said
+  whether he wants it added; ask before synthesizing a recipe SPT doesn't
+  have at all rather than just correcting one SPT already has wrong.
+  **Lesson for next time a recipe looks off**: check SPT's live file first
+  (rules out a stale local snapshot / bad transform), then cross-check the
+  ITEM'S OWN wiki page specifically — the Workbench station page itself is a
+  giant transcluded template (skill-unlock sidebars, Cultist Circle tables,
+  per-station build-cost tabs all interleaved) and grepping it directly is
+  much more likely to mislead than checking `/wiki/<Item name>`'s own
+  "Crafting" section.
+
+- **Second SPT erratum (2026-09-19)**: Surv12's Medstation 3 recipe (in `KNOWN_ERRATA`; story in `LESSONS.md`).
+  ⚠️ **A recipe eating its own output is not automatically a bug**: CALOK-B and the DSP radio transmitter really do
+  recharge a used copy into a fresh one. Don't "fix" those.
+
+
 ## 2026-12-17: the hideout list showed a Level 1 column after I told Trey it did not
 
 Trey asked for the hideout shopping list to be one summed list, split by level only where the levels do not

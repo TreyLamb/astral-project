@@ -283,7 +283,8 @@ describe('the shipped quest index', () => {
   });
 
   it('reads a level gate off the requirements prose', () => {
-    expect(questByName(live, 'Cease Fire!').minLevel).toBe(10);
+    // Was Cease Fire! (level 10) until the wiki moved it to a Jaeger LL2 gate, 2026-12.
+    expect(questByName(live, 'Fight Back').minLevel).toBe(10);
   });
 
   it('reads the loyalty gate off the infobox', () => {

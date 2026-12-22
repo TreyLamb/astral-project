@@ -29,6 +29,7 @@
 // wipe resolve to no id and are kept name-only with `unresolved: true`.
 
 import fs from 'node:fs';
+import { itemLocale } from './eftSources.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -438,7 +439,7 @@ function parseQuest(title, text, resolveId, isQuestTitle) {
 
 async function main() {
   console.log('→ item name table (SPT locale, for template ids) …');
-  const locale = await getJson(`${SPT}/locales/global/en.json`);
+  const locale = await itemLocale();
   const byName = new Map();
   for (const [key, value] of Object.entries(locale)) {
     const m = key.match(/^([0-9a-f]{24}) Name$/);
