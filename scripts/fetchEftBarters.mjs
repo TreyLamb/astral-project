@@ -2,12 +2,15 @@
 //
 //   node scripts/fetchEftBarters.mjs          (or: npm run eft:barters)
 //
-// WHY THE WIKI AND NOT tarkov.dev
-// --------------------------------
-// tarkov.dev's schema has a real `barters(gameMode): [Barter]` query — this
-// is the nicest shape by far and worth switching to first once it's back. But
-// as of this writing its GraphQL worker returns "GraphQL server unavailable"
-// even for a trivial query. And barters are exactly the kind of data BSG
+// SOURCES (2026-12-22): json.tarkov.dev/regular/barters first. It is rebuilt from the
+// live trader assortment every few minutes, carries the loyalty level, quest lock and
+// buy limit, and references items by id, so nothing has to be matched by name. The
+// wiki scrape below is the fallback when it fails or comes back suspiciously small.
+//
+// WHY THE WIKI WAS THE SOURCE BEFORE
+// ----------------------------------
+// tarkov.dev's GraphQL API returned "GraphQL server unavailable" from July 2026 and
+// was then retired; its static JSON export was never tried until 2026-12-22. And barters are exactly the kind of data BSG
 // reshuffles every wipe (same reason quests moved to the wiki — see
 // fetchEftQuests.mjs) — so this needs periodic re-scraping REGARDLESS of
 // whether the API comes back. Re-run this every wipe.
@@ -30,6 +33,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slugName } from '../src/pages/eftShopping/eftNormalize.js';
+import { td, mustHave, itemLocale } from './eftSources.mjs';
+import { itemTable, traderTable, mapBarters } from '../src/pages/eftShopping/eftTarkovDevJson.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data');
@@ -145,9 +150,40 @@ function parseTraderSection(name, body, resolveId, failed) {
   return out;
 }
 
+async function fromTarkovDevJson(mode = 'regular') {
+  const [barters, itemsFile, itemsEn, tradersFile, tradersEn] = await Promise.all([
+    td(mode, 'barters'), td(mode, 'items'), td(mode, 'items', { en: true }), td(mode, 'traders'), td(mode, 'traders', { en: true }),
+  ]);
+  const rows = mapBarters({ barters, items: itemTable(itemsFile, itemsEn), traders: traderTable(tradersFile, tradersEn) });
+  mustHave('barters', rows.length, 250);
+  return rows;
+}
+
 async function main() {
+  console.log('→ json.tarkov.dev barters (primary) …');
+  try {
+    const barters = await fromTarkovDevJson('regular');
+    const out = {
+      generatedAt: new Date().toISOString(),
+      source: 'tarkov.dev-json',
+      sourceNote: 'json.tarkov.dev/regular/barters (live trader assortment). Cash-only offers are left out; they are in the price snapshot.',
+      barterCount: barters.length,
+      barters,
+      unresolvedItemNames: [],
+      failed: [],
+    };
+    fs.writeFileSync(OUT, JSON.stringify(out));
+    console.log(`wrote ${path.relative(path.join(HERE, '..'), OUT)}  (${barters.length} barters, ${barters.filter((b) => b.give.length > 1).length} multi-input)`);
+    return;
+  } catch (err) {
+    console.warn(`  failed: ${err.message}; falling back to the wiki`);
+  }
+  await fromWiki();
+}
+
+async function fromWiki() {
   console.log('→ item name table (SPT locale, for template ids) …');
-  const locale = await getJson(`${SPT}/locales/global/en.json`);
+  const locale = await itemLocale();
   const byName = new Map();
   for (const [key, value] of Object.entries(locale)) {
     const m = key.match(/^([0-9a-f]{24}) Name$/);

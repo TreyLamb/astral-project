@@ -9,6 +9,8 @@ import { read, write, DEFAULTS } from './eftStorage';
 import { addToList } from './eftListLogic';
 import { withLaterDefaults } from './eftHideoutLogic';
 import { fmtAgo } from './EftBits';
+import { statusRows, isStale } from './eftDataStatus';
+import dataStatus from './data/dataStatus.json';
 
 import HideoutView from './views/HideoutView';
 import ShoppingListView from './views/ShoppingListView';
@@ -71,7 +73,7 @@ const TABS = [
  * you to assume it is live, which it is not.
  */
 const priceTitle = (status) => {
-  const built = `Hideout data built from the game files ${fmtAgo(status.generatedAt)}.`;
+  const built = `Hideout data built from ${status.source === 'tarkov.dev-json' ? 'tarkov.dev' : 'the game files'} ${fmtAgo(status.generatedAt)}.`;
   if (!status.pricesFetchedAt) return `${built} No price snapshot for this game mode.`;
   if (status.priceSource === 'tarkov.dev') {
     return `${built} Prices from a live tarkov.dev fetch — note its REST endpoint ignores the game mode.`;
@@ -264,7 +266,9 @@ export default function EftShoppingApp() {
     && priceAgeMs != null && priceAgeMs > STALE_AFTER_MS;
   const modeLabel = GAME_MODES.find((m) => m.id === gameMode)?.label || gameMode;
 
-  const dotClass = hasPrices && !pricesStale ? '' : 'eft-is-stale';
+  // Any other kind of data that is past its age limit, or was built before the latest patch.
+  const staleData = statusRows(dataStatus).filter((r) => r.key !== 'prices' && isStale(r));
+  const dotClass = hasPrices && !pricesStale && !staleData.length ? '' : 'eft-is-stale';
 
   // The map is a full-viewport working surface, so it gets none of the standard
   // chrome by default: no site navbar (see Navbar.jsx FULLSCREEN_ROUTES), no
@@ -317,6 +321,15 @@ export default function EftShoppingApp() {
                     {status.loading ? 'loading'
                       : hasPrices ? `prices ${fmtAgo(status.pricesFetchedAt)}` : 'no prices'}
                   </span>
+                  {staleData.length ? (
+                    <Link
+                      to={`${ROOT}/settings`}
+                      className="eft-status-stale"
+                      title={`Out of date: ${staleData.map((r) => r.label).join(', ')}. Details in Settings.`}
+                    >
+                      {staleData.length} out of date
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </div>

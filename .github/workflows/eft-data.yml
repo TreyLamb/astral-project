@@ -1,0 +1,68 @@
+# EFT data: daily refresh of every snapshot that can refresh without a person, plus a patch
+# watch every 3 hours that runs the same refresh straight away when BSG posts a patch on
+# Steam or tarkov.dev's recipes, hideout or barters change. Runs the audit, then the EFT
+# tests and a full build, and commits only when all of that passed. A step whose
+# upstream failed keeps its committed file (scripts/eftRefresh.mjs).
+name: EFT data refresh
+
+on:
+  schedule:
+    - cron: '17 9 * * *'    # daily full refresh, 09:17 UTC
+    - cron: '47 */3 * * *'  # patch watch
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Categories to refresh, comma separated (blank = all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eft-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Patch watch
+        id: watch
+        run: node scripts/eftPatchWatch.mjs
+
+      - name: Refresh
+        id: refresh
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 9 * * *' || steps.watch.outputs.changed == 'true'
+        run: node scripts/eftRefresh.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+
+      - name: Accuracy audit
+        if: steps.refresh.outcome == 'success'
+        run: node scripts/auditEftData.mjs
+
+      # Only the EFT suites gate this commit: a broken test elsewhere on the site must not
+      # stop the EFT data from refreshing. The full build still has to pass.
+      - name: EFT tests and build
+        if: steps.refresh.outcome == 'success'
+        run: npx vitest run src/pages/eftShopping && npm run build
+
+      # Commits to the branch the run started on: main for the schedule, the chosen branch for a
+      # manual run (so a side branch can be refreshed and checked in its preview first).
+      - name: Commit
+        if: steps.refresh.outcome == 'success'
+        run: |
+          git add src/pages/eftShopping/data
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name "eft-data-refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "EFT data: automatic refresh $(date -u +%Y-%m-%d)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

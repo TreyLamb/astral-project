@@ -16,9 +16,8 @@
 //
 // SOURCE — tried in this order
 // -----------------------------
-//   1. tarkov.dev's `items(types: [...])` query (see gearQuery() in
-//      eftNormalize.js) — the real shape, includes numeric armorClass. Down
-//      as of this writing (same outage as everywhere else in this sub-app).
+//   1. json.tarkov.dev/regular/items (2026-12-22): item types + armorClass.
+//      The GraphQL `items(types: [...])` query this used to try was retired.
 //   2. SPT mirror's templates/items.json — ATTEMPTED AND ABANDONED. It carries
 //      real per-item slot data and would be a legitimate source (equipment
 //      slot types don't reshuffle per wipe the way quests/barters do), but
@@ -54,7 +53,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gearQuery, normalizeItem, GEAR_TYPES } from '../src/pages/eftShopping/eftNormalize.js';
+import { td, mustHave, itemLocale } from './eftSources.mjs';
+import { itemTable, mapGear } from '../src/pages/eftShopping/eftTarkovDevJson.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data');
@@ -72,19 +72,6 @@ async function getJson(url, opts = {}) {
   const res = await fetch(url, { headers: UA, ...opts });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.json();
-}
-
-async function gql(query) {
-  const res = await fetch(GRAPHQL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...UA },
-    body: JSON.stringify({ query }),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`tarkov.dev HTTP ${res.status}: ${text.slice(0, 200)}`);
-  const json = JSON.parse(text);
-  if (json.errors) throw new Error(`tarkov.dev GraphQL: ${JSON.stringify(json.errors).slice(0, 300)}`);
-  return json.data;
 }
 
 // Wiki Category: page per gear type — see the provisional-mapping warning above.
@@ -137,27 +124,28 @@ async function categoryMembers(category) {
   return out.filter((t) => norm(t) !== norm(category.replace(/_/g, ' ')));
 }
 
+// json.tarkov.dev items: every item tarkov.dev types as worn or protective, with its armour
+// class. The wiki-only types (face cover, armband, secure container) of the committed file are
+// carried over so a refresh never drops an item the wiki pass had classified.
 async function fromTarkovDev() {
-  console.log('→ tarkov.dev gearQuery …');
-  const data = await gql(gearQuery('regular'));
-  const rows = data.items || [];
-  if (!rows.length) throw new Error('empty items list');
-  const items = {};
-  for (const raw of rows) {
-    const n = normalizeItem(raw);
-    const types = (raw.types || []).filter((t) => GEAR_TYPES.includes(t));
-    if (!types.length) continue;
-    items[n.id] = {
-      id: n.id, name: n.name, shortName: n.shortName, types,
-      armorClass: raw.properties?.class ?? null,
-    };
+  console.log('→ json.tarkov.dev items …');
+  const [itemsFile, itemsEn] = await Promise.all([td('regular', 'items'), td('regular', 'items', { en: true })]);
+  const items = mapGear(itemTable(itemsFile, itemsEn));
+  mustHave('gear items', Object.keys(items).length, 300);
+  const previous = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).items || {} : {};
+  let kept = 0;
+  for (const old of Object.values(previous)) {
+    const extra = old.types.filter((t) => ['faceCover', 'armband', 'secureContainer'].includes(t));
+    if (!extra.length) continue;
+    if (!items[old.id]) { items[old.id] = { ...old, types: [] }; kept += 1; }
+    items[old.id].types = [...new Set([...items[old.id].types, ...extra])];
   }
-  return { items, note: 'tarkov.dev items(types: [...]) query, live.' };
+  return { items, note: `json.tarkov.dev/regular/items types; ${kept} wiki-classified items carried over.` };
 }
 
 async function fromWikiCategories() {
   console.log('→ item name table (SPT locale, for template ids) …');
-  const locale = await getJson(`${SPT}/locales/global/en.json`);
+  const locale = await itemLocale();
   const byName = new Map();
   for (const [key, value] of Object.entries(locale)) {
     const m = key.match(/^([0-9a-f]{24}) Name$/);
@@ -199,7 +187,7 @@ async function main() {
   let unresolvedNames = [];
   try {
     ({ items, note } = await fromTarkovDev());
-    source = 'tarkov.dev';
+    source = 'tarkov.dev-json';
   } catch (err) {
     console.warn(`  tarkov.dev unavailable (${err.message}) — falling back to wiki categories`);
     ({ items, note, unresolvedNames } = await fromWikiCategories());

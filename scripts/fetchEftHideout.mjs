@@ -2,35 +2,29 @@
 //
 //   node scripts/fetchEftHideout.mjs          (or: npm run eft:snapshot)
 //
-// The snapshot is the offline/degraded-mode fallback for the EFT Shopping tool.
-// At runtime the app prefers a live tarkov.dev fetch; the snapshot is what it
-// renders when that fetch fails, and what it renders instantly on a cold load
-// while the live fetch is still in flight.
-//
 // Two sources, in order:
-//   1. tarkov.dev GraphQL — everything, in the exact shape the app expects.
-//   2. SPT game-file mirror — raw BSG hideout data + the English locale. Used
-//      only when tarkov.dev is unreachable (its Cloudflare worker 422s during
-//      an outage). Produces the same shape, minus the fields BSG's own files
-//      don't carry (see FALLBACK_GAPS below).
+//   1. json.tarkov.dev (hideout, crafts, items, traders + their _en files). Current through
+//      every patch; tarkov.dev's GraphQL API was retired in July 2026 and is no longer tried.
+//   2. SPT game-file mirror. It froze in August 2026, so it predates patch 1.3.0 (Oct 29).
+//      Used only when json.tarkov.dev fails, and also read (optionally) for the three recipe
+//      flags tarkov.dev does not carry: continuous, locked, per-run limit.
 //
-// Prices ARE included, timestamped, and treated as stale-by-default by the app
-// — a week-old price is far more useful than no price when the API is down.
+// KNOWN_CRAFT_ERRATA (eftTarkovDevJson.js) is applied to whichever source built the file.
+// Prices are not taken from here: the app overlays data/prices/<mode>.json.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { td, getJson, mustHave } from './eftSources.mjs';
 import {
-  hideoutQuery, ammoQuery, provisionQuery, normalizeTarkovDev,
-} from '../src/pages/eftShopping/eftNormalize.js';
+  itemTable, traderTable, mapHideout, applyCraftErrata, allCrafts, keepStationKeys,
+} from '../src/pages/eftShopping/eftTarkovDevJson.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data', 'hideoutSnapshot.json');
 
-const API = 'https://api.tarkov.dev/graphql';
 const SPT = 'https://raw.githubusercontent.com/sp-tarkov/server/master/project/assets/database';
-
 // Fields the SPT fallback cannot fill, surfaced in the snapshot so the app can
 // say why something is blank rather than looking broken.
 //
@@ -38,7 +32,6 @@ const SPT = 'https://raw.githubusercontent.com/sp-tarkov/server/master/project/a
 // hideout/production.json carries every recipe, so crafts are now built from the
 // game files like everything else and no longer depend on tarkov.dev being up.
 const FALLBACK_GAPS = ['prices', 'bonusNames', 'itemSize', 'backgroundColor'];
-const FALLBACK_FIELDS_LABEL = FALLBACK_GAPS.join(', ');
 
 // SPT areas.json keys stations by a numeric enum. tarkov.dev keys them by name.
 // src/models/enums/HideoutAreas.ts
@@ -69,110 +62,35 @@ const TRADER_NAMES = {
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-async function getJson(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': 'astral-project-eftsh' } });
-  if (!res.ok) throw new Error(`${res.status} ${url}`);
-  return res.json();
-}
-
-async function gql(query) {
-  const res = await fetch(API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'User-Agent': 'astral-project-eftsh' },
-    body: JSON.stringify({ query }),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`tarkov.dev HTTP ${res.status}: ${text.slice(0, 200)}`);
-  const json = JSON.parse(text);
-  if (json.errors) throw new Error(`tarkov.dev GraphQL: ${JSON.stringify(json.errors).slice(0, 300)}`);
-  return json.data;
-}
-
-// ---------------------------------------------------------------------------
-// Source 1 — tarkov.dev
-// ---------------------------------------------------------------------------
-
-async function fromTarkovDev() {
-  const hideout = await gql(hideoutQuery('regular'));
-  const ammoData = await gql(ammoQuery('regular'));
-  const provData = await gql(provisionQuery('regular'));
-  return normalizeTarkovDev(hideout, ammoData, provData);
+async function fromTarkovDevJson(mode = 'regular') {
+  const [hideout, hideoutEn, crafts, itemsFile, itemsEn, tradersFile, tradersEn, flags] = await Promise.all([
+    td(mode, 'hideout'), td(mode, 'hideout', { en: true }), td(mode, 'crafts'),
+    td(mode, 'items'), td(mode, 'items', { en: true }), td(mode, 'traders'), td(mode, 'traders', { en: true }),
+    sptFlags(),
+  ]);
+  const items = itemTable(itemsFile, itemsEn);
+  const traders = traderTable(tradersFile, tradersEn);
+  // Area 25 is the Weapon Rack's hidden secondary stand: not something you build (see fromSpt).
+  hideout.data = Object.fromEntries(Object.entries(hideout.data || {}).filter(([, st]) => st.areaType !== 25));
+  const mapped = mapHideout({ hideout, hideoutEn, crafts, items, traders, sptFlags: flags, areaNames: AREA_NAMES });
+  mustHave('stations', mapped.stations.length, 20);
+  mustHave('crafts', allCrafts(mapped).length, 150);
+  mustHave('items', items.size, 3000);
+  const nameOf = (id) => items.get(id)?.name || id;
+  return {
+    source: 'tarkov.dev-json',
+    sourceNote: `json.tarkov.dev/${mode} hideout, crafts, items, traders; recipe flags from the SPT mirror where the recipe existed in Aug 2026`,
+    gaps: ['prices'],
+    ...mapped,
+    traders,
+    ammo: [],
+    provisions: [],
+    nameOf,
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Known upstream errata
-//
-// SPT's production.json is a community-maintained mirror, not something BSG
-// publishes directly, so it can lag behind a live patch on individual recipes
-// even while the rest of the file is current — confirmed 2026-08-28 (Trey
-// reported the
-// craft tree charting RDG-2B smoke grenade -> Zarya stun grenade, which
-// doesn't hold up against the current wiki). Corrections here apply on every
-// fetch, so a plain `npm run eft:snapshot` re-run can't silently reintroduce
-// a bug that was already found and fixed once. Delete an entry once SPT's
-// own upstream mirror corrects it — a stale entry here just becomes a no-op
-// (the id won't match), not a silent wrong answer.
-// ---------------------------------------------------------------------------
-
-const KNOWN_ERRATA = [
-  {
-    // SPT has this Workbench recipe (Zarya stun grenade) at level 2, requiring
-    // an RDG-2B smoke grenade among its inputs. Both are wrong per the current
-    // game: Zarya's own "Crafting" section, and RDG-2B's own page (which shows
-    // zero relationship to Zarya at all — RDG-2B is only ever an OUTPUT, made
-    // at the Lavatory), agree the real recipe is Workbench LEVEL 1 and never
-    // touches an RDG-2B — just 5x UZRGM grenade fuze + 1x Gunpowder "Kite".
-    // https://escapefromtarkov.fandom.com/wiki/Zarya_stun_grenade
-    // https://escapefromtarkov.fandom.com/wiki/RDG-2B_smoke_grenade
-    // (The Zarya -> 23x75mm Zvezda flashbang round recipe one step further
-    // down the chain was also flagged, but checked out exact against Zvezda's
-    // own page — level 3, same ingredients, same 4h35m — so left alone.)
-    recipeId: '5e37f15386f774299f112a2e',
-    fix(recipe) {
-      const area = (recipe.requirements || []).find((r) => r.type === 'Area');
-      if (area) area.requiredLevel = 1;
-      recipe.requirements = (recipe.requirements || []).filter(
-        (r) => !(r.type === 'Item' && r.templateId === '5a2a57cfc4a2826c6e06d44a'),
-      );
-    },
-  },
-  {
-    // SPT has this Medstation level-3 recipe (Surv12 field surgical kit) inputs
-    // wrong in two spots, confirmed 2026-09-19 by re-fetching production.json
-    // live (bug still present upstream) and by the item's own wiki "Crafting"
-    // section: https://escapefromtarkov.fandom.com/wiki/Surv12_field_surgical_kit
-    // 1) It lists "Immobilizing splint" x2 (544fb3364bdc2d34748b456a). The real
-    //    input is "Aluminum splint" x1 (5af0454c86f7746bf20992e8) — a different
-    //    item entirely, not just a wrong count.
-    // 2) It lists the Surv12 itself (5d02797c86f774203f38e30a) x1 as an input —
-    //    i.e. the craft eats its own output. The real input is a "CMS surgical
-    //    kit" x1 (5d02778e86f774203e7dedbe), which is a separate, cheaper item
-    //    the Medstation makes at level 1. Flagged by Trey, who suspected the
-    //    self-reference was stale/wrong.
-    recipeId: '5ede0053879619077751cff1',
-    fix(recipe) {
-      for (const req of recipe.requirements || []) {
-        if (req.type !== 'Item') continue;
-        if (req.templateId === '544fb3364bdc2d34748b456a') {
-          req.templateId = '5af0454c86f7746bf20992e8';
-          req.count = 1;
-        } else if (req.templateId === '5d02797c86f774203f38e30a') {
-          req.templateId = '5d02778e86f774203e7dedbe';
-        }
-      }
-    },
-  },
-];
-
-function applyKnownErrata(production) {
-  for (const errata of KNOWN_ERRATA) {
-    const recipe = (production.recipes || []).find((r) => r._id === errata.recipeId);
-    if (recipe) errata.fix(recipe);
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Source 2 — SPT game-file mirror (used only when tarkov.dev is down)
+// Source 2 — SPT game-file mirror (frozen August 2026; used only when json.tarkov.dev fails)
 // ---------------------------------------------------------------------------
 
 async function fromSpt() {
@@ -182,7 +100,6 @@ async function fromSpt() {
     getJson(`${SPT}/templates/handbook.json`),
     getJson(`${SPT}/hideout/production.json`),
   ]);
-  applyKnownErrata(production);
 
   const hbPrice = new Map((handbook.Items || []).map((i) => [i.Id, i.Price]));
   const items = {};
@@ -366,106 +283,37 @@ async function fromSpt() {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Enrichment — tarkov.dev layered on top of the game files
-// ---------------------------------------------------------------------------
-
-// Fields BSG's files genuinely don't carry. Copied from tarkov.dev when it is
-// reachable; left alone when it isn't. Requirement structure is never taken
-// from tarkov.dev — the game files are authoritative for that.
-const ENRICH_FIELDS = [
-  'width', 'height', 'slots', 'backgroundColor', 'wikiLink', 'category', 'types',
-  'fleaAvailable', 'avg24hPrice', 'lastLowPrice', 'bestTraderSell', 'bestTraderBuy', 'fleaBuy',
-];
-
-function enrich(base, live) {
-  let itemsTouched = 0;
-  for (const [id, liveItem] of Object.entries(live.items)) {
-    const target = base.items[id];
-    if (!target) {
-      // Referenced only by a craft/ammo/provision list, not by any hideout
-      // requirement — still worth carrying so those views resolve names.
-      base.items[id] = liveItem;
-      continue;
-    }
-    for (const field of ENRICH_FIELDS) {
-      if (liveItem[field] !== undefined && liveItem[field] !== null) target[field] = liveItem[field];
-    }
-    itemsTouched += 1;
-  }
-
-  const liveByKey = new Map(live.stations.map((s) => [s.normalizedName, s]));
-  let craftsAdded = 0;
-  for (const station of base.stations) {
-    const match = liveByKey.get(station.normalizedName);
-    if (!match) continue;
-    if (match.imageLink) station.imageLink = match.imageLink;
-    // Crafts come from the game files now, and those are authoritative for
-    // recipe structure exactly like every other requirement list. tarkov.dev's
-    // copy only fills in for a station the game files had nothing for.
-    if (!station.crafts?.length && match.crafts?.length) {
-      station.crafts = match.crafts;
-      craftsAdded += match.crafts.length;
-    }
-    // Bonus rows in the game files carry a type but no display name.
-    for (const lv of station.levels) {
-      const liveLv = match.levels.find((l) => l.level === lv.level);
-      if (!liveLv) continue;
-      if (liveLv.description) lv.description = liveLv.description;
-      if (liveLv.bonuses?.length === lv.bonuses.length) {
-        lv.bonuses = lv.bonuses.map((b, i) => ({ ...b, name: liveLv.bonuses[i].name || b.name }));
-      }
-    }
-  }
-
-  if (live.traders?.length) base.traders = live.traders;
-  base.ammo = live.ammo || [];
-  base.provisions = live.provisions || [];
-  base.gaps = [];
-  base.enrichedAt = new Date().toISOString();
-
-  return { itemsTouched, craftsAdded };
-}
-
-// ---------------------------------------------------------------------------
 
 async function main() {
-  // The game files are the source of truth. They are a plain static mirror of
-  // BSG's own data, they do not go down, and a wipe just means re-running this
-  // script. tarkov.dev is strictly an optional layer on top for the handful of
-  // things the game files don't contain (prices, icons metadata, crafts).
-  console.log('→ BSG game files (primary) …');
-  const data = await fromSpt();
-  console.log(`  ok — ${data.stations.length} stations, ${Object.keys(data.items).length} items`);
-
-  console.log('→ tarkov.dev enrichment (optional) …');
+  let data;
+  console.log('→ json.tarkov.dev (primary) …');
   try {
-    const live = await fromTarkovDev();
-    const { itemsTouched, craftsAdded } = enrich(data, live);
-    console.log(`  ok — enriched ${itemsTouched} items, ${craftsAdded} crafts, ${data.ammo.length} ammo`);
+    data = await fromTarkovDevJson('regular');
   } catch (err) {
-    console.warn(`  skipped: ${err.message}`);
-    console.warn(`  snapshot will have no ${FALLBACK_FIELDS_LABEL}. Everything else is complete.`);
+    console.warn(`  failed: ${err.message}`);
+    console.log('→ SPT game files (fallback, frozen Aug 2026) …');
+    data = await fromSpt();
+    data.sourceNote = `json.tarkov.dev failed (${err.message}); SPT mirror, frozen before patch 1.3.0`;
   }
+  const nameOf = data.nameOf || ((id) => data.items[id]?.name || id);
+  delete data.nameOf;
+  const previous = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  const renamed = keepStationKeys(data, previous);
+  if (renamed.length) console.log(`  kept saved station keys: ${renamed.join(', ')}`);
+  const errata = applyCraftErrata(data, nameOf);
+  for (const e of errata) console.log(`  erratum ${e.id}: ${e.found ? (e.changed ? 'applied' : 'already correct upstream') : 'recipe not found'}`);
 
-  const snapshot = {
-    generatedAt: new Date().toISOString(),
-    ...data,
-  };
-
+  const snapshot = { generatedAt: new Date().toISOString(), ...data, errata };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(snapshot));
   const kb = (fs.statSync(OUT).size / 1024).toFixed(0);
   console.log(
-    `\nwrote ${path.relative(path.join(HERE, '..'), OUT)}  (${kb} KB)\n` +
-    `  source     ${snapshot.source}\n` +
-    `  stations   ${snapshot.stations.length}\n` +
-    `  levels     ${snapshot.stations.reduce((n, s) => n + s.levels.length, 0)}\n` +
-    `  items      ${Object.keys(snapshot.items).length}\n` +
-    `  crafts     ${snapshot.stations.reduce((n, s) => n + s.crafts.length, 0)}` +
-    `${snapshot.extraCrafts?.length ? ` (+${snapshot.extraCrafts.reduce((n, g) => n + g.crafts.length, 0)} unstationed)` : ''}\n` +
-    `  ammo       ${snapshot.ammo.length}\n` +
-    `  provisions ${snapshot.provisions.length}`,
+    `\nwrote ${path.relative(path.join(HERE, '..'), OUT)}  (${kb} KB)\n`
+    + `  source     ${snapshot.source}\n`
+    + `  stations   ${snapshot.stations.length}\n`
+    + `  levels     ${snapshot.stations.reduce((n, s) => n + s.levels.length, 0)}\n`
+    + `  items      ${Object.keys(snapshot.items).length}\n`
+    + `  crafts     ${allCrafts(snapshot).length}`,
   );
 }
 

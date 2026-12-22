@@ -33,6 +33,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { td, mustHave } from './eftSources.mjs';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data', 'itemNames.json');
 
@@ -58,8 +60,24 @@ const NAME_KEY = /^([0-9a-f]{24}) Name$/;
 const SHORT_KEY = /^([0-9a-f]{24}) ShortName$/;
 
 async function main() {
-  console.log('→ SPT locale (locales/global/en.json) …');
-  const locale = await getJson(`${SPT}/locales/global/en.json`);
+  // Two locales, merged: SP-Tushonka's full BSG locale (every template id, quest items and
+  // dev items included) and json.tarkov.dev's items_en (BSG's live item names, rebuilt every
+  // few minutes). tarkov.dev wins on a name both have; an id only one of them has is kept.
+  // Either one alone is enough to write the file.
+  const sources = [];
+  const locale = {};
+  try {
+    console.log('→ SPT locale (locales/global/en.json) …');
+    Object.assign(locale, await getJson(`${SPT}/locales/global/en.json`));
+    sources.push('SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json');
+  } catch (err) { console.warn(`  skipped: ${err.message}`); }
+  try {
+    console.log('→ json.tarkov.dev items_en …');
+    const en = await td('regular', 'items', { en: true });
+    Object.assign(locale, en.data || {});
+    sources.push('json.tarkov.dev/regular/items_en');
+  } catch (err) { console.warn(`  skipped: ${err.message}`); }
+  if (!sources.length) throw new Error('no item locale reachable; keeping the committed file');
 
   const names = new Map();
   const shorts = new Map();
@@ -80,10 +98,11 @@ async function main() {
     rows.push(short === name ? [id, name] : [id, name, short]);
   }
   rows.sort((a, b) => a[1].localeCompare(b[1]));
+  mustHave('items', rows.length, 4000);
 
   const payload = {
     generatedAt: new Date().toISOString(),
-    source: 'SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json',
+    source: sources.join(' + '),
     sourceNote:
       'Every template id carrying both a Name and a ShortName. Entries without a ShortName are '
       + 'factions, maps and organisations rather than items, and are excluded — see the file '

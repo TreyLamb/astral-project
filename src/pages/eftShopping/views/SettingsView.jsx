@@ -5,6 +5,70 @@ import {
 } from '../EftBits';
 import { exportAll, importAll, resetAll } from '../eftStorage';
 import { SEED_HIDEOUT_NEEDS } from '../data/eftSeeds';
+import { statusRows } from '../eftDataStatus';
+import dataStatus from '../data/dataStatus.json';
+
+const FRESH_LABEL = {
+  fresh: 'up to date',
+  old: 'past its age limit',
+  patched: 'built before the latest patch',
+  unknown: 'no build date',
+};
+
+const SOURCE_LABEL = {
+  'tarkov.dev-json': 'tarkov.dev (live game data)',
+  'game-files': 'SPT game files (frozen Aug 2026)',
+  'fandom-wiki': 'the wiki',
+};
+
+/** Every kind of EFT data: how old it is, where it came from, and what the last audit found. */
+function DataFreshness() {
+  const rows = statusRows(dataStatus);
+  const findings = (dataStatus.audit?.findings || []).filter((f) => f.level !== 'ok' && !f.check.startsWith('fresh:'));
+  return (
+    <Panel title="Data freshness">
+      {dataStatus.lastPatch ? (
+        <p className="eft-note">
+          Latest patch seen: {dataStatus.lastPatch.title} ({new Date(dataStatus.lastPatch.at).toLocaleDateString()}, {dataStatus.lastPatch.source}).
+        </p>
+      ) : null}
+      <table className="eft-table">
+        <thead>
+          <tr><th>Data</th><th>Built</th><th>State</th><th>Source</th><th>Refresh</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.key}>
+              <td>{r.label}</td>
+              <td>{r.generatedAt ? fmtAgo(r.generatedAt) : '-'}</td>
+              <td className={`eft-fresh-${r.state}`}>{FRESH_LABEL[r.state]}</td>
+              <td>{SOURCE_LABEL[r.source] || r.source || '-'}</td>
+              <td>
+                {r.auto ? (r.lastRun ? `${r.lastRun.ok ? 'ok' : 'failed'} ${fmtAgo(Date.parse(r.lastRun.at))}` : 'daily') : 'by hand'}
+                {r.lastRun && !r.lastRun.ok ? <span className="eft-note" title={r.lastRun.error}> ⚠</span> : null}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {findings.length ? (
+        <>
+          <h3 className="eft-note" style={{ marginTop: 12 }}>Accuracy audit, {fmtAgo(Date.parse(dataStatus.audit.at))}</h3>
+          {findings.map((f) => (
+            <div key={f.check}>
+              <div className={`eft-audit-${f.level}`}>{f.message}</div>
+              {f.samples?.length ? <ul className="eft-audit-samples">{f.samples.slice(0, 6).map((x) => <li key={x}>{x}</li>)}</ul> : null}
+            </div>
+          ))}
+        </>
+      ) : null}
+      <p className="eft-note">
+        Refreshed automatically every day, and straight away when a patch shows up. Map markers are reviewed by hand.
+        <code>npm run eft:refresh · eft:audit</code>
+      </p>
+    </Panel>
+  );
+}
 
 const LL_OPTIONS = [
   { value: 1, label: 'I' },
@@ -91,6 +155,7 @@ export default function SettingsView() {
 
   return (
     <>
+      <DataFreshness />
       {/* The live refresh lives here rather than in the top bar. It is a power action with
           real caveats — tarkov.dev's GraphQL has been down for weeks and its REST fallback
           silently ignores the game mode — and a prominent "Get prices" button next to a page
@@ -99,7 +164,9 @@ export default function SettingsView() {
         <dl className="eft-kv">
           <dt>Hideout, crafts, stations</dt>
           <dd>
-            BSG&rsquo;s own game files via the SPT mirror, built {fmtAgo(status.generatedAt)}.
+            {status.source === 'tarkov.dev-json'
+              ? 'tarkov.dev\u2019s game-data export'
+              : 'BSG\u2019s own game files via the SPT mirror'}, built {fmtAgo(status.generatedAt)}.
             <code>npm run eft:snapshot</code>
           </dd>
 
