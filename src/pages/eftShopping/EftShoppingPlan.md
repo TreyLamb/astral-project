@@ -196,7 +196,7 @@ His requirements so far, verbatim where quoted:
   (4) **Scanner hand-off**: "Send to Sell page" in the scanner opens `/EFTsh/sell#scan=<base64url JSON>`; the page
   saves the scan, fills hideout "have" counts from rows the scanner was sure of (Undo), and lists unsure rows to
   check by eye. The found-in-raid mark reader is in the scanner (trey-ops `eft/eftscan`, its README).
-- **Queued 2026-12-18 ("later"): fill the quest tree from a quest-list screenshot.** Trey: *"a tool that reviews my
+- **Built 2026-12-22 on branch `claude/project-thread-oj11d9` (not merged): "Fill from screenshots" on the Quest Tree** (several screenshots per paste or drop, × removes a misread, one "Fill the tree" with Undo; ticks finished chains, raises level and loyalty, offers started-only quests). Needs Trey's check with real screenshots on the preview. Was: **Queued 2026-12-18 ("later"): fill the quest tree from a quest-list screenshot.** Trey: *"a tool that reviews my
   quests screenshots and automatically updates my quest tree for me with all the quests that I would have had to have
   finished in order to be actively on those given quests."* Reuse, do not rebuild: the map's reader
   (`map/questScreenshot.js`, Tesseract.js in the browser, free, no key) and `readQuestNames` in `map/eftQuestLayer.js`

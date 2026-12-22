@@ -182,6 +182,44 @@ export function untickQuest(tree, done = [], id) {
   return { done: done.filter((x) => !drop.has(x)), removed };
 }
 
+/**
+ * What the quests on his in-game list prove (Trey, 2026-12-22: "all the quests that I would have had to have finished
+ * in order to be actively on those given quests"). The active quests are never ticked themselves. `added` are the
+ * quests a "complete" link chain required; `started` only had to be accepted, so the page asks; `alreadyDone` are
+ * active quests ticked done by mistake. Level and loyalty only ever go up: each active quest's own gate was met to
+ * accept it, and so was every gate of the quests it required. Counters ("any 2 of these 10") name no quest, so they
+ * tick nothing.
+ */
+export function fillFromActive(tree, done = [], activeIds = [], { level = 0, loyalty = {} } = {}) {
+  const have = new Set(done);
+  const active = [...new Set(activeIds)].filter((id) => tree.byId.has(id));
+  const isActive = new Set(active);
+  const required = new Set();
+  const started = new Set();
+  for (const id of active) {
+    const p = prerequisitesOf(tree, id);
+    for (const x of p.required) required.add(x);
+    for (const x of p.started) started.add(x);
+  }
+  const added = [...required].filter((x) => !have.has(x) && !isActive.has(x));
+  const gated = [...active, ...required].map((id) => tree.byId.get(id)).filter(Boolean);
+  const needLevel = Math.max(0, ...gated.map((q) => q.level || 0));
+  const raiseLoyalty = {};
+  for (const q of gated) {
+    for (const g of q.loyalty || []) {
+      if (g.ll > loyaltyOf(loyalty, g.trader) && g.ll > (raiseLoyalty[g.trader] || 0)) raiseLoyalty[g.trader] = g.ll;
+    }
+  }
+  return {
+    done: [...done, ...added],
+    added,
+    started: [...started].filter((x) => !have.has(x) && !required.has(x) && !isActive.has(x)),
+    alreadyDone: active.filter((id) => have.has(id)),
+    raiseLevel: needLevel > (Number(level) || 0) ? needLevel : null,
+    raiseLoyalty,
+  };
+}
+
 export function searchTreeQuests(tree, query, limit = 12) {
   const q = norm(query);
   if (!q) return [];

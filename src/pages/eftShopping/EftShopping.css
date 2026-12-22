@@ -5111,6 +5111,21 @@
   padding: 6px 10px; font-size: 16px;
   background: var(--eft-fill-gold); border: 1px solid var(--eft-line-bright); border-radius: var(--eft-r-sm);
 }
+/* Fill from screenshots (QuestTreeView ShotFill). */
+.eft-qt-shot { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--eft-line); border-radius: var(--eft-r-sm); background: var(--eft-bg-2); }
+.eft-qt-shot-drop {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 8px; border: 1px dashed var(--eft-line-bright); font-size: 15px; color: var(--eft-text-dim);
+}
+.eft-qt-shot-drop.eft-is-on { border-color: var(--eft-tan); color: var(--eft-tan); }
+.eft-qt-shot-status, .eft-qt-shot-msg { font-size: 15px; color: var(--eft-tan); }
+.eft-qt-shot-msg.eft-is-bad { color: #ff6b6b; }
+.eft-qt-shot-list { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.eft-qt-shot-list li { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px 1px 8px; border: 1px solid var(--eft-line); border-radius: var(--eft-r-sm); }
+.eft-qt-shot-x { padding: 0 6px; border: 0; background: none; color: var(--eft-text-dim); font-size: 17px; cursor: pointer; }
+.eft-qt-shot-x:hover { color: #ff6b6b; }
+.eft-qt-shot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.eft-qt-shot-plan { flex: 1; font-size: 15px; color: var(--eft-text-dim); }
 .eft-qt-canvas {
   position: relative; flex: 1; min-height: 0; overflow: hidden;
   background: var(--eft-bg-2); border: 1px solid var(--eft-line); border-radius: var(--eft-r-sm);

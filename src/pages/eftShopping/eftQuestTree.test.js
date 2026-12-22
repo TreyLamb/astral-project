@@ -3,8 +3,10 @@ import { describe, it, expect } from 'vitest';
 import snapshot from './data/questTree.json';
 import {
   buildQuestTree, questStatuses, prerequisitesOf, tickQuest, untickQuest, searchTreeQuests, layoutQuestLanes,
-  lockReasons, counterCount, NODE_W, NODE_H,
+  lockReasons, counterCount, fillFromActive, NODE_W, NODE_H,
 } from './eftQuestTree';
+import { readQuestNames } from './map/eftQuestLayer';
+import { SHOT_LINES, EXPECTED } from './map/questShotFixture';
 
 const q = (id, after = [], extra = {}) => ({ id, name: id, trader: 'Prapor', level: 1, after, kappa: false, ...extra });
 const done = (id) => ({ id, on: 'complete' });
@@ -124,6 +126,42 @@ describe('quest tree logic', () => {
     expect(searchTreeQuests(tree, 'hig').map((x) => x.id)).toEqual(['high']);
     expect(searchTreeQuests(tree, '')).toEqual([]);
   });
+
+  describe('filling the tree from the quests on his in-game list', () => {
+    it('ticks every quest a finished-chain required, never the active quest itself', () => {
+      const r = fillFromActive(tree, [], ['c']);
+      expect(new Set(r.added)).toEqual(new Set(['a', 'b']));
+      expect(r.done).not.toContain('c');
+    });
+
+    it('offers, but does not tick, a quest that only had to be accepted', () => {
+      const r = fillFromActive(tree, [], ['d']);
+      expect(r.added).toEqual(['a']);
+      expect(r.started).toEqual(['b']);
+    });
+
+    it('does not tick a quest that is itself on the list, even when another listed quest needed it', () => {
+      const r = fillFromActive(tree, [], ['b', 'c']);
+      expect(r.added).toEqual(['a']);
+      expect(r.done).not.toContain('b');
+    });
+
+    it('reports a listed quest that is already ticked done, and changes nothing about it', () => {
+      const r = fillFromActive(tree, ['a', 'b', 'c'], ['c']);
+      expect(r.alreadyDone).toEqual(['c']);
+      expect(r.added).toEqual([]);
+    });
+
+    it('raises level and loyalty to what the listed quests needed, never lowers them', () => {
+      expect(fillFromActive(tree, [], ['high', 'll2'], { level: 10 })).toMatchObject({ raiseLevel: 30, raiseLoyalty: { Prapor: 2 } });
+      expect(fillFromActive(tree, [], ['high', 'll2'], { level: 40, loyalty: { Prapor: 3 } }))
+        .toMatchObject({ raiseLevel: null, raiseLoyalty: {} });
+    });
+
+    it('ticks nothing for a quest-count gate: it names no quest', () => {
+      expect(fillFromActive(tree, [], ['cnt']).added).toEqual([]);
+    });
+  });
 });
 
 const MAX_LOYALTY = { Prapor: 4, Therapist: 4, Skier: 4, Peacekeeper: 4, Mechanic: 4, Ragman: 4, Jaeger: 4, Fence: 4,
@@ -152,6 +190,17 @@ describe('quest tree data (data/questTree.json)', () => {
       });
     }
   }
+
+  it('reads Trey\'s saved Streets screenshot text straight against the tree, and fills from it', () => {
+    const bear = buildQuestTree(snapshot, { mode: 'pve', faction: 'BEAR' });
+    const found = readQuestNames(SHOT_LINES, bear.quests);
+    expect(found.map((x) => x.name)).toEqual(EXPECTED);
+    const ids = found.map((x) => x.id);
+    const r = fillFromActive(bear, [], ids, { level: 1 });
+    expect(r.done.filter((id) => ids.includes(id))).toEqual([]);
+    expect(r.raiseLevel).toBeGreaterThanOrEqual(12);
+    expect(r.raiseLoyalty).toMatchObject({ Prapor: 2, Therapist: 2, Skier: 2, Ragman: 2 });
+  });
 
   const tree = buildQuestTree(snapshot, { mode: 'pve', faction: 'USEC' });
   const byName = (n) => tree.quests.find((x) => x.name === n);

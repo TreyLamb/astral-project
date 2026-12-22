@@ -20,30 +20,37 @@ async function toCanvas(file) {
 }
 
 /**
- * @param {Blob} file   the screenshot (pasted, dropped or picked)
- * @param {(p: { status: string, progress: number }) => void} [onProgress]
- * @returns {Promise<string[]>} the text, one entry per line the reader found
+ * @param {Blob|Blob[]} files  one screenshot or several (a quest list that runs over a few screens), read in order
+ * @param {(p: { status: string, progress: number, shot: number, of: number }) => void} [onProgress]
+ * @returns {Promise<string[]>} the text, one entry per line the reader found, screenshot after screenshot
  */
-export async function readScreenshotLines(file, onProgress) {
-  const [{ createWorker }, canvas] = await Promise.all([import('tesseract.js'), toCanvas(file)]);
+export async function readScreenshotLines(files, onProgress) {
+  const list = Array.isArray(files) ? files : [files];
+  let shot = 1;
+  const { createWorker } = await import('tesseract.js');
   const worker = await createWorker('eng', 1, {
-    logger: (m) => onProgress?.({ status: m.status, progress: m.progress || 0 }),
+    logger: (m) => onProgress?.({ status: m.status, progress: m.progress || 0, shot, of: list.length }),
   });
   try {
-    const { data } = await worker.recognize(canvas);
-    return String(data.text || '').split('\n');
+    const lines = [];
+    for (const file of list) {
+      const { data } = await worker.recognize(await toCanvas(file));
+      lines.push(...String(data.text || '').split('\n'));
+      shot += 1;
+    }
+    return lines;
   } finally {
     await worker.terminate();
   }
 }
 
-/** The first image in a paste or drop, or null. */
-export function imageFrom(dataTransfer) {
-  for (const item of dataTransfer?.items || []) {
-    if (item.kind === 'file' && item.type.startsWith('image/')) return item.getAsFile();
-  }
-  for (const file of dataTransfer?.files || []) {
-    if (file.type.startsWith('image/')) return file;
-  }
-  return null;
+/** Every image in a paste or drop, in order. */
+export function imagesFrom(dataTransfer) {
+  const fromItems = [...(dataTransfer?.items || [])]
+    .filter((item) => item.kind === 'file' && item.type.startsWith('image/')).map((item) => item.getAsFile());
+  if (fromItems.length) return fromItems;
+  return [...(dataTransfer?.files || [])].filter((file) => file.type.startsWith('image/'));
 }
+
+/** The first image in a paste or drop, or null. */
+export const imageFrom = (dataTransfer) => imagesFrom(dataTransfer)[0] || null;

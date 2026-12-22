@@ -56,3 +56,8 @@ bug was separate: the tick walked "active" links (the earlier quest only had to 
 quest ticked Tarkov Shooter Part 3. The fix: the TarkovTracker data overlay, which lists the quests in each counter
 pool; counters shown as "have/need" and never ticked; trader loyalty set on each lane; active-only links offered with an
 "I finished it too" button. A fresh level 1 save now opens 36 quests (Fence, BTR Driver and event quests included).
+
+**2026-12-22, quest tree fill from screenshots.** Trey's 15 active Streets quests (the map's saved screenshot text)
+needed only one finished earlier quest between them: since patch 1.1.0 most quests open on trader loyalty and player
+level, not on a link. So ticking link chains alone fills little; the fill also raises level and each trader's loyalty to
+what the listed quests (and the quests they required) needed, never lowering either. Counters still tick nothing.
