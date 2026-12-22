@@ -68,6 +68,14 @@ export default function CoursesDashboard() {
       )}
 
       <div className="crs-grid">
+        {/* Biology 1610 has its quiz page before it has a course record (Trey, 2026-12-21: he looked for it
+            here and in Subjects and found nothing). Shown until a BIOL 1610 course is added. */}
+        {!courses.some((c) => c.code === 'BIOL 1610') && (
+          <div className="crs-card" onClick={() => navigate('/TKB/courses/biol1610')}>
+            <div className="crs-card-code">BIOL 1610</div>
+            <div className="crs-card-title">College Biology I: quizzes</div>
+          </div>
+        )}
         {courses.map((c) => {
           return (
             <div
