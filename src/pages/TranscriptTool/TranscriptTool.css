@@ -629,6 +629,7 @@ select.tt-f:not([value='']) { border-color: #3d587a; }
 
 /* grade colouring, shared by cells, selects and the distribution bars */
 .tt-g { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tt-ip { color: var(--tt-pros); font-size: 0.85em; font-style: italic; white-space: nowrap; }
 .tt-g-A { color: var(--tt-good); }
 .tt-g-B { color: var(--tt-ok); }
 .tt-g-C { color: var(--tt-warn); }
