@@ -1,6 +1,8 @@
 # BIOL 1610 (College Biology I, Utah Valley University, Spring 2027): project document
 
-**Stage:** Phase 1 built (2026-12-20): the shared quiz runner and a Biology 1610 page; no question bank yet. This file is the plan and the requirement list; read it first in
+**Stage:** Exam 1 built (2026-12-22): chapters 1-5 banks (154 Biology 2e questions), five chapter quizzes and Exam 1 on
+the shared runner, on branch `claude/project-thread-ea9zqf`, not merged to main (Trey, 2026-12-22: "Keep on branch for now
+then. Let's get 50% of the exams done before thinking about merging again"). Next: Exam 2 (chapters 14-15). This file is the plan and the requirement list; read it first in
 any session that touches Biology 1610. The orchestrator tracks it in Drive `_Orchestrator\PORTFOLIO.md`.
 
 ## What Trey asked for (2026-12-14, his words)
@@ -44,7 +46,8 @@ on his iPhone and one on his PC.
       items; Microbiology 2060's derived key was wrong 6 of 39; the Wayne State sample exam's own key is wrong on 2 of 44).
       Questions with no published answer are worked out by agents from the chapter text, cross-checked against OpenStax's
       odd-numbered answers where they exist, and checked by me. A doubtful key is flagged, never shipped silently.
-- [ ] **Written-answer questions are saved, not dropped and not built yet** (Critical Thinking, MIT and Davidson exam
+- [ ] **Written-answer questions are saved, not dropped and not built yet** (superseded 2026-12-22 for the book's Critical
+      Thinking and Visual Connection questions: they are built as self-marked written questions, see "Exam 1, what was built") (Critical Thinking, MIT and Davidson exam
       questions, AP free response). They go in one list per chapter so Trey can read them and decide whether his tests get
       written questions, or whether they are swapped for multiple choice or another type (Trey, 2026-12-14: *"save these for
       later i want to see them and think about it"*).
@@ -195,6 +198,40 @@ cover these, and the bank should include the book's Visual Connection questions 
   (7 Biology 2e chapter 1 Review Questions, wording checked against the LibreTexts copy; a runner check, not the bank),
   `BiologyReference.jsx` (genetic code and metric prefixes, a starter), `Biol1610Page.jsx`, `Biol1610Quiz.jsx`.
   Routes `/TKB/courses/biol1610` and `/TKB/courses/biol1610/quiz/:quizId`; a Biology 1610 button on the courses page.
+
+## Exam 1, what was built (2026-12-22, branch `claude/project-thread-ea9zqf`, on top of the Phase 1 branch)
+
+Trey, 2026-12-22: *"do up to exam 1 ... in addition to any practice exams we have to work off of it is also built off of
+in-chapter 'critical thinking questions' (or similar) and end of chapter questions (or similar)."*
+
+- **Bank:** `bank/ch01.js`-`ch05.js`, every Visual Connection (the in-chapter figure questions), Review and Critical
+  Thinking question of Biology 2e chapters 1-5, copied word for word from openstax.org through the browser (the shell
+  cannot reach openstax.org or LibreTexts; WebFetch will not quote whole pages). Provenance in `bank/source.js`.
+  | Chapter | Review (multiple choice) | Visual Connection | Critical Thinking | Total |
+  |---|---|---|---|---|
+  | 1 | 12 | 3 (1 multiple choice, 2 written) | 8 | 23 |
+  | 2 | 10 | 3 (1 multiple choice, 2 written) | 6 | 19 |
+  | 3 | 17 | 3 written | 15 | 35 |
+  | 4 | 21 | 3 written | 19 | 43 |
+  | 5 | 17 | 3 written | 14 | 34 |
+  | All | 77 | 15 (2 multiple choice) | 62 | 154 (79 multiple choice, 75 written) |
+- **Written questions are a question type now** (`format: 'written'` in `quiz/questionFormat.js`): he types an answer,
+  opens the model answer and marks himself "I had it" or "I missed it"; that mark is the score and feeds the miss pool
+  and the topic ranking. This replaces the earlier "save written questions, don't build them" line in section A, on
+  Trey's 2026-12-22 ask. The written questions are the book's own words; their model answers are written for this tool.
+- **Keys:** worked out from the chapter text (openstax.org prints no answers; the odd-numbered student answers were not
+  reachable). Flagged doubtful: ch 4 Review 18 (glycosylation disorders, RER or Golgi), `doubtfulKey: true`.
+- **License:** the live openstax.org edition is CC BY-NC-SA 4.0 since its Jul 22, 2026 notice (the LibreTexts copy is
+  still CC BY 4.0); the source line says so.
+- **Quizzes** (`quizzes.js`): chapter quizzes ch1-ch5, 15 per run; Exam 1 (chapters 1-5), 50 per run, 10 written
+  (`writtenShare: 0.2`, an exam-definition setting in `buildRun`, a default until the syllabus says). Exam 1's "these
+  chapters only" and "cumulative" versions are the same set, so there is one Exam 1.
+- **Practice exams:** none copied yet. The MIT OpenCourseWare exams (CC BY-NC-SA) that touch chapters 2, 3 and 5 are
+  multi-part written problems built on drawn structures, and the shell cannot reach ocw.mit.edu. Wayne State, the
+  University of Central Arkansas practice exam and CLEP carry no open license, so they stay off this public site.
+- **Tests:** `quiz.test.js` checks the bank against the book's numbering (every question present), the written format
+  and Exam 1's mix; `QuizRunner.render.test.js` now answers both kinds. Not run in the cloud session: the repo's
+  dependencies were not installed there. Data and `buildRun` were checked with plain Node.
 
 ## Open questions for Trey
 

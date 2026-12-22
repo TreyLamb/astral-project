@@ -24,7 +24,8 @@
 @media (min-width: 1000px) { .qz-body { grid-template-columns: minmax(0, 1fr) minmax(280px, 28%); } }
 
 .qz-card { background: var(--tkb-surface); border: 1px solid var(--tkb-border); border-radius: 10px; padding: 1em; }
-.qz-stem { font-size: 1.1em; line-height: 1.45; margin: 0 0 1em; }
+.qz-stem { font-size: 1.1em; line-height: 1.45; margin: 0 0 1em; white-space: pre-line; }
+.qz-review-stem { white-space: pre-line; }
 .qz-choices { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
 .qz-choice { width: 100%; min-height: 48px; text-align: left; font: inherit; cursor: pointer; padding: .55em .7em;
   border: 1px solid var(--tkb-border); border-radius: 6px; background: var(--tkb-canvas); color: var(--tkb-ink); }
@@ -83,3 +84,7 @@
 .qz-bad { color: var(--tkb-wrong); font-weight: 600; }
 .qz-n { display: inline-block; min-width: 1.8em; font-weight: 700; color: var(--tkb-ink-soft); }
 .qz-whys { color: var(--tkb-ink-soft); }
+.qz-written { display: flex; flex-direction: column; gap: .5rem; }
+.qz-textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .55em .7em; border-radius: 10px;
+  border: 1px solid var(--tkb-border); background: var(--tkb-surface); color: var(--tkb-ink); resize: vertical; }
+.qz-model { padding: .6em .7em; border-radius: 10px; border: 1px solid var(--tkb-accent); }

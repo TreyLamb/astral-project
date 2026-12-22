@@ -55,11 +55,42 @@ describe('question format', () => {
     const hints = [...good.hints.slice(0, 4), `It is ${good.choices[good.correctIndex]}.`];
     expect(questionErrors({ ...good, hints })).toContain('a hint states the answer');
   });
+  it('a written question needs a model answer and no choices', () => {
+    const w = BANK.find((q) => q.format === 'written');
+    expect(questionErrors(w)).toEqual([]);
+    expect(questionErrors({ ...w, answer: '' })).toContain('written question needs a model answer');
+    expect(questionErrors({ ...w, choices: ['a', 'b'] })).toContain('written question has no choices');
+    expect(questionErrors({ ...good, format: 'essay' })).toContain('unknown format "essay"');
+  });
 });
 
 describe('Biology 1610 on the shared runner', () => {
   it('every question in the bank is well formed', () => {
     expect(bankErrors(BANK)).toEqual([]);
+  });
+  it('Exam 1 chapters hold every Visual Connection, Review and Critical Thinking question of Biology 2e', () => {
+    // Numbers as printed on openstax.org (2026-12-22): [visual connection count, review first-last, critical thinking first-last].
+    const BOOK = { 1: [3, 4, 15, 16, 23], 2: [3, 4, 13, 14, 19], 3: [3, 4, 20, 21, 35], 4: [3, 4, 24, 25, 43], 5: [3, 4, 20, 21, 34] };
+    for (const [ch, [vc, r1, r2, c1, c2]] of Object.entries(BOOK)) {
+      const ids = new Set(BANK.filter((q) => q.chapter === Number(ch)).map((q) => q.id));
+      const want = [
+        ...Array.from({ length: vc }, (_, i) => `vc${i + 1}`),
+        ...Array.from({ length: r2 - r1 + 1 }, (_, i) => `rq${r1 + i}`),
+        ...Array.from({ length: c2 - c1 + 1 }, (_, i) => `ct${c1 + i}`),
+      ].map((k) => `bio2e-${ch}-${k}`);
+      expect(want.filter((id) => !ids.has(id))).toEqual([]);
+      expect(ids.size).toBe(want.length);
+    }
+  });
+  it('Exam 1 draws 50 questions, 10 of them written', () => {
+    const exam = QUIZZES.find((q) => q.id === 'exam1');
+    const run = buildRun({ bank: BANK, count: exam.count, chapters: exam.chapters, writtenShare: exam.writtenShare, rng: mulberry32(5) });
+    expect(run.length).toBe(50);
+    expect(new Set(run.map((q) => q.id)).size).toBe(50);
+    expect(run.filter((q) => q.format === 'written').length).toBe(10);
+  });
+  it('every chapter quiz and Exam 1 can fill a run without repeats', () => {
+    for (const q of QUIZZES) expect(BANK.filter((x) => q.chapters.includes(x.chapter)).length).toBeGreaterThanOrEqual(q.count);
   });
   it('every quiz resolves its flags and has questions', () => {
     for (const q of QUIZZES) {

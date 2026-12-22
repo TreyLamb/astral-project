@@ -1,12 +1,14 @@
-// Biology 2e (OpenStax), chapter 1 Review Questions: a SAMPLE to prove the shared runner, not the Phase 2
-// bank (biol1610/PROJECT.md). Stems and choices are the book's words, checked 2026-12-20 against the CC BY
-// copy on LibreTexts. Keys: 5, 7, 11 and 13 match OpenStax's published odd-numbered answers; 4, 6 and 10
-// were worked out from the chapter text. Explanations, wrong-choice notes and hints are written for this
+// Biology 2e (OpenStax), chapter 1: every Visual Connection, Review and Critical Thinking question. Stems
+// and choices are the book's words (openstax.org, checked 2026-12-22). Review keys 5, 7, 11 and 13 were
+// checked against OpenStax's published odd-numbered answers (2026-12-20); the rest were worked out from the
+// chapter text.
+// Explanations, wrong-choice notes, hints and the model answers to written questions are written for this
 // tool, not the book's.
-const BOOK = 'Biology 2e (OpenStax)';
-const LICENSE = 'CC BY 4.0';
-const URL = 'https://openstax.org/books/biology-2e/pages/1-review-questions';
-const src = (section, number) => ({ kind: 'published', book: BOOK, chapter: 1, section, number: `Review Question ${number}`, url: URL, license: LICENSE });
+import { bio2e } from './source';
+
+const src = (section, number) => bio2e(1, section, 'rq', number);
+const vc = (section, number) => bio2e(1, section, 'vc', number);
+const ct = (section, number) => bio2e(1, section, 'ct', number);
 
 export const CH01 = [
   {
@@ -173,5 +175,165 @@ export const CH01 = [
       'One choice is a classification rank, not a level of organization at all.',
     ],
     source: src('1.2', 13),
+  },
+  {
+    id: 'bio2e-1-rq8',
+    chapter: 1,
+    topic: 'Nature of science',
+    stem: 'The process of ________ helps to ensure that a scientist’s research is original, significant, logical, and thorough.',
+    choices: ['publication', 'public speaking', 'peer review', 'the scientific method'],
+    correctIndex: 2,
+    explanation: 'In peer review, other experts in the field read a manuscript before it is published and judge whether the work is original, significant, logical and thorough.',
+    source: src('1.1', 8),
+  },
+  {
+    id: 'bio2e-1-rq9',
+    chapter: 1,
+    topic: 'Scientific reasoning',
+    stem: 'A person notices that her houseplants that are regularly exposed to music seem to grow more quickly than those in rooms with no music. As a result, she determines that plants grow better when exposed to music. This example most closely resembles which type of reasoning?',
+    choices: ['inductive reasoning', 'deductive reasoning', 'neither, because no hypothesis was made', 'both inductive and deductive reasoning'],
+    correctIndex: 0,
+    explanation: 'She went from specific observations of her own plants to a general conclusion about all plants. Moving from specific observations to a general rule is inductive reasoning; deductive reasoning goes from a general principle to a specific prediction.',
+    source: src('1.1', 9),
+  },
+  {
+    id: 'bio2e-1-rq12',
+    chapter: 1,
+    topic: 'Prokaryotes and eukaryotes',
+    stem: 'The presence of a membrane-enclosed nucleus is a characteristic of ________.',
+    choices: ['prokaryotic cells', 'eukaryotic cells', 'living organisms', 'bacteria'],
+    correctIndex: 1,
+    explanation: 'Eukaryotic cells have a nucleus and other organelles enclosed by membranes. Prokaryotic cells, including bacteria, have no nucleus, and not all living organisms are eukaryotes.',
+    source: src('1.2', 12),
+  },
+  {
+    id: 'bio2e-1-rq14',
+    chapter: 1,
+    topic: 'Levels of organization',
+    stem: 'Which of the following sequences represents the hierarchy of biological organization from the most inclusive to the least complex level?',
+    choices: ['organelle, tissue, biosphere, ecosystem, population', 'organ, organism, tissue, organelle, molecule', 'organism, community, biosphere, molecule, tissue, organ', 'biosphere, ecosystem, community, population, organism'],
+    correctIndex: 3,
+    explanation: 'From most inclusive downward the levels run biosphere, ecosystem, community, population, organism, organ system, organ, tissue, cell, organelle, molecule, atom. Only the last choice keeps that order from largest to smallest.',
+    source: src('1.2', 14),
+  },
+  {
+    id: 'bio2e-1-rq15',
+    chapter: 1,
+    topic: 'Evolution and phylogeny',
+    stem: 'Where in a phylogenetic tree would you expect to find the organism that had evolved most recently?',
+    choices: ['at the base', 'within the branches', 'at the nodes', 'at the branch tips'],
+    correctIndex: 3,
+    explanation: 'A phylogenetic tree reads from its base (the oldest common ancestor) out to the tips. Living or most recently evolved groups sit at the branch tips; nodes are the branch points where lineages split.',
+    source: src('1.2', 15),
+  },
+  {
+    id: 'bio2e-1-vc3',
+    chapter: 1,
+    topic: 'Levels of organization',
+    stem: 'Which of the following statements is false? (Figure 1.16, the levels of organization)',
+    choices: ['Tissues exist within organs which exist within organ systems.', 'Communities exist within populations which exist within ecosystems.', 'Organelles exist within cells which exist within tissues.', 'Communities exist within ecosystems which exist in the biosphere.'],
+    correctIndex: 1,
+    explanation: 'A population (one species in an area) is part of a community (all the populations in an area), not the other way round. The other three statements keep the levels in the right order.',
+    source: vc('1.2', 3),
+  },
+  {
+    id: 'bio2e-1-vc1',
+    chapter: 1,
+    topic: 'Scientific method',
+    format: 'written',
+    stem: 'In the example below, the scientific method is used to solve an everyday problem. Match the scientific method steps (numbered items) with the process of solving the everyday problem (lettered items). Based on the results of the experiment, is the hypothesis correct? If it is incorrect, propose some alternative hypotheses.\n\n1. Observation  2. Question  3. Hypothesis (answer)  4. Prediction  5. Experiment  6. Result\n\na. There is something wrong with the electrical outlet.\nb. If something is wrong with the outlet, my coffeemaker also won’t work when plugged into it.\nc. My toaster doesn’t toast my bread.\nd. I plug my coffee maker into the outlet.\ne. My coffeemaker works.\nf. Why doesn’t my toaster work?',
+    answer: '1c, 2f, 3a, 4b, 5d, 6e. The hypothesis is not supported: the coffeemaker works, so the outlet is fine. Other hypotheses: the toaster is broken, the toaster cord or plug is damaged, or the toaster setting is wrong.',
+    explanation: 'Observation (c) leads to a question (f), a testable answer (a), a prediction from it (b), the test (d) and the result (e). A result that contradicts the prediction means the hypothesis is rejected and a new one is proposed.',
+    source: vc('1.1', 1),
+  },
+  {
+    id: 'bio2e-1-vc2',
+    chapter: 1,
+    topic: 'Scientific reasoning',
+    format: 'written',
+    stem: 'Decide if each of the following is an example of inductive or deductive reasoning.\n\na. All flying birds and insects have wings. Birds and insects flap their wings as they move through the air. Therefore, wings enable flight.\nb. Insects generally survive mild winters better than harsh ones. Therefore, insect pests will become more problematic if global temperatures increase.\nc. Chromosomes, the carriers of DNA, separate into daughter cells during cell division. Therefore, each daughter cell will have the same chromosome set as the mother cell.\nd. Animals as diverse as humans, insects, and wolves all exhibit social behavior. Therefore, social behavior must have an evolutionary advantage.',
+    answer: 'a inductive, b deductive, c deductive, d inductive.',
+    explanation: 'Inductive reasoning builds a general conclusion from many specific observations (a, d). Deductive reasoning applies a general principle to predict a specific outcome (b, c).',
+    source: vc('1.1', 2),
+  },
+  {
+    id: 'bio2e-1-ct16',
+    chapter: 1,
+    topic: 'Scientific method',
+    format: 'written',
+    stem: 'Although the scientific method is used by most of the sciences, it can also be applied to everyday situations. Think about a problem that you may have at home, at school, or with your car, and apply the scientific method to solve it.',
+    answer: 'Any problem works if every step is there. Example: Observation: my car will not start. Question: why won’t it start? Hypothesis: the battery is dead. Prediction: if the battery is dead, the car will start after a jump. Experiment: jump-start the car. Result: it starts, so the hypothesis is supported (if it did not, propose a new hypothesis such as a bad starter and test again).',
+    explanation: 'The scientific method runs observation, question, hypothesis, prediction, experiment, result and conclusion, with a rejected hypothesis replaced and retested.',
+    source: ct('1.1', 16),
+  },
+  {
+    id: 'bio2e-1-ct17',
+    chapter: 1,
+    topic: 'Basic and applied science',
+    format: 'written',
+    stem: 'Give an example of how applied science has had a direct effect on your daily life.',
+    answer: 'Any real use of science to solve a practical problem, for example vaccines against flu or measles, antibiotics, crops bred to resist disease, or DNA testing.',
+    explanation: 'Applied science uses scientific knowledge to solve real-world problems; basic science seeks knowledge for its own sake.',
+    source: ct('1.1', 17),
+  },
+  {
+    id: 'bio2e-1-ct18',
+    chapter: 1,
+    topic: 'Nature of science',
+    format: 'written',
+    stem: 'Name two topics that are likely to be studied by biologists, and two areas of scientific study that would fall outside the realm of biology.',
+    answer: 'Inside biology: for example how cells divide, how animals behave, how genes are inherited, or how ecosystems work. Outside biology: for example the motion of planets (astronomy), the properties of metals (chemistry or physics), or rock formation (geology).',
+    explanation: 'Biology is the study of living things. Natural sciences that study nonliving matter, such as astronomy, physics and geology, fall outside it.',
+    source: ct('1.1', 18),
+  },
+  {
+    id: 'bio2e-1-ct19',
+    chapter: 1,
+    topic: 'Basic and applied science',
+    format: 'written',
+    stem: 'Thinking about the topic of cancer, write a basic science question and an applied science question that a researcher interested in this topic might ask.',
+    answer: 'Basic: what genes or cell signals make a cell start dividing out of control? Applied: which drug can stop the growth of a particular tumor, or how can a cancer be detected earlier?',
+    explanation: 'A basic science question seeks understanding with no immediate use in mind; an applied science question aims at a practical result.',
+    source: ct('1.1', 19),
+  },
+  {
+    id: 'bio2e-1-ct20',
+    chapter: 1,
+    topic: 'Properties of life',
+    format: 'written',
+    stem: 'Select two items that biologists agree are necessary in order to consider an organism “alive.” For each, give an example of a nonliving object that otherwise fits the definition of “alive.”',
+    answer: 'Any two properties of life with a fitting nonliving example: growth (a crystal grows), response to stimuli (a thermostat responds to temperature), reproduction (a fire spreads and makes new fires), energy use (a car engine uses fuel), order (a snowflake is highly ordered), regulation (a thermostat keeps a set temperature).',
+    explanation: 'The properties of life are order, sensitivity or response to stimuli, reproduction, adaptation, growth and development, regulation, homeostasis, and energy processing. A living thing has all of them; a nonliving object may show one or two.',
+    source: ct('1.2', 20),
+  },
+  {
+    id: 'bio2e-1-ct21',
+    chapter: 1,
+    topic: 'Levels of organization',
+    format: 'written',
+    stem: 'Consider the levels of organization of the biological world, and place each of these items in order from smallest level of organization to most encompassing: skin cell, elephant, water molecule, planet Earth, tropical rainforest, hydrogen atom, wolf pack, liver.',
+    answer: 'hydrogen atom, water molecule, skin cell, liver, elephant, wolf pack, tropical rainforest, planet Earth.',
+    explanation: 'Atom, molecule, cell, organ, organism, population, ecosystem, biosphere.',
+    source: ct('1.2', 21),
+  },
+  {
+    id: 'bio2e-1-ct22',
+    chapter: 1,
+    topic: 'Properties of life',
+    format: 'written',
+    stem: 'You go for a long walk on a hot day. Give an example of a way in which homeostasis keeps your body healthy.',
+    answer: 'You sweat, and the sweat evaporating cools your body so its temperature stays near normal. (Also accepted: blood vessels in the skin widen to release heat; thirst makes you drink to replace lost water.)',
+    explanation: 'Homeostasis is the ability of an organism to keep its internal conditions steady even when the outside changes.',
+    source: ct('1.2', 22),
+  },
+  {
+    id: 'bio2e-1-ct23',
+    chapter: 1,
+    topic: 'Levels of organization',
+    format: 'written',
+    stem: 'Using examples, explain how biology can be studied from a microscopic approach to a global approach.',
+    answer: 'Biology runs across every level of organization. Microscopic: molecular and cell biology study DNA, proteins and how a cell works. Middle: physiology studies organs and whole organisms. Global: ecology studies populations, communities, ecosystems and the whole biosphere, for example how climate change shifts where species live.',
+    explanation: 'The levels of organization run from atoms and molecules up to the biosphere, and each branch of biology works at one or more of them.',
+    source: ct('1.2', 23),
   },
 ];

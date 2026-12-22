@@ -16,7 +16,13 @@
 //   hints: ['...'],                 optional, 5-7, never contains the right choice's text
 //   figure: { src, alt, credit },   optional
 //   source: { book, edition, chapter, section, number, url, license, kind }   kind: 'published' | 'written'
+//   doubtfulKey: true,              optional: the key could not be settled from the text (say why in explanation)
 // }
+//
+// A written question (format: 'written') has no choices: `answer` is the model answer he checks himself
+// against, and his own mark (had it / missed it) is the score. Used for the book's Critical Thinking
+// questions and the Visual Connection questions that are not multiple choice (Trey, 2026-12-22: build the
+// quizzes and exams from those as well as the multiple choice).
 
 const SOURCE_KEYS = ['book', 'url', 'license'];
 
@@ -27,7 +33,11 @@ export function questionErrors(q) {
   if (!Number.isFinite(q.chapter)) e.push('no chapter number');
   if (!q.topic || typeof q.topic !== 'string') e.push('no topic');
   if (!q.stem) e.push('no stem');
-  if (!Array.isArray(q.choices) || q.choices.length < 2 || q.choices.length > 6) e.push('needs 2-6 choices');
+  if (q.format === 'written') {
+    if (!q.answer) e.push('written question needs a model answer');
+    if (q.choices != null) e.push('written question has no choices');
+  } else if (q.format != null) e.push(`unknown format "${q.format}"`);
+  else if (!Array.isArray(q.choices) || q.choices.length < 2 || q.choices.length > 6) e.push('needs 2-6 choices');
   else {
     if (!(q.correctIndex >= 0 && q.correctIndex < q.choices.length)) e.push('correctIndex out of range');
     for (const k of ['whys', 'mistakeTypes']) {

@@ -14,11 +14,46 @@ import './QuizRunner.css';
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const HELP_WINDOW = 'astral-quiz-help';
 
-const questionText = (q, withAnswer) => [
-  q.stem,
-  ...q.choices.map((c, i) => `${LETTERS[i]}. ${c}`),
-  ...(withAnswer ? [`Answer: ${LETTERS[q.correctIndex]}. ${q.choices[q.correctIndex]}`, q.explanation] : []),
-].join('\n');
+const isWritten = (q) => q.format === 'written';
+
+const questionText = (q, withAnswer) => (isWritten(q)
+  ? [q.stem, ...(withAnswer ? [`Model answer: ${q.answer}`, q.explanation] : [])]
+  : [
+      q.stem,
+      ...q.choices.map((c, i) => `${LETTERS[i]}. ${c}`),
+      ...(withAnswer ? [`Answer: ${LETTERS[q.correctIndex]}. ${q.choices[q.correctIndex]}`, q.explanation] : []),
+    ]).join('\n');
+
+// A written question (the book's Critical Thinking and short-answer Visual Connection questions): he types an
+// answer, opens the model answer, and marks himself. His mark is the score, in practice and in exams.
+function WrittenAnswer({ q, a, draft, setDraft, onMark, rt }) {
+  const [open, setOpen] = useState(!!a);
+  return (
+    <div className="qz-written">
+      <textarea
+        className="qz-textarea"
+        rows={5}
+        value={draft}
+        placeholder="Type your answer"
+        aria-label="Your answer"
+        onChange={(e) => setDraft(e.target.value)}
+      />
+      {!open ? (
+        <button className="qz-btn qz-primary" onClick={() => setOpen(true)}>Check my answer</button>
+      ) : (
+        <>
+          <div className="qz-model">
+            <strong>Model answer:</strong> {rt(q.answer)}
+          </div>
+          <div className="qz-row">
+            <button className={'qz-btn' + (a?.correct === true ? ' qz-primary' : '')} onClick={() => onMark(true)}>I had it</button>
+            <button className={'qz-btn' + (a?.correct === false ? ' qz-primary' : '')} onClick={() => onMark(false)}>I missed it</button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 // HELP ME (CHEM, 2026-12-06; every college course, 2026-12-20): Perplexity with the question and a short
 // ask to be taught it, not handed the answer. A plain link so iPhone Safari never blocks it.
@@ -107,6 +142,7 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
     count: n,
     chapters: chs,
     weights: quiz.weights ?? null,
+    writtenShare: quiz.writtenShare ?? null,
     missIds: resolveFlags(course, quiz, m).missesReturn ? missIds(course.id) : [],
     missShare: RUN_DEFAULTS.missShare,
     rng: mulberry32(Date.now() >>> 0),
@@ -116,6 +152,7 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
     ?? (setupFirst ? null : draw(count, chapters, mode)));
   const [answers, setAnswers] = useState(() => restored?.answers ?? Array(questions?.length ?? 0).fill(null));
   const [idx, setIdx] = useState(restored?.idx ?? 0);
+  const [drafts, setDrafts] = useState({});
   const [flagged, setFlagged] = useState(() => restored?.flagged ?? []);
   const [done, setDone] = useState(false);
   const [showAll, setShowAll] = useState(true);
@@ -327,6 +364,17 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
               <p className="qz-review-stem"><span className="qz-n">{i + 1}</span> {rt(q.stem)}</p>
               {flags.richContent && q.figure && <Figure figure={q.figure} />}
               {a?.correct && a.missedOnce && <p className="qz-note">Right after a wrong first try; counted as a miss for its topic.</p>}
+              {isWritten(q) ? (
+                <>
+                  <p className="qz-review-line">
+                    <span className={a?.correct ? 'qz-good' : 'qz-bad'}>
+                      {a ? `You marked: ${a.correct ? 'had it' : 'missed it'}` : 'Skipped'}
+                    </span>
+                  </p>
+                  {a?.text && <p><strong>You wrote:</strong> {a.text}</p>}
+                  <p><strong>Model answer:</strong> {rt(q.answer)}</p>
+                </>
+              ) : (
               <p className="qz-review-line">
                 {a?.correct
                   ? <span className="qz-good">You: {rt(q.choices[q.correctIndex])}</span>
@@ -335,8 +383,9 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
                       <span className="qz-good">Answer: {rt(q.choices[q.correctIndex])}</span>
                     </>)}
               </p>
+              )}
               <p>{rt(q.explanation)}</p>
-              {flags.whyWrong && q.whys && (
+              {flags.whyWrong && q.whys && !isWritten(q) && (
                 <ul className="qz-list qz-whys">
                   {q.choices.map((c, j) => (j !== q.correctIndex && q.whys[j]
                     ? <li key={j}><strong>{LETTERS[j]}. {rt(c)}:</strong> {rt(q.whys[j])}</li>
@@ -370,6 +419,11 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
     next[idx] = { picked, correct, missedOnce: flags.tapFeedback && (!!answers[idx]?.missedOnce || !correct) };
     setAnswers(next);
     if (!flags.tapFeedback) setIdx(nextUnanswered(next, idx));
+  };
+  const markWritten = (correct) => {
+    const next = [...answers];
+    next[idx] = { text: drafts[q.id] ?? answers[idx]?.text ?? '', correct, missedOnce: false };
+    setAnswers(next);
   };
   const toggleFlag = () => setFlagged((f) => (f.includes(idx) ? f.filter((x) => x !== idx) : [...f, idx].sort((x, y) => x - y)));
   const inRun = new Set(questions.map((x) => x.id));
@@ -417,6 +471,17 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
           <div className="qz-card">
             {flags.richContent && q.figure && <Figure figure={q.figure} />}
             <p className="qz-stem">{rt(q.stem)}</p>
+            {isWritten(q) ? (
+              <WrittenAnswer
+                key={q.id}
+                q={q}
+                a={a}
+                rt={rt}
+                draft={drafts[q.id] ?? a?.text ?? ''}
+                setDraft={(t) => setDrafts((d) => ({ ...d, [q.id]: t }))}
+                onMark={markWritten}
+              />
+            ) : (
             <ol className="qz-choices">
               {q.choices.map((c, i) => {
                 const picked = a?.picked === i;
@@ -430,7 +495,8 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
                 );
               })}
             </ol>
-            {flags.tapFeedback && a && <p className="qz-note">{a.correct ? 'Correct.' : 'Not correct. Try again or move on.'}</p>}
+            )}
+            {flags.tapFeedback && a && !isWritten(q) && <p className="qz-note">{a.correct ? 'Correct.' : 'Not correct. Try again or move on.'}</p>}
             {flags.source && <SourceLine q={q} />}
           </div>
 
@@ -440,7 +506,7 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
               ? <button className="qz-btn" onClick={() => setIdx(idx + 1)}>Next →</button>
               : <button className="qz-btn qz-primary" onClick={nested ? onExit : finish}>{nested ? 'Back to the quiz' : 'Finish'}</button>}
           </div>
-          <p className="qz-note">Tap an answer · ← / → to move</p>
+          <p className="qz-note">{isWritten(q) ? 'Type, check, mark yourself' : 'Tap an answer'} · ← / → to move</p>
         </div>
 
         <aside className="qz-side">
@@ -454,7 +520,7 @@ export default function QuizRunner({ course, quiz, bank, practiceSet = null, onE
           )}
           {flags.copy && <CopyButton text={questionText(q, false)} label="Copy question" />}
           {flags.readAloud && (
-            <button className="qz-btn" onClick={() => speak(`${q.stem}. ${q.choices.map((c, i) => `${LETTERS[i]}: ${c}`).join('. ')}`)}>
+            <button className="qz-btn" onClick={() => speak(isWritten(q) ? q.stem : `${q.stem}. ${q.choices.map((c, i) => `${LETTERS[i]}: ${c}`).join('. ')}`)}>
               🔊 Read aloud
             </button>
           )}
