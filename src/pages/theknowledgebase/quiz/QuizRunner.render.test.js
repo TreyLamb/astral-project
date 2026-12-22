@@ -37,6 +37,8 @@ it('page, practice run with choice and written questions, reference, hints, resu
   expect(page.textContent).toMatch(/Start practice/);
   expect(page.textContent).toMatch(/Exam 1/);
   expect(page.textContent).toMatch(/Exam 3, cumulative/);
+  expect(page.textContent).toMatch(/Final: cumulative/);
+  expect(page.textContent).toMatch(/Chapter 9: Cell Communication \(not covered yet\)/);
   const div = await mount('/TKB/courses/biol1610/quiz/ch1?mode=practice&count=21');
   expect(div.textContent).toMatch(/HELP ME/);
   expect(div.textContent).toMatch(/CC BY-NC-SA 4.0/);

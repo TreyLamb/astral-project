@@ -1,10 +1,10 @@
 # BIOL 1610 (College Biology I, Utah Valley University, Spring 2027): project document
 
-**Stage:** Exams 1-3 built (2026-12-22): banks for chapters 1-8, 14 and 15 (304 Biology 2e questions), ten chapter
-quizzes and Exams 1-3 (each unit exam in a chapters-only and a cumulative version) on the shared runner, on branch
-`claude/project-thread-ea9zqf`, not merged to main (Trey, 2026-12-22: "Keep on branch for now then. Let's get 50% of the
-exams done before thinking about merging again"; "Roll through until we get to 50% of the exams"). Next: Exam 4
-(chapters 10-13) and the final, and the merge question. This file is the plan and the requirement list; read it first in
+**Stage:** Every exam built and merged to main, so it is live (2026-12-22): banks for chapters 1-17 and 19
+(555 Biology 2e questions), a quiz for every chapter, Exams 1-4 (each in a chapters-only and a cumulative version) and
+the final (cumulative, and an "Exam 4 chapters only" version), on the shared runner. Chapters 9, 16, 17 and 19 are quiz
+only, labelled "not covered yet" (Trey, 2026-12-22: "Continue building the rest then merge to main"). Next: the study
+guides (section D) and the real syllabus. This file is the plan and the requirement list; read it first in
 any session that touches Biology 1610. The orchestrator tracks it in Drive `_Orchestrator\PORTFOLIO.md`.
 
 ## What Trey asked for (2026-12-14, his words)
@@ -254,6 +254,30 @@ Built the same way as Exam 1 (every Visual Connection, Review and Critical Think
   the bank.
 - **Doubtful keys added:** ch 14 Review 6 (transformation versus transduction in "all of the above"), ch 14 Review 15
   (DNA pol I or II), ch 15 Review 14 (methylation versus nucleotide modification). Each explanation says why.
+
+## Exam 4, the final and the not-covered chapters, what was built (2026-12-22, same branch, then merged to main)
+
+| Chapter | Review (multiple choice) | Visual Connection | Critical Thinking | Total |
+|---|---|---|---|---|
+| 9 (not covered yet) | 18 | 4 (2 multiple choice, 2 written) | 14 | 36 |
+| 10 | 25 | 2 (1 multiple choice, 1 written) | 18 | 45 |
+| 11 | 17 | 1 written | 11 | 29 |
+| 12 | 17 | 3 written (Visual Connection 2 left out) | 13 | 33 |
+| 13 | 10 | 2 (1 multiple choice, 1 written; Visual Connection 2 left out) | 2 | 14 |
+| 16 (not covered yet) | 19 | 3 written | 18 | 40 |
+| 17 (not covered yet) | 18 | 3 (1 multiple choice, 2 written) | 10 | 31 |
+| 19 (not covered yet) | 12 | 3 written | 8 | 23 |
+| All banks | 291 | 51 (9 multiple choice) | 213 | 555 (300 multiple choice, 255 written) |
+
+- **Left out:** ch 12 Visual Connection 2 and ch 13 Visual Connection 2 only work with their figure (a Punnett-square
+  drawing and a gene map), which the bank does not carry (`CH12_LEFT_OUT`, `CH13_LEFT_OUT`; the test knows them). Ch 16
+  Review 17 points at a pre-mRNA drawing; its exon and intron lengths are written into the stem.
+- **Exams:** Exam 4 (chapters 10-13) and Exam 4 cumulative (1-8, 10-15) are 50, 10 written. The final is 100 (20
+  written) over every exam chapter, weighted evenly. The final's "Exam 4 chapters only" version is 80, not 100: chapters
+  10-13 hold 71 multiple choice. Chapter 13's quiz is 14, the whole chapter. Chapters 9, 16, 17 and 19 have quizzes but
+  are on no exam; the page lists them under "Not covered yet".
+- **Doubtful keys added:** ch 9 Review 9, ch 10 Visual Connection 2, ch 16 Review 12, ch 17 Review 8, ch 19 Review 6.
+  Each explanation says why.
 
 ## Open questions for Trey
 

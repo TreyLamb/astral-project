@@ -6,7 +6,9 @@ import { updateMisses } from './quizStore';
 import { richText } from './notation';
 import { mulberry32 } from '../engine/rng';
 import { BIOL1610 } from '../courses/biol1610/course';
-import { BANK, QUIZZES } from '../courses/biol1610/quizzes';
+import { BANK, QUIZZES, NOT_COVERED } from '../courses/biol1610/quizzes';
+import { CH12_LEFT_OUT } from '../courses/biol1610/bank/ch12';
+import { CH13_LEFT_OUT } from '../courses/biol1610/bank/ch13';
 
 const Ref = () => null;
 
@@ -72,21 +74,24 @@ describe('Biology 1610 on the shared runner', () => {
     // Numbers as printed on openstax.org (2026-12-22): [visual connection count, review first-last, critical thinking first-last].
     const BOOK = {
       1: [3, 4, 15, 16, 23], 2: [3, 4, 13, 14, 19], 3: [3, 4, 20, 21, 35], 4: [3, 4, 24, 25, 43], 5: [3, 4, 20, 21, 34],
-      6: [3, 4, 15, 16, 24], 7: [3, 4, 17, 18, 27], 8: [3, 4, 20, 21, 33], 14: [3, 4, 20, 21, 37], 15: [3, 4, 18, 19, 29],
+      6: [3, 4, 15, 16, 24], 7: [3, 4, 17, 18, 27], 8: [3, 4, 20, 21, 33], 9: [4, 5, 22, 23, 36], 10: [2, 3, 27, 28, 45],
+      11: [1, 2, 18, 19, 29], 12: [4, 5, 21, 22, 34], 13: [3, 4, 13, 14, 15], 14: [3, 4, 20, 21, 37], 15: [3, 4, 18, 19, 29],
+      16: [3, 4, 22, 23, 40], 17: [3, 4, 21, 22, 31], 19: [3, 4, 15, 16, 23],
     };
+    const leftOut = [...CH12_LEFT_OUT, ...CH13_LEFT_OUT];
     for (const [ch, [vc, r1, r2, c1, c2]] of Object.entries(BOOK)) {
       const ids = new Set(BANK.filter((q) => q.chapter === Number(ch)).map((q) => q.id));
       const want = [
         ...Array.from({ length: vc }, (_, i) => `vc${i + 1}`),
         ...Array.from({ length: r2 - r1 + 1 }, (_, i) => `rq${r1 + i}`),
         ...Array.from({ length: c2 - c1 + 1 }, (_, i) => `ct${c1 + i}`),
-      ].map((k) => `bio2e-${ch}-${k}`);
+      ].map((k) => `bio2e-${ch}-${k}`).filter((id) => !leftOut.includes(id));
       expect(want.filter((id) => !ids.has(id))).toEqual([]);
       expect(ids.size).toBe(want.length);
     }
   });
-  it('every exam draws its full count, a fifth of it written, from its own chapters', () => {
-    for (const exam of QUIZZES.filter((q) => q.id.startsWith('exam'))) {
+  it('every exam and final draws its full count, a fifth of it written, from its own chapters', () => {
+    for (const exam of QUIZZES.filter((q) => !q.id.startsWith('ch'))) {
       const run = buildRun({ bank: BANK, count: exam.count, chapters: exam.chapters, weights: exam.weights ?? null, writtenShare: exam.writtenShare, rng: mulberry32(5) });
       expect(run.length).toBe(exam.count);
       expect(new Set(run.map((q) => q.id)).size).toBe(exam.count);
@@ -104,7 +109,11 @@ describe('Biology 1610 on the shared runner', () => {
     }
     expect(drawn / (20 * 50)).toBeGreaterThan(pool.filter(isNew).length / pool.length);
   });
-  it('every chapter quiz and Exam 1 can fill a run without repeats', () => {
+  it('chapters on no exam keep their quizzes, labelled, and are drawn into no exam', () => {
+    for (const ch of NOT_COVERED) expect(QUIZZES.find((q) => q.id === `ch${ch}`).title).toMatch(/not covered yet/);
+    for (const q of QUIZZES.filter((x) => !x.id.startsWith('ch'))) expect(q.chapters.some((c) => NOT_COVERED.includes(c))).toBe(false);
+  });
+  it('every quiz and exam can fill a run without repeats', () => {
     for (const q of QUIZZES) expect(BANK.filter((x) => q.chapters.includes(x.chapter)).length).toBeGreaterThanOrEqual(q.count);
   });
   it('every quiz resolves its flags and has questions', () => {
