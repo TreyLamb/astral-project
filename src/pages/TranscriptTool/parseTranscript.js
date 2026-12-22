@@ -22,9 +22,11 @@
 // which would let a flagless row swallow the first letter of the NEXT line's
 // subject code — "…11.10\nEXSC 4550" would read as flag=E plus a subject of
 // "XSC". The flag only ever appears on the row's own line.
-const COURSE_RE = /([A-Z]{2,4})[ \t]+(\d{3}[0-9A-Z])[ \t]+(.+?)[ \t]+(\d+\.\d{2})[ \t]+([A-E][+-]?)[ \t]+(\d+\.\d{2})[ \t]*([EI])?/g;
+const COURSE_RE = /([A-Z]{2,4})[ \t]+(\d{3}[0-9A-Z]R?)[ \t]+(.+?)[ \t]+(\d+\.\d{2})[ \t]+([A-E][+-]?)[ \t]+(\d+\.\d{2})[ \t]*([EI])?/g;
 
-const TERM_RE = /^[ \t]*(\d{4})[ \t]+(FALL|SPRING|SUMMER)[ \t]*$/gm;
+// The 2026-12 transcript prints new terms in title case ("2026 Fall").
+const TERM_RE = /^[ \t]*(\d{4})[ \t]+(FALL|SPRING|SUMMER)[ \t]*$/gim;
+const IN_PROGRESS_RE = /([A-Z]{2,4})[ \t]+(\d{3}[0-9A-Z]R?)[ \t]+(.+?)[ \t]+(\d+\.\d{2})[ \t]+IN PROGRESS\b/g;
 const FOOTER_RE = /Ehrs:[ \t]*(\d+\.\d{2})[ \t]+GPA-Hrs:[ \t]*(\d+\.\d{2})[ \t]+QPts:[ \t]*(\d+\.\d{2})[ \t]+GPA:[ \t]*(\d+\.\d{2})/g;
 
 // General-education attribute codes the registrar appends to the course title.
@@ -48,22 +50,26 @@ const NOISE_RE = [
   /END OF TRANSCRIPT/i,
   /^SUBJ\s+NO\./i,
   /Institution Information continued/i,
-  /INSTITUTION CREDIT/i,
-  /TRANSFER CREDIT ACCEPTED/i,
+  /INSTITUTION\s+CREDIT/i,
+  /IN PROGRESS WORK|In Progress\s+Credits/i,
+  /^Registrar's Office$|^Academic Transcript$|^Level(\s+Name)?$|^Name$|^DOB$|^Issued To:$|^\d+\s+Page$|^-- \d+ of \d+ --$/,
+  /UNITED STATES AIR FORCE/i,
+  /TRANSFER\s+CREDIT\s+ACCEPTED/i,
   /Ehrs:/,
   /Dean's List/i,
-  /^\s*\d{4}\s+(FALL|SPRING|SUMMER)\s*$/,
+  /^\s*\d{4}\s+(FALL|SPRING|SUMMER)\s*$/i,
   /TRANSCRIPT OF ACADEMIC RECORD/i,
   /OFFICE OF RECORDS/i,
   /Date Issued|Date of Birth|Student ID|^Level:|^Record of:|^Page:/i,
   /Registrar|www\.|FAX|University Parkway|^Orem, UT|Undergraduate/i,
   /^Trey|^TREY/,
-  /Course Level|Current Program|Bachelor of Science|Associate in Applied Science/i,
+  /Course Level|Current Program|Bachelor\s+of\s+Science|Associate in Applied Science/i,
   /^\s*(College|Major|Maj\/Concentration|Degrees Awarded|Primary Degree)/i,
   /^\s*\d{2}\/\d{2}-\d{2}\/\d{2}/,
   /^\s*\d{6,}\s*$/,
   /^\s*\(\d{3}\)/,
-  /^\d{2}-[A-Z]{3}(-\d{4})?$/, // the issue date, alone on a line in the letterhead
+  /^\d{2}-[A-Z]{3}(-\d{4})?$/,
+  /^(SUBJ|_)/, // the issue date, alone on a line in the letterhead
 ];
 
 function splitTitle(rawTitle) {
@@ -80,11 +86,12 @@ function scanTerms(text) {
   TERM_RE.lastIndex = 0;
   let m;
   while ((m = TERM_RE.exec(text)) !== null) {
+    const term = m[2].toUpperCase();
     terms.push({
       year: Number(m[1]),
-      term: m[2],
-      semester: `${m[1]} ${m[2]}`,
-      termOrder: Number(m[1]) * 10 + TERM_SEQ[m[2]],
+      term,
+      semester: `${m[1]} ${term}`,
+      termOrder: Number(m[1]) * 10 + TERM_SEQ[term],
       index: m.index,
     });
   }
@@ -157,7 +164,7 @@ function findUnparsed(text, spans) {
  */
 export function parseTranscript(rawText) {
   if (typeof rawText !== 'string' || !rawText.trim()) {
-    return { courses: [], terms: [], totals: { institution: null, transfer: null, overall: null }, unparsed: [] };
+    return { courses: [], inProgress: [], terms: [], totals: { institution: null, transfer: null, overall: null }, unparsed: [] };
   }
 
   // Everything after the totals banner is the summary block and page 2's
@@ -205,12 +212,38 @@ export function parseTranscript(rawText) {
     spans.push([m.index, m.index + full.length]);
   }
 
+  // Registered but ungraded: no grade, no footer, nothing for the GPA, so they
+  // are kept apart from `courses` rather than dropped.
+  const inProgress = [];
+  IN_PROGRESS_RE.lastIndex = 0;
+  while ((m = IN_PROGRESS_RE.exec(body)) !== null) {
+    const [full, subject, number, rawTitle, credits] = m;
+    const t = termAt(terms, m.index);
+    const { course, attribute } = splitTitle(rawTitle);
+    inProgress.push({
+      id: `${subject}-${number}-${t ? t.semester.replace(' ', '-') : 'NA'}`,
+      subject,
+      number,
+      code: `${subject} ${number}`,
+      course,
+      attribute,
+      credits: Number(credits),
+      semester: t ? t.semester : null,
+      year: t ? t.year : null,
+      term: t ? t.term : null,
+      termOrder: t ? t.termOrder : 0,
+    });
+    spans.push([m.index, m.index + full.length]);
+  }
+
   const footers = scanFooters(body, terms);
+  const gradedTerms = new Set(courses.map((c) => c.semester));
 
   return {
     courses,
+    inProgress,
     // `index` is scan bookkeeping, not part of the emitted record.
-    terms: terms.map((t) => ({
+    terms: terms.filter((t) => gradedTerms.has(t.semester)).map((t) => ({
       year: t.year,
       term: t.term,
       semester: t.semester,

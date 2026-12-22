@@ -32,7 +32,12 @@ data will bite anyone who assumes the obvious:
 
 The transcript prints its own per-term footers and grand total, so the parser is
 validated against the registrar rather than against anyone's reading of the
-file: `npm run tt:parse` exits non-zero if any of the 15 terms or the total
+file: `npm run tt:parse` exits non-zero if any graded term or the total
 disagrees, and the same reconciliation runs in vitest.
 
 ---
+
+- (2026-12-21) **A new transcript replaces `Transcript.json` whole** (the old issue is kept as `Transcript-2026-08-06.txt`, which the
+  fused-row tests still read). The PDF text from `scripts/extractBook.mjs` gives page 1's RIGHT column first, so move the left
+  column (from `Current Program` to the first `CONTINUED ON NEXT COLUMN`) to the top, or the footers land on the wrong terms.
+  The 2026-12-16 issue also brought title-case terms (`2026 Fall`), `1430R`-style numbers and `IN PROGRESS` rows (kept in `inProgress`).
