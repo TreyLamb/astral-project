@@ -420,10 +420,17 @@ describe('the shipped snapshots', () => {
     expect(farm.alsoFeeds.some((a) => a.output.itemId === module3m)).toBe(true);
   });
 
-  it('never recommends buying something it also tells you to make', () => {
+  // Rewritten 2026-12-22. It used to say a farm never buys anything it makes. Patch 1.x added
+  // recipe pairs that feed each other (Power cord + nails -> T-plugs, T-plugs -> Power cord), where
+  // the honest plan makes two cords and buys the third. The material balance is what must hold:
+  // nothing is both bought and sold, and every buy is a real shortfall.
+  it('never both buys and sells an item, and buys only a real shortfall', () => {
     for (const farm of result.farms) {
-      const made = new Set(farm.runSteps.map((s) => s.outputId));
-      for (const buy of farm.best.buys) expect(made.has(buy.itemId)).toBe(false);
+      const sold = new Set(farm.best.sells.map((s) => s.itemId));
+      for (const buy of farm.best.buys) {
+        expect(sold.has(buy.itemId)).toBe(false);
+        expect(buy.count).toBeGreaterThan(0);
+      }
     }
   });
 

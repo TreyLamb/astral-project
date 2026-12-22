@@ -6,10 +6,6 @@
 name: EFT data refresh
 
 on:
-  # Temporary: one run on the side branch so its preview has real data (Trey, 2026-12-22). Remove before merging.
-  push:
-    branches: [claude/project-thread-ncn0i3]
-    paths: [.github/workflows/eft-data.yml, 'scripts/eft*.mjs', 'scripts/fetchEft*.mjs', src/pages/eftShopping/eftTarkovDevJson.js]
   schedule:
     - cron: '17 9 * * *'    # daily full refresh, 09:17 UTC
     - cron: '47 */3 * * *'  # patch watch
@@ -45,7 +41,7 @@ jobs:
 
       - name: Refresh
         id: refresh
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.schedule == '17 9 * * *' || steps.watch.outputs.changed == 'true'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 9 * * *' || steps.watch.outputs.changed == 'true'
         run: node scripts/eftRefresh.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
 
       - name: Accuracy audit
@@ -57,19 +53,17 @@ jobs:
       - name: EFT tests and build
         id: gate
         if: steps.refresh.outcome == 'success'
-        # Temporary, side-branch run only: commit even on a failing test so the data can be read. Remove before merging.
-        continue-on-error: ${{ github.event_name == 'push' }}
         run: npx vitest run src/pages/eftShopping && npm run build
 
       # Commits to the branch the run started on: main for the schedule, the chosen branch for a
       # manual run (so a side branch can be refreshed and checked in its preview first).
       - name: Commit
-        if: steps.refresh.outcome == 'success' && (steps.gate.outcome == 'success' || github.event_name == 'push')
+        if: steps.refresh.outcome == 'success' && steps.gate.outcome == 'success'
         run: |
           git add src/pages/eftShopping/data
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git config user.name "eft-data-refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "EFT data: automatic refresh $(date -u +%Y-%m-%d)${{ steps.gate.outcome != 'success' && ' (EFT tests failing, side-branch review run)' || '' }}"
+          git commit -m "EFT data: automatic refresh $(date -u +%Y-%m-%d)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
