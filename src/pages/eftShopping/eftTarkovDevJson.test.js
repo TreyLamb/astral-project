@@ -11,7 +11,7 @@ const itemsFile = { data: { items: {
   tool: { id: 'tool', name: 'tool Name', shortName: 'tool ShortName', types: [] },
   out: { id: 'out', name: 'out Name', shortName: 'out ShortName', types: [] },
   vest: { id: 'vest', name: 'vest Name', shortName: 'vest ShortName', types: ['armor', 'wearable'], armorClass: 4 },
-  preset: { id: 'preset', name: 'preset Name', types: ['preset', 'armor'] },
+  preset: { id: 'preset', name: 'preset Name', types: ['preset', 'armor'], properties: { baseItem: 'vest' } },
   '5449016a4bdc2d6f028b456f': { id: '5449016a4bdc2d6f028b456f', name: 'r Name', types: [] },
 } } };
 const itemsEn = { data: {
@@ -95,6 +95,10 @@ describe('mapBarters', () => {
     { id: 'b1', trader: 't1', minTraderLevel: 2, taskUnlock: null, buyLimit: 3, requiredItems: [{ item: 'a1', count: 2, attributes: {} }], offeredItem: { item: 'out', count: 1 } },
     { id: 'b2', trader: 't1', minTraderLevel: 1, requiredItems: [{ item: '5449016a4bdc2d6f028b456f', count: 155.1 }], offeredItem: { item: 'a1', count: 1 } },
   ] };
+  it('names an assembled preset by the item it is built on', () => {
+    const out = mapBarters({ barters: { data: [{ trader: 't1', minTraderLevel: 1, requiredItems: [{ item: 'a1', count: 1 }], offeredItem: { item: 'preset', count: 1 } }] }, items, traders });
+    expect(out[0].get).toEqual({ itemId: 'vest', name: 'Plate carrier', count: 1 });
+  });
   it('maps barters and drops cash-only offers', () => {
     const out = mapBarters({ barters, items, traders });
     expect(out).toEqual([{

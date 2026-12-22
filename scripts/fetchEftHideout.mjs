@@ -62,6 +62,26 @@ const TRADER_NAMES = {
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// ---------------------------------------------------------------------------
+// Source 1 — json.tarkov.dev
+// ---------------------------------------------------------------------------
+
+// The three recipe flags tarkov.dev does not carry, from the frozen SPT table, by BSG recipe id.
+async function sptFlags() {
+  try {
+    const production = await getJson(`${SPT}/hideout/production.json`);
+    return new Map((production.recipes || []).map((r) => [r._id, {
+      continuous: !!r.continuous,
+      locked: !!r.locked,
+      limitPerRun: r.productionLimitCount || 0,
+      areaType: (r.requirements || []).find((q) => q.type === 'Area')?.areaType ?? r.areaType,
+    }]));
+  } catch (err) {
+    console.warn(`  SPT recipe flags skipped: ${err.message}`);
+    return new Map();
+  }
+}
+
 async function fromTarkovDevJson(mode = 'regular') {
   const [hideout, hideoutEn, crafts, itemsFile, itemsEn, tradersFile, tradersEn, flags] = await Promise.all([
     td(mode, 'hideout'), td(mode, 'hideout', { en: true }), td(mode, 'crafts'),

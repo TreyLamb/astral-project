@@ -177,6 +177,13 @@ export function mapHideout({ hideout, hideoutEn, crafts, items, traders, sptFlag
 /** Barters in the barterSnapshot.json shape. Offers paid only in roubles, dollars or euros are cash offers, not barters. */
 export function mapBarters({ barters, items, traders }) {
   const traderName = new Map(traders.map((t) => [t.id, t.name]));
+  // A barter that hands over an assembled preset (a helmet with its visor) names the preset;
+  // the rest of the app, and the trader scan, know it by the item it is built on.
+  const base = (id) => {
+    const it = items.get(id);
+    const root = (it?.types || []).includes('preset') ? it.properties?.baseItem : null;
+    return (typeof root === 'string' ? root : root?.id) || id;
+  };
   const nameOf = (id) => items.get(id)?.name || id;
   const seen = new Map();
   const out = [];
@@ -185,16 +192,17 @@ export function mapBarters({ barters, items, traders }) {
     if (!give.length || give.every((r) => CURRENCIES.has(r.item))) continue;
     const trader = traderName.get(b.trader) || b.trader;
     const level = b.minTraderLevel ?? b.level ?? 1;
-    const getName = nameOf(b.offeredItem?.item);
-    const base = `${slug(trader)}-ll${level}-${slug(getName)}`;
-    const n = seen.get(base) || 0;
-    seen.set(base, n + 1);
+    const getId = b.offeredItem?.item ? base(b.offeredItem.item) : null;
+    const getName = nameOf(getId);
+    const key = `${slug(trader)}-ll${level}-${slug(getName)}`;
+    const n = seen.get(key) || 0;
+    seen.set(key, n + 1);
     const row = {
-      id: `${base}-${n}`,
+      id: `${key}-${n}`,
       trader,
       level,
       give: give.map((r) => ({ itemId: r.item, name: nameOf(r.item), count: r.count })),
-      get: { itemId: b.offeredItem?.item || null, name: getName, count: b.offeredItem?.count || 1 },
+      get: { itemId: getId, name: getName, count: b.offeredItem?.count || 1 },
     };
     if (b.taskUnlock) row.taskUnlock = b.taskUnlock;
     if (b.buyLimit) row.buyLimit = b.buyLimit;
