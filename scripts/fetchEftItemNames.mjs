@@ -132,6 +132,17 @@ async function main() {
   const notItems = [];
   let skipped = 0;
   for (const [id, q] of questItems) if (!names.has(id)) names.set(id, q.name);
+  // A quest item the wiki names off its own item page but that neither locale has (run of
+  // 2026-12-23: Encrypted drive, Sanitar's letter, the TerraGroup Trail drives and seven more).
+  // An id the locale does know (a category such as "Face cover") is left to the rules above.
+  let wikiOnly = 0;
+  for (const [id, name] of wikiName) {
+    if (names.has(id) || !/^[0-9a-f]{24}$/.test(id)) continue;
+    names.set(id, name);
+    questItems.set(id, { name, short: null });
+    wikiOnly += 1;
+  }
+  console.log(`  ${wikiOnly} quest items named only by the wiki`);
   for (const [id, name] of names) {
     const short = shorts.get(id) || (questItems.has(id) ? questItems.get(id).short || name : null);
     if (!short) {   // a faction / map / org / category, not an item
