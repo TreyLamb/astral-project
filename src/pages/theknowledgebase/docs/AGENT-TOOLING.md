@@ -81,6 +81,13 @@ Counting pile was finally read. Use it before asking Trey for a screenshot of an
 
 `PDFParse` also exposes `getImage`, `resolveEmbeddedImage`, `getTable` and `getPathGeometry`.
 
+## 🔴 Shell and editing on Windows (Trey adopted 2026-12-23)
+- Use the Edit/Write tools for file changes. Never use heredocs or sed for edits (the regex trap below is one reason).
+- For git commits, write the message to a temp file and run `git commit -F msgfile`, because PowerShell mangles inline messages.
+- Don't echo bash/PowerShell commands into chat. Just report results.
+- Before overwriting scraped or extracted data (e.g., mapgenie extracts), check that the new result is non-empty. If it's
+  empty, abort instead of writing it.
+
 ## 🔴 NEVER write a regex through a shell heredoc
 
 `\b` written through a bash heredoc becomes a literal **0x08 backspace byte**. This has now bitten

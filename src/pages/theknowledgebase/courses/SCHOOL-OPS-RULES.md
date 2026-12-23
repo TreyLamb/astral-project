@@ -44,3 +44,9 @@ template `_ChiefOfStaff/Week_Template_7to3.pdf`. Block these first in every plan
 🪖 **Daily (Trey, 2026-10-28): 30 min of Warrior Knowledge review** (roster names/faces/ranks, insignia, cards, Song and Creed; can be split into 5-minute pieces) goes in every daily plan, and the agent reminds him and calls it out when missed. **Every "do today" list accounts for the next 2-3 days**: pull work forward when later days can't hold it, and say why.
 
 ---
+
+## Accuracy for ROTC emails and homework (Trey adopted 2026-12-23: "only important for when i'm sending rotc emails or homework")
+- For military writing (signature blocks, memos, OPORDs), check the Tongue and Quill / AFH 33-337 or the relevant AFI before
+  answering. Cite the section you used.
+- For science and coursework facts (micro tests, lab procedures), verify the fact before stating it. Say so if you're unsure.
+- For login/sign-in steps (Teams, Canvas, Learning Suite), use his BYU account flow and don't guess at other schools' flows.

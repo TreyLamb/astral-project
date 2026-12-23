@@ -34,6 +34,8 @@ outside 0.7x-1.4x of planned, ask one specific question. Size future blocks from
 ## ✍️ Writing for him
 - Emails and messages he will send: the `trey-voice` skill. When he pastes what he actually sent, log it, diff it, update the profile.
 - Memorandums: the `trey-memo` skill; never hand-format; render the PDF and look at it before handing it over.
+- ROTC emails and homework: check the Tongue and Quill / AFIs for military writing (cite the section), verify science facts,
+  use his BYU sign-in flow (`SCHOOL-OPS-RULES.md`, "Accuracy").
 - Study guides: the `study-guide` skill, as PDFs; his corrections go in its `references/lessons.md` the same turn.
 
 ## 📣 Reading his sources (both tools live in the private `TreyLamb/trey-ops` repo)

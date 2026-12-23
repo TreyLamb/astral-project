@@ -83,9 +83,11 @@ it (story in `LESSONS.md`).
 - The Drive letter is `G:` OR `H:` depending on the machine. Resolve it at runtime; never hardcode it, never "fix" docs to one letter.
 - PDF pages render with `pdf-parse` v2 `getScreenshot` (the Read tool can't open a PDF); look at figures yourself before asking Trey.
 - HEIC: `sharp` can't decode it; use Windows' WIC codec. `convert` on Windows is NOT ImageMagick.
-- **NEVER write a regex through a shell heredoc** (`\b` becomes a backspace byte). Use Write/Edit.
+- **Edit files with the Edit/Write tools, never heredocs or sed** (a heredoc turns `\b` into a backspace byte). On Windows,
+  commit with `git commit -F msgfile`. Report results, don't echo shell commands into chat.
 - **NEVER truncate a doc to write it:** build the content, write a temp file, then replace. Keep doc scripts re-runnable.
 - Extracted book text goes to the scratchpad, never the repo.
+- Before overwriting scraped or extracted data, check the new result is non-empty; if it is empty, abort instead of writing it.
 
 ## 🔴 Every quiz/test REUSES the shared runner. Never build one from scratch. (Trey, 2026-11-02; story in `LESSONS.md`)
 Every new quiz runs on `quiz/QuizRunner.jsx`; its features are flags in `quiz/quizDefaults.js` (a quiz names only its overrides).
@@ -115,25 +117,14 @@ ACS final proof): `courses/COURSE-RULES.md`.
 For a curriculum or "where to read more", link real university/professional pages from his database at
 `G:\My Drive\SupplementalCourseDocs\_LearningSources\` instead of writing the lesson. The professor's own material stays first.
 
-## ⏸️ PARKED (Trey, 2026-12-01): the four "Add under..." blocks below are NOT in force
-Ignore them: do not follow them and do not move them anywhere. They appeared here uncommitted and Trey has not
-decided what to do with them. Remind him about them about once a week (see the memory note
-`project_parked_tkb_claude_blocks`). Delete this header only when he decides.
-
-Add near the top of CLAUDE.md under a new ## Output formats section, so it applies before any HTML or document generation.\n\n## Output formats
-- Schedules, study plans and finals plans: ALWAYS use a calendar grid (weeks as rows, days as columns). Never use a day-by-day table or list unless I ask for one.
-- Build exactly what I ask for. If I ask for names, give names only, with no extra columns, PDFs or files. Offer extras in one line at the end instead of building them.
-Add under a ## Memory & personal data section, next to any existing STATE.md conventions.\n\n## Persist personal data immediately
-- Whenever I give fitness results (run times, PFRA scores, 2-mile times, paces), log them right away to fitness/LOG.md with the date. Read that log before giving any training or pace advice.
-- Sanity-check numbers that look implausible against my logged history, such as a 2-mile time far off my trend. Ask about the number instead of computing from it.
-- Only write rules or notes to memory/STATE.md when I ask for it.
-Add under a ## Accuracy section near the top of CLAUDE.md.\n\n## Accuracy over guessing
-- For military writing (signature blocks, memos, OPORDs), check the Tongue and Quill / AFH 33-337 or the relevant AFI before answering. Cite the section you used.
-- For science and coursework facts (micro tests, lab procedures), verify the fact before stating it. Say so if you're unsure.
-- When I tell you to assume something (e.g., 'assume 7:50 pace is achievable'), take it as given. Don't build tests or time trials to check it.
-- For login/sign-in steps (Teams, Canvas, Learning Suite), use my BYU account flow and don't guess at other schools' flows.
-Add under a ## Environment / Tooling section.\n\n## Shell & editing on this machine (Windows)
-- Use the Edit/Write tools for file changes. Never use heredocs or sed for edits.
-- For git commits, write the message to a temp file and run `git commit -F msgfile`, because PowerShell mangles inline messages.
-- Don't echo bash/PowerShell commands into chat. Just report results.
-- Before overwriting scraped or extracted data (e.g., mapgenie extracts), check that the new result is non-empty. If it's empty, abort instead of writing it.
+## Output and personal data (Trey adopted these 2026-12-23; parked as drafts since 2026-12-01)
+- Schedules, study plans and finals plans: ALWAYS a calendar grid (weeks as rows, days as columns), never a day-by-day table
+  or list unless he asks for one.
+- Build exactly what he asks for. Names asked for = names only: no extra columns, PDFs or files. Offer extras in one line at the end.
+- Fitness results he gives (run times, PFRA scores, 2-mile times, paces): log them right away to fitness/LOG.md with the date,
+  and read that log before giving any training or pace advice.
+- Sanity-check a number that looks implausible against his logged history (a 2-mile time far off his trend): ask about it
+  instead of computing from it.
+- Only write rules or notes to memory/STATE.md when he asks for it.
+- When he says to assume something ("assume 7:50 pace is achievable"), take it as given; don't build tests or time trials to check it.
+- ROTC emails and homework: check sources first and use his BYU sign-in flow (`courses/SCHOOL-OPS-RULES.md`, "Accuracy").
