@@ -82,26 +82,38 @@ async function main() {
   // Quest items (a flash drive, a letter) are items, but BSG's locale often gives them no short
   // name, which the "has a ShortName" test below reads as not-an-item. tarkov.dev's tasks name
   // every quest item a quest asks for, so those ids are kept whatever their short name says.
-  const questItems = new Set();
+  // Their names are not always in the item locale (run of 2026-12-23: 104 quest items, none
+  // named there), so each takes the first name found: tarkov.dev's tasks file or its _en file,
+  // then the wiki quest index, which reads quest item ids off the wiki's own item pages.
+  const questItems = new Map();
+  const DATA = path.dirname(OUT);
+  const readData = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return {}; } };
+  const wikiName = new Map();
+  for (const q of readData('questIndex.json').quests || []) for (const i of q.items || []) if (i.itemId && i.name) wikiName.set(i.itemId, i.name);
   try {
     console.log('→ json.tarkov.dev tasks (quest items) …');
     const [tasks, tasksEn] = await Promise.all([td('regular', 'tasks'), td('regular', 'tasks', { en: true })]);
-    for (const [key, value] of Object.entries(tasksEn.data || {})) if (NAME_KEY.test(key) && !locale[key]) locale[key] = value;
+    const en = tasksEn.data || {};
+    const tr = (k) => (typeof en[k] === 'string' ? en[k] : null);
+    const defs = tasks.data?.questItems || {};
     const list = tasks.data?.tasks || tasks.data || {};
     for (const t of Array.isArray(list) ? list : Object.values(list)) {
       for (const o of t.objectives || []) {
         const id = typeof o.questItem === 'string' ? o.questItem : o.questItem?.id;
-        if (id) questItems.add(id);
+        if (!id) continue;
+        const def = defs[id] || (typeof o.questItem === 'object' ? o.questItem : {});
+        const name = tr(`${id} Name`) || tr(`${id} name`) || (def.name && (tr(def.name) || (/^[0-9a-f]{24} /.test(def.name) ? null : def.name)))
+          || locale[`${id} Name`] || wikiName.get(id) || null;
+        const short = tr(`${id} ShortName`) || (def.shortName && tr(def.shortName)) || null;
+        if (name) questItems.set(id, { name, short });
       }
     }
-    console.log(`  ok — ${questItems.size} quest items`);
+    console.log(`  ok — ${questItems.size} named quest items`);
   } catch (err) { console.warn(`  quest items skipped: ${err.message}`); }
 
   // Ids that recipes, barters or quests point at but that are not items (a category such as
   // "Face cover" in "hand over 15 face covers"), so the audit can tell them from a gap.
   const referenced = new Set();
-  const DATA = path.dirname(OUT);
-  const readData = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return {}; } };
   for (const q of readData('questIndex.json').quests || []) for (const i of q.items || []) if (i.itemId) referenced.add(i.itemId);
   for (const b of readData('barterSnapshot.json').barters || []) for (const g of b.give || []) referenced.add(g.itemId);
 
@@ -119,8 +131,9 @@ async function main() {
   const rows = [];
   const notItems = [];
   let skipped = 0;
+  for (const [id, q] of questItems) if (!names.has(id)) names.set(id, q.name);
   for (const [id, name] of names) {
-    const short = shorts.get(id) || (questItems.has(id) ? name : null);
+    const short = shorts.get(id) || (questItems.has(id) ? questItems.get(id).short || name : null);
     if (!short) {   // a faction / map / org / category, not an item
       skipped += 1;
       if (referenced.has(id)) notItems.push([id, name]);
