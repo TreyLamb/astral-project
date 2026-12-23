@@ -28,3 +28,45 @@ The ASVAB deck here was polluted by bulk import and **Trey stopped using the too
 The CHEM runner bound Esc to "end the run" and advertised it ("Esc to end"). Trey pressed Esc by accident mid-test (the
 night before the ACS final) and lost the run: *"I hit esc during the test and it ended the test. NOT SUPPOSED TO HAPPEN.
 REMOVE THAT NOW."* Rule 9a in CLAUDE.md: no key ends a test; Esc closes panels only.
+
+## Stories moved from CLAUDE.md (2026-12-23, word for word)
+The short rules stay in `CLAUDE.md`; these are the full original sections they came from.
+
+### The CHEM runner built from scratch (2026-11-02)
+Trey, 2026-11-02, the morning of CHEM Exam 3: *"ALL MY TESTS ALWAYS HAVE A BACK AND NEXT. IF THE CHEM TEST NEVER HAD IT
+ITS BECAUSE THE AGENT WHO BUILT IT DID IT FROM SCRATCH INSTEAD OF FOLLOWING THE PATTERN THAT THE WHOLE ASTRAL PROJECT REPO
+FOLLOWS."* `courses/chem/views/ChemDrillRunner.jsx` was written from scratch and shipped without Back/Next, change-answer or
+hints, and with A-D answer hotkeys he had already asked to be removed (Ctrl+C answered questions). The pattern is AFOQT's
+`afoqt/views/DrillRunner.jsx` / `ExamRunner.jsx`. Every quiz or test surface must have, without being asked:
+- **Back / Next** between questions (buttons and arrow keys) and the ability to **change an answer**;
+- a **hint ladder** (5-7 steps; the first names the constants and equations needed WITHOUT their values; no hint states the answer);
+- **no letter hotkeys for answering**, and no hotkey ever fires on a Ctrl/Cmd/Alt chord;
+- the reference sheet openable mid-run where the course has one.
+Before claiming a feature "doesn't exist", search the whole repo AND his Drive (the Exam 2 hint ladders lived in
+`SupplementalCourseDocs/CHEM1210/Exam2_Skill_Sweep.html`). Batch fixes into ONE push. Open follow-up: rebuild the CHEM runner
+on the shared pattern.
+
+### Why verbatim commercial text never ships (hard constraint 2)
+   **Why, stated on its own footing:** these are third-party commercial test-prep products Trey
+   has no licence to redistribute, and the AFOQT deck is a general-purpose question bank rather
+   than his personal study notes. That reasoning stands regardless of who can reach the site.
+   ⚠️ This rule used to be justified with "this site deploys publicly to Vercel." A 2026-09-02 note
+   called the repo PRIVATE, but **on 2026-12-18 `gh repo view` showed the astral-project GitHub repo is
+   PUBLIC** (trey-ops is the private one). The rule stands on the licence reason above either way.
+
+### Question engines: read the skill first (2026-10-25)
+Trey, 2026-10-25: *"The engine and the templates being bad: this is reoccurring. I've brought it up a dozen times now. I'm tired of
+agents building shallow flimsy templates. I should be able to say 'I want a 100 question test on ONLY this one thing' and get 100
+questions that never repeat and vary as much as possible, questions that would be seen on a real test, not garbage worded weird to
+make '1 more' unique question … a general comment for every single section of my AFOQT and future tests we build with engines."*
+
+**Before you create, extend, audit or report on ANY question generator, template, bank or drill, read
+`.claude/skills/question-engine-quality/SKILL.md`.** It is the standard: a generator is a data model with many variants and many
+kinds of question, never one sentence with new numbers; the acceptance test is `npm run afoqt:concept-audit -- --concept=<id> --n=100`
+(read the output); `npm run afoqt:audit-all` ranks every topic in every subtest. Live scoreboard:
+`src/pages/theknowledgebase/docs/afoqt/ENGINE-AUDIT.md`. This applies to AR, MK, AI, WK, VA, RC, PS, SJ, IC, BC, TR and the CHEM and other course engines alike.
+
+### The ASVAB read-only rule, in his words (hard constraint 1)
+   Trey's rule, stated explicitly: *"I want the asvab review stuff to be left untouched, we
+   are making copies and cleaning those up instead of overwriting the current asvab test
+   questions."*

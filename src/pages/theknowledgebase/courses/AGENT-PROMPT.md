@@ -239,7 +239,7 @@ All of these were verified 2026-08-31 against the real folder. Do not re-derive 
 |---|---|---|
 | `.md`, `.txt` | ✅ | Read tool. |
 | `.pdf` **with** a text layer | ✅ | `node scripts/extractBook.mjs "<path>" --pages 15-40 --out <scratchpad>/x.txt` |
-| `.pdf` **scanned** (no text layer) | ⚠️ render it | `pdf-parse` v2's `getScreenshot({first,last,scale:5})` → PNG → **Read the PNG**. Full recipe in `theknowledgebase/CLAUDE.md`. `MICR 2065/SyllabusQuiz.pdf` is one of these — it returns empty text, it is *not* an empty file. |
+| `.pdf` **scanned** (no text layer) | ⚠️ render it | `pdf-parse` v2's `getScreenshot({first,last,scale:5})` → PNG → **Read the PNG**. Full recipe in `theknowledgebase/docs/AGENT-TOOLING.md`. `MICR 2065/SyllabusQuiz.pdf` is one of these — it returns empty text, it is *not* an empty file. |
 | `.docx` | ✅ | It is a zip. `unzip -q file.docx -d out/` then parse `word/document.xml` (`<w:p>` → `<w:t>` runs). Images are in `word/media/`. Working snippet in §4.1. |
 | `.xlsx` | ✅ | Also a zip. Parse `xl/sharedStrings.xml` + `xl/worksheets/sheetN.xml`. Snippet in §4.1. |
 | `.pptx` | ✅ | Also a zip: `ppt/slides/slideN.xml`, text in `<a:t>` runs. The ledger chunks it **one chunk per slide** — a slide is the unit a lecture moves in. Lecture decks are usually the closest thing to "what the instructor thinks is important." |
@@ -272,7 +272,7 @@ is an index into the shared strings, otherwise it is a literal.
 
 ⚠️ **Write these through the Write tool, not a shell heredoc,** if you save them as a script.
 A `\b` or `\d` through a heredoc becomes a literal control byte and the regex silently matches
-nothing. This has bitten this repo four times (`theknowledgebase/CLAUDE.md`).
+nothing. This has bitten this repo four times (`theknowledgebase/docs/AGENT-TOOLING.md`).
 
 ### 4.2 The `.gdoc` problem — four workarounds, ranked
 
@@ -773,7 +773,7 @@ building the question engine; they are not the real study.** The bulk of his stu
 lean/mirror more closely what the national test looks like. I think my professor is teaching too simply in class and then testing SUPER hard and
 i think he's basing his questions from the national test. so that is my new bar. regardless of how 'easy' my professors quizzes come out, we will
 use them as a base-standard but not the bar to meet."* So every chapter bank needs ACS-level (band 4-5) templates, not just quiz-level ones.
-The build ORDER is unchanged (textbook → instructor → ACS, in `theknowledgebase/CLAUDE.md`): that rule decides which skills exist; this one sets
+The build ORDER is unchanged (textbook → instructor → ACS, in `theknowledgebase/courses/COURSE-RULES.md`): that rule decides which skills exist; this one sets
 how hard they are asked. Exams are cumulative. First pass: `chem/engine/templates/acs-exam3-heat.js` + `acs-exam3-stoich.js`.
 
 **Two audiences, and they are not the same test.** The ACS standardized final is *debatably
