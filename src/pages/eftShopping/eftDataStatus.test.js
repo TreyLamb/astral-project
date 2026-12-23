@@ -73,3 +73,16 @@ describe('audits', () => {
     expect(auditHideoutSource({ source: 'tarkov.dev-json' })[0].level).toBe('ok');
   });
 });
+
+describe('auditItemNames', () => {
+  it('counts category and placeholder references apart from real gaps', async () => {
+    const { auditItemNames } = await import('./eftAudit');
+    const [f] = auditItemNames({
+      itemNames: { rows: [['aaaaaaaaaaaaaaaaaaaaaaaa', 'Bolts']], notItems: [['bbbbbbbbbbbbbbbbbbbbbbbb', 'Face cover']] },
+      barters: { barters: [{ trader: 'Ragman', give: [{ itemId: 'customdogtags12345678910', name: 'Any dogtag' }], get: { itemId: 'aaaaaaaaaaaaaaaaaaaaaaaa' } }] },
+      index: { quests: [{ name: 'Scavenger', items: [{ itemId: 'bbbbbbbbbbbbbbbbbbbbbbbb' }, { itemId: 'cccccccccccccccccccccccc', name: 'Letter' }] }] },
+    });
+    expect(f.message).toBe('1 items used by recipes, barters or quests are missing from the item table. 2 references are to a category or "any dogtag", not one item.');
+    expect(f.samples).toEqual(['Letter (Scavenger)']);
+  });
+});

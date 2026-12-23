@@ -85,8 +85,15 @@ export function auditQuestItems(tree, index, mode = 'pve') {
 /** Every item a recipe, barter or quest needs should have a name in the item table. */
 export function auditItemNames({ hideout, barters, index, itemNames }) {
   const known = new Set((itemNames?.rows || []).map((r) => r[0]));
+  // A category ("hand over 15 face covers") or tarkov.dev's made-up "any dogtag" id is not an item.
+  const notItems = new Set([...(itemNames?.notItems || []).map((r) => r[0])]);
   const missing = new Map();
-  const want = (id, name, where) => { if (id && !known.has(id) && !missing.has(id)) missing.set(id, `${name || id} (${where})`); };
+  let groups = 0;
+  const want = (id, name, where) => {
+    if (!id || known.has(id) || missing.has(id)) return;
+    if (notItems.has(id) || !/^[0-9a-f]{24}$/.test(id)) { groups += 1; return; }
+    missing.set(id, `${name || id} (${where})`);
+  };
   for (const s of hideout?.stations || []) {
     for (const lv of s.levels || []) for (const r of lv.itemRequirements || []) want(r.itemId, hideout.items?.[r.itemId]?.name, s.name);
     for (const c of s.crafts || []) for (const r of [...c.requiredItems, ...c.rewardItems]) want(r.itemId, r.name, `${s.name} craft`);
@@ -96,7 +103,8 @@ export function auditItemNames({ hideout, barters, index, itemNames }) {
   return [{
     check: 'itemNames',
     level: missing.size ? 'warn' : 'ok',
-    message: missing.size ? `${missing.size} items used by recipes, barters or quests are missing from the item table.` : 'Every item a recipe, barter or quest uses is in the item table.',
+    message: (missing.size ? `${missing.size} items used by recipes, barters or quests are missing from the item table.` : 'Every item a recipe, barter or quest uses is in the item table.')
+      + (groups ? ` ${groups} references are to a category or "any dogtag", not one item.` : ''),
     samples: [...missing.values()].slice(0, 10),
   }];
 }

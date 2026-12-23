@@ -79,6 +79,32 @@ async function main() {
   } catch (err) { console.warn(`  skipped: ${err.message}`); }
   if (!sources.length) throw new Error('no item locale reachable; keeping the committed file');
 
+  // Quest items (a flash drive, a letter) are items, but BSG's locale often gives them no short
+  // name, which the "has a ShortName" test below reads as not-an-item. tarkov.dev's tasks name
+  // every quest item a quest asks for, so those ids are kept whatever their short name says.
+  const questItems = new Set();
+  try {
+    console.log('→ json.tarkov.dev tasks (quest items) …');
+    const [tasks, tasksEn] = await Promise.all([td('regular', 'tasks'), td('regular', 'tasks', { en: true })]);
+    for (const [key, value] of Object.entries(tasksEn.data || {})) if (NAME_KEY.test(key) && !locale[key]) locale[key] = value;
+    const list = tasks.data?.tasks || tasks.data || {};
+    for (const t of Array.isArray(list) ? list : Object.values(list)) {
+      for (const o of t.objectives || []) {
+        const id = typeof o.questItem === 'string' ? o.questItem : o.questItem?.id;
+        if (id) questItems.add(id);
+      }
+    }
+    console.log(`  ok — ${questItems.size} quest items`);
+  } catch (err) { console.warn(`  quest items skipped: ${err.message}`); }
+
+  // Ids that recipes, barters or quests point at but that are not items (a category such as
+  // "Face cover" in "hand over 15 face covers"), so the audit can tell them from a gap.
+  const referenced = new Set();
+  const DATA = path.dirname(OUT);
+  const readData = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return {}; } };
+  for (const q of readData('questIndex.json').quests || []) for (const i of q.items || []) if (i.itemId) referenced.add(i.itemId);
+  for (const b of readData('barterSnapshot.json').barters || []) for (const g of b.give || []) referenced.add(g.itemId);
+
   const names = new Map();
   const shorts = new Map();
   for (const [key, value] of Object.entries(locale)) {
@@ -91,10 +117,15 @@ async function main() {
   console.log(`  ok — ${names.size} named template ids, ${shorts.size} with a short name`);
 
   const rows = [];
+  const notItems = [];
   let skipped = 0;
   for (const [id, name] of names) {
-    const short = shorts.get(id);
-    if (!short) { skipped += 1; continue; }   // a faction / map / org, not an item
+    const short = shorts.get(id) || (questItems.has(id) ? name : null);
+    if (!short) {   // a faction / map / org / category, not an item
+      skipped += 1;
+      if (referenced.has(id)) notItems.push([id, name]);
+      continue;
+    }
     rows.push(short === name ? [id, name] : [id, name, short]);
   }
   rows.sort((a, b) => a[1].localeCompare(b[1]));
@@ -109,6 +140,7 @@ async function main() {
       + 'header in scripts/fetchEftItemNames.mjs.',
     itemCount: rows.length,
     nonItemsSkipped: skipped,
+    notItems,
     rows,
   };
 

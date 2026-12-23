@@ -1,5 +1,5 @@
-// Patch and wipe watch. Run every few hours by .github/workflows/eft-data.yml; when it sees
-// something new it says so, and the workflow runs the full refresh straight away.
+// Patch and wipe watch. Runs at the start of every .github/workflows/eft-data.yml run (daily,
+// plus a weekly check); when it sees something new it says so, and the workflow refreshes.
 //
 //   node scripts/eftPatchWatch.mjs          (or: npm run eft:watch)
 //

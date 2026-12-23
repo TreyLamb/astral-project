@@ -63,7 +63,7 @@ function DataFreshness() {
         </>
       ) : null}
       <p className="eft-note">
-        Refreshed automatically every day, and straight away when a patch shows up. Map markers are reviewed by hand.
+        Refreshed automatically every day. Anything built before the latest patch shows as out of date. Map markers are reviewed by hand.
         <code>npm run eft:refresh · eft:audit</code>
       </p>
     </Panel>
