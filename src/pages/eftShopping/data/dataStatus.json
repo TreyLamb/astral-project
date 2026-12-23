@@ -56,10 +56,10 @@
    }
   },
   "items": {
-   "generatedAt": "2026-12-22T15:30:14.715Z",
+   "generatedAt": "2026-12-23T00:11:45.561Z",
    "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
    "lastRun": {
-    "at": "2026-12-22T15:30:14.957Z",
+    "at": "2026-12-23T00:11:45.573Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-22T15:31:14.028Z",
+  "at": "2026-12-23T00:11:45.735Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -246,18 +246,18 @@
    {
     "check": "itemNames",
     "level": "warn",
-    "message": "15 items used by recipes, barters or quests are missing from the item table.",
+    "message": "10 items used by recipes, barters or quests are missing from the item table. 12 references are to a category or \"any dogtag\", not one item.",
     "samples": [
-     "Dogtag (Therapist barter)",
      "Counterparty letter (Bulldogs Under The Rug)",
      "Encrypted drive (Down the Rabbit Hole - Part 1)",
      "Car dealership documents (Down the Rabbit Hole - Part 3)",
      "Decommissioned stimulants (Key Component)",
-     "MS2000 Marker (quest item) (Morituri te salutant)",
      "Sanitar's letter (Pursuit of Power)",
      "Marked bottle of saline solution (Remedy)",
-     "Face cover (Scavenger)",
-     "Headwear (Scavenger)"
+     "Secure Flash drive V4 (The TerraGroup Trail - Part 13)",
+     "Sliderkey Secure Flash drive 1 (The TerraGroup Trail - Part 15)",
+     "Sliderkey Secure Flash drive 2 (The TerraGroup Trail - Part 15)",
+     "\"Obdolbos N\" cocktail injector (The TerraGroup Trail - Part 16)"
     ]
    }
   ]
@@ -267,5 +267,5 @@
   "title": "Patch 1.3.5.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-22T15:30:28.409Z"
+ "lastRefreshAt": "2026-12-23T00:11:45.573Z"
 }
