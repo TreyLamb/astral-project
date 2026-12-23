@@ -56,10 +56,10 @@
    }
   },
   "items": {
-   "generatedAt": "2026-12-23T00:11:45.561Z",
+   "generatedAt": "2026-12-23T00:13:58.472Z",
    "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
    "lastRun": {
-    "at": "2026-12-23T00:11:45.573Z",
+    "at": "2026-12-23T00:13:58.489Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-23T00:11:45.735Z",
+  "at": "2026-12-23T00:13:58.712Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -267,5 +267,5 @@
   "title": "Patch 1.3.5.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-23T00:11:45.573Z"
+ "lastRefreshAt": "2026-12-23T00:13:58.489Z"
 }
