@@ -201,7 +201,12 @@ export function mapBarters({ barters, items, traders }) {
       id: `${key}-${n}`,
       trader,
       level,
-      give: give.map((r) => ({ itemId: r.item, name: nameOf(r.item), count: r.count })),
+      // Dogtag payments carry a minimum level, and tarkov.dev writes "any dogtag" as a made-up id.
+      give: give.map((r) => ({
+        itemId: r.item,
+        name: `${r.item.startsWith('customdogtags') ? 'Any dogtag' : nameOf(r.item)}${r.attributes?.minLevel ? ` (level ${r.attributes.minLevel}+)` : ''}`,
+        count: r.count,
+      })),
       get: { itemId: getId, name: getName, count: b.offeredItem?.count || 1 },
     };
     if (b.taskUnlock) row.taskUnlock = b.taskUnlock;

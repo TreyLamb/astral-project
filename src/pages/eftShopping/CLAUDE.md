@@ -6,7 +6,7 @@ Loads when work touches `src/pages/eftShopping/`. The raid map has its own file:
 
 ## 🔄 Where each kind of EFT data comes from, and how it stays current (2026-12-22)
 Trey: *"Hit it all. Get it all as automatic as possible."* Every snapshot that can refresh without a person does, in
-`.github/workflows/eft-data.yml`: daily, plus a patch watch every 3 hours (BSG's Steam announcements and a fingerprint of
+`.github/workflows/eft-data.yml`: daily, each run starting with a patch watch, plus a weekly watch (BSG's Steam posts and a fingerprint of
 tarkov.dev's hideout, crafts and barters, `scripts/eftPatchWatch.mjs`). `npm run eft:refresh` is the same run by hand.
 - **json.tarkov.dev is the primary source** for hideout, crafts, barters, item names, gear and the quest tree
   (`scripts/eftSources.mjs`, mapping in `eftTarkovDevJson.js`, tested). Its GraphQL API was retired in July 2026; never

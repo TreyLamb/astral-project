@@ -1,6 +1,7 @@
-# EFT data: daily refresh of every snapshot that can refresh without a person, plus a patch
-# watch every 3 hours that runs the same refresh straight away when BSG posts a patch on
-# Steam or tarkov.dev's recipes, hideout or barters change. Runs the audit, then the EFT
+# EFT data: daily refresh of every snapshot that can refresh without a person. Every run
+# starts with the patch watch (BSG's Steam posts, tarkov.dev's recipes, hideout and barters);
+# the Monday run between dailies only refreshes when the watch saw something (Trey, 2026-12-22:
+# "1 check a week is sufficient"). Runs the audit, then the EFT
 # tests and a full build, and commits only when all of that passed. A step whose
 # upstream failed keeps its committed file (scripts/eftRefresh.mjs).
 name: EFT data refresh
@@ -8,7 +9,7 @@ name: EFT data refresh
 on:
   schedule:
     - cron: '17 9 * * *'    # daily full refresh, 09:17 UTC
-    - cron: '47 */3 * * *'  # patch watch
+    - cron: '47 15 * * 1'   # weekly patch watch, Mondays 15:47 UTC
   workflow_dispatch:
     inputs:
       only:

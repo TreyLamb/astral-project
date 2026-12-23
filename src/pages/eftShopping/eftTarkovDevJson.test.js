@@ -95,6 +95,10 @@ describe('mapBarters', () => {
     { id: 'b1', trader: 't1', minTraderLevel: 2, taskUnlock: null, buyLimit: 3, requiredItems: [{ item: 'a1', count: 2, attributes: {} }], offeredItem: { item: 'out', count: 1 } },
     { id: 'b2', trader: 't1', minTraderLevel: 1, requiredItems: [{ item: '5449016a4bdc2d6f028b456f', count: 155.1 }], offeredItem: { item: 'a1', count: 1 } },
   ] };
+  it('names dogtag payments with their minimum level', () => {
+    const out = mapBarters({ barters: { data: [{ trader: 't1', minTraderLevel: 3, requiredItems: [{ item: 'customdogtags12345678910', count: 20, attributes: { minLevel: 39 } }], offeredItem: { item: 'out', count: 1 } }] }, items, traders });
+    expect(out[0].give).toEqual([{ itemId: 'customdogtags12345678910', name: 'Any dogtag (level 39+)', count: 20 }]);
+  });
   it('names an assembled preset by the item it is built on', () => {
     const out = mapBarters({ barters: { data: [{ trader: 't1', minTraderLevel: 1, requiredItems: [{ item: 'a1', count: 1 }], offeredItem: { item: 'preset', count: 1 } }] }, items, traders });
     expect(out[0].get).toEqual({ itemId: 'vest', name: 'Plate carrier', count: 1 });
