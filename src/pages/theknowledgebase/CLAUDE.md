@@ -121,8 +121,8 @@ For a curriculum or "where to read more", link real university/professional page
 - Schedules, study plans and finals plans: ALWAYS a calendar grid (weeks as rows, days as columns), never a day-by-day table
   or list unless he asks for one.
 - Build exactly what he asks for. Names asked for = names only: no extra columns, PDFs or files. Offer extras in one line at the end.
-- Fitness results he gives (run times, PFRA scores, 2-mile times, paces): log them right away to fitness/LOG.md with the date,
-  and read that log before giving any training or pace advice.
+- Fitness results he gives (run times, PFRA scores, 2-mile times, paces): log them right away, with the date, in MFT's
+  `src/pages/fitnesstracker/runningworkouts/training.md` (rules: `fitnesstracker/CLAUDE.md`); read it before any training or pace advice.
 - Sanity-check a number that looks implausible against his logged history (a 2-mile time far off his trend): ask about it
   instead of computing from it.
 - Only write rules or notes to memory/STATE.md when he asks for it.
