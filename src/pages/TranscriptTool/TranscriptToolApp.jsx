@@ -86,8 +86,13 @@ export default function TranscriptToolApp() {
   }, []);
 
   const courses = data.courses;
+  // Registered on the transcript but not graded yet. They ride in the prospective band at an assumed A (changed through
+  // the what-if grade like any other row), so the actual GPA stays the registrar's.
+  const inProgress = useMemo(() => (data.inProgress || []).map((c) => ({
+    ...c, isExtra: true, isInProgress: true, grade: 'A', printedPoints: null, repeatFlag: null,
+  })), [data]);
   const opts = useMemo(() => ({ scale, honorRepeats }), [scale, honorRepeats]);
-  const whatIfCourses = useMemo(() => [...courses, ...extras], [courses, extras]);
+  const whatIfCourses = useMemo(() => [...courses, ...inProgress, ...extras], [courses, inProgress, extras]);
 
   // Both numbers come out of the same function; "actual" is simply the run
   // with no overrides and no hypothetical courses, so the two can never drift.
@@ -114,9 +119,11 @@ export default function TranscriptToolApp() {
     const regraded = courses
       .filter((c) => overrides[c.id] && isCounted(c, honorRepeats))
       .reduce((s, c) => s + c.credits, 0);
-    const planned = extras.reduce((s, e) => s + (Number(e.credits) || 0), 0);
+    const planned = [...inProgress, ...extras]
+      .filter((e) => overrides[e.id] !== REMOVED)
+      .reduce((s, e) => s + (Number(e.credits) || 0), 0);
     return { regraded, planned, total: regraded + planned };
-  }, [courses, overrides, honorRepeats, extras]);
+  }, [courses, inProgress, overrides, honorRepeats, extras]);
 
   const estimatedPct = whatIf.gpaHours > 0
     ? Math.round((estimated.total / whatIf.gpaHours) * 100)
@@ -385,7 +392,7 @@ export default function TranscriptToolApp() {
       const g = gradeOf(c, overrides);
       return [
         c.semester, c.code, `"${c.course.replace(/"/g, '""')}"`, c.credits,
-        c.grade, g === REMOVED ? 'REMOVED' : g, isCounted(c, honorRepeats) && g !== REMOVED ? 'yes' : 'no', c.repeatFlag || '',
+        c.isInProgress ? 'IN PROGRESS' : c.grade, g === REMOVED ? 'REMOVED' : g, isCounted(c, honorRepeats) && g !== REMOVED ? 'yes' : 'no', c.repeatFlag || '',
       ].join(',');
     });
     download('gpa-whatif.csv', [head.join(','), ...lines].join('\n'), 'text/csv');
@@ -515,6 +522,7 @@ export default function TranscriptToolApp() {
           goal={goal}
           solver={solver}
           extras={extras}
+          inProgress={inProgress}
           onScale={(v) => patch({ scale: v })}
           onHonorRepeats={(v) => patch({ honorRepeats: v })}
           onGoal={(v) => patch({ goal: v })}

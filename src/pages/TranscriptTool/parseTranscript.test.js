@@ -6,21 +6,38 @@ import { gpaOf, impactOf, creditsToReach, isCounted, fmtGpa } from './gpa.js';
 // Transcript.json is NOT json — it is the raw registrar text dump, kept under
 // that name because it is the source of record. Read as text on purpose.
 const RAW = readFileSync(new URL('./Transcript.json', import.meta.url), 'utf8');
-const { courses, terms, totals, unparsed } = parseTranscript(RAW);
+const { courses, inProgress, terms, totals, unparsed } = parseTranscript(RAW);
+
+// The 2026-08-06 issue came out of the PDF with rows fused together; the 2026-12-16 issue does not, so the
+// fused-row regressions keep running against the old text.
+const OLD = parseTranscript(readFileSync(new URL('./Transcript-2026-08-06.txt', import.meta.url), 'utf8'));
+const inOldTerm = (semester) => OLD.courses.filter((c) => c.semester === semester);
 
 const inTerm = (semester) => courses.filter((c) => c.semester === semester);
 
 describe('parseTranscript — structure', () => {
-  it('finds all 15 institution terms', () => {
+  it('finds all 16 graded institution terms', () => {
     expect(terms.map((t) => t.semester)).toEqual([
       '2008 FALL', '2009 SPRING', '2009 SUMMER', '2012 SPRING', '2012 FALL',
       '2013 SPRING', '2013 FALL', '2014 SPRING', '2014 SUMMER', '2014 FALL',
       '2015 SPRING', '2015 SUMMER', '2015 FALL', '2016 SPRING', '2016 SUMMER',
+      '2026 FALL',
     ]);
   });
 
-  it('finds all 64 course rows', () => {
-    expect(courses).toHaveLength(64);
+  it('finds all 74 graded course rows', () => {
+    expect(courses).toHaveLength(74);
+  });
+
+  it('keeps the 2027 SPRING in-progress rows apart from the graded ones', () => {
+    expect(inProgress).toHaveLength(8);
+    expect(inProgress.every((c) => c.semester === '2027 SPRING')).toBe(true);
+    expect(inProgress.reduce((s, c) => s + c.credits, 0)).toBe(13.5);
+    expect(inProgress.map((c) => c.code)).toContain('AERO 1430R');
+  });
+
+  it('reads the title-case 2026 Fall heading', () => {
+    expect(inTerm('2026 FALL')).toHaveLength(10);
   });
 
   it('assigns every course to a term', () => {
@@ -40,7 +57,7 @@ describe('parseTranscript — the fused-row cases', () => {
   // The single hardest line in the file: three courses with no separator,
   // "...0.00 EMICR 2065 ...0.00 EPES 1097 Fitness for Life FE 2.00 A 8.00".
   it('splits three courses out of one line in 2012 FALL', () => {
-    const fall = inTerm('2012 FALL');
+    const fall = inOldTerm('2012 FALL');
     expect(fall).toHaveLength(6);
     expect(fall.map((c) => c.code)).toEqual([
       'ART 1020', 'MICR 2060', 'MICR 2065', 'PES 1097', 'ZOOL 2420', 'ZOOL 2425',
@@ -53,7 +70,7 @@ describe('parseTranscript — the fused-row cases', () => {
   });
 
   it('splits the fused 2015 FALL rows and keeps their flags', () => {
-    const fall = inTerm('2015 FALL');
+    const fall = inOldTerm('2015 FALL');
     expect(fall.map((c) => c.code)).toEqual([
       'ESMG 310G', 'ESMG 3200', 'ESMG 3250', 'ESMG 4500', 'ESMG 4650',
     ]);
@@ -63,7 +80,7 @@ describe('parseTranscript — the fused-row cases', () => {
   });
 
   it('reads an I flag fused to the next subject (…7.20 IESMG 4500…)', () => {
-    const summer = inTerm('2016 SUMMER');
+    const summer = inOldTerm('2016 SUMMER');
     expect(summer).toHaveLength(4);
     expect(summer.find((c) => c.code === 'ESMG 3200')).toMatchObject({ grade: 'C+', repeatFlag: 'I' });
     expect(summer.find((c) => c.code === 'ESMG 4500')).toMatchObject({ grade: 'B+', repeatFlag: 'I' });
@@ -71,10 +88,10 @@ describe('parseTranscript — the fused-row cases', () => {
 
   // A flagless row followed by a line starting with E must NOT borrow that E.
   it('does not steal the next line\'s subject letter as a repeat flag', () => {
-    const fall = inTerm('2014 FALL');
+    const fall = inOldTerm('2014 FALL');
     expect(fall.find((c) => c.code === 'EXSC 4500')).toMatchObject({ grade: 'A-', repeatFlag: null });
     expect(fall.find((c) => c.code === 'EXSC 4550')).toMatchObject({ grade: 'A', repeatFlag: null });
-    expect(courses.some((c) => c.subject === 'XSC')).toBe(false);
+    expect(OLD.courses.some((c) => c.subject === 'XSC')).toBe(false);
   });
 });
 
@@ -96,7 +113,7 @@ describe('parseTranscript — titles and course numbers', () => {
   });
 
   it('handles letter-suffixed course numbers', () => {
-    expect(courses.map((c) => c.number)).toEqual(expect.arrayContaining(['270G', '310G', '242H', '242L', '0990']));
+    expect(courses.map((c) => c.number)).toEqual(expect.arrayContaining(['270G', '310G', '242H', '242L', '0990', '1430R']));
   });
 });
 
@@ -110,13 +127,13 @@ describe('parseTranscript — repeated courses', () => {
     ]);
   });
 
-  it('keeps both MICR 2060 attempts', () => {
+  it('keeps all three MICR 2060 attempts, the 2026 retake counting', () => {
     expect(courses.filter((c) => c.code === 'MICR 2060').map((c) => [c.grade, c.repeatFlag]))
-      .toEqual([['D+', 'E'], ['C-', 'I']]);
+      .toEqual([['D+', 'E'], ['C-', 'E'], ['B+', 'I']]);
   });
 
   it('counts exactly one attempt of each repeated course', () => {
-    for (const code of ['ZOOL 2320', 'ZOOL 2325', 'MICR 2060', 'MICR 2065', 'ESMG 3200', 'ESMG 4500']) {
+    for (const code of ['ZOOL 2320', 'ZOOL 2325', 'MICR 2060', 'MICR 2065', 'ESMG 3200', 'ESMG 4500', 'CHEM 1210', 'ESFF 1120']) {
       const counted = courses.filter((c) => c.code === code && isCounted(c));
       expect(counted, code).toHaveLength(1);
     }
@@ -129,9 +146,9 @@ describe('parseTranscript — printed figures captured for validation', () => {
   });
 
   it('captures the grand totals', () => {
-    expect(totals.institution).toEqual({ earnedHours: 164, gpaHours: 171, points: 522.3, gpa: 3.05 });
+    expect(totals.institution).toEqual({ earnedHours: 170.5, gpaHours: 174.5, points: 564.2, gpa: 3.23 });
     expect(totals.transfer).toEqual({ earnedHours: 7, gpaHours: 0, points: 0, gpa: 0 });
-    expect(totals.overall).toEqual({ earnedHours: 171, gpaHours: 171, points: 522.3, gpa: 3.05 });
+    expect(totals.overall).toEqual({ earnedHours: 177.5, gpaHours: 174.5, points: 564.2, gpa: 3.23 });
   });
 });
 
@@ -146,14 +163,15 @@ describe('gpaOf — reconciles with every printed figure', () => {
     ['2012 FALL', 9, 9, 22.0, 2.44],
     ['2013 SPRING', 7, 11, 21.0, 1.9],
     ['2013 FALL', 10, 10, 34.5, 3.45],
-    ['2014 SPRING', 12, 12, 19.8, 1.65],
+    ['2014 SPRING', 4, 4, 9.0, 2.25],
     ['2014 SUMMER', 0, 0, 0.0, 0.0],
     ['2014 FALL', 16, 16, 63.1, 3.94],
     ['2015 SPRING', 14, 14, 32.3, 2.3],
-    ['2015 SUMMER', 4, 7, 12.0, 1.71],
+    ['2015 SUMMER', 4, 4, 12.0, 3.0],
     ['2015 FALL', 9, 9, 36.0, 4.0],
     ['2016 SPRING', 19, 19, 68.9, 3.62],
-    ['2016 SUMMER', 18, 18, 54.0, 3.0],
+    ['2016 SUMMER', 15, 15, 46.8, 3.12],
+    ['2026 FALL', 17.5, 17.5, 59.9, 3.42],
   ])('%s → %i earned / %i GPA hrs / %f pts / %f GPA', (semester, earned, gpaHours, points, gpa) => {
     const r = gpaOf(inTerm(semester));
     expect(r.earnedHours).toBe(earned);
@@ -188,29 +206,29 @@ describe('gpaOf — reconciles with every printed figure', () => {
     expect(fmtGpa(4)).toBe('4.00');
   });
 
-  it('reproduces the grand total: 164 earned, 171 GPA hrs, 522.30 pts, 3.05', () => {
+  it('reproduces the grand total: 170.5 earned, 174.5 GPA hrs, 564.20 pts, 3.23', () => {
     const r = gpaOf(courses);
-    expect(r.earnedHours).toBe(164);
-    expect(r.gpaHours).toBe(171);
-    expect(r.points).toBeCloseTo(522.3, 2);
-    expect(r.gpa).toBeCloseTo(3.0544, 4);
-    expect(r.gpa.toFixed(2)).toBe('3.05');
+    expect(r.earnedHours).toBe(170.5);
+    expect(r.gpaHours).toBe(174.5);
+    expect(r.points).toBeCloseTo(564.2, 2);
+    expect(r.gpa).toBeCloseTo(3.2332, 4);
+    expect(fmtGpa(r.gpa)).toBe('3.23');
   });
 });
 
 describe('gpaOf — options', () => {
-  it('counting every attempt adds the 18 excluded credits to the 171', () => {
+  it('counting every attempt adds the 32 excluded credits to the 174.5', () => {
     const excluded = courses.filter((c) => c.repeatFlag === 'E');
-    expect(excluded.reduce((s, c) => s + c.credits, 0)).toBe(18);
+    expect(excluded.reduce((s, c) => s + c.credits, 0)).toBe(32);
     const all = gpaOf(courses, { honorRepeats: false });
-    expect(all.gpaHours).toBe(189);
-    expect(all.gpa).toBeLessThan(3.05);
+    expect(all.gpaHours).toBe(206.5);
+    expect(all.gpa).toBeLessThan(3.23);
   });
 
   it('the standard scale lowers the GPA (B+/C+/D+ each drop 0.1)', () => {
     const std = gpaOf(courses, { scale: 'standard' });
-    expect(std.gpaHours).toBe(171);
-    expect(std.gpa).toBeLessThan(3.0544);
+    expect(std.gpaHours).toBe(174.5);
+    expect(std.gpa).toBeLessThan(3.2332);
     expect(std.gpa).toBeGreaterThan(3.0);
   });
 
@@ -267,7 +285,7 @@ describe('creditsToReach', () => {
     expect(r.credits).toBeGreaterThan(0);
     // Adding exactly that many A-credits must clear the goal.
     const withNew = [...courses, { id: 'x', credits: r.credits, grade: 'A', repeatFlag: null }];
-    expect(gpaOf(withNew).gpa).toBeGreaterThanOrEqual(3.25);
+    expect(Number(fmtGpa(gpaOf(withNew).gpa))).toBeGreaterThanOrEqual(3.25);
   });
 
   it('flags an unreachable goal', () => {

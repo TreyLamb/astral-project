@@ -18,7 +18,7 @@ import { gpaOf, fmtGpa } from '../src/pages/TranscriptTool/gpa.js';
 const RAW = fileURLToPath(new URL('../src/pages/TranscriptTool/Transcript.json', import.meta.url));
 const OUT = fileURLToPath(new URL('../src/pages/TranscriptTool/transcript.data.json', import.meta.url));
 
-const { courses, terms, totals, unparsed } = parseTranscript(readFileSync(RAW, 'utf8'));
+const { courses, inProgress, terms, totals, unparsed } = parseTranscript(readFileSync(RAW, 'utf8'));
 
 let failed = false;
 const fail = (msg) => { failed = true; console.error(`  ✗ ${msg}`); };
@@ -71,6 +71,7 @@ writeFileSync(OUT, JSON.stringify({
   totals,
   terms,
   courses,
+  inProgress,
 }, null, 2) + '\n');
 
 console.log(`\n  ✓ all figures reconcile — wrote ${courses.length} courses to transcript.data.json\n`);

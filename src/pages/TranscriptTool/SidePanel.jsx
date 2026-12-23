@@ -3,7 +3,7 @@ import { SCALES, isCounted, gradeOf, fmtGpa } from './gpa';
 const BANDS = ['A', 'B', 'C', 'D', 'E'];
 
 export default function SidePanel({
-  actual, whatIf, termRows, courses, overrides, honorRepeats, scale, goal, solver, extras,
+  actual, whatIf, termRows, courses, overrides, honorRepeats, scale, goal, solver, extras, inProgress,
   onScale, onHonorRepeats, onGoal, onOpenProspective, onRemoveExtra,
   onCopyLink, onExportCsv, onExportJson, onOpenPaste,
 }) {
@@ -48,7 +48,7 @@ export default function SidePanel({
         </label>
         <p className="tt-note">
           UVU's plus/minus steps are ±0.4 / 0.7, not the ±0.3 / 0.7 used elsewhere, and it truncates
-          the displayed GPA rather than rounding. Both defaults reproduce the printed 3.05.
+          the displayed GPA rather than rounding. Both defaults reproduce the printed GPA.
         </p>
       </section>
 
@@ -73,6 +73,13 @@ export default function SidePanel({
 
       <section className="tt-card">
         <h2>Prospective classes</h2>
+        {inProgress.length > 0 && (
+          <p className="tt-note">
+            {inProgress[0].semester}: {inProgress.length} classes in progress
+            ({inProgress.reduce((s, c) => s + c.credits, 0)} cr), assumed A. Set each one&apos;s grade in the table&apos;s
+            what-if column, or pick ✕ Removed to leave one out.
+          </p>
+        )}
         <button type="button" className="tt-btn tt-btn-pros tt-btn-wide" onClick={onOpenProspective}>
           + Add a prospective class
         </button>

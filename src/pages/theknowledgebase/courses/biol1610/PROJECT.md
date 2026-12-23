@@ -1,6 +1,10 @@
 # BIOL 1610 (College Biology I, Utah Valley University, Spring 2027): project document
 
-**Stage:** Defining (2026-12-14). Nothing is built yet. This file is the plan and the requirement list; read it first in
+**Stage:** Every exam built and merged to main, so it is live (2026-12-22): banks for chapters 1-17 and 19
+(555 Biology 2e questions), a quiz for every chapter, Exams 1-4 (each in a chapters-only and a cumulative version) and
+the final (cumulative, and an "Exam 4 chapters only" version), on the shared runner. Chapters 9, 16, 17 and 19 are quiz
+only, labelled "not covered yet" (Trey, 2026-12-22: "Continue building the rest then merge to main"). Next: the study
+guides (section D) and the real syllabus. This file is the plan and the requirement list; read it first in
 any session that touches Biology 1610. The orchestrator tracks it in Drive `_Orchestrator\PORTFOLIO.md`.
 
 ## What Trey asked for (2026-12-14, his words)
@@ -44,7 +48,8 @@ on his iPhone and one on his PC.
       items; Microbiology 2060's derived key was wrong 6 of 39; the Wayne State sample exam's own key is wrong on 2 of 44).
       Questions with no published answer are worked out by agents from the chapter text, cross-checked against OpenStax's
       odd-numbered answers where they exist, and checked by me. A doubtful key is flagged, never shipped silently.
-- [ ] **Written-answer questions are saved, not dropped and not built yet** (Critical Thinking, MIT and Davidson exam
+- [ ] **Written-answer questions are saved, not dropped and not built yet** (superseded 2026-12-22 for the book's Critical
+      Thinking and Visual Connection questions: they are built as self-marked written questions, see "Exam 1, what was built") (Critical Thinking, MIT and Davidson exam
       questions, AP free response). They go in one list per chapter so Trey can read them and decide whether his tests get
       written questions, or whether they are swapped for multiple choice or another type (Trey, 2026-12-14: *"save these for
       later i want to see them and think about it"*).
@@ -89,15 +94,15 @@ on his iPhone and one on his PC.
 ### E. One default quiz runner across TKB, AFOQT and every course
 - [ ] Every existing quiz, exam and drill surface documented with every feature it has, side by side:
       `src/pages/theknowledgebase/docs/QUIZ-RUNNERS.md`.
-- [ ] Trey picks which features go into the default quiz from that document.
-- [ ] One shared runner built from the AFOQT `DrillRunner` / `ExamRunner` pattern (root CLAUDE.md rule), with the
+- [x] Trey picks which features go into the default quiz from that document. (2026-12-20, `docs/QUIZ-RUNNERS.md` "Decided")
+- [x] One shared runner built from the AFOQT `DrillRunner` / `ExamRunner` pattern (root CLAUDE.md rule), with the
       course-specific pieces (reference sheet, HELP ME link) as options, not as forks.
-- [ ] Biology 1610 is built on the shared runner from day one. CHEM 1210, Microbiology and AFOQT move onto it after, one
+- [x] Biology 1610 is built on the shared runner from day one. CHEM 1210, Microbiology and AFOQT move onto it after, one
       at a time, each with its tests passing (order and timing for Trey to decide).
 - [ ] The house rules every runner already owes: Back/Next and arrow keys, change an answer, a 5-7 step hint ladder that
       never states the answer, no letter hotkeys, nothing fires on Ctrl/Cmd/Alt, hotkeys off while typing, a results screen
       with every question, his answer, the right answer and the explanation, works on iPhone Safari at phone width.
-- [ ] A test that fails if a quiz surface is built outside the shared runner (so "every course has a different test"
+- [x] A test that fails if a quiz surface is built outside the shared runner (so "every course has a different test"
       cannot come back).
 
 ### F. Process
@@ -181,8 +186,99 @@ cover these, and the bank should include the book's Visual Connection questions 
 4. **The lab (BIOL 1615):** he is taking it; built once Canvas opens.
 5. **Study guides:** PDFs, built with the new `study-guide` skill.
 6. **Fix the runner defects:** done 2026-12-14 (see `docs/QUIZ-RUNNERS.md` section 3).
+7. **Default quiz features** (2026-12-20): see `docs/QUIZ-RUNNERS.md` "Decided". Chapter weighting is part of an exam's
+   definition (Phase 3), not a runner feature, so the "new chapters weighted about double" lines above become each
+   cumulative exam's `weights`.
+
+## Phase 1, what was built (2026-12-20, branch `claude/shared-quiz-runner-bky32o`, not pushed to main)
+
+- `theknowledgebase/quiz/`: `quizDefaults.js` (locked rules, default flags, course rules), `questionFormat.js` (the
+  question format; `topic` and `source` required), `buildRun.js`, `quizStore.js` (resume, miss pool), `notation.js`,
+  `QuizRunner.jsx` + `.css`, `quiz.test.js`, `QuizRunner.render.test.js` (taps through practice, exam, the start
+  screen and resume in jsdom); `theknowledgebase/quizSurfaces.test.js`. Not yet tried by hand on an iPhone or PC.
+- `courses/biol1610/`: `course.js` (college + science: HELP ME and the reference sheet), `quizzes.js`, `bank/ch01.js`
+  (7 Biology 2e chapter 1 Review Questions, wording checked against the LibreTexts copy; a runner check, not the bank),
+  `BiologyReference.jsx` (genetic code and metric prefixes, a starter), `Biol1610Page.jsx`, `Biol1610Quiz.jsx`.
+  Routes `/TKB/courses/biol1610` and `/TKB/courses/biol1610/quiz/:quizId`; a Biology 1610 button on the courses page.
+
+## Exam 1, what was built (2026-12-22, branch `claude/project-thread-ea9zqf`, on top of the Phase 1 branch)
+
+Trey, 2026-12-22: *"do up to exam 1 ... in addition to any practice exams we have to work off of it is also built off of
+in-chapter 'critical thinking questions' (or similar) and end of chapter questions (or similar)."*
+
+- **Bank:** `bank/ch01.js`-`ch05.js`, every Visual Connection (the in-chapter figure questions), Review and Critical
+  Thinking question of Biology 2e chapters 1-5, copied word for word from openstax.org through the browser (the shell
+  cannot reach openstax.org or LibreTexts; WebFetch will not quote whole pages). Provenance in `bank/source.js`.
+  | Chapter | Review (multiple choice) | Visual Connection | Critical Thinking | Total |
+  |---|---|---|---|---|
+  | 1 | 12 | 3 (1 multiple choice, 2 written) | 8 | 23 |
+  | 2 | 10 | 3 (1 multiple choice, 2 written) | 6 | 19 |
+  | 3 | 17 | 3 written | 15 | 35 |
+  | 4 | 21 | 3 written | 19 | 43 |
+  | 5 | 17 | 3 written | 14 | 34 |
+  | All | 77 | 15 (2 multiple choice) | 62 | 154 (79 multiple choice, 75 written) |
+- **Written questions are a question type now** (`format: 'written'` in `quiz/questionFormat.js`): he types an answer,
+  opens the model answer and marks himself "I had it" or "I missed it"; that mark is the score and feeds the miss pool
+  and the topic ranking. This replaces the earlier "save written questions, don't build them" line in section A, on
+  Trey's 2026-12-22 ask. The written questions are the book's own words; their model answers are written for this tool.
+- **Keys:** worked out from the chapter text (openstax.org prints no answers; the odd-numbered student answers were not
+  reachable). Flagged doubtful: ch 4 Review 18 (glycosylation disorders, RER or Golgi), `doubtfulKey: true`.
+- **License:** the live openstax.org edition is CC BY-NC-SA 4.0 since its Jul 22, 2026 notice (the LibreTexts copy is
+  still CC BY 4.0); the source line says so.
+- **Quizzes** (`quizzes.js`): chapter quizzes ch1-ch5, 15 per run; Exam 1 (chapters 1-5), 50 per run, 10 written
+  (`writtenShare: 0.2`, an exam-definition setting in `buildRun`, a default until the syllabus says). Exam 1's "these
+  chapters only" and "cumulative" versions are the same set, so there is one Exam 1.
+- **Practice exams:** none copied yet. The MIT OpenCourseWare exams (CC BY-NC-SA) that touch chapters 2, 3 and 5 are
+  multi-part written problems built on drawn structures, and the shell cannot reach ocw.mit.edu. Wayne State, the
+  University of Central Arkansas practice exam and CLEP carry no open license, so they stay off this public site.
+- **Tests:** `quiz.test.js` checks the bank against the book's numbering (every question present), the written format
+  and Exam 1's mix; `QuizRunner.render.test.js` now answers both kinds. Not run in the cloud session: the repo's
+  dependencies were not installed there. Data and `buildRun` were checked with plain Node.
+
+## Exams 2 and 3, what was built (2026-12-22, same branch)
+
+Built the same way as Exam 1 (every Visual Connection, Review and Critical Thinking question, copied from openstax.org).
+| Chapter | Review (multiple choice) | Visual Connection | Critical Thinking | Total |
+|---|---|---|---|---|
+| 6 | 12 | 3 written | 9 | 24 |
+| 7 | 14 | 3 written | 10 | 27 |
+| 8 | 17 | 3 (2 multiple choice, 1 written) | 13 | 33 |
+| 14 | 17 | 3 written | 17 | 37 |
+| 15 | 15 | 3 written | 11 | 29 |
+| Banks so far | 155 | 30 (4 multiple choice) | 119 | 304 (159 multiple choice, 145 written) |
+
+- **Exams:** Exam 2 (chapters 14-15) chapters-only is 40 questions, not 50: the two chapters hold 32 multiple choice, so
+  40 keeps the one-fifth written mix; it goes to 50 once a second source deepens them. Exam 2 cumulative (chapters 1-5
+  and 14-15), Exam 3 (6-8) and Exam 3 cumulative (1-8, 14-15) are 50, 10 written. Cumulative versions weight their new
+  chapters double per question (`weights`), so new chapters fill about 45 percent of a run instead of their share of
+  the bank.
+- **Doubtful keys added:** ch 14 Review 6 (transformation versus transduction in "all of the above"), ch 14 Review 15
+  (DNA pol I or II), ch 15 Review 14 (methylation versus nucleotide modification). Each explanation says why.
+
+## Exam 4, the final and the not-covered chapters, what was built (2026-12-22, same branch, then merged to main)
+
+| Chapter | Review (multiple choice) | Visual Connection | Critical Thinking | Total |
+|---|---|---|---|---|
+| 9 (not covered yet) | 18 | 4 (2 multiple choice, 2 written) | 14 | 36 |
+| 10 | 25 | 2 (1 multiple choice, 1 written) | 18 | 45 |
+| 11 | 17 | 1 written | 11 | 29 |
+| 12 | 17 | 3 written (Visual Connection 2 left out) | 13 | 33 |
+| 13 | 10 | 2 (1 multiple choice, 1 written; Visual Connection 2 left out) | 2 | 14 |
+| 16 (not covered yet) | 19 | 3 written | 18 | 40 |
+| 17 (not covered yet) | 18 | 3 (1 multiple choice, 2 written) | 10 | 31 |
+| 19 (not covered yet) | 12 | 3 written | 8 | 23 |
+| All banks | 291 | 51 (9 multiple choice) | 213 | 555 (300 multiple choice, 255 written) |
+
+- **Left out:** ch 12 Visual Connection 2 and ch 13 Visual Connection 2 only work with their figure (a Punnett-square
+  drawing and a gene map), which the bank does not carry (`CH12_LEFT_OUT`, `CH13_LEFT_OUT`; the test knows them). Ch 16
+  Review 17 points at a pre-mRNA drawing; its exon and intron lengths are written into the stem.
+- **Exams:** Exam 4 (chapters 10-13) and Exam 4 cumulative (1-8, 10-15) are 50, 10 written. The final is 100 (20
+  written) over every exam chapter, weighted evenly. The final's "Exam 4 chapters only" version is 80, not 100: chapters
+  10-13 hold 71 multiple choice. Chapter 13's quiz is 14, the whole chapter. Chapters 9, 16, 17 and 19 have quizzes but
+  are on no exam; the page lists them under "Not covered yet".
+- **Doubtful keys added:** ch 9 Review 9, ch 10 Visual Connection 2, ch 16 Review 12, ch 17 Review 8, ch 19 Review 6.
+  Each explanation says why.
 
 ## Open questions for Trey
 
-1. **Default quiz features:** yes or no to each line of the proposed default in `docs/QUIZ-RUNNERS.md` (also listed in chat
-   2026-12-14).
+1. What a Biology reference sheet should hold (the starter has the genetic code and metric prefixes).

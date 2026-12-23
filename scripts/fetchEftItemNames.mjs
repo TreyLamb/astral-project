@@ -33,6 +33,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { td, mustHave } from './eftSources.mjs';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'src', 'pages', 'eftShopping', 'data', 'itemNames.json');
 
@@ -58,8 +60,62 @@ const NAME_KEY = /^([0-9a-f]{24}) Name$/;
 const SHORT_KEY = /^([0-9a-f]{24}) ShortName$/;
 
 async function main() {
-  console.log('→ SPT locale (locales/global/en.json) …');
-  const locale = await getJson(`${SPT}/locales/global/en.json`);
+  // Two locales, merged: SP-Tushonka's full BSG locale (every template id, quest items and
+  // dev items included) and json.tarkov.dev's items_en (BSG's live item names, rebuilt every
+  // few minutes). tarkov.dev wins on a name both have; an id only one of them has is kept.
+  // Either one alone is enough to write the file.
+  const sources = [];
+  const locale = {};
+  try {
+    console.log('→ SPT locale (locales/global/en.json) …');
+    Object.assign(locale, await getJson(`${SPT}/locales/global/en.json`));
+    sources.push('SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json');
+  } catch (err) { console.warn(`  skipped: ${err.message}`); }
+  try {
+    console.log('→ json.tarkov.dev items_en …');
+    const en = await td('regular', 'items', { en: true });
+    Object.assign(locale, en.data || {});
+    sources.push('json.tarkov.dev/regular/items_en');
+  } catch (err) { console.warn(`  skipped: ${err.message}`); }
+  if (!sources.length) throw new Error('no item locale reachable; keeping the committed file');
+
+  // Quest items (a flash drive, a letter) are items, but BSG's locale often gives them no short
+  // name, which the "has a ShortName" test below reads as not-an-item. tarkov.dev's tasks name
+  // every quest item a quest asks for, so those ids are kept whatever their short name says.
+  // Their names are not always in the item locale (run of 2026-12-23: 104 quest items, none
+  // named there), so each takes the first name found: tarkov.dev's tasks file or its _en file,
+  // then the wiki quest index, which reads quest item ids off the wiki's own item pages.
+  const questItems = new Map();
+  const DATA = path.dirname(OUT);
+  const readData = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return {}; } };
+  const wikiName = new Map();
+  for (const q of readData('questIndex.json').quests || []) for (const i of q.items || []) if (i.itemId && i.name) wikiName.set(i.itemId, i.name);
+  try {
+    console.log('→ json.tarkov.dev tasks (quest items) …');
+    const [tasks, tasksEn] = await Promise.all([td('regular', 'tasks'), td('regular', 'tasks', { en: true })]);
+    const en = tasksEn.data || {};
+    const tr = (k) => (typeof en[k] === 'string' ? en[k] : null);
+    const defs = tasks.data?.questItems || {};
+    const list = tasks.data?.tasks || tasks.data || {};
+    for (const t of Array.isArray(list) ? list : Object.values(list)) {
+      for (const o of t.objectives || []) {
+        const id = typeof o.questItem === 'string' ? o.questItem : o.questItem?.id;
+        if (!id) continue;
+        const def = defs[id] || (typeof o.questItem === 'object' ? o.questItem : {});
+        const name = tr(`${id} Name`) || tr(`${id} name`) || (def.name && (tr(def.name) || (/^[0-9a-f]{24} /.test(def.name) ? null : def.name)))
+          || locale[`${id} Name`] || wikiName.get(id) || null;
+        const short = tr(`${id} ShortName`) || (def.shortName && tr(def.shortName)) || null;
+        if (name) questItems.set(id, { name, short });
+      }
+    }
+    console.log(`  ok — ${questItems.size} named quest items`);
+  } catch (err) { console.warn(`  quest items skipped: ${err.message}`); }
+
+  // Ids that recipes, barters or quests point at but that are not items (a category such as
+  // "Face cover" in "hand over 15 face covers"), so the audit can tell them from a gap.
+  const referenced = new Set();
+  for (const q of readData('questIndex.json').quests || []) for (const i of q.items || []) if (i.itemId) referenced.add(i.itemId);
+  for (const b of readData('barterSnapshot.json').barters || []) for (const g of b.give || []) referenced.add(g.itemId);
 
   const names = new Map();
   const shorts = new Map();
@@ -73,23 +129,42 @@ async function main() {
   console.log(`  ok — ${names.size} named template ids, ${shorts.size} with a short name`);
 
   const rows = [];
+  const notItems = [];
   let skipped = 0;
+  for (const [id, q] of questItems) if (!names.has(id)) names.set(id, q.name);
+  // A quest item the wiki names off its own item page but that neither locale has (run of
+  // 2026-12-23: Encrypted drive, Sanitar's letter, the TerraGroup Trail drives and seven more).
+  // An id the locale does know (a category such as "Face cover") is left to the rules above.
+  let wikiOnly = 0;
+  for (const [id, name] of wikiName) {
+    if (names.has(id) || !/^[0-9a-f]{24}$/.test(id)) continue;
+    names.set(id, name);
+    questItems.set(id, { name, short: null });
+    wikiOnly += 1;
+  }
+  console.log(`  ${wikiOnly} quest items named only by the wiki`);
   for (const [id, name] of names) {
-    const short = shorts.get(id);
-    if (!short) { skipped += 1; continue; }   // a faction / map / org, not an item
+    const short = shorts.get(id) || (questItems.has(id) ? questItems.get(id).short || name : null);
+    if (!short) {   // a faction / map / org / category, not an item
+      skipped += 1;
+      if (referenced.has(id)) notItems.push([id, name]);
+      continue;
+    }
     rows.push(short === name ? [id, name] : [id, name, short]);
   }
   rows.sort((a, b) => a[1].localeCompare(b[1]));
+  mustHave('items', rows.length, 4000);
 
   const payload = {
     generatedAt: new Date().toISOString(),
-    source: 'SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json',
+    source: sources.join(' + '),
     sourceNote:
       'Every template id carrying both a Name and a ShortName. Entries without a ShortName are '
       + 'factions, maps and organisations rather than items, and are excluded — see the file '
       + 'header in scripts/fetchEftItemNames.mjs.',
     itemCount: rows.length,
     nonItemsSkipped: skipped,
+    notItems,
     rows,
   };
 

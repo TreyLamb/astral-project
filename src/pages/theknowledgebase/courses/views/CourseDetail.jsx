@@ -42,7 +42,8 @@ export default function CourseDetail() {
     : 0;
   const hasChemCurriculum = course.code === 'CHEM 1210';
   const hasMmahpReader = course.code === 'MICR 2060';
-  const hasStudyMaterial = courseWorksheets.length > 0 || activeQuestionCount > 0 || hasChemCurriculum || hasMmahpReader;
+  const hasBiolQuizzes = course.code === 'BIOL 1610';
+  const hasStudyMaterial = courseWorksheets.length > 0 || activeQuestionCount > 0 || hasChemCurriculum || hasMmahpReader || hasBiolQuizzes;
 
   return (
     <div>
@@ -111,6 +112,19 @@ export default function CourseDetail() {
               <span className="crs-practice-icon">📚</span>
               <strong>Chapters &amp; lessons</strong>
               <small>Read a lesson, test out, or drill one chapter at a time.</small>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {hasBiolQuizzes && (
+        <div className="crs-practice">
+          <h3>Practice</h3>
+          <div className="crs-practice-grid">
+            <button className="crs-practice-card primary" onClick={() => navigate('/TKB/courses/biol1610')}>
+              <span className="crs-practice-icon">🧬</span>
+              <strong>Biology 1610 quizzes</strong>
+              <small>Every quiz and exam, with Start buttons.</small>
             </button>
           </div>
         </div>

@@ -4,10 +4,10 @@
   "scaleNote": "UVU uses ±0.4/0.7 plus-minus steps and truncates displayed GPA to 2dp.",
   "totals": {
     "institution": {
-      "earnedHours": 164,
-      "gpaHours": 171,
-      "points": 522.3,
-      "gpa": 3.05
+      "earnedHours": 170.5,
+      "gpaHours": 174.5,
+      "points": 564.2,
+      "gpa": 3.23
     },
     "transfer": {
       "earnedHours": 7,
@@ -16,10 +16,10 @@
       "gpa": 0
     },
     "overall": {
-      "earnedHours": 171,
-      "gpaHours": 171,
-      "points": 522.3,
-      "gpa": 3.05
+      "earnedHours": 177.5,
+      "gpaHours": 174.5,
+      "points": 564.2,
+      "gpa": 3.23
     }
   },
   "terms": [
@@ -113,10 +113,10 @@
       "semester": "2014 SPRING",
       "termOrder": 20141,
       "printed": {
-        "earnedHours": 12,
-        "gpaHours": 12,
-        "points": 19.8,
-        "gpa": 1.65
+        "earnedHours": 4,
+        "gpaHours": 4,
+        "points": 9,
+        "gpa": 2.25
       }
     },
     {
@@ -162,9 +162,9 @@
       "termOrder": 20152,
       "printed": {
         "earnedHours": 4,
-        "gpaHours": 7,
+        "gpaHours": 4,
         "points": 12,
-        "gpa": 1.71
+        "gpa": 3
       }
     },
     {
@@ -197,10 +197,22 @@
       "semester": "2016 SUMMER",
       "termOrder": 20162,
       "printed": {
-        "earnedHours": 18,
-        "gpaHours": 18,
-        "points": 54,
-        "gpa": 3
+        "earnedHours": 15,
+        "gpaHours": 15,
+        "points": 46.8,
+        "gpa": 3.12
+      }
+    },
+    {
+      "year": 2026,
+      "term": "FALL",
+      "semester": "2026 FALL",
+      "termOrder": 20263,
+      "printed": {
+        "earnedHours": 17.5,
+        "gpaHours": 17.5,
+        "points": 59.9,
+        "gpa": 3.42
       }
     }
   ],
@@ -710,8 +722,8 @@
       "attribute": "PP",
       "credits": 4,
       "grade": "D",
-      "printedPoints": 4,
-      "repeatFlag": null,
+      "printedPoints": 0,
+      "repeatFlag": "E",
       "semester": "2014 SPRING",
       "year": 2014,
       "term": "SPRING",
@@ -758,8 +770,8 @@
       "attribute": "BB",
       "credits": 3,
       "grade": "C-",
-      "printedPoints": 5.1,
-      "repeatFlag": "I",
+      "printedPoints": 0,
+      "repeatFlag": "E",
       "semester": "2014 SPRING",
       "year": 2014,
       "term": "SPRING",
@@ -774,8 +786,8 @@
       "attribute": null,
       "credits": 1,
       "grade": "C-",
-      "printedPoints": 1.7,
-      "repeatFlag": "I",
+      "printedPoints": 0,
+      "repeatFlag": "E",
       "semester": "2014 SPRING",
       "year": 2014,
       "term": "SPRING",
@@ -1015,7 +1027,7 @@
       "credits": 3,
       "grade": "E",
       "printedPoints": 0,
-      "repeatFlag": null,
+      "repeatFlag": "E",
       "semester": "2015 SUMMER",
       "year": 2015,
       "term": "SUMMER",
@@ -1206,8 +1218,8 @@
       "attribute": null,
       "credits": 3,
       "grade": "C+",
-      "printedPoints": 7.2,
-      "repeatFlag": "I",
+      "printedPoints": 0,
+      "repeatFlag": "E",
       "semester": "2016 SUMMER",
       "year": 2016,
       "term": "SUMMER",
@@ -1228,6 +1240,272 @@
       "year": 2016,
       "term": "SUMMER",
       "termOrder": 20162
+    },
+    {
+      "id": "AERO-1100-2026-FALL",
+      "subject": "AERO",
+      "number": "1100",
+      "code": "AERO 1100",
+      "course": "DAF Professionalism A",
+      "attribute": null,
+      "credits": 1,
+      "grade": "A",
+      "printedPoints": 4,
+      "repeatFlag": null,
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "AERO-1430R-2026-FALL",
+      "subject": "AERO",
+      "number": "1430R",
+      "code": "AERO 1430R",
+      "course": "Air Force Physical Training",
+      "attribute": null,
+      "credits": 0.5,
+      "grade": "A",
+      "printedPoints": 2,
+      "repeatFlag": null,
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "AERO-1800R-2026-FALL",
+      "subject": "AERO",
+      "number": "1800R",
+      "code": "AERO 1800R",
+      "course": "Officer Development",
+      "attribute": null,
+      "credits": 0.5,
+      "grade": "A",
+      "printedPoints": 2,
+      "repeatFlag": null,
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "AERO-2000-2026-FALL",
+      "subject": "AERO",
+      "number": "2000",
+      "code": "AERO 2000",
+      "course": "Leadership Laboratory 2A",
+      "attribute": null,
+      "credits": 0.5,
+      "grade": "A",
+      "printedPoints": 2,
+      "repeatFlag": null,
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "AERO-2100-2026-FALL",
+      "subject": "AERO",
+      "number": "2100",
+      "code": "AERO 2100",
+      "course": "Team and Lead Fundamentals A",
+      "attribute": null,
+      "credits": 1,
+      "grade": "A-",
+      "printedPoints": 3.7,
+      "repeatFlag": null,
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "CHEM-1210-2026-FALL",
+      "subject": "CHEM",
+      "number": "1210",
+      "code": "CHEM 1210",
+      "course": "Principles of Chem I",
+      "attribute": null,
+      "credits": 4,
+      "grade": "C",
+      "printedPoints": 8,
+      "repeatFlag": "I",
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "ESFF-1120-2026-FALL",
+      "subject": "ESFF",
+      "number": "1120",
+      "code": "ESFF 1120",
+      "course": "Responder Safety and Survival",
+      "attribute": null,
+      "credits": 3,
+      "grade": "A",
+      "printedPoints": 12,
+      "repeatFlag": "I",
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "ESMG-3200-2026-FALL",
+      "subject": "ESMG",
+      "number": "3200",
+      "code": "ESMG 3200",
+      "course": "Health Safety Program Mgmt",
+      "attribute": null,
+      "credits": 3,
+      "grade": "A",
+      "printedPoints": 12,
+      "repeatFlag": "I",
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "MICR-2060-2026-FALL",
+      "subject": "MICR",
+      "number": "2060",
+      "code": "MICR 2060",
+      "course": "Microbiol for Health Prof",
+      "attribute": null,
+      "credits": 3,
+      "grade": "B+",
+      "printedPoints": 10.2,
+      "repeatFlag": "I",
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    },
+    {
+      "id": "MICR-2065-2026-FALL",
+      "subject": "MICR",
+      "number": "2065",
+      "code": "MICR 2065",
+      "course": "Microbiol for Health Prof Lab",
+      "attribute": null,
+      "credits": 1,
+      "grade": "A",
+      "printedPoints": 4,
+      "repeatFlag": "I",
+      "semester": "2026 FALL",
+      "year": 2026,
+      "term": "FALL",
+      "termOrder": 20263
+    }
+  ],
+  "inProgress": [
+    {
+      "id": "AERO-1430R-2027-SPRING",
+      "subject": "AERO",
+      "number": "1430R",
+      "code": "AERO 1430R",
+      "course": "Air Force Physical Training",
+      "attribute": null,
+      "credits": 0.5,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
+    },
+    {
+      "id": "AERO-1800R-2027-SPRING",
+      "subject": "AERO",
+      "number": "1800R",
+      "code": "AERO 1800R",
+      "course": "Officer Development",
+      "attribute": null,
+      "credits": 0.5,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
+    },
+    {
+      "id": "AERO-2010-2027-SPRING",
+      "subject": "AERO",
+      "number": "2010",
+      "code": "AERO 2010",
+      "course": "Leadership Laboratory 2B",
+      "attribute": null,
+      "credits": 0.5,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
+    },
+    {
+      "id": "AERO-2110-2027-SPRING",
+      "subject": "AERO",
+      "number": "2110",
+      "code": "AERO 2110",
+      "course": "Team and Lead Fundamentals B",
+      "attribute": null,
+      "credits": 1,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
+    },
+    {
+      "id": "BIOL-1610-2027-SPRING",
+      "subject": "BIOL",
+      "number": "1610",
+      "code": "BIOL 1610",
+      "course": "College Biology I",
+      "attribute": null,
+      "credits": 4,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
+    },
+    {
+      "id": "BIOL-1615-2027-SPRING",
+      "subject": "BIOL",
+      "number": "1615",
+      "code": "BIOL 1615",
+      "course": "College Biology I Laboratory",
+      "attribute": null,
+      "credits": 1,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
+    },
+    {
+      "id": "EXSC-2500-2027-SPRING",
+      "subject": "EXSC",
+      "number": "2500",
+      "code": "EXSC 2500",
+      "course": "Sports Medicine",
+      "attribute": null,
+      "credits": 3,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
+    },
+    {
+      "id": "EXSC-3750-2027-SPRING",
+      "subject": "EXSC",
+      "number": "3750",
+      "code": "EXSC 3750",
+      "course": "Psy/Soc Aspects of Perform",
+      "attribute": null,
+      "credits": 3,
+      "semester": "2027 SPRING",
+      "year": 2027,
+      "term": "SPRING",
+      "termOrder": 20271
     }
   ]
 }

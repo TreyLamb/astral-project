@@ -818,6 +818,8 @@ Add under a ## Environment / Tooling section.\n\n## Shell & editing on this mach
 12. A direct, obvious way to START a test from the place he will look for it. A study page that lists templates with no start
    button is a dead end.
 13. Works on his iPhone in Safari at phone width: tap targets, no hover-only controls.
+14. (2026-12-20) **Every new quiz runs on the shared runner `quiz/QuizRunner.jsx`; its features are flags in `quiz/quizDefaults.js`**
+   (a course or quiz names only its overrides). Every question carries a `topic` and a `source` (`quiz/questionFormat.js`).
 
 (2026-12-06) **CHEM tests: a HELP ME button on every question** opens Perplexity in a new tab with the question, its choices
 and a 4-sentence ask to be taught it (foundations first, then the steps, never just the answer): `helpUrl` in
@@ -840,10 +842,6 @@ kinds of question, never one sentence with new numbers; the acceptance test is `
 ---
 
 ## Preferences moved here from PREFERENCES.md (2026-12-02)
-
-Back/Next + change answers, 5-7 step hint ladder (no values, no answer), NO letter hotkeys, never fire on Ctrl/Cmd/Alt,
-
-results screen with every question. Reuse the AFOQT `DrillRunner`/`ExamRunner` pattern. (Root CLAUDE.md rules 6-13.)
 
 - (2026-11-17) **A test built from his study guides is organised by QUESTION STYLE, not by guide.** His exams are cumulative, so
   the same kind of question shows up on several guides. Each distinct style gets exactly 3 questions (his real one + 2 of the

@@ -244,7 +244,9 @@ export default function CourseTable({
                 </td>
                 <td className="tt-c-num">{c.credits.toFixed(2)}</td>
                 <td className="tt-c-grade">
-                  <span className={`tt-g tt-g-${gradeBand(c.grade)}`}>{c.grade}</span>
+                  {c.isInProgress
+                    ? <span className="tt-ip" title="Registered, not graded yet. The what-if grade is your assumption.">In progress</span>
+                    : <span className={`tt-g tt-g-${gradeBand(c.grade)}`}>{c.grade}</span>}
                 </td>
                 <td className="tt-c-what">
                   <select
@@ -270,7 +272,7 @@ export default function CourseTable({
                   {changed && (
                     <button type="button" className="tt-undo" title={`Back to ${c.grade}`} onClick={() => onGrade(c.id, null)}>↺</button>
                   )}
-                  {c.isExtra && (
+                  {c.isExtra && !c.isInProgress && (
                     <button type="button" className="tt-undo" title="Remove this planned course" onClick={() => onRemoveExtra(c.id)}>✕</button>
                   )}
                 </td>
