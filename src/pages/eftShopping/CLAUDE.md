@@ -4,53 +4,26 @@ Loads when work touches `src/pages/eftShopping/`. The raid map has its own file:
 
 <!-- Moved word for word from the old root CLAUDE.md on 2026-12-02. Rules first; history in LESSONS.md. -->
 
-## ℹ️ EFT craft recipes come from the game files, NOT tarkov.dev
-As of 2026-08-14, `hideout/production.json` in the SPT mirror is the source for
-every hideout recipe — 204 of them, with tool requirements (not consumed),
-quest locks, `continuous` flags and game-edition gates. It is a static file
-mirror, so the craft tree works while tarkov.dev is down (it was, the day this
-was built). `crafts` is no longer in the snapshot's `gaps` list.
-
-- Recipes whose area has no build stages (the seasonal Christmas Tree, 17 of
-  them) have no station to attach to and live in the snapshot's top-level
-  `extraCrafts`. Don't "clean that up" — dropping it loses real recipes.
-- tarkov.dev is still the only source for **prices**, and it only fills crafts
-  for a station the game files had nothing for.
-- The graph itself is `src/pages/eftShopping/eftCraftGraph.js` (pure, tested);
-  the view is `views/CraftTreeView.jsx`.
-- ⚠️ **The SPT mirror can be individually wrong even while broadly current.**
-  Found 2026-08-28: Trey reported the craft tree charting RDG-2B smoke grenade
-  → Zarya stun grenade. Fetching SPT's live `production.json` at the time
-  showed that recipe *unchanged from our committed snapshot* — same wrong
-  level (2), same phantom RDG-2B input — so it wasn't our fetch/transform
-  logic, it's SPT's own data lagging a live patch on this one recipe. Cross-
-  checked against the wiki's per-item pages (Zarya's own "Crafting" section,
-  and RDG-2B's own page, which shows zero relationship to Zarya): the real
-  recipe is Workbench **level 1**, just 5x UZRGM grenade fuze + 1x Gunpowder
-  "Kite" — no RDG-2B at all. (The next link in that reported chain, Zarya →
-  23x75mm Zvezda flashbang round, checked out exactly against Zvezda's own
-  page and was left alone — not everything flagged as "old" turns out wrong.)
-  Fixed via `KNOWN_ERRATA` in `scripts/fetchEftHideout.mjs`, applied to the
-  raw SPT data on every fetch so a plain `npm run eft:snapshot` re-run can't
-  silently reintroduce it. **Also surfaced a second, separate gap**: SPT's
-  `production.json` has no recipe at all for RDG-2B smoke grenade itself
-  (the wiki has one — Lavatory level 1, chlorine + matches + duct tape +
-  toilet paper), so with the phantom Zarya link removed, RDG-2B currently has
-  zero craft ties anywhere in the snapshot. Not fixed — Trey hasn't said
-  whether he wants it added; ask before synthesizing a recipe SPT doesn't
-  have at all rather than just correcting one SPT already has wrong.
-  **Lesson for next time a recipe looks off**: check SPT's live file first
-  (rules out a stale local snapshot / bad transform), then cross-check the
-  ITEM'S OWN wiki page specifically — the Workbench station page itself is a
-  giant transcluded template (skill-unlock sidebars, Cultist Circle tables,
-  per-station build-cost tabs all interleaved) and grepping it directly is
-  much more likely to mislead than checking `/wiki/<Item name>`'s own
-  "Crafting" section.
-
-- **Second SPT erratum (2026-09-19)**: Surv12's Medstation 3 recipe (in `KNOWN_ERRATA`; story in `LESSONS.md`).
-  ⚠️ **A recipe eating its own output is not automatically a bug**: CALOK-B and the DSP radio transmitter really do
-  recharge a used copy into a fresh one. Don't "fix" those.
-
+## 🔄 Where each kind of EFT data comes from, and how it stays current (2026-12-22)
+Trey: *"Hit it all. Get it all as automatic as possible."* Every snapshot that can refresh without a person does, in
+`.github/workflows/eft-data.yml`: daily, each run starting with a patch watch, plus a weekly watch (BSG's Steam posts and a fingerprint of
+tarkov.dev's hideout, crafts and barters, `scripts/eftPatchWatch.mjs`). `npm run eft:refresh` is the same run by hand.
+- **json.tarkov.dev is the primary source** for hideout, crafts, barters, item names, gear and the quest tree
+  (`scripts/eftSources.mjs`, mapping in `eftTarkovDevJson.js`, tested). Its GraphQL API was retired in July 2026; never
+  re-add a GraphQL call. The SPT mirror froze in August 2026 (before patch 1.3.0) and is only a fallback.
+- A fetch that fails, or comes back smaller than its `mustHave` floor, keeps the committed file. Never lower a floor
+  to make a run pass.
+- **Recipe hand fixes** are `KNOWN_CRAFT_ERRATA` in `eftTarkovDevJson.js`, written as the correct recipe and applied to
+  whichever source built the file; the snapshot's `errata` says which are still needed. History: `LESSONS.md`.
+- Saved hideout progress is keyed by station `normalizedName`, so `keepStationKeys` keeps an existing station's key
+  whatever a new source calls it.
+- **`data/dataStatus.json`** records each category's build time, source, last refresh and the accuracy audit
+  (`scripts/auditEftData.mjs`, checks in `eftAudit.js`). Settings shows it; the top bar says how many are out of date.
+  Anything built before the latest patch counts as out of date whatever its age. Run fetch scripts through `npm run
+  eft:*` (they update the status file); a test fails if the status file no longer matches the snapshots.
+- Not automatic: map markers (mapgenie's bot check, and Trey reviews marker changes first, `map/CLAUDE.md`).
+- Crafts with no buildable station (the seasonal Christmas Tree) live in the snapshot's `extraCrafts`; keep them.
+  A recipe eating its own output is not automatically a bug (CALOK-B, DSP radio transmitter recharge a used copy).
 ---
 
 ## ℹ️ EFT quest + ammo data: the wiki and eft-ammo.com, NOT tarkov.dev or SPT
@@ -107,12 +80,9 @@ module; it is pure and tested like `eftQuestLogic.js`/`eftCraftGraph.js`.
 Two data sources didn't exist before this and both need the same "re-check
 every wipe" treatment quests already get, for the same reason:
 
-- **Barters** (`data/barterSnapshot.json`, `npm run eft:barters`) — scraped
-  from `escapefromtarkov.fandom.com/wiki/Barter_trades`, NOT tarkov.dev. Its
-  schema has a real `barters` query, but the API is down the same way it's
-  been down for other EFT data in this repo, and barters are wipe-shuffled
-  trader data exactly like quests — so this needs periodic re-scraping
-  regardless of whether the API ever comes back. `give` (what you pay) is an
+- **Barters** (`data/barterSnapshot.json`, `npm run eft:barters`) — json.tarkov.dev
+  since 2026-12-22 (cash-only offers left out), the wiki's Barter_trades page as
+  the fallback. `give` (what you pay) is an
   array since ~191 of 443 current barters need more than one distinct item;
   `get` (the reward) is always a single item. A barter's "used for" tag is the
   give side ONLY — the reward item doesn't get a Barter tag from that trade.

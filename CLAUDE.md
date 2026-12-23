@@ -37,7 +37,7 @@ code or a test where you can. Say in your reply which file got the rule.
   open-source code, permissive licence credited in a comment, with ours built on top. Shared pieces to use:
   | Need | Use |
   |---|---|
-  | A quiz, drill or test | AFOQT `src/pages/theknowledgebase/afoqt/views/DrillRunner.jsx` / `ExamRunner.jsx` pattern (see the TKB CLAUDE.md rule for what every runner must have) |
+  | A quiz, drill or test | the shared runner `src/pages/theknowledgebase/quiz/QuizRunner.jsx`; features come from `quiz/quizDefaults.js`, a quiz names only its overrides (2026-12-20) |
   | A flashcard deck | `src/pages/shared/FlipDeck.jsx` |
   | Text to speech | `src/pages/shared/ttsEngine.js` + `ttsCache.js` |
   | A battle screen (games) | `src/pages/shared/GameBattle.jsx` |
@@ -76,5 +76,5 @@ there.
 - **Vercel storage:** read `VERCEL-DEPLOYMENTS.md` `Last checked`. Under 2 days: do nothing. Older: `npm run vercel:prune --
   --status`, then `npm run vercel:prune`. **Never run `vercel remove <project-name>`** (it deletes the whole project).
 - **PC settings:** `PC-SETTINGS.md` `Last checked` under 7 days: do nothing; older: run its checks and re-stamp it.
-- **Push only when Trey says "push"**, once, after batching the fixes. Verify on the live site before saying it works.
+- **A side branch may be pushed without asking; `main` (it deploys live to Vercel) only when Trey says so** (2026-12-21). Verify on the live site before saying it works.
 - Tool output may be minimally filtered by `AiCompressionAssist/` (a dev tool; skip it in full-repo scans).

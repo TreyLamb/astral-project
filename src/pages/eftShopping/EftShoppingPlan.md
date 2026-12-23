@@ -14,7 +14,7 @@ Full build.
   (`src/pages/eftShopping/`, shell owns a nested `<Routes>`).
 - All CSS namespaced `eft-`.
 - localStorage only (no Firestore) — user's choice.
-- Data: tarkov.dev GraphQL live + committed snapshot fallback.
+- Data: json.tarkov.dev static export (GraphQL retired Jul 2026) + committed snapshots, refreshed by .github/workflows/eft-data.yml.
 
 ## Data & sourcing needs
 - tarkov.dev GraphQL (`https://api.tarkov.dev/graphql`) — hideout stations,

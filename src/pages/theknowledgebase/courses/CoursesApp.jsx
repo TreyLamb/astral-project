@@ -11,6 +11,8 @@ import WorksheetsList from './views/WorksheetsList';
 import WorksheetViewer from './views/WorksheetViewer';
 import ChemApp from './chem/ChemApp';
 import MmahpReader from './micr2060/reader/views/MmahpReader';
+import Biol1610Page from './biol1610/Biol1610Page';
+import Biol1610Quiz from './biol1610/Biol1610Quiz';
 import Boundary from '../../../components/errors/Boundary';
 import './Courses.css';
 
@@ -109,6 +111,8 @@ export default function CoursesApp() {
           <Route path="worksheets" element={<Boundary title="The worksheets list stopped working." resetId="worksheets"><WorksheetsList /></Boundary>} />
           <Route path="worksheets/:worksheetId" element={<Boundary title="This worksheet stopped working." resetId={location.pathname}><WorksheetViewer /></Boundary>} />
           <Route path="chem/*" element={<Boundary title="The Chem curriculum stopped working." resetId={location.pathname}><ChemApp /></Boundary>} />
+          <Route path="biol1610" element={<Boundary title="The Biology 1610 page stopped working." resetId="biol1610"><Biol1610Page /></Boundary>} />
+          <Route path="biol1610/quiz/:quizId" element={<Boundary title="This Biology 1610 quiz stopped working." resetId={location.pathname}><Biol1610Quiz /></Boundary>} />
           <Route path="micr2060/reader" element={<Boundary title="The MMAHP reader stopped working." resetId="mmahp-reader"><MmahpReader /></Boundary>} />
           <Route path=":courseId" element={<Boundary title="This course's detail view stopped working." resetId={location.pathname}><CourseDetail /></Boundary>} />
         </Routes>

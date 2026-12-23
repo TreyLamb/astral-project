@@ -37,8 +37,9 @@ describe('search', () => {
   });
 
   it('finds a barter by its reward and by a payment item', () => {
-    expect(searchBarters(barters, 'bottle of water').some((b) => b.id === SEED_MY_BARTERS[0].id)).toBe(true);
-    expect(searchBarters(barters, 'hydrogen').some((b) => b.id === SEED_MY_BARTERS[0].id)).toBe(true);
+    const seeded = resolveBarter(barters, SEED_MY_BARTERS[0]).id;
+    expect(searchBarters(barters, 'bottle of water').some((b) => b.id === seeded)).toBe(true);
+    expect(searchBarters(barters, 'hydrogen').some((b) => b.id === seeded)).toBe(true);
   });
 
   it('needs two letters', () => {
