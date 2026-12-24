@@ -367,36 +367,38 @@ const m=(type,x,y,n)=>n?[type,x,y,n]:[type,x,y];
 const W1=[m('runt',2,0),m('runt',3,0),m('warrior',4,0),m('beetle',5,0),m('critter',6,0,13),m('runt',2,11),m('runt',3,11),m('warrior',4,11),m('warrior',5,11),m('beetle',6,11),m('critter',7,11,12)];
 const W2=[m('runt',9,0),m('runt',10,0),m('warrior',11,0),m('critter',12,0,13),m('runt',9,11),m('warrior',10,11),m('critter',11,11,12)];
 const FIGHTS=[
- {g:'Right path',id:'bridge',name:'Broken Bridge',cols:10,rows:8,bg:'broken-bridge',kids:[0,2],
+ {g:'Right path',id:'bridge',name:'Broken Bridge: river crabs',cols:10,rows:8,bg:'broken-bridge',kids:[0,2],
   ter:[...col('~',8,0,7).filter(t=>t[2]!=3&&t[2]!=4),...col('~',9,0,7),['P',8,3],['P',8,4],['R',4,0],['R',3,7]],mons:[m('rcrab',7,1),m('rcrab',7,4),m('rcrab',7,6)]},
- {g:'Right path',id:'trail',name:'Snowy Trail',cols:12,rows:10,bg:'snowy-trail',kids:[1,3],
+ {g:'Right path',id:'trail',name:'Fight 1: wolves and the Frost Troll',cols:12,rows:10,bg:'snowy-trail',kids:[1,3],
   ter:[...T('T',[[4,1],[5,8],[9,2],[10,7],[0,0],[11,9],[5,4]]),['R',3,9],['R',8,0]],mons:[m('wolf',7,2),m('wolf',7,4),m('wolf',7,5),m('wolf',7,7)],
   stages:[[m('troll',11,4),m('ogre',11,6)],[m('wolf',11,1),m('wolf',11,8)]]},
- {g:'Right path',id:'door',name:'Stone Door',cols:8,rows:8,bg:'stone-door',kids:[1,2],
+ {g:'Right path',id:'door',name:'Stone Door: goblin guards',cols:8,rows:8,bg:'stone-door',kids:[1,2],
   ter:[...col('C',0,0,7).filter(t=>t[2]!=3&&t[2]!=4),['S',0,3],['S',0,4],['R',4,0],['R',4,7]],mons:[m('goblin',6,1),m('goblin',6,3),m('goblin',6,4),m('goblin',6,6),m('goblin',7,2)]},
- {g:'Right path',id:'tunnel',name:'Echo Cave tunnel',cols:14,rows:6,bg:'tunnel',kids:[0,1],
+ {g:'Right path',id:'tunnel',name:'Echo Cave: critter swarm and lookouts',cols:14,rows:6,bg:'tunnel',kids:[0,1],
   ter:[['R',5,0],['R',9,5],['R',12,0]],mons:[m('critter',8,2,10),m('critter',8,3,10),m('goblin',10,1),m('goblin',10,4)]},
- {g:'Right path',id:'den',name:'Bear den',cols:7,rows:7,bg:'bear-den',kids:[0,1],ter:T('R',[[0,0],[6,0],[0,6],[6,6],[3,6]]),mons:[m('bear',4,3)]},
- {g:'Right path',id:'finale',name:'The cave exit',cols:14,rows:12,bg:'cave-exit',kids:[1,4],garvey:[0,4],
+ {g:'Right path',id:'den',name:'Echo Cave: bear den',cols:7,rows:7,bg:'bear-den',kids:[0,1],ter:T('R',[[0,0],[6,0],[0,6],[6,6],[3,6]]),mons:[m('bear',4,3)]},
+ {g:'Right path',id:'finale',name:"Finale: the Cave King's ambush",cols:14,rows:12,bg:'cave-exit',kids:[1,4],garvey:[0,4],
   ter:[['E',0,5],['E',0,6],...T('R',[[6,4],[7,8],[9,3],[10,8],[5,9]]),['T',8,6]],mons:[m('king',12,5),...W1],stages:[W2,W1,W2],wave:1},
- {g:'Wrong path',id:'w1',name:'W1 Woods',cols:12,rows:10,bg:'deep-forest',kids:[1,3],ter:T('T',[[5,1],[4,7],[9,1],[10,8],[6,4],[0,9],[11,0]]),mons:[m('wolf',8,3),m('wolf',8,5),m('wolf',8,6)]},
- {g:'Wrong path',id:'w2',name:'W2 Cellar',cols:7,rows:7,bg:'cellar',kids:[0,1],ter:T('R',[[0,0],[6,0],[6,6],[3,6]]),mons:[m('zombie',4,2),m('zombie',4,3)],stages:[[m('zombie',6,3)]]},
- {g:'Wrong path',id:'w3',name:'W3 Upstairs',cols:8,rows:6,bg:'upstairs',kids:[0,1],ter:[...col('W',4,0,1),...col('W',4,4,5),['D',4,2],['D',4,3]],
+ {g:'Wrong path',id:'w1',name:'W1: woods dead end',cols:12,rows:10,bg:'deep-forest',kids:[1,3],ter:T('T',[[5,1],[4,7],[9,1],[10,8],[6,4],[0,9],[11,0]]),mons:[m('wolf',8,3),m('wolf',8,5),m('wolf',8,6)]},
+ {g:'Wrong path',id:'w2',name:'W2: the cellar',cols:7,rows:7,bg:'cellar',kids:[0,1],ter:T('R',[[0,0],[6,0],[6,6],[3,6]]),mons:[m('zombie',4,2),m('zombie',4,3)],stages:[[m('zombie',6,3)]]},
+ {g:'Wrong path',id:'w3',name:'W3: upstairs',cols:8,rows:6,bg:'upstairs',kids:[0,1],ter:[...col('W',4,0,1),...col('W',4,4,5),['D',4,2],['D',4,3]],
   mons:[m('goblin',6,2),m('goblin',6,3),m('ogre',7,3)],stages:[[m('ogre',7,0)]]},
- {g:'Wrong path',id:'w4',name:'W4 Haunted hall',cols:16,rows:4,bg:'haunted-hall',kids:[0,0],ter:[],
+ {g:'Wrong path',id:'w4',name:'W4: the haunted hall',cols:16,rows:4,bg:'haunted-hall',kids:[0,0],ter:[],
   mons:[m('zombie',10,0),m('zombie',10,2),m('zombie',11,3)],stages:[[m('brute',14,1)],[m('zombie',15,0),m('ogre',15,3)]]},
- {g:'Wrong path',id:'w5',name:'W5 Swamp',cols:12,rows:12,bg:'swamp',kids:[1,4],
+ {g:'Wrong path',id:'w5',name:'W5: the swamp',cols:12,rows:12,bg:'swamp',kids:[1,4],
   ter:[...T('m',[[4,2],[5,2],[4,3],[5,8],[6,8],[6,9],[7,5],[7,6],[3,10],[3,11],[9,10],[10,10],[9,1],[10,2]]),...T('~',[[0,0],[1,0],[0,1],[11,11],[10,11]])],
   mons:[m('wolf',8,4),m('wolf',8,7),m('witch',10,5)],stages:[[m('wolf',11,2),m('wolf',11,9)],[m('brute',11,6)]]},
- {g:'Small fights',id:'cabin',name:'Base Camp cabin',cols:10,rows:8,bg:'base-camp-night',kids:[0,2],ter:[['R',5,0],['R',5,7]],mons:[m('raccoon',7,2),m('raccoon',7,4),m('raccoon',7,5)]},
- {g:'Small fights',id:'pond',name:'Frozen Pond',cols:10,rows:8,bg:'frozen-pond',kids:[0,2],
+ {g:'Small fights',id:'cabin',name:'Base Camp: raccoon bandits',cols:10,rows:8,bg:'base-camp-night',kids:[0,2],ter:[['R',5,0],['R',5,7]],mons:[m('raccoon',7,2),m('raccoon',7,4),m('raccoon',7,5)]},
+ {g:'Small fights',id:'ridge',name:'Snowy Trail detour: Windy Ridge wolves',cols:10,rows:8,bg:'mountain-pass',kids:[0,2],ter:T('R',[[4,0],[5,7],[9,0],[9,7],[6,3]]),mons:[m('wolf',7,3),m('wolf',7,5)]},
+ {g:'Small fights',id:'pond',name:'Snowy Trail detour: Frozen Pond ice crabs',cols:10,rows:8,bg:'frozen-pond',kids:[0,2],
   ter:(()=>{const a=[];for(let x=4;x<=8;x++)for(let y=1;y<=6;y++)a.push(['i',x,y]);return a})(),mons:[m('icrab',7,3),m('icrab',7,5)]},
- {g:'Small fights',id:'sign',name:'Broken Sign trap',cols:10,rows:8,bg:'blizzard',kids:[0,2],ter:T('T',[[4,0],[5,7],[9,0]]),mons:[m('goblin',7,2),m('goblin',7,4),m('goblin',7,6)]},
- {g:'Small fights',id:'lucky',name:'Lucky pick goblins',cols:10,rows:8,bg:'snowy-trail',kids:[0,2],ter:T('T',[[4,1],[5,6],[9,7]]),mons:[m('goblin',7,3),m('goblin',7,5)]},
- {g:'Small fights',id:'horn',name:'Echo Cave horn',cols:10,rows:8,bg:'echo-cave',kids:[0,2],ter:T('R',[[4,0],[5,7],[9,4]]),mons:[m('decoy',7,3),m('decoy',7,4)]},
+ {g:'Small fights',id:'sign',name:'Snowy Trail detour: Broken Sign snow goblins',cols:10,rows:8,bg:'blizzard',kids:[0,2],ter:T('T',[[4,0],[5,7],[9,0]]),mons:[m('goblin',7,2),m('goblin',7,4),m('goblin',7,6)]},
+ {g:'Small fights',id:'lucky',name:'Lucky pick: 2 snow goblins',cols:10,rows:8,bg:'snowy-trail',kids:[0,2],ter:T('T',[[4,1],[5,6],[9,7]]),mons:[m('goblin',7,3),m('goblin',7,5)]},
+ {g:'Small fights',id:'horn',name:'Echo Cave: decoy horn goblins',cols:10,rows:8,bg:'echo-cave',kids:[0,2],ter:T('R',[[4,0],[5,7],[9,4]]),mons:[m('decoy',7,3),m('decoy',7,4)]},
  {g:'Make your own',id:'blank',name:'Custom fight (blank board)',cols:12,rows:10,bg:'clearing',kids:[1,3],ter:[],mons:[]},
 ];
 const FID=Object.fromEntries(FIGHTS.map(f=>[f.id,f]));
+const DM2MAP={raccoons:'cabin',rcrabs:'bridge',ridge:'ridge',pond:'pond',sign:'sign',lucky:'lucky',warmup:'trail',door:'door',swarm:'tunnel',bear:'den',decoy:'horn',w1:'w1',w2:'w2',w3:'w3',w4:'w4',w5:'w5',custom:'blank',finale:'finale'};
 
 // State, board rendering, drag and controls
 const $=id=>document.getElementById(id);
@@ -413,18 +415,34 @@ function readShared(){try{const s=JSON.parse(localStorage.getItem(SHARED));if(s&
  try{const d=JSON.parse(localStorage.getItem(DMKEY));if(d&&Array.isArray(d.kids))return Object.fromEntries(d.kids.map(k=>[k.id,{hp:k.hp,fx:k.fx||[]}]))}catch(e){}return null}
 function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.max=='number'&&k.max>=1){KID[id].max=k.max;S.max=S.max||{};S.max[id]=k.max}if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
 function shareKids(only){const ids=only||KIDS.map(k=>k.id),kids=Object.fromEntries(ids.map(id=>[id,{hp:S.hp[id],fx:S.fx[id]||[]}]));
- const extra=S.fight=='blank'?{fight:'custom',mons:board().pieces.filter(p=>p.k=='mon').map(p=>({u:p.u,type:p.type,n:p.type=='critter'?p.n:1}))}:{fight:S.fight};
+ const ms=board().pieces.filter(p=>p.k=='mon').map(p=>({u:p.u,type:p.type,n:p.type=='critter'?p.n:1,dmU:p.dmU||null,dmW:p.dmW??null,down:!!p.down})),extra=S.fight=='blank'?{fight:'custom',mons:ms}:{fight:S.fight,mons:ms};
  try{const old=JSON.parse(localStorage.getItem(SHARED)||'{}');localStorage.setItem(SHARED,JSON.stringify({...old,...extra,kids:{...(old.kids||{}),...Object.fromEntries(Object.entries(kids).map(([id,v])=>[id,{...((old.kids||{})[id]||{}),...v}]))},from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,...extra,from:'map'})}catch(e){}}
-addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());save();drawPieces()}});
-bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);save();drawPieces();
+addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());let s=null;try{s=JSON.parse(localStorage.getItem(SHARED))}catch(x){}const ch=s&&s.from=='dm'&&takeFight(s);save();ch?render():drawPieces()}});
+bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);const ch=takeFight(e.data);save();ch?render():drawPieces();
  if(e.data.fight&&e.data.fight.id=='custom'&&S.fight=='blank'){const want=board().pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>p.u).sort().join(),have=(e.data.monsters||[]).filter(m=>m.mapU).map(m=>m.mapU).sort().join();if(want!==have)shareKids([])}}});
 
 // ---- boards ----
-function startBoard(f){const b={pieces:[],uid:0,seq:{},stage:0};
+function startBoard(f,dm){const b={pieces:[],uid:0,seq:{},stage:0};if(dm){b.dm=1;b.used=[];b.gone=[]}
  if(!f.ter.length&&!f.mons.length&&f.id!='blank'){}
  kidsAt(...f.kids).forEach(([id,x,y])=>b.pieces.push({u:++b.uid,k:'kid',id,x,y}));
  if(f.garvey)b.pieces.push({u:++b.uid,k:'garvey',id:'garvey',x:f.garvey[0],y:f.garvey[1]});
- f.mons.forEach(mm=>addMon(b,f,...mm));return b}
+ if(!dm)f.mons.forEach(mm=>addMon(b,f,...mm));return b}
+function spot(b,f,type){const pool=[...f.mons,...(f.stages||[]).flat()];b.used=b.used||[];const i=pool.findIndex((e,j)=>e[0]==type&&!b.used.includes(j));if(i<0)return[f.cols-1,Math.floor(f.rows/2)];b.used.push(i);return[pool[i][1],pool[i][2]]}
+// follow the DM page: new fight -> this board; DM monsters and critters -> pieces; kills -> down
+function takeFight(d){if(!d||!d.fight||!d.fight.id)return false;const mid=DM2MAP[d.fight.id];if(!mid||!FID[mid])return false;let ch=false;
+ if(d.fight.sid&&d.fight.sid!==S.dmSid){S.dmSid=d.fight.sid;if(mid!='blank')S.boards[mid]=startBoard(FID[mid],true);if(S.fight!=mid){S.fight=mid;setBg(FID[mid].bg)}closeMenu();ch=true}
+ if(S.fight!=mid)return ch;const f=FID[mid],b=board(),mons=d.monsters||[],crit=d.critters||[];
+ for(const x of mons){if(x.type=='critter')continue;let p=b.pieces.find(q=>q.dmU===x.u)||(x.mapU&&b.pieces.find(q=>q.u===x.mapU&&q.k=='mon'));
+  if(!p){if((b.gone||[]).includes(x.u)||!b.dm&&mid!='blank')continue;const[sx,sy]=spot(b,f,x.type);p=addMon(b,f,x.type,sx,sy);ch=true}
+  if(p.dmU!==x.u){p.dmU=x.u;ch=true}const dn=x.hp<=0;if(!!p.down!==dn){p.down=dn;ch=true}}
+ const live=new Set(mons.map(x=>x.u));const before=b.pieces.length;b.pieces=b.pieces.filter(p=>!(p.k=='mon'&&p.dmU&&!live.has(p.dmU)));if(b.pieces.length!==before)ch=true;
+ if(mid=='blank'){const want=crit.reduce((a,c)=>a+c.n,0),cp=b.pieces.filter(p=>p.k=='mon'&&p.type=='critter');let have=cp.reduce((a,p)=>a+p.n,0);
+  if(want!==have){let diff=want-have;if(diff>0){if(cp[0])cp[0].n+=diff;else{const[sx,sy]=nearFree(b,f,f.cols-1,Math.floor(f.rows/2));addMon(b,f,'critter',sx,sy,diff)}}else for(const p of cp.slice().reverse()){const k=Math.min(p.n,-diff);p.n-=k;diff+=k;if(!diff)break}
+   b.pieces.forEach(p=>{if(p.type=='critter')p.down=p.n<=0});ch=true}}
+ else if(b.dm)for(const s of crit){let p=b.pieces.find(q=>q.type=='critter'&&q.dmW===s.wave);
+  if(!p){if(s.n<=0||(b.gone||[]).includes('w'+s.wave))continue;const[sx,sy]=spot(b,f,'critter');p=addMon(b,f,'critter',sx,sy,s.n);p.dmW=s.wave;ch=true}
+  if(p.n!==s.n){p.n=s.n;ch=true}const dn=s.n<=0;if(!!p.down!==dn){p.down=dn;ch=true}}
+ return ch}
 function board(){const f=FID[S.fight];return S.boards[f.id]||(S.boards[f.id]=startBoard(f))}
 function terAt(f,x,y){const t=f.ter.find(t=>t[1]==x&&t[2]==y);return t?t[0]:'.'}
 function occupied(b,x,y,skip){return b.pieces.some(p=>p!==skip&&x>=p.x&&x<p.x+sz(p)&&y>=p.y&&y<p.y+sz(p))}
@@ -445,7 +463,7 @@ function drawBoard(){const f=FID[S.fight],th=BGS.find(b=>b.id==S.bg)||BGS[0],lig
   s+=`<g transform="translate(${x*100} ${y*100})"><rect width="100" height="100" fill="${light?'#fff':'#000'}" opacity="${(x+y)%2?.1:.04}"/>${TER[t]||''}<rect x="1" y="1" width="98" height="98" fill="none" stroke="${light?'#1e2a3a':'#fff'}" stroke-opacity="${light?.32:.3}" stroke-width="2"/></g>`}
  $('board').querySelector('.grid')?.remove();$('board').insertAdjacentHTML('afterbegin',s+'</svg>')}
 
-function hpTag(id){const k=KID[id],hp=S.hp[id];return `<span class="hp${hp<k.max/3?' low':''}">${hp}/${k.max}</span>`}
+function hpTag(id){const k=KID[id],hp=S.hp[id];return `<span class="hp${hp<=Math.ceil(k.max/3)?' low':''}">${hp}/${k.max}</span>`}
 function fxTags(id){const fx=S.fx[id]||[];return fx.length?`<span class="fx">${fx.map(f=>`<i title="${FX.find(x=>x.id==f).n}" style="background:${FX_C[f]}"><svg viewBox="0 0 22 22">${FX_G[f]}</svg></i>`).join('')}</span>`:''}
 function pieceHTML(p){
  if(p.k=='kid'){const k=KID[p.id],down=p.down||S.hp[p.id]<=0;return `<div class="pc kid${down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};--c:${k.c}"><span class="base"></span>${spr(p.id)}${hpTag(p.id)}${fxTags(p.id)}<b class="nm" style="background:${k.c};color:${k.dark?'#2a1e00':'#fff'}">${k.name}</b></div>`}
@@ -456,7 +474,7 @@ function drawPieces(){const b=board();$('pieces').innerHTML=b.pieces.map(pieceHT
 
 function applySize(){const c=S.custom;if(!c)return;FID.blank.cols=c.cols;FID.blank.rows=c.rows;const b=S.boards.blank;if(b)b.pieces.forEach(p=>{const z=sz(p);p.x=Math.max(0,Math.min(c.cols-z,p.x));p.y=Math.max(0,Math.min(c.rows-z,p.y))})}
 function render(){const f=FID[S.fight];$('size').hidden=f.id!='blank';if(f.id=='blank'){$('cols').value=f.cols;$('rows').value=f.rows}$('fight').value=f.id;document.body.classList.toggle('noui',!S.ui);
- const left=(f.stages||[]).length-board().stage;$('next').hidden=left<=0;$('next').textContent=f.wave?`Next wave (${left} left)`:`Next round's monsters (${left} left)`;
+ const left=(f.stages||[]).length-board().stage;$('next').hidden=left<=0||!!board().dm;$('next').textContent=f.wave?`Next wave (${left} left)`:`Next round's monsters (${left} left)`;
  fit();drawBoard();drawPieces()}
 
 // ---- background ----
@@ -495,8 +513,8 @@ $('menu').addEventListener('click',e=>{const a=e.target.closest('button')?.datas
  else if(a=='full'){S.hp[p.id]=KID[p.id].max;p.down=false;shareKids([p.id])}
  else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];shareKids([p.id])}
  else if(a.startsWith('n')){p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true;shareKids([])}
- else if(a=='down')p.down=!p.down;
- else if(a=='del'){b.pieces=b.pieces.filter(q=>q!==p);save();if(p.k=='mon')shareKids([]);drawPieces();closeMenu();return}
+ else if(a=='down'){p.down=!p.down;if(p.k=='mon')shareKids([])}
+ else if(a=='del'){if(p.dmU)(b.gone=b.gone||[]).push(p.dmU);if(p.dmW!=null)(b.gone=b.gone||[]).push('w'+p.dmW);b.pieces=b.pieces.filter(q=>q!==p);save();if(p.k=='mon')shareKids([]);drawPieces();closeMenu();return}
  save();snap();drawPieces();const el=$('pieces').querySelector(`[data-u="${p.u}"]`);el?openMenu(p,el):closeMenu()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.pc'))closeMenu()});
 
@@ -516,7 +534,7 @@ $('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=F
 document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>sheet('',false));
 
 $('fight').innerHTML=[...new Set(FIGHTS.map(f=>f.g))].map(g=>`<optgroup label="${g}">${FIGHTS.filter(f=>f.g==g).map(f=>`<option value="${f.id}">${f.name}</option>`).join('')}</optgroup>`).join('');
-$('fight').onchange=e=>{S.fight=e.target.value;save();closeMenu();render();shareKids([])};
+$('fight').onchange=e=>{S.fight=e.target.value;setBg(FID[S.fight].bg);save();closeMenu();render();shareKids([])};
 for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
 $('next').onclick=()=>{const f=FID[S.fight],b=board(),st=(f.stages||[])[b.stage];if(!st)return;st.forEach(mm=>addMon(b,f,...mm));b.stage++;save();render()};
 $('reset').onclick=()=>{if($('reset').dataset.sure){delete S.boards[S.fight];delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
@@ -529,7 +547,7 @@ addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.k
 addEventListener('resize',()=>{fit()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 
-function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!S.floor8){const old={mack:7,calen:6};for(const id in old)if(S.hp[id]>=old[id])S.hp[id]=8;S.floor8=true}if(!FID[S.fight])S.fight='bridge';for(const id in (S.max||{}))if(KID[id])KID[id].max=S.max[id];applySize();takeShared(readShared());
+function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!S.floor8){const old={mack:7,calen:6};for(const id in old)if(S.hp[id]>=old[id])S.hp[id]=8;S.floor8=true}if(!FID[S.fight])S.fight='bridge';for(const id in (S.max||{}))if(KID[id])KID[id].max=S.max[id];applySize();try{const s0=JSON.parse(localStorage.getItem(SHARED));if(s0&&s0.from=='dm')takeFight(s0)}catch(x){}takeShared(readShared());
 setBg(S.bg);render();snap()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 
