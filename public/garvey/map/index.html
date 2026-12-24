@@ -16,6 +16,7 @@ button:hover,select:hover{border-color:var(--acc)}button:focus-visible,select:fo
 #next{background:#7a2a1a;border-color:#c0502a}
 select{font-size:16px;max-width:240px}
 #bgname{font-size:13px;opacity:.75}
+#size input{width:64px;font-size:16px;min-height:36px}#size label{font-size:14px}
 body.noui #bar{display:none}
 #show{position:fixed;top:8px;right:8px;z-index:5;opacity:.25;min-height:32px;font-size:13px;display:none}#show:hover{opacity:1}
 body.noui #show{display:block}
@@ -65,7 +66,7 @@ button.on{background:var(--acc);color:#2a1600;border-color:#fff}button.ghost{bac
 </style></head><body>
 <div id="bg"></div>
 <div id="bar"><h1>Garvey battle map</h1>
-<select id="fight" aria-label="Fight"></select><button id="next" hidden>Next wave</button>
+<select id="fight" aria-label="Fight"></select><button id="next" hidden>Next wave</button><span id="size" hidden><label>Width <input id="cols" type="number" min="4" max="24" inputmode="numeric"></label> <label>Height <input id="rows" type="number" min="4" max="20" inputmode="numeric"></label></span>
 <span class="sp"></span>
 <button id="bgbtn">Background</button><span id="bgname"></span>
 <button id="addbtn">Add piece</button><button id="heal">Kids to full HP</button><button id="clearfx">Clear effects</button><button id="reset">Reset fight</button>
@@ -273,9 +274,9 @@ const KIDS=[
  {id:'london',name:'London',hero:'Lark',role:'mage',max:9,c:'#8e44ad'},
  {id:'lincoln',name:'Lincoln',hero:'Shadow Ripper',role:'ranger',max:11,c:'#3d4b5c'},
  {id:'meili',name:'Meili',hero:'Luna',role:'mage',max:9,c:'#3fa7e0'},
- {id:'mack',name:'Mack',hero:'Skull Reaper',role:'mage',max:7,c:'#1f9e55'},
+ {id:'mack',name:'Mack',hero:'Skull Reaper',role:'mage',max:8,c:'#1f9e55'},
  {id:'teagan',name:'Teagan',hero:'Lightningbolt Stormcrusher',role:'melee',max:14,c:'#f2c418',dark:1},
- {id:'calen',name:'Calen',hero:'Spidey',role:'mage',max:6,c:'#2f5bff'},
+ {id:'calen',name:'Calen',hero:'Spidey',role:'mage',max:8,c:'#2f5bff'},
  {id:'duncan',name:'Duncan',hero:'Bloody Bone',role:'ranger',max:10,c:'#e8731c'},
  {id:'melody',name:'Melody',hero:'MJ',role:'ranger',max:9,c:'#ff5fae'}];
 const FX=[{id:'prone',n:'Knocked down'},{id:'slow',n:'Slowed'},{id:'stuck',n:'Stuck'},{id:'weak',n:'Weakened'}];
@@ -393,7 +394,7 @@ const FIGHTS=[
  {g:'Small fights',id:'sign',name:'Broken Sign trap',cols:10,rows:8,bg:'blizzard',kids:[0,2],ter:T('T',[[4,0],[5,7],[9,0]]),mons:[m('goblin',7,2),m('goblin',7,4),m('goblin',7,6)]},
  {g:'Small fights',id:'lucky',name:'Lucky pick goblins',cols:10,rows:8,bg:'snowy-trail',kids:[0,2],ter:T('T',[[4,1],[5,6],[9,7]]),mons:[m('goblin',7,3),m('goblin',7,5)]},
  {g:'Small fights',id:'horn',name:'Echo Cave horn',cols:10,rows:8,bg:'echo-cave',kids:[0,2],ter:T('R',[[4,0],[5,7],[9,4]]),mons:[m('decoy',7,3),m('decoy',7,4)]},
- {g:'Small fights',id:'blank',name:'Empty board',cols:12,rows:10,bg:'clearing',kids:[1,3],ter:[],mons:[]},
+ {g:'Make your own',id:'blank',name:'Custom fight (blank board)',cols:12,rows:10,bg:'clearing',kids:[1,3],ter:[],mons:[]},
 ];
 const FID=Object.fromEntries(FIGHTS.map(f=>[f.id,f]));
 
@@ -411,10 +412,12 @@ let bc=null;try{bc=new BroadcastChannel('garvey')}catch(e){}
 function readShared(){try{const s=JSON.parse(localStorage.getItem(SHARED));if(s&&s.kids)return s.kids}catch(e){}
  try{const d=JSON.parse(localStorage.getItem(DMKEY));if(d&&Array.isArray(d.kids))return Object.fromEntries(d.kids.map(k=>[k.id,{hp:k.hp,fx:k.fx||[]}]))}catch(e){}return null}
 function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
-function shareKids(){const kids=Object.fromEntries(KIDS.map(k=>[k.id,{hp:S.hp[k.id],fx:S.fx[k.id]||[]}]));
- try{localStorage.setItem(SHARED,JSON.stringify({kids,from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,from:'map'})}catch(e){}}
+function shareKids(only){const ids=only||KIDS.map(k=>k.id),kids=Object.fromEntries(ids.map(id=>[id,{hp:S.hp[id],fx:S.fx[id]||[]}]));
+ const extra=S.fight=='blank'?{fight:'custom',mons:board().pieces.filter(p=>p.k=='mon').map(p=>({u:p.u,type:p.type,n:p.type=='critter'?p.n:1}))}:{fight:S.fight};
+ try{const old=JSON.parse(localStorage.getItem(SHARED)||'{}');localStorage.setItem(SHARED,JSON.stringify({...old,...extra,kids:{...(old.kids||{}),...kids},from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,...extra,from:'map'})}catch(e){}}
 addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());save();drawPieces()}});
-bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);save();drawPieces()}});
+bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);save();drawPieces();
+ if(e.data.fight&&e.data.fight.id=='custom'&&S.fight=='blank'){const want=board().pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>p.u).sort().join(),have=(e.data.monsters||[]).filter(m=>m.mapU).map(m=>m.mapU).sort().join();if(want!==have)shareKids([])}}});
 
 // ---- boards ----
 function startBoard(f){const b={pieces:[],uid:0,seq:{},stage:0};
@@ -451,7 +454,8 @@ function pieceHTML(p){
  return `<div class="pc mon${BOSS[p.type]?' boss':''}${BIG[p.type]?' big':''}${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y}"><span class="base"></span>${spr(SPR[p.type])}${p.type=='critter'?`<span class="cnt">${p.n}</span>`:''}${p.down?'<svg class="xo" viewBox="0 0 100 100"><path d="M20 20L80 80M80 20L20 80" stroke="#e0102a" stroke-width="12" stroke-linecap="round"/></svg>':''}<b class="nm mn">${nm}</b></div>`}
 function drawPieces(){const b=board();$('pieces').innerHTML=b.pieces.map(pieceHTML).join('')}
 
-function render(){const f=FID[S.fight];$('fight').value=f.id;document.body.classList.toggle('noui',!S.ui);
+function applySize(){const c=S.custom;if(!c)return;FID.blank.cols=c.cols;FID.blank.rows=c.rows;const b=S.boards.blank;if(b)b.pieces.forEach(p=>{const z=sz(p);p.x=Math.max(0,Math.min(c.cols-z,p.x));p.y=Math.max(0,Math.min(c.rows-z,p.y))})}
+function render(){const f=FID[S.fight];$('size').hidden=f.id!='blank';if(f.id=='blank'){$('cols').value=f.cols;$('rows').value=f.rows}$('fight').value=f.id;document.body.classList.toggle('noui',!S.ui);
  const left=(f.stages||[]).length-board().stage;$('next').hidden=left<=0;$('next').textContent=f.wave?`Next wave (${left} left)`:`Next round's monsters (${left} left)`;
  fit();drawBoard();drawPieces()}
 
@@ -487,12 +491,12 @@ function openMenu(p,el){menuP=p;const mu=$('menu');let h='';
  let x=r.right+8,y=r.top;if(x+mw>innerWidth-8)x=r.left-mw-8;if(x<8)x=8;if(y+mh>innerHeight-8)y=innerHeight-mh-8;mu.style.left=x+'px';mu.style.top=Math.max(8,y)+'px'}
 function closeMenu(){$('menu').hidden=true;menuP=null}
 $('menu').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!menuP)return;const p=menuP,b=board();
- if(a.startsWith('hp')){S.hp[p.id]=Math.max(0,Math.min(KID[p.id].max,S.hp[p.id]+(+a.slice(2))));if(S.hp[p.id]>0)p.down=false;shareKids()}
- else if(a=='full'){S.hp[p.id]=KID[p.id].max;p.down=false;shareKids()}
- else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];shareKids()}
- else if(a.startsWith('n')){p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true}
+ if(a.startsWith('hp')){S.hp[p.id]=Math.max(0,Math.min(KID[p.id].max,S.hp[p.id]+(+a.slice(2))));if(S.hp[p.id]>0)p.down=false;shareKids([p.id])}
+ else if(a=='full'){S.hp[p.id]=KID[p.id].max;p.down=false;shareKids([p.id])}
+ else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];shareKids([p.id])}
+ else if(a.startsWith('n')){p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true;shareKids([])}
  else if(a=='down')p.down=!p.down;
- else if(a=='del'){b.pieces=b.pieces.filter(q=>q!==p);save();drawPieces();closeMenu();return}
+ else if(a=='del'){b.pieces=b.pieces.filter(q=>q!==p);save();if(p.k=='mon')shareKids([]);drawPieces();closeMenu();return}
  save();snap();drawPieces();const el=$('pieces').querySelector(`[data-u="${p.u}"]`);el?openMenu(p,el):closeMenu()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.pc'))closeMenu()});
 
@@ -508,11 +512,12 @@ $('addbtn').onclick=()=>{const b=board(),on=new Set(b.pieces.filter(p=>p.k!='mon
 $('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=FID[S.fight],b=board();
  if(t.dataset.k=='mon')addMon(b,f,t.dataset.id,f.cols-1,Math.floor(f.rows/2),10);
  else{const[x,y]=nearFree(b,f,0,Math.floor(f.rows/2));b.pieces.push({u:++b.uid,k:t.dataset.k,id:t.dataset.id,x,y})}
- save();drawPieces();sheet('adds',false)};
+ save();if(t.dataset.k=='mon')shareKids([]);drawPieces();sheet('adds',false)};
 document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>sheet('',false));
 
 $('fight').innerHTML=[...new Set(FIGHTS.map(f=>f.g))].map(g=>`<optgroup label="${g}">${FIGHTS.filter(f=>f.g==g).map(f=>`<option value="${f.id}">${f.name}</option>`).join('')}</optgroup>`).join('');
-$('fight').onchange=e=>{S.fight=e.target.value;save();closeMenu();render()};
+$('fight').onchange=e=>{S.fight=e.target.value;save();closeMenu();render();shareKids([])};
+for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
 $('next').onclick=()=>{const f=FID[S.fight],b=board(),st=(f.stages||[])[b.stage];if(!st)return;st.forEach(mm=>addMon(b,f,...mm));b.stage++;save();render()};
 $('reset').onclick=()=>{if($('reset').dataset.sure){delete S.boards[S.fight];delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
  else{$('reset').dataset.sure=1;$('reset').textContent='Tap again to reset';setTimeout(()=>{delete $('reset').dataset.sure;$('reset').textContent='Reset fight'},3000)}};
@@ -524,7 +529,7 @@ addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.k
 addEventListener('resize',()=>{fit()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 
-function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!FID[S.fight])S.fight='bridge';takeShared(readShared());
+function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!S.floor8){const old={mack:7,calen:6};for(const id in old)if(S.hp[id]>=old[id])S.hp[id]=8;S.floor8=true}if(!FID[S.fight])S.fight='bridge';applySize();takeShared(readShared());
 setBg(S.bg);render();snap()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 
