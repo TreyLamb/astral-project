@@ -140,6 +140,7 @@ const F=[
 {id:'w3',arena:'Board 8 by 6, with a doorway in the middle. The ogre\'s Charge comes through it.',path:'Wrong path',name:'W3: upstairs',r:{1:[['goblin',2],['ogre',1]],2:[['ogre',1]]}},
 {id:'w4',arena:'A hall 4 wide and 16 long. Easy to shoot down, but the brute walls the hall.',path:'Wrong path',name:'W4: the haunted hall',r:{1:[['zombie',3]],2:[['brute',1]],3:[['zombie',1],['ogre',1]]}},
 {id:'w5',arena:'Board 12 by 12, with mud tiles that halve movement, except for the Windrunner Boots.',path:'Wrong path',name:'W5: the swamp',r:{1:[['witch',1],['wolf',2]],2:[['wolf',2]],3:[['brute',1]]}},
+{id:'custom',path:'Make your own',name:'Custom fight (add monsters here or on the battle map)',arena:'Pick the board size and background on the battle map. Monsters you add there show up here.',r:{}},
 {id:'finale',arena:'Board 14 by 12, with the cave exit on the kids\' edge and the Cave King 10 tiles away. Waves come in from both sides: 4 tiles away on hard waves, 7 on medium.',path:'Finale',name:"The Cave King's ambush",finale:1}];
 const WAVES=[
 {at:null,m:[['king',1],['runt',4],['warrior',3],['beetle',2]],c:25,feel:'hard'},
@@ -162,7 +163,7 @@ const MAPFX={down:'prone',slow:'slow',stuck:'stuck',weak:'weak'},DMFX={prone:'do
 const shared=()=>{const f=S.fight,c=f&&cur();return{
   fight:f?{id:f.id,name:f.name,round:f.round,turn:c?c.name:null,arena:f.arena||(F.find(x=>x.id===f.id)||{}).arena||''}:null,
   kids:Object.fromEntries(KIDS.map(k=>{const s=kd(k.id);return[k.id,{fx:s.fx?[MAPFX[s.fx.type]]:[],name:k.name,hero:k.hero,role:k.role,hp:s.hp,max:k.max,move:MOVE[k.id],item:ITEM[k.id],itemOn:!!(S.items||{})[k.id],effect:s.fx?{type:s.fx.type,name:FX[s.fx.type].n,text:FX[s.fx.type].d}:null}]})),
-  monsters:f?f.mons.map(m=>({u:m.u,type:m.type,name:mname(m),hp:m.hp,max:m.max,target:m.target,wave:m.wave})):[],
+  monsters:f?f.mons.map(m=>({u:m.u,type:m.type,name:mname(m),hp:m.hp,max:m.max,target:m.target,wave:m.wave,mapU:m.mapU||null})):[],
   critters:f?f.swarm.map(s=>({wave:s.wave,n:s.n})):[]}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.GarveySync?.publish(shared())};
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()};
@@ -570,6 +571,14 @@ function boot(d){
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 window.GarveySync?.on(m=>{
   if(!S||!m||!m.kids)return;let ch=false;const before=JSON.stringify(S);
+  const f=S.fight;
+  if(f&&f.id==='custom'&&m.fight==='custom'&&Array.isArray(m.mons)){
+    const ids=new Set();let crit=0;
+    for(const p of m.mons){if(p.type==='critter'){crit+=p.n|0;continue}if(!T[p.type])continue;ids.add(p.u);
+      if(!f.mons.some(x=>x.mapU===p.u)){add(p.type,1);f.mons[f.mons.length-1].mapU=p.u;log(`${mname(f.mons[f.mons.length-1])} added on the battle map.`);ch=true}}
+    const gone=f.mons.filter(x=>x.mapU&&!ids.has(x.mapU));if(gone.length){f.mons=f.mons.filter(x=>!gone.includes(x));ch=true}
+    const was=f.mapCrit||0;if(crit!==was){const s=f.swarm.find(x=>x.wave===0);if(s)s.n=Math.max(0,s.n+crit-was);else if(crit>0)add('critter',crit);f.mapCrit=crit;ch=true}
+  }
   for(const k of S.kids){const v=m.kids[k.id];if(!v)continue;const mx=KIDS.find(x=>x.id===k.id).max;
     if(typeof v.hp==='number'){const hp=Math.max(0,Math.min(mx,v.hp|0));if(hp!==k.hp){k.hp=hp;ch=true}}
     if(Array.isArray(v.fx)){const ts=v.fx.map(x=>DMFX[x]).filter(Boolean);
