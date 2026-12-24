@@ -86,6 +86,7 @@ button:hover:not(:disabled){border-color:var(--acc);box-shadow:0 0 0 2px var(--a
 .chip.on::before{content:"✓ "}
 .tabs button.on{box-shadow:none}
 .fxb{border-color:var(--acc);border-width:2px}.fxtag{background:var(--acc);color:#1d0d00;border-radius:10px;padding:6px 10px;font-size:14px}.fxs{font-size:11px;font-weight:700;color:var(--acc)}
+.ini{opacity:.7;font-weight:400}
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
 </style></head><body>
 <header><div class="top"><h1>Garvey DM helper</h1><div class="row" id="hbtns"></div></div><nav class="tabs" id="tabs"></nav></header>
@@ -165,7 +166,8 @@ const shared=()=>{const f=S.fight,c=f&&cur();return{
   kids:Object.fromEntries(KIDS.map(k=>{const s=kd(k.id);return[k.id,{fx:s.fx?[MAPFX[s.fx.type]]:[],name:k.name,hero:k.hero,role:k.role,hp:s.hp,max:k.max,move:MOVE[k.id],item:ITEM[k.id],itemOn:!!(S.items||{})[k.id],effect:s.fx?{type:s.fx.type,name:FX[s.fx.type].n,text:FX[s.fx.type].d}:null}]})),
   monsters:f?f.mons.map(m=>({u:m.u,type:m.type,name:mname(m),hp:m.hp,max:m.max,target:m.target,wave:m.wave,mapU:m.mapU||null})):[],
   critters:f?f.swarm.map(s=>({wave:s.wave,n:s.n})):[]}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.GarveySync?.publish(shared())};
+const IKEY='garvey-inits-v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(IKEY,JSON.stringify({kids:Object.fromEntries(S.kids.map(k=>[k.id,k.init])),garvey:S.garvey.init}))}catch(e){}window.GarveySync?.publish(shared())};
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()};
 const log=t=>{S.fight.log.unshift(`R${S.fight.round}: ${t}`);S.fight.log.length=Math.min(S.fight.log.length,40)};
 
@@ -375,7 +377,7 @@ function kidCard(kid){
 
 const A={
   tab:x=>{S.tab=x},
-  undo:()=>{if(hist.length){S=JSON.parse(hist.pop());sheet=null}},
+  undo:()=>{if(hist.length){const ki=S.kids.map(k=>[k.id,k.init]),gi=S.garvey.init;S=JSON.parse(hist.pop());ki.forEach(([id,v])=>S.kids.find(k=>k.id===id).init=v);S.garvey.init=gi;sheet=null}},
   hd6:()=>{S.d6=d6()},
   start:x=>{snap();start(x)},
   end:()=>{if(armed!=='end')return arm('end');snap();S.fight=null},
@@ -513,7 +515,7 @@ function fightView(){
   const f=S.fight;if(!f)return picker();
   const o=order(),c=f.turn&&f.turn.key,dw=dueWave();
   const ck=cur(),cid=ck&&ck.kind==='kid'?ck.id:null;
-  return`<div class="hpbar" role="list" aria-label="Kids' HP">${KIDS.map(x=>{const k=kd(x.id);return`<button role="listitem" class="hpc${k.hp<=0?' down':k.hp<=Math.ceil(k.max/3)?' low':''}${cid===x.id?' cur':''}${S.peek===x.id?' on':''}" data-a="peek" data-x="${x.id}"><span>${esc(k.name)}</span><b>${k.hp<=0?'down':k.hp+'/'+k.max}</b>${k.fx?`<span class="fxs">${FX[k.fx.type].tag}</span>`:''}${(f.protect||{})[x.id]?'<span class="fxs">protected</span>':''}</button>`}).join('')}</div>
+  return`<div class="hpbar" role="list" aria-label="Kids' HP">${KIDS.map(x=>{const k=kd(x.id);return`<button role="listitem" class="hpc${k.hp<=0?' down':k.hp<=Math.ceil(k.max/3)?' low':''}${cid===x.id?' cur':''}${S.peek===x.id?' on':''}" data-a="peek" data-x="${x.id}"><span>${esc(k.name)}<span class="ini">${k.init?' · '+k.init:' · ?'}</span></span><b>${k.hp<=0?'down':k.hp+'/'+k.max}</b>${k.fx?`<span class="fxs">${FX[k.fx.type].tag}</span>`:''}${(f.protect||{})[x.id]?'<span class="fxs">protected</span>':''}</button>`}).join('')}</div>
   <div class="row sp"><div><h2 style="margin:0">${esc(f.name)}</h2><span class="mute">Round ${f.round}${f.finale?` · waves in: ${f.waves.join(', ')}`:''}</span></div>
   <button data-a="end">${armed==='end'?'Tap again to end':'End fight'}</button></div>
   ${S.kids.some(k=>k.init==='')||(S.garvey.on&&S.garvey.init==='')?`<div class="banner"><span>Someone has no initiative yet (shown as ?), so they go last.</span><button data-a="tab" data-x="setup">Type it in Setup</button></div>`:''}
@@ -576,10 +578,11 @@ document.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i)return;co
 function boot(d){
   let s=d&&d.kids?d:null;
   if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  S=s&&s.kids?s:fresh();if(!S.floor8){const old={mack:7,calen:6};S.kids.forEach(k=>{if(old[k.id]&&k.hp>=old[k.id])k.hp=8});S.floor8=true}S.items=S.items||{};S.calc=S.calc||{};const f=S.fight;if(f){f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=f.tsGap||2;f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
+  S=s&&s.kids?s:fresh();try{const ii=JSON.parse(localStorage.getItem(IKEY));if(ii){S.kids.forEach(k=>{if(k.init===''&&ii.kids&&ii.kids[k.id])k.init=ii.kids[k.id]});if(S.garvey.init===''&&ii.garvey)S.garvey.init=ii.garvey}}catch(e){}if(!S.floor8){const old={mack:7,calen:6};S.kids.forEach(k=>{if(old[k.id]&&k.hp>=old[k.id])k.hp=8});S.floor8=true}S.items=S.items||{};S.calc=S.calc||{};const f=S.fight;if(f){f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=f.tsGap||2;f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
   window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n&&n.kids){S=n;render()}}catch(x){}});
 window.GarveySync?.on(m=>{
   if(!S||!m||!m.kids)return;let ch=false;const before=JSON.stringify(S);
   const f=S.fight;
