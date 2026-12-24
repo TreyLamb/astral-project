@@ -411,10 +411,10 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let bc=null;try{bc=new BroadcastChannel('garvey')}catch(e){}
 function readShared(){try{const s=JSON.parse(localStorage.getItem(SHARED));if(s&&s.kids)return s.kids}catch(e){}
  try{const d=JSON.parse(localStorage.getItem(DMKEY));if(d&&Array.isArray(d.kids))return Object.fromEntries(d.kids.map(k=>[k.id,{hp:k.hp,fx:k.fx||[]}]))}catch(e){}return null}
-function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
+function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.max=='number'&&k.max>=1){KID[id].max=k.max;S.max=S.max||{};S.max[id]=k.max}if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
 function shareKids(only){const ids=only||KIDS.map(k=>k.id),kids=Object.fromEntries(ids.map(id=>[id,{hp:S.hp[id],fx:S.fx[id]||[]}]));
  const extra=S.fight=='blank'?{fight:'custom',mons:board().pieces.filter(p=>p.k=='mon').map(p=>({u:p.u,type:p.type,n:p.type=='critter'?p.n:1}))}:{fight:S.fight};
- try{const old=JSON.parse(localStorage.getItem(SHARED)||'{}');localStorage.setItem(SHARED,JSON.stringify({...old,...extra,kids:{...(old.kids||{}),...kids},from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,...extra,from:'map'})}catch(e){}}
+ try{const old=JSON.parse(localStorage.getItem(SHARED)||'{}');localStorage.setItem(SHARED,JSON.stringify({...old,...extra,kids:{...(old.kids||{}),...Object.fromEntries(Object.entries(kids).map(([id,v])=>[id,{...((old.kids||{})[id]||{}),...v}]))},from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,...extra,from:'map'})}catch(e){}}
 addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());save();drawPieces()}});
 bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);save();drawPieces();
  if(e.data.fight&&e.data.fight.id=='custom'&&S.fight=='blank'){const want=board().pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>p.u).sort().join(),have=(e.data.monsters||[]).filter(m=>m.mapU).map(m=>m.mapU).sort().join();if(want!==have)shareKids([])}}});
@@ -529,7 +529,7 @@ addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.k
 addEventListener('resize',()=>{fit()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 
-function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!S.floor8){const old={mack:7,calen:6};for(const id in old)if(S.hp[id]>=old[id])S.hp[id]=8;S.floor8=true}if(!FID[S.fight])S.fight='bridge';applySize();takeShared(readShared());
+function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!S.floor8){const old={mack:7,calen:6};for(const id in old)if(S.hp[id]>=old[id])S.hp[id]=8;S.floor8=true}if(!FID[S.fight])S.fight='bridge';for(const id in (S.max||{}))if(KID[id])KID[id].max=S.max[id];applySize();takeShared(readShared());
 setBg(S.bg);render();snap()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 
