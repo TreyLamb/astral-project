@@ -99,9 +99,9 @@ const KIDS=[
 {id:'london',name:'London',hero:'Lark',role:'Mage',s:[3,3,4],max:9,buddy:'duncan'},
 {id:'lincoln',name:'Lincoln',hero:'Shadow Ripper',role:'Ranger',s:[3,5,2],max:11,buddy:'calen'},
 {id:'meili',name:'Meili',hero:'Luna',role:'Mage',s:[3,3,4],max:9,buddy:'melody'},
-{id:'mack',name:'Mack',hero:'Skull Reaper',role:'Mage',s:[3,1,6],max:7,buddy:'teagan'},
+{id:'mack',name:'Mack',hero:'Skull Reaper',role:'Mage',s:[3,1,6],max:8,buddy:'teagan'},
 {id:'teagan',name:'Teagan',hero:'Lightningbolt Stormcrusher',role:'Melee',s:[6,3,1],max:14,buddy:'mack'},
-{id:'calen',name:'Calen',hero:'Spidey',role:'Mage',s:[2,2,6],max:6,buddy:'lincoln'},
+{id:'calen',name:'Calen',hero:'Spidey',role:'Mage',s:[2,2,6],max:8,buddy:'lincoln'},
 {id:'duncan',name:'Duncan',hero:'Bloody Bone',role:'Ranger',s:[2,6,2],max:10,buddy:'london'},
 {id:'melody',name:'Melody',hero:'MJ',role:'Ranger',s:[3,4,3],max:9,buddy:'meili'}];
 const ROLE={Ranger:'2 arrows up to 6 tiles, each half a d6 (1 to 3). A 5 or 6 on the 2nd arrow does 6.',Melee:'Hit next to them for d6 + 1. On a 5 or 6, everything next to the target takes half. Monster hits on them do 1 less.',Mage:'Bolt up to 4 tiles for a d6. Every 3rd turn a Fireball: 2d6 on one target.'};
@@ -158,7 +158,7 @@ const up=()=>S.kids.filter(k=>k.hp>0).map(k=>kd(k.id));
 const who=id=>id==='garvey'?'Garvey':kd(id).name;
 let S,hist=[],sheet=null,armed=null,armT;
 
-const fresh=()=>({items:{},calc:{},tab:'fight',kids:KIDS.map(k=>({id:k.id,hp:k.max,init:''})),garvey:{on:false,init:''},fight:null,check:{kid:null,stat:null,diff:3,buddy:false,roll:null},d6:null});
+const fresh=()=>({floor8:true,items:{},calc:{},tab:'fight',kids:KIDS.map(k=>({id:k.id,hp:k.max,init:''})),garvey:{on:false,init:''},fight:null,check:{kid:null,stat:null,diff:3,buddy:false,roll:null},d6:null});
 const MAPFX={down:'prone',slow:'slow',stuck:'stuck',weak:'weak'},DMFX={prone:'down',slow:'slow',stuck:'stuck',weak:'weak'};
 const shared=()=>{const f=S.fight,c=f&&cur();return{
   fight:f?{id:f.id,name:f.name,round:f.round,turn:c?c.name:null,arena:f.arena||(F.find(x=>x.id===f.id)||{}).arena||''}:null,
@@ -565,7 +565,7 @@ document.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i)return;co
 function boot(d){
   let s=d&&d.kids?d:null;
   if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  S=s&&s.kids?s:fresh();S.items=S.items||{};S.calc=S.calc||{};const f=S.fight;if(f){f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=f.tsGap||2;f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
+  S=s&&s.kids?s:fresh();if(!S.floor8){const old={mack:7,calen:6};S.kids.forEach(k=>{if(old[k.id]&&k.hp>=old[k.id])k.hp=8});S.floor8=true}S.items=S.items||{};S.calc=S.calc||{};const f=S.fight;if(f){f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=f.tsGap||2;f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
   window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);

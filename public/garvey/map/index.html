@@ -274,9 +274,9 @@ const KIDS=[
  {id:'london',name:'London',hero:'Lark',role:'mage',max:9,c:'#8e44ad'},
  {id:'lincoln',name:'Lincoln',hero:'Shadow Ripper',role:'ranger',max:11,c:'#3d4b5c'},
  {id:'meili',name:'Meili',hero:'Luna',role:'mage',max:9,c:'#3fa7e0'},
- {id:'mack',name:'Mack',hero:'Skull Reaper',role:'mage',max:7,c:'#1f9e55'},
+ {id:'mack',name:'Mack',hero:'Skull Reaper',role:'mage',max:8,c:'#1f9e55'},
  {id:'teagan',name:'Teagan',hero:'Lightningbolt Stormcrusher',role:'melee',max:14,c:'#f2c418',dark:1},
- {id:'calen',name:'Calen',hero:'Spidey',role:'mage',max:6,c:'#2f5bff'},
+ {id:'calen',name:'Calen',hero:'Spidey',role:'mage',max:8,c:'#2f5bff'},
  {id:'duncan',name:'Duncan',hero:'Bloody Bone',role:'ranger',max:10,c:'#e8731c'},
  {id:'melody',name:'Melody',hero:'MJ',role:'ranger',max:9,c:'#ff5fae'}];
 const FX=[{id:'prone',n:'Knocked down'},{id:'slow',n:'Slowed'},{id:'stuck',n:'Stuck'},{id:'weak',n:'Weakened'}];
@@ -529,7 +529,7 @@ addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.k
 addEventListener('resize',()=>{fit()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 
-function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!FID[S.fight])S.fight='bridge';applySize();takeShared(readShared());
+function start(d){S=d&&d.boards?Object.assign(fresh(),d):load();if(!S.floor8){const old={mack:7,calen:6};for(const id in old)if(S.hp[id]>=old[id])S.hp[id]=8;S.floor8=true}if(!FID[S.fight])S.fight='bridge';applySize();takeShared(readShared());
 setBg(S.bg);render();snap()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 
