@@ -158,9 +158,10 @@ const who=id=>id==='garvey'?'Garvey':kd(id).name;
 let S,hist=[],sheet=null,armed=null,armT;
 
 const fresh=()=>({items:{},calc:{},tab:'fight',kids:KIDS.map(k=>({id:k.id,hp:k.max,init:''})),garvey:{on:false,init:''},fight:null,check:{kid:null,stat:null,diff:3,buddy:false,roll:null},d6:null});
-const shared=()=>{const f=S.fight,c=f&&cur();return{v:1,at:Date.now(),
+const MAPFX={down:'prone',slow:'slow',stuck:'stuck',weak:'weak'},DMFX={prone:'down',slow:'slow',stuck:'stuck',weak:'weak'};
+const shared=()=>{const f=S.fight,c=f&&cur();return{
   fight:f?{id:f.id,name:f.name,round:f.round,turn:c?c.name:null,arena:f.arena||(F.find(x=>x.id===f.id)||{}).arena||''}:null,
-  kids:KIDS.map(k=>{const s=kd(k.id);return{id:k.id,name:k.name,hero:k.hero,role:k.role,hp:s.hp,max:k.max,move:MOVE[k.id],item:ITEM[k.id],itemOn:!!(S.items||{})[k.id],effect:s.fx?{type:s.fx.type,name:FX[s.fx.type].n,text:FX[s.fx.type].d}:null}}),
+  kids:Object.fromEntries(KIDS.map(k=>{const s=kd(k.id);return[k.id,{fx:s.fx?[MAPFX[s.fx.type]]:[],name:k.name,hero:k.hero,role:k.role,hp:s.hp,max:k.max,move:MOVE[k.id],item:ITEM[k.id],itemOn:!!(S.items||{})[k.id],effect:s.fx?{type:s.fx.type,name:FX[s.fx.type].n,text:FX[s.fx.type].d}:null}]})),
   monsters:f?f.mons.map(m=>({u:m.u,type:m.type,name:mname(m),hp:m.hp,max:m.max,target:m.target,wave:m.wave})):[],
   critters:f?f.swarm.map(s=>({wave:s.wave,n:s.n})):[]}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.GarveySync?.publish(shared())};
@@ -568,12 +569,13 @@ function boot(d){
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 window.GarveySync?.on(m=>{
-  if(!S||!m)return;
-  if(m.type==='hello'){save();return}
-  if(m.type==='kidHp'){const k=S.kids.find(x=>x.id===m.id);if(!k)return;snap();k.hp=Math.max(0,Math.min(KIDS.find(x=>x.id===m.id).max,+m.hp|0))}
-  else if(m.type==='monHp'&&S.fight){const x=S.fight.mons.find(y=>y.u===+m.u);if(!x)return;snap();x.hp=Math.max(0,Math.min(x.max,+m.hp|0));if(!x.hp)scatter(x)}
-  else return;
-  save();render();
+  if(!S||!m||!m.kids)return;let ch=false;const before=JSON.stringify(S);
+  for(const k of S.kids){const v=m.kids[k.id];if(!v)continue;const mx=KIDS.find(x=>x.id===k.id).max;
+    if(typeof v.hp==='number'){const hp=Math.max(0,Math.min(mx,v.hp|0));if(hp!==k.hp){k.hp=hp;ch=true}}
+    if(Array.isArray(v.fx)){const ts=v.fx.map(x=>DMFX[x]).filter(Boolean);
+      if(!ts.length&&k.fx){k.fx=null;ch=true}
+      else if(ts.length&&(!k.fx||!ts.includes(k.fx.type))){k.fx={type:ts[0],seen:false};ch=true}}}
+  if(!ch)return;hist.push(before);if(hist.length>40)hist.shift();save();render();
 });
 }
 </script></body></html>

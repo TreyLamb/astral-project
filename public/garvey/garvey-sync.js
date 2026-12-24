@@ -1,19 +1,16 @@
-// Shared between the Garvey pages in /garvey/ (DM helper and battle map), which run in separate windows of one browser.
-// The DM page owns the game state and publishes a snapshot; any page may send absolute changes back:
-//   {type:'kidHp', id:'calen', hp:4}   {type:'monHp', u:12, hp:30}   {type:'hello'} asks the DM page to publish again.
-// Snapshot: {v:1, at, fight:{id,name,round,turn,arena}|null, kids:[{id,name,hero,role,hp,max,move,item,itemOn}],
-//   (each kid also has effect:{type,name,text}|null, type one of down, slow, stuck, weak)
-//   monsters:[{u,type,name,hp,max,target,wave}], critters:[{wave,n}]}
+// Shared between the Garvey pages in /garvey/ (DM helper and battle map), open in separate windows of one browser.
+// localStorage 'garvey-shared-v1' and BroadcastChannel 'garvey' carry the same shape, written by whichever page changed:
+//   {kids:{london:{hp, fx:['prone'|'slow'|'stuck'|'weak']}, ...}, from:'dm'|'map', t}
+//   On the channel it is wrapped as {type:'kids', kids, from}. Each page ignores its own 'from'.
+// The DM page also adds fight, monsters and critters, and per-kid name, hero, role, max, move, item, itemOn; the map ignores them.
 window.GarveySync=(()=>{
-  const KEY='garvey-shared-v1',ch='BroadcastChannel' in window?new BroadcastChannel('garvey'):null;
-  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const KEY='garvey-shared-v1';let ch=null;try{ch=new BroadcastChannel('garvey')}catch(e){}
   return{
-    publish(state){put(KEY,state);if(ch)ch.postMessage({type:'state',state})},
+    publish(state){const m={...state,from:'dm',t:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}try{ch&&ch.postMessage({type:'kids',...m})}catch(e){}},
     read(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},
-    send(msg){if(ch)ch.postMessage(msg);else put(KEY+':msg',{...msg,at:Date.now()})},
     on(fn){
-      if(ch)ch.addEventListener('message',e=>fn(e.data));
-      else addEventListener('storage',e=>{if(!e.newValue)return;if(e.key===KEY)fn({type:'state',state:JSON.parse(e.newValue)});if(e.key===KEY+':msg')fn(JSON.parse(e.newValue))});
+      ch&&ch.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='kids'&&d.from!=='dm')fn(d)});
+      addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const d=JSON.parse(e.newValue);if(d.from!=='dm')fn(d)}catch(x){}});
     }
   };
 })();

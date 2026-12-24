@@ -78,7 +78,7 @@ Steps 4 and 5 have collapsed into step 5 — the navbar no longer has hand-writt
 ## Adding a standalone tool (public/ — no React)
 - Drop folder in `public/` → accessible at `/folder-name/index.html`
 - In Navbar use plain `<a href="/folder-name/index.html">` NOT `<Link>` — Link will break it
-- Current public/ tools: `chinese-idioms/` (standalone page), `lexicon/` (data + node scripts only), `flight-drill/` (below), `garvey/` (Garvey kids' D&D game: `dm/index.html` DM helper; `garvey-sync.js` passes live HP and stats between the Garvey pages open in one browser, contract at its top)
+- Current public/ tools: `chinese-idioms/` (standalone page), `lexicon/` (data + node scripts only), `flight-drill/` (below), `garvey/` (Garvey kids' D&D game: `dm/index.html` DM helper, `map/index.html` battle map (second screen); they share kid HP and effects live in one browser through `garvey-sync.js` and the map's matching code, contract at the top of `garvey-sync.js`)
 - **`flight-drill/` — the Flight Drill Sim** (added 2026-10-28; linked from `/AFROTC` → ORI Procedures). Classic
   `<script>`s, no modules or build, **so it also runs by double-clicking `index.html`** — keep it that way (a
   `type="module"` script fails over `file://`). `engine.js` (geometry, counts, maneuvers) and `commands.js` (catalog:
