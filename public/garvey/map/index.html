@@ -28,6 +28,7 @@ body.noui #show{display:block}
 .pc.boss>svg{width:96%;height:96%}
 .pc.drag{z-index:9;cursor:grabbing;transition:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}.pc.drag>svg{transform:scale(1.12)}
 .pc.down>svg{filter:grayscale(1) brightness(.75);opacity:.75;transform:rotate(-80deg) scale(.85)}
+#dmfairy{position:fixed;left:8px;top:8px;width:clamp(90px,14vw,190px);height:auto;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .xo{position:absolute;inset:8%;width:84%;height:84%;pointer-events:none}
 .pc.big{width:calc(var(--t)*2);height:calc(var(--t)*2)}
 .pc .spr{position:absolute;left:4%;right:4%;bottom:8%;width:92%;height:92%;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55));z-index:1}
@@ -70,6 +71,7 @@ button.on{background:var(--acc);color:#2a1600;border-color:#fff}button.ghost{bac
 <button id="addbtn">Add piece</button><button id="heal">Kids to full HP</button><button id="clearfx">Clear effects</button><button id="reset">Reset fight</button>
 <button id="full">Full screen</button><button id="hide">Hide controls</button></div>
 <button id="show">Controls</button>
+<img id="dmfairy" src="sprites/dm-fairy.webp" alt="">
 <main id="stage"><div id="board"><div id="pieces"></div></div></main>
 <div id="menu" hidden></div>
 <section id="bgs" class="sheet" hidden><header><h2>Pick a background</h2><button class="close">Close</button></header><div id="bggrid" class="gridlist"></div></section>
@@ -432,7 +434,7 @@ function addMon(b,f,type,x,y,n){let[a,c]=nearFree(b,f,x,y);if(BIG[type]){a=Math.
 let tile=60;
 function fit(){const f=FID[S.fight],bar=S.ui?$('bar').offsetHeight:0,W=innerWidth,H=innerHeight-bar;
  tile=Math.max(24,Math.floor(Math.min((W*.96)/f.cols,(H*.92)/(f.rows+.4))));const bd=$('board');
- bd.style.setProperty('--t',tile+'px');bd.style.width=f.cols*tile+'px';bd.style.height=f.rows*tile+'px';$('stage').style.top=bar+'px'}
+ bd.style.setProperty('--t',tile+'px');bd.style.width=f.cols*tile+'px';bd.style.height=f.rows*tile+'px';$('stage').style.top=bar+'px';$('dmfairy').style.top=(bar+8)+'px'}
 
 function drawBoard(){const f=FID[S.fight],th=BGS.find(b=>b.id==S.bg)||BGS[0],light=th.light;
  let s=`<svg class="grid" viewBox="0 0 ${f.cols*100} ${f.rows*100}" preserveAspectRatio="none"><defs><linearGradient id="cliffsh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><radialGradient id="exitg"><stop offset="0" stop-color="#fff4c8"/><stop offset="1" stop-color="#ffc870" stop-opacity=".6"/></radialGradient></defs>`;
