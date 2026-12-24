@@ -2,6 +2,7 @@
 // The DM page owns the game state and publishes a snapshot; any page may send absolute changes back:
 //   {type:'kidHp', id:'calen', hp:4}   {type:'monHp', u:12, hp:30}   {type:'hello'} asks the DM page to publish again.
 // Snapshot: {v:1, at, fight:{id,name,round,turn,arena}|null, kids:[{id,name,hero,role,hp,max,move,item,itemOn}],
+//   (each kid also has effect:{type,name,text}|null, type one of down, slow, stuck, weak)
 //   monsters:[{u,type,name,hp,max,target,wave}], critters:[{wave,n}]}
 window.GarveySync=(()=>{
   const KEY='garvey-shared-v1',ch='BroadcastChannel' in window?new BroadcastChannel('garvey'):null;
