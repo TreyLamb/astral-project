@@ -87,7 +87,7 @@ button:hover:not(:disabled){border-color:var(--acc);box-shadow:0 0 0 2px var(--a
 .tabs button.on{box-shadow:none}
 .fxb{border-color:var(--acc);border-width:2px}.fxtag{background:var(--acc);color:#1d0d00;border-radius:10px;padding:6px 10px;font-size:14px}.fxs{font-size:11px;font-weight:700;color:var(--acc)}
 .ini{opacity:.7;font-weight:400}
-.order.strip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.order.strip li{flex:none}
+.order.strip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.order.strip li{flex:none;cursor:pointer;min-height:36px;display:flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
 </style></head><body>
 <header><div class="top"><h1>Garvey DM helper</h1><div class="row" id="hbtns"></div></div><nav class="tabs" id="tabs"></nav></header>
@@ -218,6 +218,14 @@ function next(){
   if(t.kind==='garvey')f.protect={};
   if(t.kind==='kid'){const kk=S.kids.find(x=>x.id===t.id);if(kk.fx)kk.fx.seen=true;f.cnt[t.id]=(f.cnt[t.id]||0)+1;const c=cs(t.id);c.d=[];c.adj=[];c.done='';c.mz=0}
 }
+function prev(){
+  const f=S.fight;const act=order().filter(x=>!x.out);if(!act.length||!f.turn)return;
+  let i=-1;act.forEach((x,j)=>{if(cmp(x,f.turn)<0)i=j});
+  if(i<0){if(f.round<=1)return;f.round--;i=act.length-1}
+  if(f.turn.key.startsWith('k:')){const id=f.turn.key.slice(2);if(f.cnt[id])f.cnt[id]--}
+  const t=act[i];f.turn={key:t.key,init:t.init,ally:t.ally,ix:t.ix};f.res=null;f.near=[];
+}
+function jump(key){const f=S.fight,t=order().find(x=>x.key===key);if(!t)return;f.turn={key:t.key,init:t.init,ally:t.ally,ix:t.ix};f.res=null;f.near=[]}
 function cur(){const f=S.fight;if(!f||!f.turn)return null;return order().find(x=>x.key===f.turn.key)||null}
 
 function tie(c){
@@ -388,6 +396,8 @@ const A={
   reset:()=>{if(armed!=='reset')return arm('reset');snap();S=fresh()},
   resetkeep:()=>{if(armed!=='resetkeep')return arm('resetkeep');snap();const ki=S.kids.map(k=>[k.id,k.init]),gi=S.garvey.init,it=S.items;S=fresh();ki.forEach(([id,v])=>S.kids.find(k=>k.id===id).init=v);S.garvey.init=gi;S.items=it||{};S.tab='fight'},
   next:()=>{snap();next();peekId=null},
+  prev:()=>{snap();prev();peekId=null},
+  jump:x=>{snap();jump(x);peekId=null},
   near:x=>{const n=S.fight.near,i=n.indexOf(x);i<0?n.push(x):n.splice(i,1)},
   roll:x=>{snap();rollGroup(x)},
   swarm:()=>{snap();rollSwarm()},
@@ -523,7 +533,7 @@ function fightView(){
   const o=order(),c=f.turn&&f.turn.key,dw=dueWave();
   const ck=cur(),cid=ck&&ck.kind==='kid'?ck.id:null;
   return`<div class="hpbar" role="list" aria-label="Kids' HP">${KIDS.map(x=>{const k=kd(x.id);return`<button role="listitem" class="hpc${k.hp<=0?' down':k.hp<=Math.ceil(k.max/3)?' low':''}${cid===x.id?' cur':''}${peekId===x.id?' on':''}" data-a="peek" data-x="${x.id}"><span>${esc(k.name)}<span class="ini">${k.init?' · '+k.init:' · ?'}</span></span><b>${k.hp<=0?'down':k.hp+'/'+k.max}</b>${k.fx?`<span class="fxs">${FX[k.fx.type].tag}</span>`:''}${(f.protect||{})[x.id]?'<span class="fxs">protected</span>':''}</button>`}).join('')}</div>
-  <ol class="order strip" aria-label="Turn order">${o.map(e=>`<li class="${e.key===c?'cur':''}${e.ally?'':' foe'}${e.out?' out':''}"><b>${e.init||'?'}</b>${esc(e.name)}</li>`).join('')}</ol>
+  <ol class="order strip" aria-label="Turn order, tap to jump">${o.map(e=>`<li class="${e.key===c?'cur':''}${e.ally?'':' foe'}${e.out?' out':''}" data-a="jump" data-x="${esc(e.key)}" role="button" tabindex="0"><b>${e.init||'?'}</b>${esc(e.name)}</li>`).join('')}</ol>
   <div class="row sp"><div><h2 style="margin:0">${esc(f.name)}</h2><span class="mute">Round ${f.round}${f.finale?` · waves in: ${f.waves.join(', ')}`:''}</span></div>
   <button data-a="end">${armed==='end'?'Tap again to end':'End fight'}</button></div>
   ${S.kids.some(k=>k.init==='')||(S.garvey.on&&S.garvey.init==='')?`<div class="banner"><span>Someone has no initiative yet (shown as ?), so they go last.</span><button data-a="tab" data-x="setup">Type it in Setup</button></div>`:''}
@@ -580,7 +590,7 @@ function render(){
   $('main').innerHTML=(others.size?'<div class="banner"><span>The DM page is also open in another window or tab. Close the extra one, or they can undo each other\'s changes.</span></div>':'')+(S.tab==='checks'?checkView():S.tab==='setup'?setupView():fightView());
   const f=S.fight,c=cur(),ft=$('foot');
   ft.hidden=!(f&&S.tab==='fight');
-  if(!ft.hidden)ft.innerHTML=`<div class="row sp"><span>Now: <b>${c?esc(c.name):'nobody'}</b> · round ${f.round}</span><button class="go big" data-a="next">Next turn</button></div>`;
+  if(!ft.hidden)ft.innerHTML=`<div class="row sp"><span>Now: <b>${c?esc(c.name):'nobody'}</b> · round ${f.round}</span><div class="row"><button data-a="prev">Previous turn</button><button class="go big" data-a="next">Next turn</button></div></div>`;
   $('sheet').innerHTML=sheetView()||peekView();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if((a==='close'||a==='unpeek')&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(a!=='end'&&a!=='reset'&&a!=='resetkeep')armed=null;save();render()});
