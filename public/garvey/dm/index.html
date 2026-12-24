@@ -158,7 +158,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const kd=id=>({...KIDS.find(k=>k.id===id),...S.kids.find(k=>k.id===id)});
 const up=()=>S.kids.filter(k=>k.hp>0).map(k=>kd(k.id));
 const who=id=>id==='garvey'?'Garvey':kd(id).name;
-let S,hist=[],sheet=null,armed=null,armT;const others=new Set();
+let S,hist=[],sheet=null,armed=null,armT,peekId=null;const others=new Set();
 
 const fresh=()=>({floor8:true,items:{},calc:{},tab:'fight',kids:KIDS.map(k=>({id:k.id,hp:k.max,init:''})),garvey:{on:false,init:''},fight:null,check:{kid:null,stat:null,diff:3,buddy:false,roll:null},d6:null});
 const MAPFX={down:'prone',slow:'slow',stuck:'stuck',weak:'weak'},DMFX={prone:'down',slow:'slow',stuck:'stuck',weak:'weak'};
@@ -387,7 +387,7 @@ const A={
   end:()=>{if(armed!=='end')return arm('end');snap();S.fight=null},
   reset:()=>{if(armed!=='reset')return arm('reset');snap();S=fresh()},
   resetkeep:()=>{if(armed!=='resetkeep')return arm('resetkeep');snap();const ki=S.kids.map(k=>[k.id,k.init]),gi=S.garvey.init,it=S.items;S=fresh();ki.forEach(([id,v])=>S.kids.find(k=>k.id===id).init=v);S.garvey.init=gi;S.items=it||{};S.tab='fight'},
-  next:()=>{snap();next();S.peek=null},
+  next:()=>{snap();next();peekId=null},
   near:x=>{const n=S.fight.near,i=n.indexOf(x);i<0?n.push(x):n.splice(i,1)},
   roll:x=>{snap();rollGroup(x)},
   swarm:()=>{snap();rollSwarm()},
@@ -427,7 +427,8 @@ const A={
     else if(how==='ok'){e.res='shrugged it off';log(`${who(e.id)} shrugs off being ${FX[t].tag}.`)}else{e.res=FX[t].tag;putFx(e.id,t)}},
   roar:x=>{const [i,id]=x.split('|'),l=S.fight.res.lines[+i];if(l.fx.list.length>1)return;l.fx.list.push({id,res:''})},
   clearfx:x=>{snap();S.kids.find(k=>k.id===x).fx=null},
-  peek:x=>{S.peek=S.peek===x||(cur()||{}).id===x?null:x},
+  peek:x=>{peekId=peekId===x||(cur()||{}).id===x?null:x},
+  unpeek:()=>{peekId=null},
   item:x=>{S.items=S.items||{};S.items[x]=!S.items[x];const c=cs(x);c.atk='';c.d=[]},
   atk:x=>{const [id,a]=x.split('|'),c=cs(id);c.atk=a;c.d=[];c.adj=[];c.done=''},
   die:x=>{const [id,i,v]=x.split('|'),c=cs(id);c.d[+i]=+v;c.done=''},
@@ -521,7 +522,7 @@ function fightView(){
   const f=S.fight;if(!f)return picker();
   const o=order(),c=f.turn&&f.turn.key,dw=dueWave();
   const ck=cur(),cid=ck&&ck.kind==='kid'?ck.id:null;
-  return`<div class="hpbar" role="list" aria-label="Kids' HP">${KIDS.map(x=>{const k=kd(x.id);return`<button role="listitem" class="hpc${k.hp<=0?' down':k.hp<=Math.ceil(k.max/3)?' low':''}${cid===x.id?' cur':''}${S.peek===x.id?' on':''}" data-a="peek" data-x="${x.id}"><span>${esc(k.name)}<span class="ini">${k.init?' · '+k.init:' · ?'}</span></span><b>${k.hp<=0?'down':k.hp+'/'+k.max}</b>${k.fx?`<span class="fxs">${FX[k.fx.type].tag}</span>`:''}${(f.protect||{})[x.id]?'<span class="fxs">protected</span>':''}</button>`}).join('')}</div>
+  return`<div class="hpbar" role="list" aria-label="Kids' HP">${KIDS.map(x=>{const k=kd(x.id);return`<button role="listitem" class="hpc${k.hp<=0?' down':k.hp<=Math.ceil(k.max/3)?' low':''}${cid===x.id?' cur':''}${peekId===x.id?' on':''}" data-a="peek" data-x="${x.id}"><span>${esc(k.name)}<span class="ini">${k.init?' · '+k.init:' · ?'}</span></span><b>${k.hp<=0?'down':k.hp+'/'+k.max}</b>${k.fx?`<span class="fxs">${FX[k.fx.type].tag}</span>`:''}${(f.protect||{})[x.id]?'<span class="fxs">protected</span>':''}</button>`}).join('')}</div>
   <ol class="order strip" aria-label="Turn order">${o.map(e=>`<li class="${e.key===c?'cur':''}${e.ally?'':' foe'}${e.out?' out':''}"><b>${e.init||'?'}</b>${esc(e.name)}</li>`).join('')}</ol>
   <div class="row sp"><div><h2 style="margin:0">${esc(f.name)}</h2><span class="mute">Round ${f.round}${f.finale?` · waves in: ${f.waves.join(', ')}`:''}</span></div>
   <button data-a="end">${armed==='end'?'Tap again to end':'End fight'}</button></div>
@@ -529,7 +530,6 @@ function fightView(){
   ${f.arena||(F.find(x=>x.id===f.id)||{}).arena?`<div class="news">${esc(f.arena||F.find(x=>x.id===f.id).arena)}</div>`:''}
   ${dw?`<div class="banner"><span>Wave ${dw.n} is due. ${dw.why} It comes in from both sides, ${WAVES[dw.n-1].feel==='hard'?4:7} tiles away.</span><button class="big" data-a="wave" data-x="${dw.n}">Bring in wave ${dw.n}</button></div>`:''}
   ${f.news?`<div class="news">${esc(f.news)}</div>`:''}
-  ${S.peek&&S.peek!==(cur()||{}).id?`<section class="card"><div class="row sp" style="margin-bottom:8px"><b>Looking at ${esc(who(S.peek))}</b><button data-a="peek" data-x="${S.peek}">Close</button></div><ul class="list">${kidCard(S.peek)}</ul></section>`:''}
   <div class="cols"><div style="display:grid;gap:16px;align-content:start">${nowCard(f)}</div><div style="display:grid;gap:16px;align-content:start">${monCard(f)}</div></div>
   <details class="card"><summary><b>Turn order, what happened, rests, reset</b></summary>
   <ol class="order" style="margin-top:10px">${o.map(e=>`<li class="${e.key===c?'cur':''}${e.ally?'':' foe'}${e.out?' out':''}"><b>${e.init||'?'}</b>${esc(e.name)}</li>`).join('')}</ol>
@@ -561,6 +561,10 @@ function setupView(){
   <input type="number" id="init-garvey" data-i="garvey" min="1" max="6" inputmode="numeric" value="${esc(S.garvey.init)}"></div></li></ul></section>
   <section class="card"><h2>Start over</h2><p class="mute small">If anything looks stuck, use one of these. Both work on this device only.</p><div class="row"><button data-a="resetkeep">${armed==='resetkeep'?'Tap again to reset':'Reset saved game, keep the rolls'}</button><button data-a="reset">${armed==='reset'?'Tap again to clear everything':'Clear everything, rolls too'}</button></div></section>`;
 }
+function peekView(){
+  if(!peekId||!S.fight||S.tab!=='fight'||peekId===(cur()||{}).id)return'';
+  return`<div class="sheet" data-a="unpeek"><div role="dialog" aria-label="${esc(who(peekId))}"><div class="row sp"><h2 style="margin:0">${esc(who(peekId))}</h2><button data-a="unpeek">Close</button></div><ul class="list">${kidCard(peekId)}</ul></div></div>`;
+}
 function sheetView(){
   if(!sheet||!S.fight)return'';const m=S.fight.mons.find(x=>x.u===sheet.u);if(!m||!m.hp){sheet=null;return''}
   const opts=[...KIDS.map(k=>[k.id,k.name]),...(S.garvey.on?[['garvey','Garvey']]:[])];
@@ -577,9 +581,9 @@ function render(){
   const f=S.fight,c=cur(),ft=$('foot');
   ft.hidden=!(f&&S.tab==='fight');
   if(!ft.hidden)ft.innerHTML=`<div class="row sp"><span>Now: <b>${c?esc(c.name):'nobody'}</b> · round ${f.round}</span><button class="go big" data-a="next">Next turn</button></div>`;
-  $('sheet').innerHTML=sheetView();
+  $('sheet').innerHTML=sheetView()||peekView();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='close'&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(a!=='end'&&a!=='reset'&&a!=='resetkeep')armed=null;save();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if((a==='close'||a==='unpeek')&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(a!=='end'&&a!=='reset'&&a!=='resetkeep')armed=null;save();render()});
 document.addEventListener('change',e=>{const ft=e.target.dataset.ft,ct=e.target.dataset.ct;
   if(ft){const f=S.fight;f.force=f.force||{};if(e.target.value)f.force[ft]=e.target.value;else delete f.force[ft];save();render();return}
   if(ct!==undefined){const f=S.fight,l=f.res&&f.res.lines[+ct],id=e.target.value;if(!l||!id||id===l.tgt)return;snap();
