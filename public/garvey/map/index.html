@@ -29,6 +29,15 @@ body.noui #show{display:block}
 .pc.drag{z-index:9;cursor:grabbing;transition:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}.pc.drag>svg{transform:scale(1.12)}
 .pc.down>svg{filter:grayscale(1) brightness(.75);opacity:.75;transform:rotate(-80deg) scale(.85)}
 .xo{position:absolute;inset:8%;width:84%;height:84%;pointer-events:none}
+.pc.big{width:calc(var(--t)*2);height:calc(var(--t)*2)}
+.pc .spr{position:absolute;left:4%;right:4%;bottom:8%;width:92%;height:92%;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55));z-index:1}
+.pc .base{position:absolute;left:10%;right:10%;bottom:3%;height:26%;border-radius:50%;background:rgba(0,0,0,.35);pointer-events:none}
+.pc.kid .base{background:radial-gradient(closest-side,rgba(0,0,0,.25),rgba(0,0,0,.25) 55%,transparent 56%),var(--c);box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.6)}
+.pc.mon .base{background:rgba(70,10,10,.55);box-shadow:0 0 0 2px #3a0e0e}
+.pc.boss .base{box-shadow:0 0 0 3px #b0122a}
+.pc.drag>.spr{transform:scale(1.12)}
+.pc.down>.spr{filter:grayscale(1) brightness(.75);opacity:.75;transform:rotate(-80deg) scale(.85)}
+.pc .hp,.pc .fx,.pc .cnt,.pc .nm{z-index:3}
 .nm{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);font-size:max(11px,calc(var(--t)*.15));font-weight:700;line-height:1.1;padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.6)}
 .nm.mn{background:#2a0e0a;color:#ffd8c8;font-size:max(10px,calc(var(--t)*.14))}
 .hp{position:absolute;left:50%;top:-7%;transform:translateX(-50%);font-size:max(12px,calc(var(--t)*.19));font-weight:700;background:#101418;color:#fff;border:2px solid #fff;border-radius:9px;padding:0 6px;line-height:1.15;pointer-events:none;z-index:2;box-shadow:0 2px 4px rgba(0,0,0,.6)}
@@ -48,7 +57,7 @@ button.on{background:var(--acc);color:#2a1600;border-color:#fff}button.ghost{bac
 .thumb{padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:12px;background:#000}.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.thumb span{padding:6px 8px;text-align:start}
 .thumb.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
 #adds .gridlist{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
-.add{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px}.add svg{width:64px;height:64px}
+.add{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px}.add svg,.add img{width:64px;height:64px;object-fit:contain}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:10px 16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.pc{transition:none}.hp.low{animation:none}}
@@ -272,6 +281,10 @@ const MT={critter:'Swarm',runt:'Goblin Runt',warrior:'Goblin Warrior',beetle:'Ro
  wolf:'Wolf',zombie:'Zombie',bear:'Cave bear',ogre:'Ogre',brute:'Zombie Brute',troll:'Frost Troll',witch:'Bog Witch',king:'Cave King'};
 const SHORT={critter:'Swarm',runt:'Runt',warrior:'Warrior',beetle:'Beetle',raccoon:'Raccoon',rcrab:'Crab',icrab:'Ice crab',goblin:'Goblin',decoy:'Goblin',wolf:'Wolf',zombie:'Zombie',bear:'Bear',ogre:'Ogre',brute:'Brute',troll:'Troll',witch:'Witch',king:'Cave King'};
 const BOSS={troll:1,witch:1,king:1,brute:1,bear:1};
+const BIG={troll:1,witch:1,king:1,brute:1,bear:1,ogre:1};
+const SPR={critter:'critter',runt:'goblin-runt',warrior:'goblin-warrior',beetle:'rock-beetle',raccoon:'raccoon-bandit',rcrab:'river-crab',icrab:'ice-crab',goblin:'goblin',decoy:'goblin',wolf:'wolf',zombie:'zombie',bear:'cave-bear',ogre:'ogre',brute:'zombie-brute',troll:'frost-troll',witch:'bog-witch',king:'cave-king'};
+const sz=p=>p.k=='mon'&&BIG[p.type]?2:1;
+const spr=n=>`<img class="spr" src="sprites/${n}.webp" alt="" draggable="false">`;
 
 // ---------- token art (100 x 100) ----------
 const ROLE_G={
@@ -409,10 +422,10 @@ function startBoard(f){const b={pieces:[],uid:0,seq:{},stage:0};
  f.mons.forEach(mm=>addMon(b,f,...mm));return b}
 function board(){const f=FID[S.fight];return S.boards[f.id]||(S.boards[f.id]=startBoard(f))}
 function terAt(f,x,y){const t=f.ter.find(t=>t[1]==x&&t[2]==y);return t?t[0]:'.'}
-function occupied(b,x,y,skip){return b.pieces.some(p=>p!==skip&&p.x==x&&p.y==y)}
+function occupied(b,x,y,skip){return b.pieces.some(p=>p!==skip&&x>=p.x&&x<p.x+sz(p)&&y>=p.y&&y<p.y+sz(p))}
 function nearFree(b,f,x,y){const seen=new Set,q=[[x,y]];while(q.length){const[a,c]=q.shift(),k=a+','+c;if(seen.has(k))continue;seen.add(k);
  if(a<0||c<0||a>=f.cols||c>=f.rows)continue;if(!BLOCK[terAt(f,a,c)]&&!occupied(b,a,c))return[a,c];q.push([a+1,c],[a-1,c],[a,c+1],[a,c-1])}return[x,y]}
-function addMon(b,f,type,x,y,n){const[a,c]=nearFree(b,f,x,y);const p={u:++b.uid,k:'mon',type,x:a,y:c};
+function addMon(b,f,type,x,y,n){let[a,c]=nearFree(b,f,x,y);if(BIG[type]){a=Math.min(a,f.cols-2);c=Math.min(c,f.rows-2)}const p={u:++b.uid,k:'mon',type,x:a,y:c};
  if(type=='critter')p.n=n||10;else p.num=b.seq[type]=(b.seq[type]||0)+1;b.pieces.push(p);return p}
 
 // ---- layout ----
@@ -430,10 +443,10 @@ function drawBoard(){const f=FID[S.fight],th=BGS.find(b=>b.id==S.bg)||BGS[0],lig
 function hpTag(id){const k=KID[id],hp=S.hp[id];return `<span class="hp${hp<k.max/3?' low':''}">${hp}/${k.max}</span>`}
 function fxTags(id){const fx=S.fx[id]||[];return fx.length?`<span class="fx">${fx.map(f=>`<i title="${FX.find(x=>x.id==f).n}" style="background:${FX_C[f]}"><svg viewBox="0 0 22 22">${FX_G[f]}</svg></i>`).join('')}</span>`:''}
 function pieceHTML(p){
- if(p.k=='kid'){const k=KID[p.id],down=p.down||S.hp[p.id]<=0;return `<div class="pc kid${down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y}">${hpTag(p.id)}${kidSVG(k)}${fxTags(p.id)}<b class="nm" style="background:${k.c};color:${k.dark?'#2a1e00':'#fff'}">${k.name}</b></div>`}
+ if(p.k=='kid'){const k=KID[p.id],down=p.down||S.hp[p.id]<=0;return `<div class="pc kid${down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};--c:${k.c}"><span class="base"></span>${spr(p.id)}${hpTag(p.id)}${fxTags(p.id)}<b class="nm" style="background:${k.c};color:${k.dark?'#2a1e00':'#fff'}">${k.name}</b></div>`}
  if(p.k=='garvey')return `<div class="pc gar${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y}">${garveySVG()}<b class="nm" style="background:#3f7a2a">Garvey</b></div>`;
  const nm=SHORT[p.type]+(p.type!='critter'&&board().seq[p.type]>1?' '+p.num:'');
- return `<div class="pc mon${BOSS[p.type]?' boss':''}${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y}">${monSVG(p.type)}${p.type=='critter'?`<span class="cnt">${p.n}</span>`:''}${p.down?'<svg class="xo" viewBox="0 0 100 100"><path d="M20 20L80 80M80 20L20 80" stroke="#e0102a" stroke-width="12" stroke-linecap="round"/></svg>':''}<b class="nm mn">${nm}</b></div>`}
+ return `<div class="pc mon${BOSS[p.type]?' boss':''}${BIG[p.type]?' big':''}${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y}"><span class="base"></span>${spr(SPR[p.type])}${p.type=='critter'?`<span class="cnt">${p.n}</span>`:''}${p.down?'<svg class="xo" viewBox="0 0 100 100"><path d="M20 20L80 80M80 20L20 80" stroke="#e0102a" stroke-width="12" stroke-linecap="round"/></svg>':''}<b class="nm mn">${nm}</b></div>`}
 function drawPieces(){const b=board();$('pieces').innerHTML=b.pieces.map(pieceHTML).join('')}
 
 function render(){const f=FID[S.fight];$('fight').value=f.id;document.body.classList.toggle('noui',!S.ui);
@@ -453,8 +466,9 @@ $('pieces').addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id)re
  if(!drag.moved&&Math.hypot(dx,dy)>6){drag.moved=true;drag.el.classList.add('drag')}if(drag.moved)drag.el.style.translate=`${dx}px ${dy}px`});
 function endDrag(e){if(!drag||e.pointerId!=drag.id)return;const{el,p,moved}=drag;drag=null;el.classList.remove('drag');el.style.translate='';
  if(!moved){openMenu(p,el);return}
- const f=FID[S.fight],r=$('board').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/tile),y=Math.floor((e.clientY-r.top)/tile);
- if(x>=0&&y>=0&&x<f.cols&&y<f.rows&&(x!=p.x||y!=p.y)){const other=board().pieces.find(q=>q!==p&&q.x==x&&q.y==y);if(other){other.x=p.x;other.y=p.y}p.x=x;p.y=y;save();snap()}
+ const f=FID[S.fight],r=$('board').getBoundingClientRect(),s2=sz(p),gx=(e.clientX-r.left)/tile-(s2-1)/2,gy=(e.clientY-r.top)/tile-(s2-1)/2;let x=Math.floor(gx),y=Math.floor(gy);
+ if(s2>1&&gx>=-1&&gy>=-1&&gx<f.cols&&gy<f.rows){x=Math.max(0,Math.min(f.cols-s2,x));y=Math.max(0,Math.min(f.rows-s2,y))}
+ if(x>=0&&y>=0&&x<f.cols&&y<f.rows&&(x!=p.x||y!=p.y)){const other=s2>1?null:board().pieces.find(q=>q!==p&&sz(q)==1&&q.x==x&&q.y==y);if(other){other.x=p.x;other.y=p.y}p.x=x;p.y=y;save();snap()}
  drawPieces()}
 $('pieces').addEventListener('pointerup',endDrag);$('pieces').addEventListener('pointercancel',e=>{if(drag){drag.el.classList.remove('drag');drag.el.style.translate='';drag=null}});
 function snap(){try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
@@ -486,9 +500,9 @@ $('bgbtn').onclick=()=>{const g=$('bggrid');if(!g.children.length)g.innerHTML=BG
  g.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('on',t.dataset.bg==S.bg));sheet('bgs',true)};
 $('bggrid').onclick=e=>{const t=e.target.closest('.thumb');if(!t)return;setBg(t.dataset.bg);sheet('bgs',false)};
 $('addbtn').onclick=()=>{const b=board(),on=new Set(b.pieces.filter(p=>p.k!='mon').map(p=>p.id));
- $('addgrid').innerHTML=KIDS.filter(k=>!on.has(k.id)).map(k=>`<button class="add" data-k="kid" data-id="${k.id}">${kidSVG(k)}<span>${k.name}</span></button>`).join('')+
+ $('addgrid').innerHTML=KIDS.filter(k=>!on.has(k.id)).map(k=>`<button class="add" data-k="kid" data-id="${k.id}"><img src="sprites/${k.id}.webp" alt="" width="64" height="64"><span>${k.name}</span></button>`).join('')+
   (on.has('garvey')?'':`<button class="add" data-k="garvey" data-id="garvey">${garveySVG()}<span>Garvey</span></button>`)+
-  Object.keys(MT).filter(t=>t!='decoy').map(t=>`<button class="add" data-k="mon" data-id="${t}">${monSVG(t)}<span>${MT[t]}</span></button>`).join('');sheet('adds',true)};
+  Object.keys(MT).filter(t=>t!='decoy').map(t=>`<button class="add" data-k="mon" data-id="${t}"><img src="sprites/${SPR[t]}.webp" alt="" width="64" height="64"><span>${MT[t]}</span></button>`).join('');sheet('adds',true)};
 $('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=FID[S.fight],b=board();
  if(t.dataset.k=='mon')addMon(b,f,t.dataset.id,f.cols-1,Math.floor(f.rows/2),10);
  else{const[x,y]=nearFree(b,f,0,Math.floor(f.rows/2));b.pieces.push({u:++b.uid,k:t.dataset.k,id:t.dataset.id,x,y})}
