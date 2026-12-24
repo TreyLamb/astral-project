@@ -157,7 +157,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const kd=id=>({...KIDS.find(k=>k.id===id),...S.kids.find(k=>k.id===id)});
 const up=()=>S.kids.filter(k=>k.hp>0).map(k=>kd(k.id));
 const who=id=>id==='garvey'?'Garvey':kd(id).name;
-let S,hist=[],sheet=null,armed=null,armT;
+let S,hist=[],sheet=null,armed=null,armT;const others=new Set();
 
 const fresh=()=>({floor8:true,items:{},calc:{},tab:'fight',kids:KIDS.map(k=>({id:k.id,hp:k.max,init:''})),garvey:{on:false,init:''},fight:null,check:{kid:null,stat:null,diff:3,buddy:false,roll:null},d6:null});
 const MAPFX={down:'prone',slow:'slow',stuck:'stuck',weak:'weak'},DMFX={prone:'down',slow:'slow',stuck:'stuck',weak:'weak'};
@@ -167,7 +167,7 @@ const shared=()=>{const f=S.fight,c=f&&cur();return{
   monsters:f?f.mons.map(m=>({u:m.u,type:m.type,name:mname(m),hp:m.hp,max:m.max,target:m.target,wave:m.wave,mapU:m.mapU||null})):[],
   critters:f?f.swarm.map(s=>({wave:s.wave,n:s.n})):[]}};
 const IKEY='garvey-inits-v1';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(IKEY,JSON.stringify({kids:Object.fromEntries(S.kids.map(k=>[k.id,k.init])),garvey:S.garvey.init}))}catch(e){}window.GarveySync?.publish(shared())};
+const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(IKEY,JSON.stringify({kids:Object.fromEntries(S.kids.map(k=>[k.id,k.init])),garvey:S.garvey.init}))}catch(e){}window.GarveySync?.publish(shared())};
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()};
 const log=t=>{S.fight.log.unshift(`R${S.fight.round}: ${t}`);S.fight.log.length=Math.min(S.fight.log.length,40)};
 
@@ -335,8 +335,10 @@ function applyHits(k,r){
   if(r.use)r.use();
   return out.join(', ');
 }
+function okT(t){const f=S.fight;if(!f||!t)return false;if(isSw(t)){const s=f.swarm.find(x=>x.wave===+t.slice(2));return!!(s&&s.n>0)}const m=f.mons.find(x=>x.u===+t.slice(2));return!!(m&&m.hp>0)}
 function kidCard(kid){
   const k=kd(kid),c=cs(kid),f=S.fight,has=!!(S.items||{})[kid],now=f&&f.turn&&f.turn.key==='k:'+kid;
+  if(f)for(const fl of ['t1','t2','tsSw','cat','mt','ot'])if(c[fl]&&!okT(c[fl]))c[fl]='';
   const pct=Math.round(k.hp/k.max*100),low=k.hp<=Math.ceil(k.max/3);
   const l=atkList(k),{a,labels,r}=calcRes(k);
   const mv=MOVE[kid];
@@ -382,6 +384,7 @@ const A={
   start:x=>{snap();start(x)},
   end:()=>{if(armed!=='end')return arm('end');snap();S.fight=null},
   reset:()=>{if(armed!=='reset')return arm('reset');snap();S=fresh()},
+  resetkeep:()=>{if(armed!=='resetkeep')return arm('resetkeep');snap();const ki=S.kids.map(k=>[k.id,k.init]),gi=S.garvey.init,it=S.items;S=fresh();ki.forEach(([id,v])=>S.kids.find(k=>k.id===id).init=v);S.garvey.init=gi;S.items=it||{};S.tab='fight'},
   next:()=>{snap();next();S.peek=null},
   near:x=>{const n=S.fight.near,i=n.indexOf(x);i<0?n.push(x):n.splice(i,1)},
   roll:x=>{snap();rollGroup(x)},
@@ -524,10 +527,10 @@ function fightView(){
   ${f.news?`<div class="news">${esc(f.news)}</div>`:''}
   ${S.peek&&S.peek!==(cur()||{}).id?`<section class="card"><div class="row sp" style="margin-bottom:8px"><b>Looking at ${esc(who(S.peek))}</b><button data-a="peek" data-x="${S.peek}">Close</button></div><ul class="list">${kidCard(S.peek)}</ul></section>`:''}
   <div class="cols"><div style="display:grid;gap:16px;align-content:start">${nowCard(f)}</div><div style="display:grid;gap:16px;align-content:start">${monCard(f)}</div></div>
-  <details class="card"><summary><b>Turn order, what happened, rests</b></summary>
+  <details class="card"><summary><b>Turn order, what happened, rests, reset</b></summary>
   <ol class="order" style="margin-top:10px">${o.map(e=>`<li class="${e.key===c?'cur':''}${e.ally?'':' foe'}${e.out?' out':''}"><b>${e.init||'?'}</b>${esc(e.name)}</li>`).join('')}</ol>
-  <p class="mute small">Kids win ties. Knocked-down kids are skipped.</p>
-  <div class="row"><button data-a="rest">Short rest +4</button><button data-a="full">Garvey's roar: all full</button></div>
+  <p class="mute small">Kids win ties with monsters. Kids who tie each other go oldest first. Knocked-down kids are skipped.</p>
+  <div class="row"><button data-a="rest">Short rest +4</button><button data-a="full">Garvey's roar: all full</button><button data-a="resetkeep">${armed==='resetkeep'?'Tap again to reset':'Reset saved game, keep the rolls'}</button></div>
   <ul class="log" style="margin-top:10px">${f.log.slice(0,12).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`;
 }
 function checkView(){
@@ -552,7 +555,7 @@ function setupView(){
   <li class="item"><label for="init-garvey"><b>Garvey</b> <span class="mute small">rolls his own d6 when he joins</span></label><div class="row">
   <button class="chip${S.garvey.on?' on':''}" data-a="gon" aria-pressed="${S.garvey.on}">${S.garvey.on?'With the kids':'Not joined yet'}</button>
   <input type="number" id="init-garvey" data-i="garvey" min="1" max="6" inputmode="numeric" value="${esc(S.garvey.init)}"></div></li></ul></section>
-  <section class="card"><h2>Start over</h2><p class="mute small">Clears every roll, HP and fight on this device.</p><button data-a="reset">${armed==='reset'?'Tap again to clear everything':'Reset the game'}</button></section>`;
+  <section class="card"><h2>Start over</h2><p class="mute small">If anything looks stuck, use one of these. Both work on this device only.</p><div class="row"><button data-a="resetkeep">${armed==='resetkeep'?'Tap again to reset':'Reset saved game, keep the rolls'}</button><button data-a="reset">${armed==='reset'?'Tap again to clear everything':'Clear everything, rolls too'}</button></div></section>`;
 }
 function sheetView(){
   if(!sheet||!S.fight)return'';const m=S.fight.mons.find(x=>x.u===sheet.u);if(!m||!m.hp){sheet=null;return''}
@@ -566,13 +569,13 @@ function sheetView(){
 function render(){
   $('tabs').innerHTML=[['fight','Fight'],['checks','Checks'],['setup','Setup']].map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-x="${k}" aria-pressed="${S.tab===k}">${n}</button>`).join('');
   $('hbtns').innerHTML=`${hist.length?'<button data-a="undo">Undo</button>':''}<button class="hd6" data-a="hd6">Hidden d6${S.d6?`: <b>${S.d6}</b> ${S.d6>=4?'hits':'misses'}`:''}</button>`;
-  $('main').innerHTML=S.tab==='checks'?checkView():S.tab==='setup'?setupView():fightView();
+  $('main').innerHTML=(others.size?'<div class="banner"><span>The DM page is also open in another window or tab. Close the extra one, or they can undo each other\'s changes.</span></div>':'')+(S.tab==='checks'?checkView():S.tab==='setup'?setupView():fightView());
   const f=S.fight,c=cur(),ft=$('foot');
   ft.hidden=!(f&&S.tab==='fight');
   if(!ft.hidden)ft.innerHTML=`<div class="row sp"><span>Now: <b>${c?esc(c.name):'nobody'}</b> · round ${f.round}</span><button class="go big" data-a="next">Next turn</button></div>`;
   $('sheet').innerHTML=sheetView();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='close'&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(a!=='end'&&a!=='reset')armed=null;save();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='close'&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(a!=='end'&&a!=='reset'&&a!=='resetkeep')armed=null;save();render()});
 document.addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;const [id,fl]=c.split('|');cs(id)[fl]=e.target.value;if(fl==='t1')cs(id).adj=[];save();render()});
 document.addEventListener('input',e=>{const i=e.target.dataset.i;if(!i)return;const v=e.target.value===''?'':String(Math.max(1,Math.min(6,+e.target.value)));if(i==='garvey')S.garvey.init=v;else S.kids.find(k=>k.id===i).init=v;save()});
 function boot(d){
@@ -582,7 +585,12 @@ function boot(d){
   window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n&&n.kids){S=n;render()}}catch(x){}});
+const fresher=()=>{try{const n=JSON.parse(localStorage.getItem(KEY));if(n&&n.kids&&(n.at||0)>(S.at||0)){S=n;render()}}catch(x){}};
+addEventListener('storage',e=>{if(e.key===KEY)fresher()});
+addEventListener('focus',fresher);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()});
+{const me=Math.random().toString(36).slice(2);let dc=null;try{dc=new BroadcastChannel('garvey-dm')}catch(e){}
+ if(dc){dc.onmessage=e=>{const d=e.data||{};if(d.from===me)return;if(d.hi){others.add(d.hi);dc.postMessage({here:me,from:me});render()}else if(d.here){others.add(d.here);render()}else if(d.bye){others.delete(d.bye);render()}};
+  dc.postMessage({hi:me,from:me});addEventListener('pagehide',()=>dc.postMessage({bye:me,from:me}))}}
 window.GarveySync?.on(m=>{
   if(!S||!m||!m.kids)return;let ch=false;const before=JSON.stringify(S);
   const f=S.fight;

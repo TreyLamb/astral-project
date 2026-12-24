@@ -412,12 +412,12 @@ let bc=null;try{bc=new BroadcastChannel('garvey')}catch(e){}
 function readShared(){try{const s=JSON.parse(localStorage.getItem(SHARED));if(s&&s.kids)return s.kids}catch(e){}
  try{const d=JSON.parse(localStorage.getItem(DMKEY));if(d&&Array.isArray(d.kids))return Object.fromEntries(d.kids.map(k=>[k.id,{hp:k.hp,fx:k.fx||[]}]))}catch(e){}return null}
 function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
-function shareKids(){const kids=Object.fromEntries(KIDS.map(k=>[k.id,{hp:S.hp[k.id],fx:S.fx[k.id]||[]}]));
+function shareKids(only){const ids=only||KIDS.map(k=>k.id),kids=Object.fromEntries(ids.map(id=>[id,{hp:S.hp[id],fx:S.fx[id]||[]}]));
  const extra=S.fight=='blank'?{fight:'custom',mons:board().pieces.filter(p=>p.k=='mon').map(p=>({u:p.u,type:p.type,n:p.type=='critter'?p.n:1}))}:{fight:S.fight};
- try{localStorage.setItem(SHARED,JSON.stringify({kids,...extra,from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,...extra,from:'map'})}catch(e){}}
+ try{const old=JSON.parse(localStorage.getItem(SHARED)||'{}');localStorage.setItem(SHARED,JSON.stringify({...old,...extra,kids:{...(old.kids||{}),...kids},from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,...extra,from:'map'})}catch(e){}}
 addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());save();drawPieces()}});
 bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);save();drawPieces();
- if(e.data.fight&&e.data.fight.id=='custom'&&S.fight=='blank'){const want=board().pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>p.u).sort().join(),have=(e.data.monsters||[]).filter(m=>m.mapU).map(m=>m.mapU).sort().join();if(want!==have)shareKids()}}});
+ if(e.data.fight&&e.data.fight.id=='custom'&&S.fight=='blank'){const want=board().pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>p.u).sort().join(),have=(e.data.monsters||[]).filter(m=>m.mapU).map(m=>m.mapU).sort().join();if(want!==have)shareKids([])}}});
 
 // ---- boards ----
 function startBoard(f){const b={pieces:[],uid:0,seq:{},stage:0};
@@ -491,12 +491,12 @@ function openMenu(p,el){menuP=p;const mu=$('menu');let h='';
  let x=r.right+8,y=r.top;if(x+mw>innerWidth-8)x=r.left-mw-8;if(x<8)x=8;if(y+mh>innerHeight-8)y=innerHeight-mh-8;mu.style.left=x+'px';mu.style.top=Math.max(8,y)+'px'}
 function closeMenu(){$('menu').hidden=true;menuP=null}
 $('menu').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!menuP)return;const p=menuP,b=board();
- if(a.startsWith('hp')){S.hp[p.id]=Math.max(0,Math.min(KID[p.id].max,S.hp[p.id]+(+a.slice(2))));if(S.hp[p.id]>0)p.down=false;shareKids()}
- else if(a=='full'){S.hp[p.id]=KID[p.id].max;p.down=false;shareKids()}
- else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];shareKids()}
- else if(a.startsWith('n')){p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true;shareKids()}
+ if(a.startsWith('hp')){S.hp[p.id]=Math.max(0,Math.min(KID[p.id].max,S.hp[p.id]+(+a.slice(2))));if(S.hp[p.id]>0)p.down=false;shareKids([p.id])}
+ else if(a=='full'){S.hp[p.id]=KID[p.id].max;p.down=false;shareKids([p.id])}
+ else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];shareKids([p.id])}
+ else if(a.startsWith('n')){p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true;shareKids([])}
  else if(a=='down')p.down=!p.down;
- else if(a=='del'){b.pieces=b.pieces.filter(q=>q!==p);save();if(p.k=='mon')shareKids();drawPieces();closeMenu();return}
+ else if(a=='del'){b.pieces=b.pieces.filter(q=>q!==p);save();if(p.k=='mon')shareKids([]);drawPieces();closeMenu();return}
  save();snap();drawPieces();const el=$('pieces').querySelector(`[data-u="${p.u}"]`);el?openMenu(p,el):closeMenu()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.pc'))closeMenu()});
 
@@ -512,11 +512,11 @@ $('addbtn').onclick=()=>{const b=board(),on=new Set(b.pieces.filter(p=>p.k!='mon
 $('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=FID[S.fight],b=board();
  if(t.dataset.k=='mon')addMon(b,f,t.dataset.id,f.cols-1,Math.floor(f.rows/2),10);
  else{const[x,y]=nearFree(b,f,0,Math.floor(f.rows/2));b.pieces.push({u:++b.uid,k:t.dataset.k,id:t.dataset.id,x,y})}
- save();if(t.dataset.k=='mon')shareKids();drawPieces();sheet('adds',false)};
+ save();if(t.dataset.k=='mon')shareKids([]);drawPieces();sheet('adds',false)};
 document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>sheet('',false));
 
 $('fight').innerHTML=[...new Set(FIGHTS.map(f=>f.g))].map(g=>`<optgroup label="${g}">${FIGHTS.filter(f=>f.g==g).map(f=>`<option value="${f.id}">${f.name}</option>`).join('')}</optgroup>`).join('');
-$('fight').onchange=e=>{S.fight=e.target.value;save();closeMenu();render();shareKids()};
+$('fight').onchange=e=>{S.fight=e.target.value;save();closeMenu();render();shareKids([])};
 for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
 $('next').onclick=()=>{const f=FID[S.fight],b=board(),st=(f.stages||[])[b.stage];if(!st)return;st.forEach(mm=>addMon(b,f,...mm));b.stage++;save();render()};
 $('reset').onclick=()=>{if($('reset').dataset.sure){delete S.boards[S.fight];delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
