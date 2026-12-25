@@ -414,12 +414,13 @@ let bc=null;try{bc=new BroadcastChannel('garvey')}catch(e){}
 function readShared(){try{const s=JSON.parse(localStorage.getItem(SHARED));if(s&&s.kids)return s.kids}catch(e){}
  try{const d=JSON.parse(localStorage.getItem(DMKEY));if(d&&Array.isArray(d.kids))return Object.fromEntries(d.kids.map(k=>[k.id,{hp:k.hp,fx:k.fx||[]}]))}catch(e){}return null}
 function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.max=='number'&&k.max>=1){KID[id].max=k.max;S.max=S.max||{};S.max[id]=k.max}if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
-function shareKids(only){const ids=only||KIDS.map(k=>k.id),kids=Object.fromEntries(ids.map(id=>[id,{hp:S.hp[id],fx:S.fx[id]||[]}]));
- const ms=board().pieces.filter(p=>p.k=='mon').map(p=>({u:p.u,type:p.type,n:p.type=='critter'?p.n:1,dmU:p.dmU||null,dmW:p.dmW??null,down:!!p.down})),sid=board().sid||null,extra=S.fight=='blank'?{fight:'custom',mons:ms,sid}:{fight:S.fight,mons:ms,sid};
- try{const old=JSON.parse(localStorage.getItem(SHARED)||'{}');localStorage.setItem(SHARED,JSON.stringify({...old,...extra,kids:{...(old.kids||{}),...Object.fromEntries(Object.entries(kids).map(([id,v])=>[id,{...((old.kids||{})[id]||{}),...v}]))},from:'map',t:Date.now()}))}catch(e){}try{bc&&bc.postMessage({type:'kids',kids,...extra,from:'map'})}catch(e){}}
+const QKEY='garvey-mapq-v1';let lastEv=0;
+function sendEv(list){if(!list.length)return;const sid=board().sid||null,fight=S.fight;const evs=list.map(e=>{lastEv=Math.max(Date.now()*100,lastEv+1);return{...e,id:lastEv,sid,fight}});
+ try{const q=JSON.parse(localStorage.getItem(QKEY)||'[]');for(const e of q)lastEv=Math.max(lastEv,e.id);localStorage.setItem(QKEY,JSON.stringify(q.concat(evs).slice(-300)))}catch(x){}
+ try{bc&&bc.postMessage({type:'ev',evs,from:'map'})}catch(x){}}
 addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());let s=null;try{s=JSON.parse(localStorage.getItem(SHARED))}catch(x){}const ch=s&&s.from=='dm'&&takeFight(s);save();ch?render():drawPieces()}});
 bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);const ch=takeFight(e.data);save();ch?render():drawPieces();
- if(e.data.fight&&e.data.fight.id=='custom'&&S.fight=='blank'){const want=board().pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>p.u).sort().join(),have=(e.data.monsters||[]).filter(m=>m.mapU).map(m=>m.mapU).sort().join();if(want!==have)shareKids([])}}});
+ }});
 
 // ---- boards ----
 function startBoard(f,dm){const b={pieces:[],uid:0,seq:{},stage:0};if(dm){b.dm=1;b.used=[];b.gone=[]}
@@ -431,6 +432,8 @@ function spot(b,f,type){const pool=[...f.mons,...(f.stages||[]).flat()];b.used=b
 // follow the DM page: new fight -> this board; DM monsters and critters -> pieces; kills -> down
 function takeFight(d){if(!d||!d.fight||!d.fight.id)return false;const mid=DM2MAP[d.fight.id];if(!mid||!FID[mid])return false;let ch=false;
  if(d.fight.sid&&d.fight.sid!==S.dmSid){S.dmSid=d.fight.sid;if(mid!='blank')S.boards[mid]=startBoard(FID[mid],true);(S.boards[mid]||(S.boards[mid]=startBoard(FID[mid]))).sid=d.fight.sid;if(S.fight!=mid){S.fight=mid;setBg(FID[mid].bg)}closeMenu();ch=true}
+ if(ch&&mid=='blank'){const b=board();b.pieces=b.pieces.filter(p=>!(p.k=='mon'&&p.down));b.pieces.forEach(p=>{delete p.dmU;delete p.dmW;delete p.nm});
+  const evs=b.pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>({e:'add',type:p.type,mu:p.u})),n=b.pieces.filter(p=>p.type=='critter').reduce((a,p)=>a+p.n,0);if(n)evs.push({e:'crit',w:0,d:n});sendEv(evs);return ch}
  if(S.fight!=mid)return ch;const f=FID[mid],b=board(),mons=d.monsters||[],crit=d.critters||[];if(!b.sid&&(b.dm||mid=='blank')){b.sid=d.fight.sid;ch=true}
  for(const x of mons){if(x.type=='critter')continue;let p=b.pieces.find(q=>q.dmU===x.u)||(x.mapU&&b.pieces.find(q=>q.u===x.mapU&&q.k=='mon'));
   if(!p){if((b.gone||[]).includes(x.u)||!b.dm&&mid!='blank')continue;const[sx,sy]=spot(b,f,x.type);p=addMon(b,f,x.type,sx,sy);ch=true}
@@ -504,17 +507,18 @@ function openMenu(p,el){menuP=p;const mu=$('menu');let h='';
   FX.map(f=>`<button data-a="fx:${f.id}" class="${(S.fx[p.id]||[]).includes(f.id)?'on':''}">${f.n}</button>`).join('')+`</div><div class="row"><button data-a="del" class="ghost">Take off board</button></div>`}
  else if(p.k=='garvey')h=`<h3>Garvey</h3><div class="row"><button data-a="down">${p.down?'Back up':'Mark down'}</button><button data-a="del" class="ghost">Take off board</button></div>`;
  else{h=`<h3>${p.type=='critter'?'Swarm':MT[p.type]+(board().seq[p.type]>1?' '+p.num:'')}</h3>`;if(p.type=='critter')h+=`<div class="row"><button data-a="n-1">−1</button><button data-a="n-5">−5</button><button data-a="n+1">+1</button><button data-a="n+5">+5</button></div>`;
-  h+=`<div class="row"><button data-a="down">${p.down?'Back up':'Mark down'}</button><button data-a="del" class="ghost">Remove</button></div>`}
+  h+=`<div class="row">${p.type=='critter'?'':`<button data-a="down">${p.down?'Back up':'Mark down'}</button>`}<button data-a="del" class="ghost">Remove</button></div>`}
  mu.innerHTML=h;mu.hidden=false;const r=el.getBoundingClientRect(),mw=mu.offsetWidth,mh=mu.offsetHeight;
  let x=r.right+8,y=r.top;if(x+mw>innerWidth-8)x=r.left-mw-8;if(x<8)x=8;if(y+mh>innerHeight-8)y=innerHeight-mh-8;mu.style.left=x+'px';mu.style.top=Math.max(8,y)+'px'}
 function closeMenu(){$('menu').hidden=true;menuP=null}
 $('menu').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!menuP)return;const p=menuP,b=board();
- if(a.startsWith('hp')){S.hp[p.id]=Math.max(0,Math.min(KID[p.id].max,S.hp[p.id]+(+a.slice(2))));if(S.hp[p.id]>0)p.down=false;shareKids([p.id])}
- else if(a=='full'){S.hp[p.id]=KID[p.id].max;p.down=false;shareKids([p.id])}
- else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];shareKids([p.id])}
- else if(a.startsWith('n')){p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true;shareKids([])}
- else if(a=='down'){p.down=!p.down;if(p.k=='mon')shareKids([])}
- else if(a=='del'){if(p.dmU)(b.gone=b.gone||[]).push(p.dmU);if(p.dmW!=null)(b.gone=b.gone||[]).push('w'+p.dmW);b.pieces=b.pieces.filter(q=>q!==p);save();if(p.k=='mon')shareKids([]);drawPieces();closeMenu();return}
+ if(a.startsWith('hp')){const was=S.hp[p.id];S.hp[p.id]=Math.max(0,Math.min(KID[p.id].max,S.hp[p.id]+(+a.slice(2))));if(S.hp[p.id]>0)p.down=false;sendEv([{e:'hp',kid:p.id,d:S.hp[p.id]-was}])}
+ else if(a=='full'){const was=S.hp[p.id];S.hp[p.id]=KID[p.id].max;p.down=false;sendEv([{e:'hp',kid:p.id,d:S.hp[p.id]-was}])}
+ else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];sendEv([{e:'fx',kid:p.id,fx:S.fx[p.id]}])}
+ else if(a.startsWith('n')){const was=p.n;p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true;if(p.dmW!=null||S.fight=='blank')sendEv([{e:'crit',w:p.dmW??0,d:p.n-was}])}
+ else if(a=='down'){p.down=!p.down;if(p.k=='mon'&&(p.dmU||S.fight=='blank'))sendEv([{e:'down',u:p.dmU||null,mu:p.u,on:p.down}])}
+ else if(a=='del'){if(p.dmU)(b.gone=b.gone||[]).push(p.dmU);if(p.dmW!=null)(b.gone=b.gone||[]).push('w'+p.dmW);b.pieces=b.pieces.filter(q=>q!==p);save();
+  if(p.k=='mon'&&S.fight=='blank')sendEv([p.type=='critter'?{e:'crit',w:0,d:-p.n}:{e:'del',u:p.dmU||null,mu:p.u}]);drawPieces();closeMenu();return}
  save();snap();drawPieces();const el=$('pieces').querySelector(`[data-u="${p.u}"]`);el?openMenu(p,el):closeMenu()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.pc'))closeMenu()});
 
@@ -530,17 +534,17 @@ $('addbtn').onclick=()=>{const b=board(),on=new Set(b.pieces.filter(p=>p.k!='mon
 $('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=FID[S.fight],b=board();
  if(t.dataset.k=='mon')addMon(b,f,t.dataset.id,f.cols-1,Math.floor(f.rows/2),10);
  else{const[x,y]=nearFree(b,f,0,Math.floor(f.rows/2));b.pieces.push({u:++b.uid,k:t.dataset.k,id:t.dataset.id,x,y})}
- save();if(t.dataset.k=='mon')shareKids([]);drawPieces();sheet('adds',false)};
+ save();if(t.dataset.k=='mon'&&S.fight=='blank'){const p=b.pieces[b.pieces.length-1];sendEv([p.type=='critter'?{e:'crit',w:0,d:p.n}:{e:'add',type:p.type,mu:p.u}])}drawPieces();sheet('adds',false)};
 document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>sheet('',false));
 
 $('fight').innerHTML=[...new Set(FIGHTS.map(f=>f.g))].map(g=>`<optgroup label="${g}">${FIGHTS.filter(f=>f.g==g).map(f=>`<option value="${f.id}">${f.name}</option>`).join('')}</optgroup>`).join('');
-$('fight').onchange=e=>{S.fight=e.target.value;setBg(FID[S.fight].bg);save();closeMenu();render();shareKids([])};
+$('fight').onchange=e=>{S.fight=e.target.value;setBg(FID[S.fight].bg);save();closeMenu();render()};
 for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
 $('next').onclick=()=>{const f=FID[S.fight],b=board(),st=(f.stages||[])[b.stage];if(!st)return;st.forEach(mm=>addMon(b,f,...mm));b.stage++;save();render()};
 $('reset').onclick=()=>{if($('reset').dataset.sure){const wasDm=S.boards[S.fight]&&S.boards[S.fight].dm;delete S.boards[S.fight];if(wasDm){S.boards[S.fight]=startBoard(FID[S.fight],true);S.boards[S.fight].sid=S.dmSid;try{const s0=JSON.parse(localStorage.getItem(SHARED));if(s0&&s0.from=='dm')takeFight(s0)}catch(x){}}delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
  else{$('reset').dataset.sure=1;$('reset').textContent='Tap again to reset';setTimeout(()=>{delete $('reset').dataset.sure;$('reset').textContent='Reset fight'},3000)}};
-$('heal').onclick=()=>{KIDS.forEach(k=>S.hp[k.id]=k.max);board().pieces.forEach(p=>{if(p.k=='kid')p.down=false});shareKids();save();drawPieces();toast('Every kid is back to full HP')};
-$('clearfx').onclick=()=>{S.fx={};shareKids();save();drawPieces()};
+$('heal').onclick=()=>{const evs=KIDS.map(k=>({e:'hp',kid:k.id,d:k.max-S.hp[k.id]})).filter(e=>e.d);KIDS.forEach(k=>S.hp[k.id]=k.max);board().pieces.forEach(p=>{if(p.k=='kid')p.down=false});sendEv(evs);save();drawPieces();toast('Every kid is back to full HP')};
+$('clearfx').onclick=()=>{const evs=KIDS.filter(k=>(S.fx[k.id]||[]).length).map(k=>({e:'fx',kid:k.id,fx:[]}));S.fx={};sendEv(evs);save();drawPieces()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Full screen is blocked here. Press F11 instead.')}};
 $('hide').onclick=()=>{S.ui=false;save();render()};$('show').onclick=()=>{S.ui=true;save();render()};
 addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.key=='h'||e.key=='H'){S.ui=!S.ui;save();render()}if(e.key=='Escape'){closeMenu();sheet('',false)}});
