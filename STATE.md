@@ -6,7 +6,8 @@ built on top of `claude/project-thread-op6ggf`. The plan lives in the project's 
 `astral-refactor/PLAN.md` (multiproject-plan channel). Next: phase 1, lazy-loaded routes.
 
 ## Active work
-- #4 refactor, phase 0: Protected section and test, this file and `PROJECT.md`, `.vercelignore`, `knip.json`.
+- #4 refactor, phase 0 done: Protected section and test, this file and `PROJECT.md`, `knip.json`. A `.vercelignore`
+  made the Vercel preview fail and was taken out; it needs the Vercel build log before it comes back.
 - Waiting for the next combined astral merge: `claude/project-thread-op6ggf` (CLAUDE.md trims),
   `claude/project-thread-ncn0i3` (EFT data docs), and this branch.
 
