@@ -35,7 +35,6 @@ export const SITE_LINKS = [
   { to: '/signal-lost',            name: 'Signal Lost',      desc: 'keep the station alive by typing',  icon: '📡', bg: '#020a0f', accent: '#00ff88', rgb: '0,255,136'    },
   { to: '/code-trials',            name: 'Code Trials',      desc: 'learn python by writing code',      icon: '🐍', bg: '#050d16', accent: '#38bdf8', rgb: '56,189,248'   },
   { to: '/daily-idiom',            name: 'Daily Chéngyǔ',    desc: 'new chinese idiom every day',       icon: '📖', bg: '#160404', accent: '#f87171', rgb: '248,113,113'  },
-  { to: '/lexicon',                name: 'The Lexicon',      desc: 'vocabulary study tool',             icon: '🔤', bg: '#090d14', accent: '#94a3b8', rgb: '148,163,184'  },
   { to: '/VV',                     name: 'Vocab Vault',      desc: 'multi-language vocab & quiz review', icon: '🗃️', bg: '#140a1f', accent: '#c084fc', rgb: '192,132,252' },
   { to: '/listen',                 name: 'Listen',           desc: 'read a copied chat reply aloud',    icon: '🎧', bg: '#0d1219', accent: '#5eb8ff', rgb: '94,184,255'   },
   { to: '/shelfdb',                name: 'ShelfDB',          desc: 'local store prices & price history', icon: '🛒', bg: '#0c120e', accent: '#4ade80', rgb: '74,222,128'   },

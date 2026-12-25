@@ -143,7 +143,7 @@ canonical casing. Legacy paths redirect the same way. Both live in
 | `/` | Home.jsx | Tile grid, user-configurable (see below) |
 | `/daily-idiom` | DailyIdiom.jsx | Pulls from public/chinese-idioms data |
 | `/daily-idiom-widget` | DailyIdiomWidget.jsx | |
-| `/lexicon` | Lexicon.jsx | Word study tool |
+| `/VV/lexicon` | vocabVault/Lexicon.jsx | Word sort, part of Vocab Vault (was `/lexicon`) |
 | `/google-photos` | GooglePhotos.jsx | |
 | `/mymdb/*` | mymdb/MymdbApp.jsx | Movie/book library |
 | `/MFT/*` | fitnesstracker/FitnessTrackerApp.jsx | was `/fitness-tracker`. `/MFT/schedule` is the recurring class week, transcribed from `G:\My Drive\SupplementalCourseDocs\ClassSchedule_2026Fall22.xlsx` ("Template" sheet) and laid out to match it — see `FitnessTrackerPlan.md` Phase 11. The calendar's right rail also reads TKB's `canvasSchedule.json` directly. |

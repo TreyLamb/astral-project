@@ -32,7 +32,7 @@ export const PREFIXES = {
   '/stashmap': ['stashmap_'],
   '/league-build': ['league_build_'],
   '/timer-tool': ['astral_timer_tool_'],
-  '/lexicon': ['lexicon_'],
+  '/VV/lexicon': ['lexicon_'],
   '/daily-idiom': ['chineseIdiom'],
   '/planning-sheet': ['planningTool.'],
   '/antiquityquest': ['aq_'],

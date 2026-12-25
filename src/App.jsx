@@ -8,7 +8,7 @@ import Home from './pages/Home';
 import DailyIdiom from './pages/DailyIdiom';
 import DailyIdiomWidget from './pages/DailyIdiomWidget';
 import ScheduleWidget from './pages/ScheduleWidget';
-import Lexicon from './pages/Lexicon';
+import Lexicon from './pages/vocabVault/Lexicon';
 import QATracker from './pages/QATracker';
 import RSMarket from './pages/RSMarket';
 import GooglePhotos from './pages/GooglePhotos';
@@ -63,7 +63,6 @@ function App() {
             <Route path="/daily-idiom" element={<DailyIdiom />} />
             <Route path="/daily-idiom-widget" element={<DailyIdiomWidget />} />
             <Route path="/schedule-widget" element={<ScheduleWidget />} />
-            <Route path="/lexicon" element={<Lexicon />} />
             <Route path="/google-photos" element={<GooglePhotos />} />
             <Route path="/mymdb/*"       element={<MymdbApp />} />
             <Route path="/gitmon/*"     element={<GitmonApp />} />
@@ -90,6 +89,8 @@ function App() {
                 address bar showing whatever casing was typed. Falling through
                 to RouteFallback instead redirects to the canonical /MFT. */}
             <Route path="/MFT/*" caseSensitive element={<FitnessTrackerApp />} />
+            {/* The Lexicon word sort is part of Vocab Vault but keeps its own full-screen page. */}
+            <Route path="/VV/lexicon" caseSensitive element={<Lexicon />} />
             <Route path="/VV/*" caseSensitive element={<VocabVaultApp />} />
             <Route path="/TKB/*" caseSensitive element={<SiteGate><TkbApp /></SiteGate>} />
             <Route path="/DLAB/*" caseSensitive element={<DlabApp />} />

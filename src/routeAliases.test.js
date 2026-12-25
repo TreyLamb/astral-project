@@ -8,6 +8,7 @@ describe('renamed pages keep their old addresses working', () => {
     ['/planning-tool', '/planning-sheet'],
     ['/POGO-ACCS/megas', '/POGO-RAIDS/megas'],
     ['/pogo-accs', '/POGO-RAIDS'],
+    ['/lexicon', '/VV/lexicon'],
   ])('%s -> %s', (from, to) => expect(canonicalPathFor(from)).toBe(to));
 
   it('maps every renamed path and segment to a page that exists', () => {

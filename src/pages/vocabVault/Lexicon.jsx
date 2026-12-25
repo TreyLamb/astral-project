@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import './Lexicon.css';
-import HubLink from '../components/HubLink';
+import HubLink from '../../components/HubLink';
 
 const VISIBLE = 5;
 const INITIAL_LOAD = 50;

@@ -23,6 +23,11 @@ export default function LangHome() {
             )}
           </button>
         ))}
+        <button className="lang-language-card" onClick={() => navigate('/VV/lexicon')}>
+          <div className="lang-language-flag">🔤</div>
+          <div className="lang-language-name">The Lexicon</div>
+          <div className="lang-language-native">Sort hard English words into known and unknown</div>
+        </button>
       </div>
     </div>
   );

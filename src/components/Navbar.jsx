@@ -38,7 +38,7 @@ const GAME_ROUTES = ['/bashmon', '/gitmon', '/signal-lost', '/pokered', '/antiqu
 // WITHOUT adding that link strands the user, so the two go together.
 const OWN_TOPBAR_ROUTES = [
   '/AFROTC', '/DLAB', '/EFTsh', '/MFT', '/POGO', '/RS', '/TKB', '/TT', '/VV',
-  '/google-photos', '/league-build', '/lexicon', '/listen', '/medaldex', '/shelfdb', '/mymdb',
+  '/google-photos', '/league-build', '/listen', '/medaldex', '/shelfdb', '/mymdb',
   '/orbit', '/planning-sheet', '/pogo-filters', '/code-trials', '/stashmap',
   '/timer-tool',
 ];
