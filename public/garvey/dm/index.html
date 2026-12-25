@@ -202,47 +202,50 @@ function scatter(m){
 const cmp=(a,b)=>b.init-a.init||b.ally-a.ally||a.ix-b.ix;
 function order(){
   const e=[],f=S.fight;
-  S.kids.forEach((k,i)=>e.push({key:'k:'+k.id,kind:'kid',id:k.id,init:+k.init||0,ally:1,ix:k.id==='teagan'?7.5:i,name:kd(k.id).name+(k.out?' (out)':k.skip?' (getting up)':''),out:k.hp<=0}));
+  S.kids.forEach((k,i)=>e.push({key:'k:'+k.id,kind:'kid',id:k.id,init:+k.init||0,ally:1,ix:k.id==='teagan'?7.5:i,name:kd(k.id).name+(k.out?' (out)':k.up&&f&&f.round<=upRound(k)&&!(f.round===upRound(k)&&(W()).includes('k:'+k.id))?' (getting up)':''),out:k.hp<=0}));
   if(S.garvey.on)e.push({key:'garvey',kind:'garvey',init:+S.garvey.init||0,ally:1,ix:8,name:'Garvey'});
   if(f){if(critters()>0)e.push({key:'swarm',kind:'swarm',init:f.sInit||2,ally:0,ix:99,name:`Critter swarm (${critters()})`});
     f.mons.forEach(m=>{if(m.hp>0)e.push({key:'m:'+m.u,kind:'mon',u:m.u,init:m.init||T[m.type].init,ally:0,ix:100+m.u,name:mname(m)})})}
   return e.sort(cmp);
 }
-function acted(){const f=S.fight;if(!f.acted){f.acted=f.turn?order().filter(x=>cmp(x,f.turn)<=0).map(x=>x.key):[];if(f.turn&&!f.acted.includes(f.turn.key))f.acted.push(f.turn.key)}return f.acted}
 function setTurn(t){const f=S.fight;f.turn={key:t.key,init:t.init,ally:t.ally,ix:t.ix};if(f.res&&f.res.key!==t.key)f.res=null;f.near=[];}
 function rolled(){const f=S.fight;f.rolledBy=f.rolledBy||{};return f.rolledBy[f.round]||(f.rolledBy[f.round]=[])}
+function W(r){const f=S.fight;f.walk=f.walk||{};r=r??f.round;return f.walk[r]||(f.walk[r]=[])}
+function upRound(k){const u=k.up;if(!u)return 0;const e={init:+k.init||0,ally:1,ix:k.id==='teagan'?7.5:S.kids.indexOf(k)};return cmp(e,u.at)>0?u.round:u.round+1}
+function skips(k,r){return!!k.up&&upRound(k)===r}
+function go(t){setTurn(t);startTurn(t)}
 function next(){
-  const f=S.fight;let act=order().filter(x=>!x.out);if(!act.length)return;
-  endTurn();
-  acted();let t;
-  for(;;){t=act.find(x=>!f.acted.includes(x.key));
-    if(!t){f.round++;f.news='';f.arrived=f.arrived||[1];if(!f.arrived.includes(f.round)){f.arrived.push(f.round);arrivals(f.round)}act=order().filter(x=>!x.out);f.acted=[];t=act[0];if(!t)return}
-    order().filter(x=>x.out&&cmp(x,t)<0&&!f.acted.includes(x.key)).forEach(x=>{f.acted.push(x.key);(f.passed=f.passed||[]).push(f.round+'|'+x.key)});
-    const kk=t.kind==='kid'&&S.kids.find(y=>y.id===t.id);if(kk&&kk.skip){kk.skip=false;f.acted.push(t.key);(f.skipped=f.skipped||[]).push(f.round+'|'+t.key);f.skipLog=f.skipLog||[];if(!f.skipLog.includes(f.round+'|'+t.key)){f.skipLog.push(f.round+'|'+t.key);log(`${who(kk.id)} is getting up and skips this turn.`)}continue}
-    break}
-  f.acted.push(t.key);setTurn(t);startTurn(t);
+  const f=S.fight;if(!order().some(x=>!x.out))return;endTurn();f.pos=f.pos??W().length-1;
+  for(let g=0;g<60;g++){const w=W(),all=order();
+    while(f.pos<w.length-1){f.pos++;const t=all.find(x=>x.key===w[f.pos]);if(t&&!t.out){go(t);return}}
+    const jm=(f.jumped||{})[f.round]||[];
+    for(const x of all){if(w.includes(x.key)||jm.includes(x.key))continue;if(x.out){jm.push(x.key);(f.jumped=f.jumped||{})[f.round]=jm;continue}
+      const kk=x.kind==='kid'&&S.kids.find(y=>y.id===x.id);if(kk&&skips(kk,f.round)){f.skipLog=f.skipLog||[];const sl=f.round+'|'+x.key;if(!f.skipLog.includes(sl)){f.skipLog.push(sl);log(`${who(kk.id)} is getting up and skips this turn.`)}continue}
+      w.push(x.key);f.pos=w.length-1;go(x);return}
+    f.round++;f.news='';f.arrived=f.arrived||[1];if(!f.arrived.includes(f.round)){f.arrived.push(f.round);arrivals(f.round)}f.pos=-1}
 }
 function endTurn(){const f=S.fight;if(f.turn&&f.turn.key.startsWith('k:')){const k=S.kids.find(x=>'k:'+x.id===f.turn.key);if(k&&k.fx&&k.fx.seen){log(`${who(k.id)} is no longer ${FX[k.fx.type].tag}.`);f.cleared={key:f.turn.key,fx:k.fx};k.fx=null}else f.cleared=null}}
 function idle(){const f=S.fight;if(!f.turn||!f.turn.key.startsWith('k:'))return f.turn&&f.turn.kind!=='mon';const id=f.turn.key.slice(2),c=cs(id);return!Object.keys(c.u||{}).length&&!c.done}
 function unstart(){const f=S.fight,ts=f.tsnap;if(!ts||!f.turn||ts.key!==f.turn.key)return;const id=ts.key.slice(2),k=S.kids.find(x=>x.id===id);f.cnt[id]=ts.cnt;if(k&&k.fx)k.fx.seen=ts.seen;if(ts.c)S.calc[id]=JSON.parse(ts.c);f.tsnap=null}
 function startTurn(t){const f=S.fight;f.tsnap=null;
-  if(t.kind==='garvey'){f.ghBy=f.ghBy||{};if(f.ghBy[f.round]===undefined){f.ghBy[f.round]=0;f.protect={};f.ghLast=''}}
+  if(t.kind==='garvey'){f.ghBy=f.ghBy||{};f.protBy=f.protBy||{};if(f.ghBy[f.round]===undefined){f.ghBy[f.round]=0;f.ghLast='';f.protBy[f.round]={}}f.protect=f.protBy[f.round]||{}}
   if(t.kind==='kid'){const kk=S.kids.find(x=>x.id===t.id),c=cs(t.id),rk=f.sid+':'+f.round;if(c.r===rk)return;
     f.tsnap={key:t.key,cnt:f.cnt[t.id]||0,seen:!!(kk.fx&&kk.fx.seen),c:JSON.stringify(c)};
     if(kk.fx)kk.fx.seen=true;f.cnt[t.id]=(f.cnt[t.id]||0)+1;c.d=[];c.adj=[];c.done='';c.mz=0;c.u={};c.atk='';c.r=rk}}
 function prev(){
-  const f=S.fight;if(!f.turn)return;const all=order(),d=[...acted()],sk=f.skipped||[],back=[];let t=null;
-  const outK=k=>{const e=all.find(x=>x.key===k);return!e||e.out};
-  d.pop();
-  while(d.length){const k=d[d.length-1];if(sk.includes(f.round+'|'+k)){back.push(f.round+'|'+k);d.pop();continue}if(outK(k)||(f.passed||[]).includes(f.round+'|'+k)){d.pop();continue}break}
-  if(d.length)t=all.find(x=>x.key===d[d.length-1]);
-  else{if(f.round<=1)return;const act=all.filter(x=>!x.out);if(!act.length)return;f.round--;d.length=0;act.forEach(x=>d.push(x.key));t=act[act.length-1]}
-  f.acted=d;back.forEach(b=>{f.skipped=f.skipped.filter(x=>x!==b);const kk=S.kids.find(y=>'k:'+y.id===b.split('|')[1]);if(kk)kk.skip=true});
+  const f=S.fight;if(!f.turn)return;const all=order();let r=f.round,pos=f.pos??W().length-1,t=null;
+  for(;;){pos--;if(pos<0){if(r<=1)return;r--;pos=W(r).length;continue}const x=all.find(y=>y.key===W(r)[pos]);if(x&&!x.out){t=x;break}}
   if(f.turn.key.startsWith('k:')&&idle())unstart();
   if(f.cleared&&f.cleared.key===t.key){const k=S.kids.find(x=>'k:'+x.id===t.key);if(k&&!k.fx)k.fx=f.cleared.fx;f.cleared=null}
-  setTurn(t);f.tsnap=null;
+  f.round=r;f.pos=pos;setTurn(t);f.tsnap=null;if(t.kind==='garvey'&&f.protBy&&f.protBy[r])f.protect=f.protBy[r];
 }
-function jump(key){const f=S.fight,all=order(),t=all.find(x=>x.key===key);if(!t||t.out||(f.turn&&f.turn.key===key))return;if(t.kind==='kid'&&S.kids.find(k=>k.id===t.id).skip)return;if(f.turn&&f.turn.key.startsWith('k:')&&idle()&&cmp(t,f.turn)<0)unstart();else endTurn();f.acted=all.filter(x=>cmp(x,t)<=0).map(x=>x.key);all.filter(x=>x.out&&cmp(x,t)<0).forEach(x=>(f.passed=f.passed||[]).push(f.round+'|'+x.key));setTurn(t);startTurn(t)}
+function jump(key){const f=S.fight,all=order(),t=all.find(x=>x.key===key);if(!t||t.out||(f.turn&&f.turn.key===key))return;
+  if(t.kind==='kid'){const k=S.kids.find(y=>y.id===t.id);if(k.up&&f.round<=upRound(k)&&!W().includes(key))return}
+  const w=W(),i=w.indexOf(key),pos=f.pos??w.length-1,back=i>=0&&i<pos;
+  if(f.turn&&f.turn.key.startsWith('k:')&&idle()&&back)unstart();else endTurn();
+  if(i>=0){f.pos=i;go(t);return}
+  const jm=((f.jumped=f.jumped||{})[f.round]=f.jumped[f.round]||[]);all.filter(x=>cmp(x,t)<0&&!w.includes(x.key)&&!jm.includes(x.key)).forEach(x=>jm.push(x.key));
+  w.push(key);f.pos=w.length-1;go(t)}
 function cur(){const f=S.fight;if(!f||!f.turn)return null;return order().find(x=>x.key===f.turn.key)||null}
 
 function tie(c){
@@ -286,10 +289,10 @@ function rollSwarm(){
   log(`Swarm of ${n} deals ${dmg}`);
 }
 function hurt(id,d){const k=S.kids.find(x=>x.id===id),was=k.hp;k.hp=Math.max(0,k.hp-d);if(was>0&&k.hp===0)fell(id)}
-function fell(id){const k=S.kids.find(x=>x.id===id),f=S.fight;if(!f){log(`${who(id)} is knocked down.`);return}f.downs=f.downs||{};f.downs[id]=(f.downs[id]||0)+1;k.skip=false;
+function fell(id){const k=S.kids.find(x=>x.id===id),f=S.fight;if(!f){log(`${who(id)} is knocked down.`);return}f.downs=f.downs||{};f.downs[id]=(f.downs[id]||0)+1;k.up=null;
   if(f.downs[id]>=2){k.out=true;log(`${who(id)} is knocked down a second time and is out until the fight ends.`)}else log(`${who(id)} is knocked down. A kid next to them can use their whole turn to pick them up.`)}
-function unfell(id){const f=S.fight,k=S.kids.find(x=>x.id===id);if(!f||!f.downs||!f.downs[id]||k.hp<=0)return;f.downs[id]--;if(k.out&&f.downs[id]<2)k.out=false;k.skip=false;log(`${who(id)} isn't knocked down after all.`)}
-function backIn(){S.kids.forEach(k=>{k.fx=null;k.xfx=[];if(k.out){k.out=false;k.hp=kd(k.id).max;if(S.fight)log(`${who(k.id)} is back at full HP.`)}k.skip=false})}
+function unfell(id){const f=S.fight,k=S.kids.find(x=>x.id===id);if(!f||!f.downs||!f.downs[id]||k.hp<=0)return;f.downs[id]--;if(k.out&&f.downs[id]<2)k.out=false;log(`${who(id)} isn't knocked down after all.`)}
+function backIn(){S.kids.forEach(k=>{k.fx=null;k.xfx=[];if(k.out){k.out=false;k.hp=kd(k.id).max;if(S.fight)log(`${who(k.id)} is back at full HP.`)}k.skip=false;k.up=null})}
 function damage(u,by,d){
   const f=S.fight,m=f.mons.find(x=>x.u===u);
   if(m.type==='king'&&by==='garvey'&&d>=m.hp){d=m.hp-1;log('Garvey leaves the Cave King at 1 HP so a kid gets the last hit.');if(!d)return}
@@ -429,7 +432,7 @@ const A={
   all:()=>{snap();S.fight.res.lines.forEach(l=>{if(!l.done){if(l.hit&&l.dmg)hurt(l.tgt,l.dmg);l.done=true}})},
   undoHit:x=>{const l=S.fight.res.lines[+x];if(!l.applied)return;snap();const k=S.kids.find(y=>y.id===l.tgt),was=k.hp;k.hp=Math.min(kd(l.tgt).max,k.hp+l.dmg);if(was<=0&&k.hp>0)unfell(l.tgt);l.applied=false;l.why+=' · undone';log(`Took back ${l.name}'s hit on ${who(l.tgt)}.`)},
   rollOne:x=>{const f=S.fight,m=f.mons.find(y=>y.u===+x);if(!m)return;if(rolled().includes(m.u)&&armed!=='ro'+x){arm('ro'+x);return}armed=null;snap();rollGroup('m:'+m.u,m.u)},
-  prot:x=>{const f=S.fight;f.protect=f.protect||{};if(f.protect[x])delete f.protect[x];else if(Object.keys(f.protect).length<2)f.protect[x]=true},
+  prot:x=>{const f=S.fight;f.protect=f.protect||{};f.protBy=f.protBy||{};f.protBy[f.round]=f.protect;if(f.protect[x])delete f.protect[x];else if(Object.keys(f.protect).length<2)f.protect[x]=true},
   mkid:x=>{S.fight.mk=x},
   mhit:x=>{const f=S.fight;if(!f.mk)return;snap();const d=cut(f.mk,+x);hurt(f.mk,d);log(`${who(f.mk)} takes ${d} by hand${d!==+x?` (${x} less melee or Protect)`:''}.`);f.mkDone=`${who(f.mk)} took ${d}`},
   dodge:x=>{const f=S.fight,l=f.res.lines[+x];if(!l||!l.tgt||(f.dodge||{})[l.tgt])return;snap();f.dodge=f.dodge||{};f.dodge[l.tgt]=true;
@@ -458,7 +461,7 @@ const A={
     const k=how==='a'?d6():+how;const c=cur(),by=c&&c.kind!=='mon'&&c.kind!=='swarm'?(c.kind==='garvey'?'Garvey':c.name):'';
     s.n=Math.max(0,s.n-k);log(`${by?by+' ':''}${how==='a'?`area attack rolls ${k}: `:''}kills ${k} critter${k>1?'s':''}${w>0?` (wave ${w})`:''}, ${s.n} left.`);S.fight.lastKill=how==='a'?`Area roll: ${k}`:''},
   kid:x=>{const [id,d]=x.split('|'),k=S.kids.find(y=>y.id===id),mx=kd(id).max,was=k.hp;if(S.fight&&was<=0&&+d>0)return;snap();k.hp=Math.max(0,Math.min(mx,k.hp+ +d));if(S.fight&&was>0&&k.hp===0)fell(id)},
-  standup:x=>{const k=S.kids.find(y=>y.id===x);if(k.out)return;const f=S.fight,c=f&&cur(),h=c&&c.kind==='kid'&&c.id!==x&&kd(c.id).hp>0?c.id:null;if(f&&(!h||acts(h)))return;snap();k.hp=2;k.fx=null;if(!f)return;if(f.turn&&cmp({init:+k.init||0,ally:1,ix:k.id==='teagan'?7.5:S.kids.indexOf(k)},f.turn)<0&&!acted().includes('k:'+x)){f.acted.push('k:'+x);(f.passed=f.passed||[]).push(f.round+'|k:'+x)}k.skip=true;
+  standup:x=>{const k=S.kids.find(y=>y.id===x);if(k.out)return;const f=S.fight,c=f&&cur(),h=c&&c.kind==='kid'&&c.id!==x&&kd(c.id).hp>0?c.id:null;if(f&&(!h||acts(h)))return;snap();k.hp=2;k.fx=null;if(!f)return;k.up={round:f.round,at:{init:f.turn.init,ally:f.turn.ally,ix:f.turn.ix}};
     if(h){const hc=cs(h);hc.u=hc.u||{};hc.u.up=1;hc.u.a=1;hc.done=`picked up ${who(x)}`}log(`${h?who(h)+' uses their whole turn to pick up '+who(x):who(x)+' is picked up'} at 2 HP. ${who(x)} skips their next turn while getting up.`);peekId=null;if(h)next()},
   rest:()=>{snap();S.kids.forEach(k=>{if(!(S.fight&&k.hp<=0))k.hp=Math.min(kd(k.id).max,k.hp+4)})},
   full:()=>{snap();S.kids.forEach(k=>{if(!(S.fight&&k.hp<=0))k.hp=kd(k.id).max})},
@@ -654,7 +657,7 @@ function render0(){
 let lastTap={k:'',t:0};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(['end','reset','resetkeep'].includes(a)&&armed===a&&Date.now()-armAt<400)return;
-  if(['next','prev','kill','killn','rest','full','jump','gheal','tswipe','swarm'].includes(a)){const k=a+'|'+(b.dataset.x||''),now=Date.now();if(lastTap.k===k&&now-lastTap.t<400)return;lastTap={k,t:now}}if((a==='close'||a==='unpeek')&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(!['end','reset','resetkeep','capply','cat','zap','rollOne','gheal'].includes(a))armed=null;else if(a==='capply'&&armed&&armed[0]==='w'&&!armed.endsWith(b.dataset.x))armed=null;save();render()});
+  if(['next','prev','kill','killn','rest','full','jump','gheal','tswipe','swarm','wave','start'].includes(a)){const k=a+'|'+(b.dataset.x||''),now=Date.now();if(lastTap.k===k&&now-lastTap.t<400)return;lastTap={k,t:now}}if((a==='close'||a==='unpeek')&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(!['end','reset','resetkeep','capply','cat','zap','rollOne','gheal'].includes(a))armed=null;else if(a==='capply'&&armed&&armed[0]==='w'&&!armed.endsWith(b.dataset.x))armed=null;save();render()});
 document.addEventListener('change',e=>{const ft=e.target.dataset.ft,ct=e.target.dataset.ct;
   if(ft){const f=S.fight;f.force=f.force||{};if(e.target.value)f.force[ft]=e.target.value;else delete f.force[ft];save();render();return}
   if(ct!==undefined){const f=S.fight,l=f.res&&f.res.lines[+ct],id=e.target.value;if(!l||!id||id===l.tgt)return;snap();
@@ -670,14 +673,14 @@ document.addEventListener('input',e=>{const t=e.target;
   else if(S.fight&&d){if(i==='swarm')S.fight.sInit=+d;else if(i.startsWith('m:')){const m=S.fight.mons.find(x=>x.u===+i.slice(2));if(m)m.init=+d}}
   save()});
 document.addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.mx){const v=Math.floor(+t.value),k=S.kids.find(x=>x.id===t.dataset.mx);if(v>=1&&v<=99&&v!==kd(k.id).max){snap();k.max=v;k.hp=Math.min(k.hp,v);save()}render();return}
-  if(t.dataset.i){const i=t.dataset.i,kid=S.kids.find(k=>k.id===i||'k:'+k.id===i);if(t.value===''&&kid)t.value=kid.init;if(t.value===''&&i==='garvey')t.value=S.garvey.init;render()}});
+  if(t.dataset.mx){const v=Math.floor(+t.value),k=S.kids.find(x=>x.id===t.dataset.mx);if(v>=1&&v<=99&&v!==kd(k.id).max){snap();k.max=v;k.hp=Math.min(k.hp,v);save()}setTimeout(render);return}
+  if(t.dataset.i){const i=t.dataset.i,kid=S.kids.find(k=>k.id===i||'k:'+k.id===i);if(t.value===''&&kid)t.value=kid.init;if(t.value===''&&i==='garvey')t.value=S.garvey.init;setTimeout(render)}});
 function boot(d){
   let s=d&&d.kids?d:null;try{const h=JSON.parse(sessionStorage.getItem(HKEY));if(Array.isArray(h))hist=h}catch(e){}
   if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   S=s&&s.kids?s:fresh();try{const ii=JSON.parse(localStorage.getItem(IKEY));if(ii){S.kids.forEach(k=>{if(k.init===''&&ii.kids&&ii.kids[k.id])k.init=ii.kids[k.id]});if(S.garvey.init===''&&ii.garvey)S.garvey.init=ii.garvey;S.kids.forEach(k=>{if(!k.max&&ii.max&&ii.max[k.id])k.max=ii.max[k.id]})}}catch(e){}if(!S.floor8){const old={mack:7,calen:6};S.kids.forEach(k=>{if(old[k.id]&&k.hp>=old[k.id])k.hp=8});S.floor8=true}S.items=S.items||{};S.calc=S.calc||{};const f=S.fight;if(f){f.sid=f.sid||Date.now();f.mons.forEach(m=>{if(!m.init)m.init=d6()});if(!f.sInit&&f.swarm.length)f.sInit=d6();
     const g2m=k=>k&&k.startsWith('g:')?f.mons.filter(m=>'g:'+m.label===k&&m.hp>0).map(m=>'m:'+m.u):[k];
-    if(f.acted)f.acted=f.acted.flatMap(g2m);if(f.turn&&f.turn.key.startsWith('g:')){const k=g2m(f.turn.key)[0];f.turn=k?{...f.turn,key:k}:null}if(f.res&&f.res.key&&f.res.key.startsWith('g:'))f.res=null;f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=3;if(!f.arrived){f.arrived=[];for(let r=1;r<=f.round;r++)f.arrived.push(r)}f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
+    if(f.acted)f.acted=f.acted.flatMap(g2m);if(!f.walk){f.walk={[f.round]:(f.acted||(f.turn?[f.turn.key]:[])).filter(k=>!(f.skipped||[]).includes(f.round+'|'+k)&&!(f.passed||[]).includes(f.round+'|'+k))};f.pos=f.turn?f.walk[f.round].lastIndexOf(f.turn.key):-1;S.kids.forEach(k=>{if(k.skip&&f.turn){k.up={round:f.round,at:{init:f.turn.init,ally:f.turn.ally,ix:f.turn.ix}};k.skip=false}})}if(f.turn&&f.turn.key.startsWith('g:')){const k=g2m(f.turn.key)[0];f.turn=k?{...f.turn,key:k}:null}if(f.res&&f.res.key&&f.res.key.startsWith('g:'))f.res=null;f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=3;if(!f.arrived){f.arrived=[];for(let r=1;r<=f.round;r++)f.arrived.push(r)}f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
   render();
   window.claude?.hot?.snapshot?.(()=>S);
 }
@@ -699,7 +702,7 @@ function takeEvs(list){if(!S||!Array.isArray(list))return;let seen=0;try{seen=+l
     else if(f&&e.sid&&e.sid===f.sid){
       if(e.e==='down'){const x=e.u?f.mons.find(y=>y.u===e.u):f.mons.find(y=>y.mapU===e.mu);if(!x)continue;
         if(e.on&&x.hp>0){x.mapKilled=x.hp;x.hp=0;log(`${mname(x)} is marked down on the battle map.`);scatter(x);ch=true}
-        else if(!e.on&&!x.hp&&x.mapKilled){x.hp=x.mapKilled;delete x.mapKilled;log(`${mname(x)} is back up on the battle map.`);const sw=x.wave&&f.swarm.find(y=>y.scat&&y.wave===x.wave);if(sw&&!sw.n){sw.n=sw.scat.n;delete sw.scat;log(`Wave ${sw.wave}'s ${sw.n} critters are back.`)}ch=true}}
+        else if(!e.on&&!x.hp&&x.mapKilled){x.hp=x.mapKilled;delete x.mapKilled;log(`${mname(x)} is back up on the battle map.`);const sw=x.wave&&x.type!=='king'&&f.swarm.find(y=>y.scat&&y.wave===x.wave);if(sw&&!sw.n){sw.n=sw.scat.n;delete sw.scat;log(`Wave ${sw.wave}'s ${sw.n} critters are back.`)}ch=true}}
       else if(e.e==='crit'){const d=Math.round(+e.d||0);if(!d)continue;const sw=f.swarm.find(y=>y.wave===(+e.w||0));
         if(!sw){if(d>0&&f.id==='custom'){add('critter',d);log(`${d} critters added on the battle map.`);ch=true}continue}
         const was=sw.n;sw.n=Math.max(0,sw.n+d);if(sw.n!==was){log(`Battle map: ${sw.n<was?`${was-sw.n} critters down`:`${sw.n-was} critters added`}, ${sw.n} left.`);ch=true}}
