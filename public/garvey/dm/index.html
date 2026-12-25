@@ -201,7 +201,7 @@ function scatter(m){
 const cmp=(a,b)=>b.init-a.init||b.ally-a.ally||a.ix-b.ix;
 function order(){
   const e=[],f=S.fight;
-  S.kids.forEach((k,i)=>e.push({key:'k:'+k.id,kind:'kid',id:k.id,init:+k.init||0,ally:1,ix:i,name:kd(k.id).name,out:k.hp<=0}));
+  S.kids.forEach((k,i)=>e.push({key:'k:'+k.id,kind:'kid',id:k.id,init:+k.init||0,ally:1,ix:i,name:kd(k.id).name+(k.out?' (out)':k.skip?' (getting up)':''),out:k.hp<=0}));
   if(S.garvey.on)e.push({key:'garvey',kind:'garvey',init:+S.garvey.init||0,ally:1,ix:8,name:'Garvey'});
   if(f){if(critters()>0)e.push({key:'swarm',kind:'swarm',init:f.sInit||2,ally:0,ix:99,name:`Critter swarm (${critters()})`});
     f.mons.forEach(m=>{if(m.hp>0)e.push({key:'m:'+m.u,kind:'mon',u:m.u,init:m.init||T[m.type].init,ally:0,ix:100+m.u,name:mname(m)})})}
@@ -212,8 +212,11 @@ function setTurn(t){const f=S.fight;f.turn={key:t.key,init:t.init,ally:t.ally,ix
 function next(){
   const f=S.fight;let act=order().filter(x=>!x.out);if(!act.length)return;
   endTurn();
-  const done=acted();let t=act.find(x=>!done.includes(x.key));
-  if(!t){f.round++;f.news='';arrivals(f.round);act=order().filter(x=>!x.out);f.acted=[];t=act[0];if(!t)return}
+  acted();let t;
+  for(;;){t=act.find(x=>!f.acted.includes(x.key));
+    if(!t){f.round++;f.news='';arrivals(f.round);act=order().filter(x=>!x.out);f.acted=[];t=act[0];if(!t)return}
+    const kk=t.kind==='kid'&&S.kids.find(y=>y.id===t.id);if(kk&&kk.skip){kk.skip=false;f.acted.push(t.key);log(`${who(kk.id)} is getting up and skips this turn.`);continue}
+    break}
   f.acted.push(t.key);setTurn(t);startTurn(t);
 }
 function endTurn(){const f=S.fight;if(f.turn&&f.turn.key.startsWith('k:')){const k=S.kids.find(x=>'k:'+x.id===f.turn.key);if(k&&k.fx&&k.fx.seen){log(`${who(k.id)} is no longer ${FX[k.fx.type].tag}.`);k.fx=null}}}
@@ -270,7 +273,10 @@ function rollSwarm(){
   f.res={key:'swarm',swarm:{n,dmg},lines:Object.entries(per).map(([id,d])=>({tgt:id,dmg:d,hit:true,name:'Swarm',why:'',done:false}))};autoApply();
   log(`Swarm of ${n} deals ${dmg}`);
 }
-function hurt(id,d){const k=S.kids.find(x=>x.id===id);k.hp=Math.max(0,k.hp-d);if(k.hp===0)log(`${who(id)} is knocked down.`)}
+function hurt(id,d){const k=S.kids.find(x=>x.id===id),was=k.hp;k.hp=Math.max(0,k.hp-d);if(was>0&&k.hp===0)fell(id)}
+function fell(id){const k=S.kids.find(x=>x.id===id),f=S.fight;if(!f){log(`${who(id)} is knocked down.`);return}f.downs=f.downs||{};f.downs[id]=(f.downs[id]||0)+1;k.skip=false;
+  if(f.downs[id]>=2){k.out=true;log(`${who(id)} is knocked down a second time and is out until the fight ends.`)}else log(`${who(id)} is knocked down. A kid next to them can use their whole turn to pick them up.`)}
+function backIn(){S.kids.forEach(k=>{if(k.out){k.out=false;k.hp=kd(k.id).max;if(S.fight)log(`${who(k.id)} is back at full HP.`)}k.skip=false})}
 function damage(u,by,d){
   const f=S.fight,m=f.mons.find(x=>x.u===u);
   if(m.type==='king'&&by==='garvey'&&d>=m.hp){d=m.hp-1;log('Garvey leaves the Cave King at 1 HP so a kid gets the last hit.');if(!d)return}
@@ -281,7 +287,7 @@ function damage(u,by,d){
 
 function start(id){
   const d=F.find(x=>x.id===id);
-  S.fight={sid:Date.now(),id,name:d.name,arena:d.arena||'',finale:!!d.finale,round:1,turn:null,mons:[],swarm:[],gorder:[],seq:{},uid:0,res:null,near:[],log:[],guard:{},news:'',waves:[],lastWave:1,cnt:{},fb:{},ts:null,tsGap:2,used:{},owl:null};
+  backIn();S.fight={sid:Date.now(),id,name:d.name,arena:d.arena||'',finale:!!d.finale,round:1,turn:null,mons:[],swarm:[],gorder:[],seq:{},uid:0,res:null,near:[],log:[],guard:{},news:'',waves:[],lastWave:1,cnt:{},fb:{},ts:null,tsGap:2,used:{},owl:null};
   if(d.finale){S.garvey.on=true;S.kids.forEach(k=>k.hp=kd(k.id).max);log("Garvey's happy roar heals every kid to full.");bringWave(1)}
   else arrivals(1);
   next();
@@ -384,8 +390,8 @@ function kidCard(kid){
   <div class="row sp"><div><b>${esc(k.name)}</b> <span class="mute small">${esc(k.hero)} · ${k.role} · move ${mv} tiles${kid==='melody'&&has?' (12 once with boots)':''}</span></div>
   <button class="chip${has?' on':''}" data-a="item" data-x="${kid}" aria-pressed="${has}">${ITEM[kid]}: ${has?'on':'off'}</button></div>
   <div class="row"><div class="bar${low?' low':''}"><i style="width:${pct}%"></i></div><b>${k.hp}/${k.max} HP</b>
-  <button data-a="kid" data-x="${kid}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button><button data-a="kid" data-x="${kid}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button>
-  ${k.hp<=0?`<button class="go" data-a="standup" data-x="${kid}">Pick up at 3</button>`:''}</div>
+  <button data-a="kid" data-x="${kid}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button>${S.fight&&k.hp<=0?'':`<button data-a="kid" data-x="${kid}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button>`}
+  ${upBtn(kid)}</div>
   ${k.fx?`<div class="fxtag row sp"><span><b>${FX[k.fx.type].n}:</b> ${FX[k.fx.type].d}${k.fx.type==='slow'?` (move ${Math.floor(mv/2)})`:k.fx.type==='down'?` (${Math.ceil(mv/2)} tiles to stand)`:''}. Ends after ${k.fx.seen?'this turn':'their next turn'}.</span><button data-a="clearfx" data-x="${kid}">Clear</button></div>`:''}
   <p class="small" style="margin:0"><b>Can do:</b> ${CAN[k.role]}${PERK[kid]?' '+PERK[kid]:''}${has?`<br><b>${ITEM[kid]}:</b> ${ICAN[kid]}`:''}</p>
   ${k.hp>0?body:''}${bonus&&k.hp>0?`<div class="bonus">${bonus}</div>`:''}</li>`;
@@ -396,7 +402,7 @@ const A={
   undo:()=>{if(hist.length){const ki=S.kids.map(k=>[k.id,k.init,k.max]),gi=S.garvey.init;S=JSON.parse(hist.pop());ki.forEach(([id,v,mx])=>{const k=S.kids.find(k=>k.id===id);k.init=v;if(mx){k.max=mx;k.hp=Math.min(k.hp,mx)}else delete k.max});S.garvey.init=gi;sheet=null}},
   hd6:()=>{S.d6=d6()},
   start:x=>{snap();start(x)},
-  end:()=>{if(armed!=='end')return arm('end');snap();S.fight=null},
+  end:()=>{if(armed!=='end')return arm('end');snap();backIn();S.fight=null},
   reset:()=>{if(armed!=='reset')return arm('reset');snap();S=fresh()},
   resetkeep:()=>{if(armed!=='resetkeep')return arm('resetkeep');snap();const ki=S.kids.map(k=>[k.id,k.init,k.max]),gi=S.garvey.init,it=S.items;S=fresh();ki.forEach(([id,v,mx])=>{const k=S.kids.find(k=>k.id===id);k.init=v;if(mx){k.max=mx;k.hp=mx}});S.garvey.init=gi;S.items=it||{};S.tab='fight'},
   next:()=>{snap();next();peekId=null},
@@ -424,8 +430,9 @@ const A={
   kill:x=>{const [w,how]=x.split('|'),s=S.fight.swarm.find(y=>y.wave===+w);if(!s||!s.n)return;snap();
     const k=how==='a'?d6():+how;const c=cur(),by=c&&c.kind!=='mon'&&c.kind!=='swarm'?(c.kind==='garvey'?'Garvey':c.name):'';
     s.n=Math.max(0,s.n-k);log(`${by?by+' ':''}${how==='a'?`area attack rolls ${k}: `:''}kills ${k} critter${k>1?'s':''}${w>0?` (wave ${w})`:''}, ${s.n} left.`);S.fight.lastKill=how==='a'?`Area roll: ${k}`:''},
-  kid:x=>{const [id,d]=x.split('|'),k=S.kids.find(y=>y.id===id),mx=kd(id).max;snap();k.hp=Math.max(0,Math.min(mx,k.hp+ +d));if(S.fight&&k.hp===0)log(`${who(id)} is knocked down.`)},
-  standup:x=>{snap();const k=S.kids.find(y=>y.id===x);k.hp=3;k.fx=null;S.fight&&log(`${who(x)} is picked up at 3 HP.`)},
+  kid:x=>{const [id,d]=x.split('|'),k=S.kids.find(y=>y.id===id),mx=kd(id).max,was=k.hp;if(S.fight&&was<=0&&+d>0)return;snap();k.hp=Math.max(0,Math.min(mx,k.hp+ +d));if(S.fight&&was>0&&k.hp===0)fell(id)},
+  standup:x=>{const k=S.kids.find(y=>y.id===x);if(k.out)return;snap();k.hp=2;k.fx=null;const f=S.fight;if(!f)return;const c=cur(),h=c&&c.kind==='kid'&&c.id!==x?c.id:null;k.skip=true;
+    log(`${h?who(h)+' uses their whole turn to pick up '+who(x):who(x)+' is picked up'} at 2 HP. ${who(x)} skips their next turn while getting up.`);peekId=null;if(h)next()},
   rest:()=>{snap();S.kids.forEach(k=>k.hp=Math.min(kd(k.id).max,k.hp+4))},
   full:()=>{snap();S.kids.forEach(k=>k.hp=kd(k.id).max)},
   addm:()=>{const t=$('addt').value,n=Math.max(1,Math.min(30,+$('addn').value||1));snap();const f=S.fight;add(t,n,null,f&&f.finale&&f.waves.length?Math.max(...f.waves):0);log(`Added ${n} ${T[t].n}${n>1?'s':''}.`)},
@@ -465,12 +472,15 @@ function checkInfo(){
   return{k,need,auto,bonus};
 }
 
+function upBtn(id){const k=kd(id);if(k.hp>0)return'';if(S.fight&&k.out)return'<b class="small">Out until the fight ends</b>';
+  const c=S.fight&&cur(),h=c&&c.kind==='kid'&&c.id!==id?kd(c.id).name:null;
+  return`<button class="go" data-a="standup" data-x="${id}">${h?`${esc(h)} picks them up (whole turn, must be next to them)`:'Pick up at 2'}</button>`}
 function hpRow(k,f){
   const pct=Math.round(k.hp/k.max*100),low=k.hp<=Math.ceil(k.max/3);
   return`<li class="item${k.hp<=0?' dead':''}"><div><b>${esc(k.name)}</b> <span class="mute small">${esc(k.hero)} · ${k.role}</span></div>
   <div class="row"><div class="bar${low?' low':''}"><i style="width:${pct}%"></i></div><b>${k.hp}/${k.max}</b>
-  <button data-a="kid" data-x="${k.id}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button><button data-a="kid" data-x="${k.id}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button>
-  ${k.hp<=0?`<button class="go" data-a="standup" data-x="${k.id}">Pick up at 3</button>`:''}</div></li>`;
+  <button data-a="kid" data-x="${k.id}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button>${S.fight&&k.hp<=0?'':`<button data-a="kid" data-x="${k.id}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button>`}
+  ${upBtn(k.id)}</div></li>`;
 }
 function kidsCard(){
   return`<section class="card"><div class="row sp"><h2>Kids</h2><div class="row"><button data-a="rest">Short rest +4</button><button data-a="full">Garvey's roar: all full</button></div></div>
@@ -507,7 +517,7 @@ function nowCard(f){
   const c=cur();if(!c)return`<section class="card now"><p>No one can act. Use Next turn or end the fight.</p></section>`;
   let body='';
   if(c.kind==='kid'){const k=kd(c.id);return`<section class="card now"><p class="small" style="margin:0 0 8px"><b>${esc(k.name)}'s turn.</b> Buddy: ${esc(who(k.buddy))}.</p>${k.id==='teagan'&&(S.items||{}).teagan?`<div class="row" style="margin-bottom:8px"><button class="chip${S.fight.tsGap===3?' on':''}" data-a="gap">The hammer needs to recharge: Thunder Strike every ${S.fight.tsGap===3?'3rd':'other'} turn</button></div>`:''}<ul class="list">${kidCard(k.id)}</ul></section>`}
-  else if(c.kind==='garvey')body=`<h2>Garvey's turn</h2><p><b>Protect 2 kids</b> (each takes 2 less until his next turn):</p><div class="row">${up().map(k=>`<button class="chip${(f.protect||{})[k.id]?' on':''}" data-a="prot" data-x="${k.id}">${esc(k.name)}</button>`).join('')}</div><p>Heal twice (d6: 1 or 2 heals 2, 3 heals 3, 4 to 6 heals 4), protect 2 kids (2 less damage each), and attack 3 targets (1 critter each, or 3 damage). Tail Swipe when things look dire.</p><p class="mute small">Tap a monster to record his hits.</p>`;
+  else if(c.kind==='garvey')body=`<h2>Garvey's turn</h2><p><b>Protect 2 kids</b> (each takes 2 less until his next turn):</p><div class="row">${up().map(k=>`<button class="chip${(f.protect||{})[k.id]?' on':''}" data-a="prot" data-x="${k.id}">${esc(k.name)}</button>`).join('')}</div><p>Heal twice (d6: 1 or 2 heals 2, 3 heals 3, 4 to 6 heals 4), protect 2 kids (2 less damage each), and attack 3 targets (1 critter each, or 3 damage). Tail Swipe when things look dire. He can't heal a kid who is down: another kid has to pick them up.</p><p class="mute small">Tap a monster to record his hits.</p>`;
   else if(c.kind==='swarm'){const n=critters();body=`<h2>Critter swarm's turn</h2><p>${n} critters standing: every 5 deal 1, so <b>${Math.floor(n/5)} damage</b> spread across the kids.</p>
     ${f.res&&f.res.key==='swarm'?resLines(f):`<button class="go big" data-a="swarm">Spread it for me</button>`}`}
   else{const all=live(c.key),T0=T[all[0].type],nn=needsNear(c.key),ms=all.filter(m=>!(f.rolled||[]).includes(m.u)),mine=f.res&&f.res.key===c.key;
@@ -647,7 +657,7 @@ window.GarveySync?.on(m=>{
     const was=critters();if(crit!==was){const s=f.swarm.find(x=>x.wave===0);if(s)s.n=Math.max(0,s.n+crit-was);else if(crit>0)add('critter',crit);ch=true}
   }
   for(const k of S.kids){const v=m.kids[k.id];if(!v)continue;const mx=kd(k.id).max;
-    if(typeof v.hp==='number'){const hp=Math.max(0,Math.min(mx,v.hp|0));if(hp!==k.hp){k.hp=hp;ch=true}}
+    if(typeof v.hp==='number'){const hp=Math.max(0,Math.min(mx,v.hp|0));if(hp!==k.hp&&!(S.fight&&k.hp<=0&&hp>0)){const was=k.hp;k.hp=hp;if(was>0&&hp===0)fell(k.id);ch=true}}
     if(Array.isArray(v.fx)){const ts=v.fx.map(x=>DMFX[x]).filter(Boolean);
       if(!ts.length&&k.fx){k.fx=null;ch=true}
       else if(ts.length&&(!k.fx||!ts.includes(k.fx.type))){k.fx={type:ts[0],seen:false};ch=true}
