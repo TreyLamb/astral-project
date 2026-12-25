@@ -4,7 +4,7 @@ import { useAfoqt } from '../AfoqtApp';
 import { allWords } from '../engine/words';
 import { todayStr } from '../afoqtStorage';
 import { TEST_LEVEL_BAND } from '../engine/afoqtSpec';
-import '../../../shared/FlipDeck.css';
+import '../../../../shared/FlipDeck.css';
 import {
   WORDS_PER_DAY, NEW_PASSES, WINDOW_DAYS,
   introduceDay, addMore, removeRecent, buildSession, allDeck, introducedIds, idsForDay, remainingCount,

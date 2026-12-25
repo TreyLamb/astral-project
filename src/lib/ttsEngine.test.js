@@ -11,7 +11,7 @@
 // from a dead one - and there is no other way to exercise a Safari gap from here.
 
 import { describe, it, expect, afterEach } from 'vitest';
-import { ensureStreamAsyncIterator } from '../ttsEngine.js';
+import { ensureStreamAsyncIterator } from './ttsEngine.js';
 
 const proto = ReadableStream.prototype;
 const realIterator = proto[Symbol.asyncIterator];

@@ -114,6 +114,7 @@ export default function Lexicon() {
 
   useEffect(() => {
     const handler = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'ArrowLeft') doSort('known');
       if (e.key === 'ArrowRight') doSort('unknown');
     };

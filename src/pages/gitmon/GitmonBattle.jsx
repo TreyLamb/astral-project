@@ -1,7 +1,7 @@
 import { useGitmon } from './GitmonApp';
 import * as engine from './gitmonEngine';
 import ITEMS_DATA from './content/items.json';
-import GameBattle from '../shared/GameBattle';
+import GameBattle from '../../shared/GameBattle';
 
 const ITEMS_MAP = Object.fromEntries(ITEMS_DATA.items.map(i => [i.id, i]));
 

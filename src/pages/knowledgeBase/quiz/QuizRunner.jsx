@@ -8,7 +8,7 @@ import { buildRun, chaptersIn } from './buildRun';
 import { loadRun, saveRun, clearRun, missIds, recordMisses } from './quizStore';
 import { richText } from './notation';
 import { mulberry32, shuffle } from '../engine/rng';
-import { speak, stop as stopSpeaking } from '../../shared/ttsEngine';
+import { speak, stop as stopSpeaking } from '../../../lib/ttsEngine';
 import './QuizRunner.css';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];

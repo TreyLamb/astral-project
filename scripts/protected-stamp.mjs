@@ -1,5 +1,5 @@
 // Records a fingerprint of the protected game-file folders (root CLAUDE.md, "Protected"). The test
-// src/pages/shared/protectedPaths.test.js fails when the fingerprint no longer matches. Run this only after Trey says yes
+// tests/protectedPaths.test.js fails when the fingerprint no longer matches. Run this only after Trey says yes
 // to a change in one of these paths.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PROTECTED = ['pokemonOg', 'src/pages/pokeredPage', 'public/pokered', 'tools/extract-pokered.cjs'];
-export const MANIFEST = path.join(ROOT, 'src/pages/shared/protectedPaths.json');
+export const MANIFEST = path.join(ROOT, 'tests/protectedPaths.json');
 
 // Tracked files only (from git), read from disk, so a local build output that git ignores never trips the test. CRLF is
 // read as LF so a Windows checkout gives the same fingerprint as the cloud.

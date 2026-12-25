@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const ROOT = path.resolve(__dirname, '..', '..', '..');
+const ROOT = path.resolve(__dirname, '..');
 const lines = (p) => fs.readFileSync(p, 'utf8').replace(/\n$/, '').split('\n').length;
 
 // Hard limits: these load in every session.

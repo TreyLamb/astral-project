@@ -377,7 +377,7 @@ Built 2026-09-03. Full record: `docs/afoqt/VOICE.md`. Read it before touching `a
   out as overlapping, half-repeated speech. Trey's report was "a haunted house, scary, evil robot
   voice", which was a BROKEN voice, not a bad one. Short segments plus a per-segment watchdog
   cover the cutoff with none of that.
-- **TTS is `src/pages/shared/ttsEngine.js`, and it is SHARED with DLAB** — Web Speech, Piper and
+- **TTS is `src/lib/ttsEngine.js`, and it is SHARED with DLAB** — Web Speech, Piper and
   Kokoro behind one API, both neural models behind a dynamic `import()`. Do not build a fourth
   TTS path; this repo already had one before AFOQT needed it. Web Speech quality is whatever the
   device shipped and no setting improves it, which is why the picker exists.

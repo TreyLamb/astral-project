@@ -6,7 +6,7 @@ import { mulberry32 } from './engine/rng';
 import { reinsertRetry } from './engine/queue';
 import { getProfile, pickAccent } from './tkbPresets';
 import './TkbReview.css';
-import '../shared/FlipDeck.css';
+import '../../shared/FlipDeck.css';
 
 const GRADE_KEYS = {
   '1': 'correct', j: 'correct', J: 'correct',

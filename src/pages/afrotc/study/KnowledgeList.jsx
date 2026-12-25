@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useRotc } from './rotcContext';
 import { SECTIONS, SECTION_IDS, LIST_DATE, sectionById, cardsFor, sequenceFor, initials } from './knowledgeListData';
 import { addCardFlag, removeCardFlag, isCardFlagged } from './rotcData';
-import FlipDeck from '../../shared/FlipDeck';
+import FlipDeck from '../../../shared/FlipDeck';
 
 /**
  * Review for the knowledge list Trey was handed on 28 Oct 2026, built from knowledgeListData.js.

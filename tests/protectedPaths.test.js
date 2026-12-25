@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { PROTECTED, MANIFEST, fingerprint } from '../../../scripts/protected-stamp.mjs';
+import { PROTECTED, MANIFEST, fingerprint } from '../scripts/protected-stamp.mjs';
 
 let hasGit = true;
 try { execFileSync('git', ['rev-parse', '--git-dir'], { stdio: 'ignore' }); } catch { hasGit = false; }

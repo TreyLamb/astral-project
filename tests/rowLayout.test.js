@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 // goes last (or the row gets more columns). This scans every stylesheet for a "row" class built the
 // banned way. Phone-width media blocks are exempt: there is no gap at 400px.
 
-const SRC = fileURLToPath(new URL('../..', import.meta.url));
+const SRC = fileURLToPath(new URL('../src', import.meta.url));
 
 // Allowed on purpose. Say why when you add one.
 const ALLOWED = new Set([

@@ -16,8 +16,8 @@ fallback is not a fallback — it is the layout that ships alongside it.
 |---|---|
 | `afoqt/engine/speech.js` | **Pure.** Text → speakable text, question → utterance list, utterance → action. All the judgement is here, so all of it is testable. |
 | `afoqt/engine/__tests__/speech.test.js` | 40 tests. Every one is a real string the generator emits. |
-| `src/pages/shared/ttsEngine.js` | **Shared, not AFOQT's.** The three-provider adapter - Web Speech, Piper, Kokoro. Also drives DLAB's listening drill. |
-| `src/pages/shared/ttsCache.js` | Persistent audio cache (memory LRU + IndexedDB PCM). What makes the slow neural voice usable. |
+| `src/lib/ttsEngine.js` | **Shared, not AFOQT's.** The three-provider adapter - Web Speech, Piper, Kokoro. Also drives DLAB's listening drill. |
+| `src/lib/ttsCache.js` | Persistent audio cache (memory LRU + IndexedDB PCM). What makes the slow neural voice usable. |
 | `afoqt/voice/useSpeaker.js` | React binding over that engine: voice ranking, per-option position, model preload. |
 | `afoqt/voice/useListener.js` | `SpeechRecognition` wrapper + the echo problem + auto-restart. |
 | `afoqt/voice/useQuestionVoice.js` | Composes the two for one question. The only thing a runner imports. |
@@ -156,7 +156,7 @@ q8). The browser path uses WebGPU where it exists so a phone may do better - but
 "maybe it is fast enough" is how this feature got shipped twice already. So it does not
 synthesise on demand at all where it can avoid it:
 
-- **A persistent cache** (`src/pages/shared/ttsCache.js`). In-memory LRU of decoded AudioBuffers
+- **A persistent cache** (`src/lib/ttsCache.js`). In-memory LRU of decoded AudioBuffers
   in front of IndexedDB holding 16-bit PCM. Keyed on **provider + voice + the exact text**, never
   on a question id - so a replayed question, a miss-pool item, the same option text in another
   template, and every word the study plan repeats are all free hits. Survives a reload and a
@@ -206,7 +206,7 @@ global for anyone who never selects a neural voice.
 `Symbol.asyncIterator` and `values` from the prototype, asserts the reported `TypeError`, then
 asserts the polyfill restores in-order iteration over binary chunks, terminates on an empty
 stream, releases the reader lock, and leaves a browser that already has the feature untouched.
-Eight tests in `src/pages/shared/__tests__/ttsEngine.test.js`.
+Eight tests in `src/lib/ttsEngine.test.js`.
 
 Two things went with it:
 

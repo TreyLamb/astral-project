@@ -9,7 +9,7 @@
 // After a jump, the worker makes the clips from the new playhead first, then fills in the earlier
 // ones it skipped, so a replay or a jump back is instant once everything is made.
 
-import { synthesizeClip, primeAudio, speak, stop as stopEngine } from '../shared/ttsEngine';
+import { synthesizeClip, primeAudio, speak, stop as stopEngine } from '../../lib/ttsEngine';
 
 export class Reader {
   constructor({ chunks, provider, voiceName, speed, onChange }) {

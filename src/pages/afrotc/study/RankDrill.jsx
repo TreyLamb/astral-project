@@ -1,4 +1,4 @@
-import FlipDeck from '../../shared/FlipDeck';
+import FlipDeck from '../../../shared/FlipDeck';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useRotc } from './rotcContext';
 import { RANKS, RANK_IDS, PRESETS, byId } from './rankData';

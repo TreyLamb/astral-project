@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const PAGES = path.resolve(__dirname, '..');
-const AREAS = ['knowledgeBase', 'afrotc', 'shared', 'vocabVault', 'dlab'];
+const AREAS = ['knowledgeBase', 'afrotc', '../shared', 'vocabVault', 'dlab'];
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;

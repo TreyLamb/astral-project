@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PAGES = fileURLToPath(new URL('..', import.meta.url));
-const AREAS = ['knowledgeBase', 'afrotc', 'shared', 'vocabVault', 'dlab'];
+const AREAS = ['knowledgeBase', 'afrotc', '../shared', 'vocabVault', 'dlab'];
 const KNOWN_OLD_RUNNERS = [
   'knowledgeBase/afoqt/views/DiagnosticRunner.jsx',
   'knowledgeBase/afoqt/views/DrillRunner.jsx',

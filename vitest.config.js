@@ -27,8 +27,9 @@ export default defineConfig({
       'src/pages/transcriptTool/**/*.test.{js,jsx}',
       'src/pages/knowledgeBase/**/*.test.js',
       'src/pages/afrotc/**/*.test.js',
-      // Shared engines used by more than one sub-app (currently the TTS adapter).
-      'src/pages/shared/**/*.test.js',
+      // Shared logic used by more than one sub-app (currently the TTS adapter), and repo-wide checks.
+      'src/lib/**/*.test.js',
+      'tests/**/*.test.js',
       'src/pages/listen/**/*.test.js',
       'src/pages/shelfDb/**/*.test.js',
       'api/_lib/**/*.test.js',

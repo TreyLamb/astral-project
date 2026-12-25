@@ -26,7 +26,7 @@ was run in a browser. Line numbers are as of 2026-12-14.
 
 **Flashcards and other drills** (different jobs; listed so nothing is missed, not proposed for replacement):
 TKB card review (`TkbReview.jsx`, `/TKB/review`), AFOQT word cards (`afoqt/views/CardsView.jsx`), the shared flip deck
-(`src/pages/shared/FlipDeck.jsx`, used by the AFROTC knowledge cards and rank drill), AFROTC rank drill
+(`src/shared/FlipDeck.jsx`, used by the AFROTC knowledge cards and rank drill), AFROTC rank drill
 (`afrotc/study/RankDrill.jsx`), AFROTC song memorizer (`afrotc/study/SongMemorizer.jsx`), the language vocabulary quiz
 (`lang/LangQuiz.jsx`), the DLAB (Defense Language Aptitude Battery) test (`dlab/views/TestView.jsx`), and three standalone
 Drive pages (AFROTC `Cadet_Rank_Quiz.html`, MICR 2065 `Blood_Flashcards.html`). Microbiology 2060 never had a quiz runner on

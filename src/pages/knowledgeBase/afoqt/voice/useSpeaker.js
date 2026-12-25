@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   PROVIDERS, speakSegments, stop as stopSpeech, listVoices, preload, primeAudio,
   lastFallbackReason, prepare, readyCount, clearClips,
-} from '../../../shared/ttsEngine';
+} from '../../../../lib/ttsEngine';
 
 // Text-to-speech for a question, over the shared three-provider engine
-// (`src/pages/shared/ttsEngine.js`). This file owns the AFOQT-specific parts: which voice is
+// (`src/lib/ttsEngine.js`). This file owns the AFOQT-specific parts: which voice is
 // worth defaulting to, and reporting which option is being read so the UI can follow along.
 //
 // ── WHY THIS DELEGATES INSTEAD OF DRIVING `speechSynthesis` ITSELF ────────────────────────

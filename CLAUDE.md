@@ -5,7 +5,7 @@ tool's own folder and loads only when work touches it. Backstories live in `LESS
 themselves. How to work with Trey in any repo: the global `C:\Users\Trey\.claude\CLAUDE.md`.
 Read `PROJECT.md` (what the site is for) and `STATE.md` (RESUME HERE, active work, questions) first.
 
-## Protected (never move, rename, reformat or clean; `src/pages/shared/protectedPaths.test.js` enforces it)
+## Protected (never move, rename, reformat or clean; `tests/protectedPaths.test.js` enforces it)
 - `pokemonOg/`, `src/pages/pokeredPage/`, `public/pokered/`, `tools/extract-pokered.cjs`: game files (Trey, 2026-12-22).
   A deliberate change to one needs Trey's yes, then `npm run protected:stamp` (2026-12-25).
 
@@ -43,9 +43,9 @@ code or a test where you can. Say in your reply which file got the rule.
   | Need | Use |
   |---|---|
   | A quiz, drill or test | the shared runner `src/pages/knowledgeBase/quiz/QuizRunner.jsx`; features come from `quiz/quizDefaults.js`, a quiz names only its overrides (2026-12-20) |
-  | A flashcard deck | `src/pages/shared/FlipDeck.jsx` |
-  | Text to speech | `src/pages/shared/ttsEngine.js` + `ttsCache.js` |
-  | A battle screen (games) | `src/pages/shared/GameBattle.jsx` |
+  | A flashcard deck | `src/shared/FlipDeck.jsx` |
+  | Text to speech | `src/lib/ttsEngine.js` + `ttsCache.js` |
+  | A battle screen (games) | `src/shared/GameBattle.jsx` |
   | Error handling for a risky panel | `src/components/errors/Boundary.jsx` |
   | A tool's own top bar | `src/components/HubLink.jsx` + `OWN_TOPBAR_ROUTES` in `Navbar.jsx` |
   | A nav entry / Home card | one entry in `src/siteLinks.js` |

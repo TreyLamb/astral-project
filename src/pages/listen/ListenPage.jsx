@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import HubLink from '../../components/HubLink';
-import { primeAudio, listVoices } from '../shared/ttsEngine';
+import { primeAudio, listVoices } from '../../lib/ttsEngine';
 import { toChunks } from './speakable';
 import { Reader } from './reader';
 import './Listen.css';
