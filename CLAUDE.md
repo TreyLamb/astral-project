@@ -3,6 +3,11 @@
 Loads every session in this repo. **Hard limit: 100 lines (a test enforces it).** A rule about one tool lives in that
 tool's own folder and loads only when work touches it. Backstories live in `LESSONS.md` files that never load by
 themselves. How to work with Trey in any repo: the global `C:\Users\Trey\.claude\CLAUDE.md`.
+Read `PROJECT.md` (what the site is for) and `STATE.md` (RESUME HERE, active work, questions) first.
+
+## Protected (never move, rename, reformat or clean; `src/pages/shared/protectedPaths.test.js` enforces it)
+- `pokemonOg/`, `src/pages/pokeredPage/`, `public/pokered/`, `tools/extract-pokered.cjs`: game files (Trey, 2026-12-22).
+  A deliberate change to one needs Trey's yes, then `npm run protected:stamp` (2026-12-25).
 
 ## Where things live
 | If the work is about | Read this (it loads when you work in that folder) |

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/main.jsx", "api/**/*.js", "scripts/**/*.mjs", "src/**/*.test.js", "src/**/*.selftest.mjs", "vite.config.js", "vitest.config.js"],
+  "project": ["src/**/*.{js,jsx,mjs}", "api/**/*.js", "scripts/**/*.{js,mjs}"],
+  "ignore": ["pokemonOg/**", "src/pages/pokeredPage/**", "public/**", "tools/**", "AiCompressionAssist/**", "PogoFilters/**"]
+}

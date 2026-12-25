@@ -45,6 +45,8 @@
     "eft:locks": "node scripts/buildEftLocks.mjs",
     "eft:markerquests": "node scripts/buildEftMarkerQuests.mjs",
     "vercel:prune": "node scripts/pruneVercelDeployments.mjs",
+    "protected:stamp": "node scripts/protected-stamp.mjs",
+    "lint:unused": "npx --yes knip@5 --no-progress",
     "eft:space": "node scripts/eftRun.mjs fetchEftSpace.mjs",
     "afoqt:concept-audit": "node scripts/afoqtConceptAudit.mjs",
     "afoqt:audit-all": "node scripts/afoqtAuditAll.mjs",

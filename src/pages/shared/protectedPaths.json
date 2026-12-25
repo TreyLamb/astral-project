@@ -1,0 +1,18 @@
+{
+  "pokemonOg": {
+    "files": 2892,
+    "sha256": "173ad4cea8e3cecd9e5b93d793db470741e2e263d6adfedddcd6c5e1f4b69057"
+  },
+  "src/pages/pokeredPage": {
+    "files": 36,
+    "sha256": "dc0e2793248fe879cb720375e9bae9b78acf1339e9b7e6b4445c09f790b30cec"
+  },
+  "public/pokered": {
+    "files": 591,
+    "sha256": "69e8602953f372a01b8c7b58aac7ad106b42c65c8cffd7df7831743b87070132"
+  },
+  "tools/extract-pokered.cjs": {
+    "files": 1,
+    "sha256": "6259eb0a226f7889c769c0edfe91e59cc0d1fc87a62fb87e38a9572c14575efe"
+  }
+}

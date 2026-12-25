@@ -1,11 +1,4 @@
-// ADDING A NEW PAGE — do all 5 steps or it's not "done" (see CLAUDE.md):
-// 1. Create src/pages/YourPage.jsx (and YourPage.css if needed)
-// 2. Import it below
-// 3. Add a <Route path="/your-path" element={<YourPage />} /> in the Routes block
-// 4. Add a <Link to="/your-path"> in src/components/Navbar.jsx
-// 5. Add a Home-page card — a tile in the TILES array in src/pages/Home.jsx (the most-forgotten step)
-//
-// EXCEPTION: standalone HTML tools (no React) go in public/ instead — see public/birds or public/chinese-idioms
+// Adding a page: the 5 steps are in the root CLAUDE.md ("New page = 5 steps") and docs/WEBSITE-REFERENCE.md.
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './AuthContext';

@@ -1,0 +1,7 @@
+# Never shipped by the build, so not uploaded to Vercel either. The folders themselves stay in git as they are.
+pokemonOg/
+homeMockups/
+AiCompressionAssist/
+PogoFilters/
+server/
+*.code-workspace
