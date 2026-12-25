@@ -434,7 +434,7 @@ function takeFight(d){if(!d||!d.fight||!d.fight.id)return false;const mid=DM2MAP
  if(S.fight!=mid)return ch;const f=FID[mid],b=board(),mons=d.monsters||[],crit=d.critters||[];
  for(const x of mons){if(x.type=='critter')continue;let p=b.pieces.find(q=>q.dmU===x.u)||(x.mapU&&b.pieces.find(q=>q.u===x.mapU&&q.k=='mon'));
   if(!p){if((b.gone||[]).includes(x.u)||!b.dm&&mid!='blank')continue;const[sx,sy]=spot(b,f,x.type);p=addMon(b,f,x.type,sx,sy);ch=true}
-  if(p.dmU!==x.u){p.dmU=x.u;ch=true}const dn=x.hp<=0;if(!!p.down!==dn){p.down=dn;ch=true}}
+  if(p.dmU!==x.u){p.dmU=x.u;ch=true}if(x.name&&p.nm!==x.name){p.nm=x.name;ch=true}const dn=x.hp<=0;if(!!p.down!==dn){p.down=dn;ch=true}}
  const live=new Set(mons.map(x=>x.u));const before=b.pieces.length;b.pieces=b.pieces.filter(p=>!(p.k=='mon'&&p.dmU&&!live.has(p.dmU)));if(b.pieces.length!==before)ch=true;
  if(mid=='blank'){const want=crit.reduce((a,c)=>a+c.n,0),cp=b.pieces.filter(p=>p.k=='mon'&&p.type=='critter');let have=cp.reduce((a,p)=>a+p.n,0);
   if(want!==have){let diff=want-have;if(diff>0){if(cp[0])cp[0].n+=diff;else{const[sx,sy]=nearFree(b,f,f.cols-1,Math.floor(f.rows/2));addMon(b,f,'critter',sx,sy,diff)}}else for(const p of cp.slice().reverse()){const k=Math.min(p.n,-diff);p.n-=k;diff+=k;if(!diff)break}
@@ -468,7 +468,7 @@ function fxTags(id){const fx=S.fx[id]||[];return fx.length?`<span class="fx">${f
 function pieceHTML(p){
  if(p.k=='kid'){const k=KID[p.id],down=p.down||S.hp[p.id]<=0;return `<div class="pc kid${down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};--c:${k.c};z-index:${60-p.y}"><span class="base"></span>${spr(p.id)}${hpTag(p.id)}${fxTags(p.id)}<b class="nm" style="background:${k.c};color:${k.dark?'#2a1e00':'#fff'}">${k.name}</b></div>`}
  if(p.k=='garvey')return `<div class="pc gar${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};z-index:${60-p.y}">${garveySVG()}<b class="nm" style="background:#3f7a2a">Garvey</b></div>`;
- const nm=SHORT[p.type]+(p.type!='critter'&&board().seq[p.type]>1?' '+p.num:'');
+ const nm=p.nm||SHORT[p.type]+(p.type!='critter'&&board().seq[p.type]>1?' '+p.num:'');
  return `<div class="pc mon${BOSS[p.type]?' boss':''}${BIG[p.type]?' big':''}${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};z-index:${60-p.y}"><span class="base"></span>${spr(SPR[p.type])}${p.type=='critter'?`<span class="cnt">${p.n}</span>`:''}${p.down?'<svg class="xo" viewBox="0 0 100 100"><path d="M20 20L80 80M80 20L20 80" stroke="#e0102a" stroke-width="12" stroke-linecap="round"/></svg>':''}<b class="nm mn">${nm}</b></div>`}
 function drawPieces(){const b=board();$('pieces').innerHTML=b.pieces.map(pieceHTML).join('')}
 
@@ -537,7 +537,7 @@ $('fight').innerHTML=[...new Set(FIGHTS.map(f=>f.g))].map(g=>`<optgroup label="$
 $('fight').onchange=e=>{S.fight=e.target.value;setBg(FID[S.fight].bg);save();closeMenu();render();shareKids([])};
 for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
 $('next').onclick=()=>{const f=FID[S.fight],b=board(),st=(f.stages||[])[b.stage];if(!st)return;st.forEach(mm=>addMon(b,f,...mm));b.stage++;save();render()};
-$('reset').onclick=()=>{if($('reset').dataset.sure){delete S.boards[S.fight];delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
+$('reset').onclick=()=>{if($('reset').dataset.sure){const wasDm=S.boards[S.fight]&&S.boards[S.fight].dm;delete S.boards[S.fight];if(wasDm){S.boards[S.fight]=startBoard(FID[S.fight],true);try{const s0=JSON.parse(localStorage.getItem(SHARED));if(s0&&s0.from=='dm')takeFight(s0)}catch(x){}}delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
  else{$('reset').dataset.sure=1;$('reset').textContent='Tap again to reset';setTimeout(()=>{delete $('reset').dataset.sure;$('reset').textContent='Reset fight'},3000)}};
 $('heal').onclick=()=>{KIDS.forEach(k=>S.hp[k.id]=k.max);board().pieces.forEach(p=>{if(p.k=='kid')p.down=false});shareKids();save();drawPieces();toast('Every kid is back to full HP')};
 $('clearfx').onclick=()=>{S.fx={};shareKids();save();drawPieces()};
