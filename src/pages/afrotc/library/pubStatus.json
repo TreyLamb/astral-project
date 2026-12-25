@@ -10,28 +10,28 @@
     "pages": 25,
     "sections": 119,
     "mode": "paragraphs",
-    "pdf": "/afrotc/pubs/dafi36-2903-afrotcsup.pdf",
+    "pdf": "https://afrotc.d.umn.edu/sites/afrotc.d.umn.edu/files/2023-03/DAFI%2036-2903_AFROTCSup.pdf",
     "mb": 1.8
   },
   "afrotci36-2011v3": {
     "pages": 171,
     "sections": 1087,
     "mode": "paragraphs",
-    "pdf": "/afrotc/pubs/afrotci36-2011v3.pdf",
+    "pdf": "https://manhattan.edu/admissions/rotc-dept/AFROTCI-36-2011-Vol-3---Cadet-Operations---21%20June%202023.pdf",
     "mb": 1.3
   },
   "afrotci36-2011v1": {
     "pages": 66,
     "sections": 410,
     "mode": "paragraphs",
-    "pdf": "/afrotc/pubs/afrotci36-2011v1.pdf",
+    "pdf": "https://usm.edu/aerospace-studies/afrotci36-2011_vol1_llab_curriculum_2024_09_03.pdf",
     "mb": 3
   },
   "afi1-1": {
     "pages": 38,
     "sections": 189,
     "mode": "paragraphs",
-    "pdf": "/afrotc/pubs/afi1-1.pdf",
+    "pdf": "https://afrotc.utah.edu/_resources/documents/afi1-1.pdf",
     "mb": 0.5
   },
   "afh33-337": {
@@ -59,14 +59,14 @@
     "pages": 118,
     "sections": 608,
     "mode": "paragraphs",
-    "pdf": "/afrotc/pubs/afman36-2203-2013.pdf",
+    "pdf": "https://www.gocivilairpatrol.com/media/cms/afman3622031_7A853B1DF6091.pdf",
     "mb": 3.9
   },
   "det025-manual": {
     "pages": 62,
     "sections": 62,
     "mode": "pages",
-    "pdf": "/afrotc/pubs/det025-manual.pdf",
+    "pdf": "https://afrotc.asu.edu/sites/default/files/det_025_training_manual_1.2.pdf",
     "mb": 3.5
   }
 }

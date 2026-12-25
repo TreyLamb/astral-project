@@ -18,10 +18,12 @@ built on top of `claude/project-thread-op6ggf`. The plan lives in the project's 
 - `npm run lint:unused`: 13 unused files, 179 unused exports, 1 unlisted dependency (`sharp`).
 
 ## Questions waiting on Trey
-- Where the AFROTC PDFs should live (see PLAN.md phase P3b).
+- AFROTC PDFs, option 3 (2026-12-25): 6 publications now open their source copies. 6 files (39.9M) wait for Firebase
+  Storage, which needs Trey to put the Firebase project on the Blaze plan; then `npm run afrotc:pdfs-upload -- --go`.
 
 ## Back burner
 - Move the remaining quiz screens onto the shared runner (with project #2, the look).
 
 ## Change log
 - 2026-12-25: phase 0 guardrails added.
+- 2026-12-25: 6 AFROTC PDFs (14M) replaced by links to their source copies; Firebase upload script ready, not run.

@@ -3,7 +3,7 @@
 //   npm run afrotc:pubs              ingest every publication in pubCatalog.js whose file is on Drive
 //   npm run afrotc:pubs -- --only=dafi36-2903
 //
-// For each one: copies the PDF to public/afrotc/pubs/<slug>.pdf, extracts its text page by page, splits it into
+// For each one: copies the PDF to public/afrotc/pubs/<slug>.pdf (not for a `linkSource` one), extracts its text page by page, splits it into
 // its numbered paragraphs (3.2.1.) and writes public/afrotc/pubs/<slug>.json. pubStatus.json records what was
 // hosted, so the page knows which publications it can open and which still need saving from e-Publishing.
 // Re-run after dropping a new PDF into <Drive>\My Drive\SupplementalCourseDocs\AFROTC\Publications.
@@ -53,9 +53,12 @@ for (const pub of PUBS) {
   const chars = pages.reduce((a, t) => a + t.length, 0);
   if (chars < pages.length * 200) console.log(`WARNING  ${pub.id}: only ${chars} characters over ${pages.length} pages; it may be a scan with no text layer.`);
 
-  // Det documents already live in public/ (pub.local); everything else is copied in so the site hosts it.
-  const pdfUrl = pub.local ?? `/afrotc/pubs/${pub.slug}.pdf`;
-  if (!pub.local) fs.copyFileSync(src, path.join(OUT, `${pub.slug}.pdf`));
+  // Det documents already live in public/ (pub.local). A `linkSource` publication opens its source copy, so no PDF is
+  // copied into the repo. Everything else is copied in until it moves to cloud storage (src/pages/afrotc/cloudFiles.js).
+  const hostedCopy = path.join(OUT, `${pub.slug}.pdf`);
+  const pdfUrl = pub.local ?? (pub.linkSource ? pub.href : `/afrotc/pubs/${pub.slug}.pdf`);
+  if (pub.linkSource) fs.rmSync(hostedCopy, { force: true });
+  else if (!pub.local) fs.copyFileSync(src, hostedCopy);
   fs.writeFileSync(path.join(OUT, `${pub.slug}.json`), JSON.stringify({ slug: pub.slug, pages: pages.length, sections }));
   status[pub.slug] = { pages: pages.length, sections: sections.length, mode, pdf: pdfUrl, mb: +(fs.statSync(src).size / 1e6).toFixed(1) };
   console.log(`OK       ${pub.id}: ${pages.length} pages, ${sections.length} ${mode === 'paragraphs' ? 'numbered paragraphs' : 'pages of text'}`);

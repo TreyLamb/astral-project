@@ -53,6 +53,7 @@
     "canvas:login": "node scripts/canvasAutoCapture.mjs --login",
     "canvas:auto": "node scripts/canvasAutoCapture.mjs",
     "afrotc:pubs": "node scripts/afrotcPubs.mjs",
+    "afrotc:pdfs-upload": "node scripts/afrotc-pdfs-upload.mjs",
     "eft:gamespots": "node scripts/eftRun.mjs buildEftGameSpots.mjs",
     "eft:questmaps": "node scripts/eftRun.mjs buildEftQuestMaps.mjs",
     "eft:questtree": "node scripts/eftRun.mjs buildEftQuestTree.mjs",
