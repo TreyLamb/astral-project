@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const OUT = path.join(ROOT, 'public/afrotc/pubs');
 const STATUS = path.join(ROOT, 'src/pages/afrotc/library/pubStatus.json');
 
-// The Drive letter differs per machine (see src/pages/theknowledgebase/CLAUDE.md): find the one that has the folder.
+// The Drive letter differs per machine (see src/pages/knowledgeBase/CLAUDE.md): find the one that has the folder.
 const DRIVE = ['G', 'H', 'I', 'J'].map((d) => `${d}:/My Drive/SupplementalCourseDocs`).find((p) => fs.existsSync(p));
 if (!DRIVE) { console.error('No Google Drive with SupplementalCourseDocs is mounted.'); process.exit(1); }
 

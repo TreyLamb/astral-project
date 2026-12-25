@@ -12,32 +12,32 @@ import Lexicon from './pages/Lexicon';
 import QATracker from './pages/QATracker';
 import RSMarket from './pages/RSMarket';
 import GooglePhotos from './pages/GooglePhotos';
-import MymdbApp from './pages/mymdb/MymdbApp';
+import MymdbApp from './pages/myMdb/MymdbApp';
 import GitmonApp from './pages/gitmon/GitmonApp';
 import BashmonApp from './pages/bashmon/BashmonApp';
 import SignalLostApp from './pages/signalLost/SignalLostApp';
 import PokeredApp from './pages/pokeredPage/PokeredApp';
-import TkbApp from './pages/theknowledgebase/TkbApp';
+import TkbApp from './pages/knowledgeBase/TkbApp';
 import SiteGate from './components/SiteGate';
 import DlabApp from './pages/dlab/DlabApp';
-import PythonGameApp from './pages/pythonGame/PythonGameApp';
-import PgoTracker from './pages/pgotracker/PgoTracker';
-import PogoAccsApp from './pages/pogoaccs/PogoAccsApp';
-import AntiquityQuestApp from './pages/antiquityquest/AntiquityQuestApp';
-import StashMapApp from './pages/stashmap/StashMapApp';
-import MedalDexApp from './pages/medaldex/MedalDexApp';
-import PogoFiltersApp from './pages/pogofilters/PogoFiltersApp';
-import FitnessTrackerApp from './pages/fitnesstracker/FitnessTrackerApp';
-import TimerToolApp from './pages/TimerTool/TimerToolApp';
+import CodeTrialsApp from './pages/codeTrials/CodeTrialsApp';
+import PogoTracker from './pages/pogoTracker/PogoTracker';
+import PogoRaidsApp from './pages/pogoRaids/PogoRaidsApp';
+import AntiquityQuestApp from './pages/antiquityQuest/AntiquityQuestApp';
+import StashMapApp from './pages/stashMap/StashMapApp';
+import MedalDexApp from './pages/medalDex/MedalDexApp';
+import PogoFiltersApp from './pages/pogoFilters/PogoFiltersApp';
+import FitnessTrackerApp from './pages/fitnessTracker/FitnessTrackerApp';
+import TimerToolApp from './pages/timerTool/TimerToolApp';
 import LeagueBuildApp from './pages/leagueBuild/LeagueBuildApp';
 import OrbitApp from './pages/orbit/OrbitApp';
-import PlanningToolApp from './pages/planningTool/PlanningToolApp';
-import VocabVaultApp from './pages/lang/LangApp';
+import PlanningSheetApp from './pages/planningSheet/PlanningSheetApp';
+import VocabVaultApp from './pages/vocabVault/VocabVaultApp';
 import EftShoppingApp from './pages/eftShopping/EftShoppingApp';
-import TranscriptToolApp from './pages/TranscriptTool/TranscriptToolApp';
+import TranscriptToolApp from './pages/transcriptTool/TranscriptToolApp';
 import AfrotcApp from './pages/afrotc/AfrotcApp';
 import ListenPage from './pages/listen/ListenPage';
-import ShelfDbApp from './pages/shelfdb/ShelfDbApp';
+import ShelfDbApp from './pages/shelfDb/ShelfDbApp';
 import RouteFallback from './pages/RouteFallback';
 import CrashTest from './pages/CrashTest';
 import Boundary, { RouteBoundary } from './components/errors/Boundary';
@@ -70,7 +70,7 @@ function App() {
             <Route path="/bashmon/*"    element={<BashmonApp />} />
             <Route path="/signal-lost/*" element={<SignalLostApp />} />
             <Route path="/pokered/*"    element={<PokeredApp />} />
-            <Route path="/python-game/*" element={<PythonGameApp />} />
+            <Route path="/python-game/*" element={<CodeTrialsApp />} />
             <Route path="/antiquityquest/*" element={<AntiquityQuestApp />} />
             <Route path="/stashmap/*" element={<StashMapApp />} />
             <Route path="/medaldex/*" element={<MedalDexApp />} />
@@ -78,7 +78,7 @@ function App() {
             <Route path="/timer-tool/*" element={<TimerToolApp />} />
             <Route path="/league-build/*" element={<LeagueBuildApp />} />
             <Route path="/orbit/*" element={<OrbitApp />} />
-            <Route path="/planning-tool" element={<PlanningToolApp />} />
+            <Route path="/planning-tool" element={<PlanningSheetApp />} />
             <Route path="/listen" element={<ListenPage />} />
             <Route path="/shelfdb/*" element={<ShelfDbApp />} />
 
@@ -95,8 +95,8 @@ function App() {
             <Route path="/DLAB/*" caseSensitive element={<DlabApp />} />
             <Route path="/QA" caseSensitive element={<QATracker />} />
             <Route path="/RS" caseSensitive element={<RSMarket />} />
-            <Route path="/POGO" caseSensitive element={<PgoTracker />} />
-            <Route path="/POGO-ACCS/*" caseSensitive element={<PogoAccsApp />} />
+            <Route path="/POGO" caseSensitive element={<PogoTracker />} />
+            <Route path="/POGO-ACCS/*" caseSensitive element={<PogoRaidsApp />} />
             <Route path="/EFTsh/*" caseSensitive element={<EftShoppingApp />} />
             <Route path="/AFROTC/*" caseSensitive element={<AfrotcApp />} />
             {/* Deliberately absent from SITE_LINKS — this one is reached by

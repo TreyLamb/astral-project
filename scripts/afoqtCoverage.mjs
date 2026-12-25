@@ -18,10 +18,10 @@
 // that tests it, and if it is not worth a question it does not belong in the lesson. Breadth
 // is encouraged - it just has to be paid for in questions.
 
-import '../src/pages/theknowledgebase/afoqt/templates/index.js';
-import { allTemplates } from '../src/pages/theknowledgebase/afoqt/engine/generator.js';
-import { CHAPTERS, TRACKS, TOTAL_LESSON_MINUTES } from '../src/pages/theknowledgebase/afoqt/curriculum/chapters.js';
-import { SUBTESTS, secPerQuestion, compositeReach } from '../src/pages/theknowledgebase/afoqt/engine/afoqtSpec.js';
+import '../src/pages/knowledgeBase/afoqt/templates/index.js';
+import { allTemplates } from '../src/pages/knowledgeBase/afoqt/engine/generator.js';
+import { CHAPTERS, TRACKS, TOTAL_LESSON_MINUTES } from '../src/pages/knowledgeBase/afoqt/curriculum/chapters.js';
+import { SUBTESTS, secPerQuestion, compositeReach } from '../src/pages/knowledgeBase/afoqt/engine/afoqtSpec.js';
 
 const templates = allTemplates();
 

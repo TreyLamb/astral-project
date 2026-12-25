@@ -18,7 +18,7 @@ import { PDFParse } from 'pdf-parse';
 import sharp from 'sharp';
 
 const SRC_DIR = 'G:/My Drive/SupplementalCourseDocs/MICR2060/files';
-const OUT_DIR = path.join(import.meta.dirname, '../src/pages/theknowledgebase/courses/micr2060/reader/data');
+const OUT_DIR = path.join(import.meta.dirname, '../src/pages/knowledgeBase/courses/micr2060/reader/data');
 const IMG_OUT_DIR = path.join(import.meta.dirname, '../public/mmahp');
 const IMG_PUBLIC_BASE = '/mmahp';
 const SCRATCH = path.join(import.meta.dirname, '../.mmahp-build-tmp');

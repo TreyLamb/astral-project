@@ -20,7 +20,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { splitFusedChoice } from './oattsText.mjs';
 
-const BANK = 'src/pages/theknowledgebase/afoqt/data/realQuestions.json';
+const BANK = 'src/pages/knowledgeBase/afoqt/data/realQuestions.json';
 const write = process.argv.includes('--write');
 
 const raw = JSON.parse(readFileSync(BANK, 'utf8'));

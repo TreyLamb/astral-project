@@ -113,7 +113,7 @@ The single most important architectural decision:
 - **The only AI consumer today** is `api/orbit-ai-triage.js` — a **typo/wording cleaner** for
   untriaged inbox items (button in `TriageView`). It does zero scheduling. It is the template for
   how to call `askAI()` from a serverless endpoint (Firebase ID-token auth, not a static secret).
-- **Fitness-calendar bridge:** `src/pages/fitnesstracker/orbitTasksBridge.js` + `CalendarView.jsx`
+- **Fitness-calendar bridge:** `src/pages/fitnessTracker/orbitTasksBridge.js` + `CalendarView.jsx`
   render Orbit tasks (by `scheduledDate`) as chips, show a per-day **energy badge** (bottom-right),
   and add to-dos via the QuickAddModal "To-do" mode (writes Orbit tasks, fires an
   `orbit-tasks-changed` window event to refresh). The MFT calendar is the main visual surface.

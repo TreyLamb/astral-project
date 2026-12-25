@@ -32,7 +32,7 @@ server/.tokens.json
 .env*
 
 # MedalDex speciesFacts generator cache (regenerable via buildSpeciesFacts.mjs)
-src/pages/medaldex/data/pokeapiCache.json
+src/pages/medalDex/data/pokeapiCache.json
 
 # Claude Code agent worktrees — ephemeral scratch checkouts (full repo copies
 # incl. dist/ build output), never meant to be committed
@@ -44,24 +44,24 @@ __pycache__/
 *.tmp.mjs
 
 # AFOQT calibration books are copyrighted commercial material and live OUTSIDE the repo
-# (G:\My Drive\). This is defensive only — see src/pages/theknowledgebase/CLAUDE.md.
+# (G:\My Drive\). This is defensive only — see src/pages/knowledgeBase/CLAUDE.md.
 # The books are a RULER for difficulty calibration, never a corpus to ship.
-src/pages/theknowledgebase/**/*.pdf
-src/pages/theknowledgebase/**/*.epub
+src/pages/knowledgeBase/**/*.pdf
+src/pages/knowledgeBase/**/*.epub
 
 # TKB/AFOQT research captures: raw third-party study material (Quizlet deck dumps,
 # instrument and aviation diagram screenshots) kept locally as a reference ruler only.
 # Same rule as the calibration books above — never shipped into the app, and not
 # republished through this repo. Derived/authored content lives in afoqt/data/ instead.
-src/pages/theknowledgebase/ResearchPics/
+src/pages/knowledgeBase/ResearchPics/
 
 # AFOQT outside-agent farming packet (regenerate with the recipe in docs/afoqt/HANDOFF.md)
-src/pages/theknowledgebase.zip
+src/pages/knowledgeBase.zip
 
 # Personal AFROTC/coursework files Trey keeps in the repo for convenience.
 # Not app code, never meant to be tracked or committed — same reasoning as the
 # wellness-memo files that live in Downloads, just sitting here instead.
-src/pages/theknowledgebase/*.docx
+src/pages/knowledgeBase/*.docx
 
 # Local-only standalone games (public/ tools, not React). Removed from the repo
 # 2026-09-14 to cut Vercel Deployment Storage: Vite copies public/ into dist/

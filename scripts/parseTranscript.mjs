@@ -1,6 +1,6 @@
 // npm run tt:parse
 //
-// Reads the raw registrar text dump at src/pages/TranscriptTool/Transcript.json
+// Reads the raw registrar text dump at src/pages/transcriptTool/Transcript.json
 // and emits real JSON beside it for the /TT page to import.
 //
 // The raw file is NOT json despite its name — it is the source of record and is
@@ -12,11 +12,11 @@
 // quietly shipping a wrong GPA.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parseTranscript } from '../src/pages/TranscriptTool/parseTranscript.js';
-import { gpaOf, fmtGpa } from '../src/pages/TranscriptTool/gpa.js';
+import { parseTranscript } from '../src/pages/transcriptTool/parseTranscript.js';
+import { gpaOf, fmtGpa } from '../src/pages/transcriptTool/gpa.js';
 
-const RAW = fileURLToPath(new URL('../src/pages/TranscriptTool/Transcript.json', import.meta.url));
-const OUT = fileURLToPath(new URL('../src/pages/TranscriptTool/transcript.data.json', import.meta.url));
+const RAW = fileURLToPath(new URL('../src/pages/transcriptTool/Transcript.json', import.meta.url));
+const OUT = fileURLToPath(new URL('../src/pages/transcriptTool/transcript.data.json', import.meta.url));
 
 const { courses, inProgress, terms, totals, unparsed } = parseTranscript(readFileSync(RAW, 'utf8'));
 

@@ -10,7 +10,7 @@ This is **doc §17 Phase 5** of `src/pages/orbit/guidelinesScheduler.md` (the "s
 
 > You are extending an already-built deterministic task-scheduler inside the **Orbit** sub-app of a React SPA. **Phases 1–6 (and ideally 7) are done and green:** there is a working timed solver (`calc/scheduler.js` → `buildTimedPlan`), pure energy/travel/weather modules, an AI-annotation flow, and a staged-plan preview (`views/AutoScheduleView.jsx`). Your job is Phase 8: the three **day-adjustment actions** and the **route map**, exactly as specified below.
 >
-> **You can only see `src/pages/orbit/` and `src/pages/fitnesstracker/`.** Both are in-scope and editable. Everything Phase 8 needs is in those two folders — you do **not** need any file outside them (no `api/`, no `package.json`, no site-level `App.jsx`/`Navbar`/`Home`). The **route map must be dependency-free** (see §5.5) precisely because you cannot add an npm package (that would require editing `package.json` at the astral-project root, which you cannot see). If you believe you need something outside these folders, STOP and flag it in your report.
+> **You can only see `src/pages/orbit/` and `src/pages/fitnessTracker/`.** Both are in-scope and editable. Everything Phase 8 needs is in those two folders — you do **not** need any file outside them (no `api/`, no `package.json`, no site-level `App.jsx`/`Navbar`/`Home`). The **route map must be dependency-free** (see §5.5) precisely because you cannot add an npm package (that would require editing `package.json` at the astral-project root, which you cannot see). If you believe you need something outside these folders, STOP and flag it in your report.
 >
 > **Definition of done:** every checklist MUST implemented; new pure logic unit-tested; `npx vitest run` all-green; `npm run build` clean; `npx eslint <changed/new files>` clean; coverage-matrix report (§8). Do not regress the existing tests.
 >
@@ -19,9 +19,9 @@ This is **doc §17 Phase 5** of `src/pages/orbit/guidelinesScheduler.md` (the "s
 ---
 
 ## 1. Repo & environment constraints
-- **Editable, in-scope:** `src/pages/orbit/` (all of it) and `src/pages/fitnesstracker/`. New Orbit views/routes register in `src/pages/orbit/OrbitApp.jsx` (in-scope). The fitness **calendar is the app's main visual surface** (spec §2) and already renders Orbit tasks via `src/pages/fitnesstracker/orbitTasksBridge.js` + `CalendarView.jsx` — a natural place to surface a per-day "Reschedule / Add / Remove" affordance and the route map, in addition to `AutoScheduleView`.
+- **Editable, in-scope:** `src/pages/orbit/` (all of it) and `src/pages/fitnessTracker/`. New Orbit views/routes register in `src/pages/orbit/OrbitApp.jsx` (in-scope). The fitness **calendar is the app's main visual surface** (spec §2) and already renders Orbit tasks via `src/pages/fitnessTracker/orbitTasksBridge.js` + `CalendarView.jsx` — a natural place to surface a per-day "Reschedule / Add / Remove" affordance and the route map, in addition to `AutoScheduleView`.
 - **Out of scope / invisible:** astral-project root. Phase 8 needs none of it. **No npm installs** (so the route map uses inline SVG + public OSM raster tiles as `<img>`, no Leaflet — see §5.5).
-- **Commands from root (work despite scoped file view):** `npx vitest run`, `npm run build`, `npx eslint <files>`. Tests MUST live under `src/pages/orbit/**/*.test.js` (or `src/pages/fitnesstracker/**/*.test.js`) to be discovered.
+- **Commands from root (work despite scoped file view):** `npx vitest run`, `npm run build`, `npx eslint <files>`. Tests MUST live under `src/pages/orbit/**/*.test.js` (or `src/pages/fitnessTracker/**/*.test.js`) to be discovered.
 - **Do NOT touch** the Firestore coalescing machinery in `orbitContext.js`. **Do NOT** update the external project-memory file. **DO** update the "Where it stands" block in `guidelinesScheduler.md` when done.
 
 ---
@@ -136,8 +136,8 @@ Free the cancelled slot(s), collect all tasks on/after `date` in the affected sc
 ## 7. Integration/wiring points
 - `AutoScheduleView.jsx`: per-day Add X / Remove X / Reschedule controls + the route map, reusing the staged-preview accept UX.
 - `views/TodayView.jsx` (and/or task rows): per-task Reschedule button.
-- `src/pages/fitnesstracker/CalendarView.jsx` (+ `orbitTasksBridge.js`): optionally surface per-day adjust buttons and the route map on the calendar (E5) — the main visual surface. Keep FitnessTracker's `ft-` CSS prefix if you add styles there; keep Orbit styles `orb-` prefixed.
-- No files outside `src/pages/orbit/` and `src/pages/fitnesstracker/`.
+- `src/pages/fitnessTracker/CalendarView.jsx` (+ `orbitTasksBridge.js`): optionally surface per-day adjust buttons and the route map on the calendar (E5) — the main visual surface. Keep FitnessTracker's `ft-` CSS prefix if you add styles there; keep Orbit styles `orb-` prefixed.
+- No files outside `src/pages/orbit/` and `src/pages/fitnessTracker/`.
 
 ## 8. Definition of done — report format
 Coverage matrix for every checklist item (A1, B1–B2, C1–C2, D1–D2, E1–E5) → Done/Partial/Cut with file+line. Separate verification section: final `npx vitest run` summary line, `npm run build` result, `npx eslint <changed files>` clean. Mark every agent-initiated omission/downgrade with ✂️ (especially if E3 tiles were downgraded to the schematic). Update the "Where it stands" block in `guidelinesScheduler.md` (Phase 8 = doc §17 P5 built; note what remains).

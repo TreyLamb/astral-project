@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PLAN, KIND_COLORS, clock } from './fitnesstracker/studyPlan';
+import { PLAN, KIND_COLORS, clock } from './fitnessTracker/studyPlan';
 import './ScheduleWidget.css';
 
 // Trey's schedule as a phone home-screen widget (2026-11-03): point a web-widget app at

@@ -15,10 +15,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-await import('../src/pages/theknowledgebase/afoqt/templates/index.js');
-const { allWords } = await import('../src/pages/theknowledgebase/afoqt/engine/words.js');
+await import('../src/pages/knowledgeBase/afoqt/templates/index.js');
+const { allWords } = await import('../src/pages/knowledgeBase/afoqt/engine/words.js');
 
-const OUT = 'src/pages/theknowledgebase/afoqt/curriculum/chapters/wk';
+const OUT = 'src/pages/knowledgeBase/afoqt/curriculum/chapters/wk';
 
 const INTRO = {
   'wk-07-vocab-deception-truth': {

@@ -13,9 +13,9 @@
 // and writes the whole run, with answers, to a file so it can be READ. Reading a drill is the only check that catches
 // awkward wording; no structural test does.
 import fs from 'node:fs';
-import '../src/pages/theknowledgebase/afoqt/templates/index.js';
-import { buildDrill, allTemplates } from '../src/pages/theknowledgebase/afoqt/engine/generator.js';
-import { mulberry32 } from '../src/pages/theknowledgebase/engine/rng.js';
+import '../src/pages/knowledgeBase/afoqt/templates/index.js';
+import { buildDrill, allTemplates } from '../src/pages/knowledgeBase/afoqt/engine/generator.js';
+import { mulberry32 } from '../src/pages/knowledgeBase/engine/rng.js';
 
 const arg = (k, d = null) => {
   const hit = process.argv.find((a) => a.startsWith(`--${k}=`));

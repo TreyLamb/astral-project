@@ -11,9 +11,9 @@
 //   * declared item space (stemSpace)  a generator that can only ever make a few dozen questions
 // and ranks the topics by how weak they are. `--write` saves the scoreboard to docs/afoqt/ENGINE-AUDIT.md.
 import fs from 'node:fs';
-import '../src/pages/theknowledgebase/afoqt/templates/index.js';
-import { buildDrill, allTemplates, generateInstance } from '../src/pages/theknowledgebase/afoqt/engine/generator.js';
-import { mulberry32 } from '../src/pages/theknowledgebase/engine/rng.js';
+import '../src/pages/knowledgeBase/afoqt/templates/index.js';
+import { buildDrill, allTemplates, generateInstance } from '../src/pages/knowledgeBase/afoqt/engine/generator.js';
+import { mulberry32 } from '../src/pages/knowledgeBase/engine/rng.js';
 
 const arg = (k, d = null) => { const hit = process.argv.find((a) => a.startsWith(`--${k}=`)); return hit ? hit.slice(k.length + 3) : d; };
 const N = Number(arg('n', 100));
@@ -92,6 +92,6 @@ console.log(`\n... ${rows.length} topics audited; ${rows.filter((r) => r.flags.l
 console.log('\nTen weakest:');
 for (const r of rows.sort((a, b) => b.score - a.score).slice(0, 10)) console.log(`  ${r.subtest.padEnd(3)} ${r.concept.padEnd(34)} ${r.gens} gen, ${r.distinct}/${r.dealt} distinct, ${r.variants || 'unmeasured'} variants | ${r.flags.join('; ')}`);
 if (write) {
-  fs.writeFileSync('src/pages/theknowledgebase/docs/afoqt/ENGINE-AUDIT.md', out + '\n');
-  console.log('\nWrote src/pages/theknowledgebase/docs/afoqt/ENGINE-AUDIT.md');
+  fs.writeFileSync('src/pages/knowledgeBase/docs/afoqt/ENGINE-AUDIT.md', out + '\n');
+  console.log('\nWrote src/pages/knowledgeBase/docs/afoqt/ENGINE-AUDIT.md');
 }

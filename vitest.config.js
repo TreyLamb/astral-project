@@ -21,16 +21,16 @@ export default defineConfig({
   test: {
     include: [
       'src/components/errors/**/*.test.{js,jsx}',
-      'src/pages/fitnesstracker/**/*.test.js',
+      'src/pages/fitnessTracker/**/*.test.js',
       'src/pages/orbit/**/*.test.js',
       'src/pages/eftShopping/**/*.test.js',
-      'src/pages/TranscriptTool/**/*.test.{js,jsx}',
-      'src/pages/theknowledgebase/**/*.test.js',
+      'src/pages/transcriptTool/**/*.test.{js,jsx}',
+      'src/pages/knowledgeBase/**/*.test.js',
       'src/pages/afrotc/**/*.test.js',
       // Shared engines used by more than one sub-app (currently the TTS adapter).
       'src/pages/shared/**/*.test.js',
       'src/pages/listen/**/*.test.js',
-      'src/pages/shelfdb/**/*.test.js',
+      'src/pages/shelfDb/**/*.test.js',
       'api/_lib/**/*.test.js',
     ],
     environment: 'node',

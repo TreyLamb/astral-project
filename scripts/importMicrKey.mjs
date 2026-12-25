@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { PDFParse } from 'pdf-parse';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = path.join(REPO, 'src/pages/theknowledgebase/courses/worksheets/data');
+const DATA = path.join(REPO, 'src/pages/knowledgeBase/courses/worksheets/data');
 const args = process.argv.slice(2);
 const pdfPath = args.find((a) => !a.startsWith('--') && a.toLowerCase().endsWith('.pdf'));
 const wsName = args[args.indexOf('--worksheet') + 1];

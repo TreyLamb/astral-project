@@ -12,7 +12,7 @@ This is **doc §17 Phase 6** of `src/pages/orbit/guidelinesScheduler.md` (the "s
 
 > You are extending an already-built deterministic task-scheduler inside the **Orbit** sub-app of a React SPA. **Phases 1–6 (ideally 7–8) are done and green.** There is a working timed solver (`calc/scheduler.js` → `buildTimedPlan`), pure `calc/travel.js` (haversine + rush-hour), a places DB, and a **travel-log DB already scaffolded** (`orbitTravelLog`, `newTravelLogEntry`, `upsertTravelLogEntry`) plus a **cost-guard settings block already present** (`settings.googleCostGuard`). Your job is Phase 9: wire in **live Google traffic** as the primary travel source, **log to the backup archive**, and add **budget-capped seeding** — exactly as specified.
 >
-> **You can only see `src/pages/orbit/` and `src/pages/fitnesstracker/`.** The Google call MUST go through a serverless endpoint at the **astral-project root `api/` folder, which you cannot see or edit** (a key in client code would be publicly exposed — unacceptable). This doc contains the **full endpoint file** to hand to the human, and the exact conventions it follows. Build the entire Orbit-side integration so it activates as soon as the endpoint + `GOOGLE_MAPS_API_KEY` exist; until then everything must **degrade gracefully** to the travel-log DB and then haversine (the app must never break because Google is absent).
+> **You can only see `src/pages/orbit/` and `src/pages/fitnessTracker/`.** The Google call MUST go through a serverless endpoint at the **astral-project root `api/` folder, which you cannot see or edit** (a key in client code would be publicly exposed — unacceptable). This doc contains the **full endpoint file** to hand to the human, and the exact conventions it follows. Build the entire Orbit-side integration so it activates as soon as the endpoint + `GOOGLE_MAPS_API_KEY` exist; until then everything must **degrade gracefully** to the travel-log DB and then haversine (the app must never break because Google is absent).
 >
 > **Definition of done:** every checklist MUST implemented on the Orbit side; new pure logic unit-tested; `npx vitest run` all-green; `npm run build` clean; `npx eslint <changed/new files>` clean; coverage-matrix report (§8) that **explicitly lists the human-only steps** (endpoint file, Vercel env var, Google Console quota). Do not regress existing tests, and **do not break the scheduler when Google is unavailable.**
 >
@@ -21,7 +21,7 @@ This is **doc §17 Phase 6** of `src/pages/orbit/guidelinesScheduler.md` (the "s
 ---
 
 ## 1. Repo & environment constraints — READ CAREFULLY
-- **Editable, in-scope:** `src/pages/orbit/` (all) and `src/pages/fitnesstracker/`.
+- **Editable, in-scope:** `src/pages/orbit/` (all) and `src/pages/fitnessTracker/`.
 - **Astral-project ROOT — you CANNOT see/edit it, but Phase 9 needs it.** Specifically:
   - **`api/orbit-travel.js`** — the serverless proxy to Google (full code in §5.1 below). **You cannot create this.** Put its complete contents in your final report for the human to add. Build your client code to call `POST /api/orbit-travel` regardless.
   - **`GOOGLE_MAPS_API_KEY`** — a Vercel environment variable (server-side, read via `process.env`, NOT a `VITE_` var — a `VITE_` var would be baked into the public bundle and leak the key). **Human step.**

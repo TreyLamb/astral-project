@@ -19,7 +19,7 @@
 //
 // The `--` is what passes the flags through npm to this script; without it npm eats them.
 //
-// Manifest: src/pages/theknowledgebase/courses/SOURCE-MANIFEST.json (committed, so the ledger
+// Manifest: src/pages/knowledgeBase/courses/SOURCE-MANIFEST.json (committed, so the ledger
 // survives sessions and machines).
 
 import fs from 'node:fs';
@@ -32,7 +32,7 @@ import { fileURLToPath } from 'node:url';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const DEFAULT_ROOT = 'G:/My Drive/SupplementalCourseDocs';
-const MANIFEST = path.join(REPO, 'src/pages/theknowledgebase/courses/SOURCE-MANIFEST.json');
+const MANIFEST = path.join(REPO, 'src/pages/knowledgeBase/courses/SOURCE-MANIFEST.json');
 
 // Static reference material (a published PDF, a photo of a periodic table) is hashed whole:
 // it is not edited in place, so chunk-level tracking would cost extraction time for no benefit.

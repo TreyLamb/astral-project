@@ -11,9 +11,9 @@
 // and would hand an author a word the tool already asks about.
 
 import fs from 'node:fs';
-import '../src/pages/theknowledgebase/afoqt/templates/index.js';
-import { allWords } from '../src/pages/theknowledgebase/afoqt/engine/words.js';
-import { allTemplates, generateInstance } from '../src/pages/theknowledgebase/afoqt/engine/generator.js';
+import '../src/pages/knowledgeBase/afoqt/templates/index.js';
+import { allWords } from '../src/pages/knowledgeBase/afoqt/engine/words.js';
+import { allTemplates, generateInstance } from '../src/pages/knowledgeBase/afoqt/engine/generator.js';
 
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const MIN_HITS = Number(arg('hits', 0));
@@ -27,7 +27,7 @@ for (const t of allTemplates().filter((x) => x.subtest === 'WK')) {
   }
 }
 
-const csv = new URL('../src/pages/theknowledgebase/afoqt/data/wordCandidates.csv', import.meta.url);
+const csv = new URL('../src/pages/knowledgeBase/afoqt/data/wordCandidates.csv', import.meta.url);
 const rows = fs.readFileSync(csv, 'utf8').trim().split(/\r?\n/).slice(1)
   .map((l) => { const [word, hits] = l.split(','); return { word: word.trim().toLowerCase(), hits: Number(hits) }; })
   .filter((r) => r.word);

@@ -1,15 +1,15 @@
 // Measures how far the CHEM 1210 ACS-final generators drift from the real guide questions.
-// A smoke alarm, not proof: see src/pages/theknowledgebase/courses/chem/acsFinal/ACS-FOUNDATION-PLAN.md.
+// A smoke alarm, not proof: see src/pages/knowledgeBase/courses/chem/acsFinal/ACS-FOUNDATION-PLAN.md.
 //   node scripts/chemAcsFrameAudit.mjs [--samples=300] [--min=0.6] [--out=<file>]
 // Each generated stem is compared with the real items of its own generator after blanking substances,
 // numbers and extreme words; the score is the Dice overlap of what is left (0 = nothing shared, 1 = same).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { TOPICS, OFF_FRAME } from '../src/pages/theknowledgebase/courses/chem/acsFinal/index.js';
-import { makeHelpers } from '../src/pages/theknowledgebase/courses/chem/engine/generator.js';
-import { mulberry32 } from '../src/pages/theknowledgebase/engine/rng.js';
-import { frameWords, frameScore } from '../src/pages/theknowledgebase/courses/chem/acsFinal/frame.js';
+import { TOPICS, OFF_FRAME } from '../src/pages/knowledgeBase/courses/chem/acsFinal/index.js';
+import { makeHelpers } from '../src/pages/knowledgeBase/courses/chem/engine/generator.js';
+import { mulberry32 } from '../src/pages/knowledgeBase/engine/rng.js';
+import { frameWords, frameScore } from '../src/pages/knowledgeBase/courses/chem/acsFinal/frame.js';
 
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const SAMPLES = Number(arg('samples', 300));

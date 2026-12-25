@@ -9,8 +9,8 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const SRC = 'src/pages/theknowledgebase/asvabQuestions.json';
-const OUT = 'src/pages/theknowledgebase/afoqt/data/migratedAsvab.json';
+const SRC = 'src/pages/knowledgeBase/asvabQuestions.json';
+const OUT = 'src/pages/knowledgeBase/afoqt/data/migratedAsvab.json';
 const WRITE = process.argv.includes('--write');
 
 // Which ASVAB subtopics have an AFOQT counterpart. Mechanical Comprehension, Electronics,

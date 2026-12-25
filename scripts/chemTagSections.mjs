@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const CHEM = path.join(HERE, '..', 'src', 'pages', 'theknowledgebase', 'courses', 'chem');
+const CHEM = path.join(HERE, '..', 'src', 'pages', 'knowledgeBase', 'courses', 'chem');
 const TEMPLATE_DIR = path.join(CHEM, 'engine', 'templates');
 const imp = (p) => import(pathToFileURL(path.join(CHEM, p)).href);
 

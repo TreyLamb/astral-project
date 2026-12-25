@@ -1,6 +1,6 @@
 # Pokémon GO filter syntax — confirmed rules
 
-**This file is the source of truth.** `src/pages/pogofilters/filterSyntax.js` implements it, not
+**This file is the source of truth.** `src/pages/pogoFilters/filterSyntax.js` implements it, not
 the other way round. Successive agents kept re-deriving (and re-breaking) these rules and making
 Trey re-test them in game; that stops here.
 
@@ -66,7 +66,7 @@ that reversed convention on purpose. Do not "fix" it.
 
 ### 7. The vocabulary lives in `searchTerms.json`, not in code
 
-`src/pages/pogofilters/data/searchTerms.json` is the machine-readable term list the linter
+`src/pages/pogoFilters/data/searchTerms.json` is the machine-readable term list the linter
 validates against. It carries a `confidence` on every entry (`confirmed` = two or more independent
 sources agree, `single-source`, `disputed`, `in-use`) plus the URLs it came from.
 

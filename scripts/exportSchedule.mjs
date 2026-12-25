@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PLAN, IMPORTANT_DATES, KIND_COLORS } from '../src/pages/fitnesstracker/studyPlan.js';
+import { PLAN, IMPORTANT_DATES, KIND_COLORS } from '../src/pages/fitnessTracker/studyPlan.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const days = {};

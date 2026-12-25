@@ -1,4 +1,4 @@
-// Builds two phone-friendly views of the study plan (src/pages/fitnesstracker/studyPlan.js):
+// Builds two phone-friendly views of the study plan (src/pages/fitnessTracker/studyPlan.js):
 //   Week_Plan.html  a calendar: month grid (an agenda list on a phone), a time-axis week and day view, key dates as ★ rows
 //   Week_Plan.ics   the same blocks as real calendar events with alarms, importable into Apple/Google Calendar
 // Usage: node scripts/planCalendar.mjs <outDir> [firstDate] [lastDate]
@@ -8,9 +8,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PLAN, IMPORTANT_DATES, FINALS, FINALS_NO_EXAM } from '../src/pages/fitnesstracker/studyPlan.js';
-import { chipDotColor, COLOR_LEGEND, COLOR_ROTC, COLOR_DUE } from '../src/pages/fitnesstracker/calendarText.js';
-import { courseColor } from '../src/pages/theknowledgebase/courses/coursework/courseworkModel.js';
+import { PLAN, IMPORTANT_DATES, FINALS, FINALS_NO_EXAM } from '../src/pages/fitnessTracker/studyPlan.js';
+import { chipDotColor, COLOR_LEGEND, COLOR_ROTC, COLOR_DUE } from '../src/pages/fitnessTracker/calendarText.js';
+import { courseColor } from '../src/pages/knowledgeBase/courses/coursework/courseworkModel.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = process.argv[2];

@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DEFAULT_DIR = 'src/pages/theknowledgebase/afoqt/templates/wk';
+const DEFAULT_DIR = 'src/pages/knowledgeBase/afoqt/templates/wk';
 
 // Mirrors of engine/words.js. Kept as copies on purpose: this script runs before a row is
 // registered, over source text rather than over objects. If the engine's rules change, change

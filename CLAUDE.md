@@ -14,10 +14,10 @@ Read `PROJECT.md` (what the site is for) and `STATE.md` (RESUME HERE, active wor
 |---|---|
 | Escape from Tarkov: hideout, crafts, quests, barters, prices, loops | `src/pages/eftShopping/CLAUDE.md` |
 | The EFT raid map: markers, routes, basemaps, BTR stops, Leaflet | `src/pages/eftShopping/map/CLAUDE.md` |
-| AFOQT, any quiz, test, drill or question engine | `src/pages/theknowledgebase/CLAUDE.md` (quiz rules are in it) |
-| Course material, school dashboards, calendar, ROTC schedule | `src/pages/theknowledgebase/courses/CLAUDE.md` + the `chief-of-staff` skill |
-| Fitness tracker, running plan, the calendar | `src/pages/fitnesstracker/CLAUDE.md` |
-| Transcript / GPA tool | `src/pages/TranscriptTool/CLAUDE.md` |
+| AFOQT, any quiz, test, drill or question engine | `src/pages/knowledgeBase/CLAUDE.md` (quiz rules are in it) |
+| Course material, school dashboards, calendar, ROTC schedule | `src/pages/knowledgeBase/courses/CLAUDE.md` + the `chief-of-staff` skill |
+| Fitness tracker, running plan, the calendar | `src/pages/fitnessTracker/CLAUDE.md` |
+| Transcript / GPA tool | `src/pages/transcriptTool/CLAUDE.md` |
 | BashMon, GitMon (branching: red and blue branches) | `src/pages/bashmon/CLAUDE.md` |
 | Pokered, PogoFilters, ShelfDB | the `CLAUDE.md` in each folder |
 | Error boundaries (every page has one; do not remove) | `src/components/errors/CLAUDE.md` |
@@ -42,14 +42,14 @@ code or a test where you can. Say in your reply which file got the rule.
   open-source code, permissive licence credited in a comment, with ours built on top. Shared pieces to use:
   | Need | Use |
   |---|---|
-  | A quiz, drill or test | the shared runner `src/pages/theknowledgebase/quiz/QuizRunner.jsx`; features come from `quiz/quizDefaults.js`, a quiz names only its overrides (2026-12-20) |
+  | A quiz, drill or test | the shared runner `src/pages/knowledgeBase/quiz/QuizRunner.jsx`; features come from `quiz/quizDefaults.js`, a quiz names only its overrides (2026-12-20) |
   | A flashcard deck | `src/pages/shared/FlipDeck.jsx` |
   | Text to speech | `src/pages/shared/ttsEngine.js` + `ttsCache.js` |
   | A battle screen (games) | `src/pages/shared/GameBattle.jsx` |
   | Error handling for a risky panel | `src/components/errors/Boundary.jsx` |
   | A tool's own top bar | `src/components/HubLink.jsx` + `OWN_TOPBAR_ROUTES` in `Navbar.jsx` |
   | A nav entry / Home card | one entry in `src/siteLinks.js` |
-  | Random numbers, shuffles, spaced queues | `src/pages/theknowledgebase/engine/` (`rng.js`, `queue.js`, `selection.js`, `cycle.js`) |
+  | Random numbers, shuffles, spaced queues | `src/pages/knowledgeBase/engine/` (`rng.js`, `queue.js`, `selection.js`, `cycle.js`) |
   | localStorage + Firestore sync | the per-sub-app storage module pattern (`mymdbStorage.js`, `rotcStore.jsx`) |
 - **New page = 5 steps** (full text in `docs/WEBSITE-REFERENCE.md`): `Name.jsx` + `Name.css` in `src/pages/`; import and
   `<Route>` in `src/App.jsx`; ONE entry in `src/siteLinks.js` (gives the navbar item and the Home card); a page with its

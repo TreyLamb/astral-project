@@ -30,7 +30,7 @@
 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { allPassages } from '../src/pages/theknowledgebase/afoqt/engine/passage.js';
+import { allPassages } from '../src/pages/knowledgeBase/afoqt/engine/passage.js';
 
 const VERBOSE = process.argv.includes('--verbose');
 
@@ -44,7 +44,7 @@ const fileArg = process.argv.find((a) => a.startsWith('--file='))?.slice('--file
 if (fileArg) {
   await import(pathToFileURL(path.resolve(fileArg)).href);
 } else {
-  await import('../src/pages/theknowledgebase/afoqt/templates/index.js');
+  await import('../src/pages/knowledgeBase/afoqt/templates/index.js');
 }
 const errors = [];
 const warns = [];

@@ -47,7 +47,7 @@ const DEFAULT_OUT = 'G:/My Drive/SupplementalCourseDocs';
 
 // The Drive folder is outside the repo, so the React dashboard cannot read it at runtime. Same
 // call as the worksheets feature: the derived, structured data gets committed, never the source.
-const SNAPSHOT = path.join(REPO, 'src/pages/theknowledgebase/courses/data/canvasSchedule.json');
+const SNAPSHOT = path.join(REPO, 'src/pages/knowledgeBase/courses/data/canvasSchedule.json');
 
 const argv = process.argv.slice(2);
 const has = (f) => argv.includes(f);

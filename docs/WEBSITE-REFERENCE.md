@@ -14,9 +14,9 @@ This root file only auto-loads when your working directory is at or above repo r
 
 Known nested CLAUDE.md files:
 - `src/pages/pokeredPage/CLAUDE.md` — pokered (Pokemon Red port) project rules, architecture facts, checklist-sync workflow. Auto-loads when the cwd is the game folder. (Moved here 2026-07-21 from `pokemonOg/bugtracking/lastmapMarkdowns/`.) It also registers two pokered skills — `pokered-fully-wire` and `pokered-bug-sweep` — in `src/pages/pokeredPage/.claude/skills/`.
-- `src/pages/pogofilters/CLAUDE.md` — PogoFilters (Pokémon GO search-filter manager) rules. Read it before touching `src/pages/pogofilters/` **or** the `PogoFilters/` docs folder at repo root, since the two are one project. Covers the non-obvious constraints (filter length is never a concern; the tool never guesses a CP tier), which doc is authoritative for what, the Node-vs-Vite JSON import trap that makes the build pass while the safety tests silently fail to load, and the open questions only an in-game test can settle.
-- `src/pages/theknowledgebase/CLAUDE.md` — TKB + **AFOQT** rules. Read before touching `src/pages/theknowledgebase/`. Carries the two binding question-generation rules (iterate at the SAME difficulty band; no orphan concepts), why the old ASVAB deck was polluted and must not be repeated, the copyright line on the calibration books (ruler, not corpus — because they are third-party commercial test-prep products, **not** because the site is public; the repo and the Vercel deployment are both **private**, and that rule explicitly does NOT extend to `courses/`, where quoting exact definitions and real quiz questions is required), and the AFOQT facts that are easy to get wrong (Form S vs T, disputed composite count, inverted instrument bank, shifting Block Counting answer ranges). Full docs in that folder's `docs/afoqt/`, where `PLAN.md` is the live session-handoff state.
-- `src/pages/shelfdb/CLAUDE.md` — **ShelfDB** (local store price history, "SteamDB for groceries and auto parts", started 2026-11-27). Read before touching `src/pages/shelfdb/`; it points to `PROJECT.md` there, the plan / requirement checklist / decisions waiting on Trey.
+- `src/pages/pogoFilters/CLAUDE.md` — PogoFilters (Pokémon GO search-filter manager) rules. Read it before touching `src/pages/pogoFilters/` **or** the `PogoFilters/` docs folder at repo root, since the two are one project. Covers the non-obvious constraints (filter length is never a concern; the tool never guesses a CP tier), which doc is authoritative for what, the Node-vs-Vite JSON import trap that makes the build pass while the safety tests silently fail to load, and the open questions only an in-game test can settle.
+- `src/pages/knowledgeBase/CLAUDE.md` — TKB + **AFOQT** rules. Read before touching `src/pages/knowledgeBase/`. Carries the two binding question-generation rules (iterate at the SAME difficulty band; no orphan concepts), why the old ASVAB deck was polluted and must not be repeated, the copyright line on the calibration books (ruler, not corpus — because they are third-party commercial test-prep products, **not** because the site is public; the repo and the Vercel deployment are both **private**, and that rule explicitly does NOT extend to `courses/`, where quoting exact definitions and real quiz questions is required), and the AFOQT facts that are easy to get wrong (Form S vs T, disputed composite count, inverted instrument bank, shifting Block Counting answer ranges). Full docs in that folder's `docs/afoqt/`, where `PLAN.md` is the live session-handoff state.
+- `src/pages/shelfDb/CLAUDE.md` — **ShelfDB** (local store price history, "SteamDB for groceries and auto parts", started 2026-11-27). Read before touching `src/pages/shelfDb/`; it points to `PROJECT.md` there, the plan / requirement checklist / decisions waiting on Trey.
 
 ---
 
@@ -126,7 +126,7 @@ When a feature needs its own internal pages/routes:
 - Registered in App.jsx as `<Route path="/yourapp/*" element={<YourApp />} />`
 - Manages shared state (toasts, etc.) via React Context inside the shell
 - CSS scoped with a prefix (see above)
-- See `src/pages/mymdb/` for the complete working example
+- See `src/pages/myMdb/` for the complete working example
 
 ---
 
@@ -164,7 +164,7 @@ canonical casing. Legacy paths redirect the same way. Both live in
 | `/orbit/*` | orbit/OrbitApp.jsx | |
 | `/planning-tool` | planningTool/PlanningToolApp.jsx | |
 | `/pokered/*`, `/gitmon/*`, `/bashmon/*`, `/signal-lost/*`, `/python-game/*` | games | |
-| `/shelfdb/*` | shelfdb/ShelfDbApp.jsx | **ShelfDB** — local store prices and price history. Plan: `src/pages/shelfdb/PROJECT.md`. |
+| `/shelfdb/*` | shelfdb/ShelfDbApp.jsx | **ShelfDB** — local store prices and price history. Plan: `src/pages/shelfDb/PROJECT.md`. |
 | `*` | RouteFallback.jsx | Alias redirect, else a real 404 |
 
 **`RouteFallback` is not optional.** `vercel.json` rewrites every path to
@@ -198,7 +198,7 @@ lists again; they drifted before.
 | `src/components/Navbar.jsx` | All nav links. Link vs a distinction matters here. |
 | `src/data/qaSkillsTracker.json` | Data for QA Tracker. Skills are `item.tool` inside `cat.items[]`. |
 | `src/data/toolsToAdd.txt` | Scratch pad for skills to add to QA tracker later. Not used by app. |
-| `src/pages/mymdb/mymdbStorage.js` | Reference for localStorage data layer pattern |
+| `src/pages/myMdb/mymdbStorage.js` | Reference for localStorage data layer pattern |
 | `src/pages/shared/FlipDeck.jsx` | **Every flashcard deck uses this** (Trey, 2026-10-30: the Gemini Notebook card, dark card on a glowing background that flips, back / ✗ / ✓ / next). AFROTC Knowledge cards, Knowledge list cards, Rank drill flashcards use it outright; AFOQT word cards and the original TKB review only take its look (`FlipDeck.css` + a turn animation) because their controls were specified separately. A new deck uses FlipDeck, never its own card. |
 | `src/components/SiteGate.jsx` | **The one password wall** (2026-12-02, Trey: TKB behind the same password as the EFT map and QA, one login for all). Wrap a route element in `<SiteGate>` (TKB is wrapped in `App.jsx`). `readUnlock` / `writeUnlock` / `checkPassword` are shared with `QATracker.jsx` and the EFT `MapView.jsx`, so unlocking any one unlocks all. Saved in localStorage plus a one-year cookie; it also honours the old `eftmap-unlocked` and `qa-unlocked` keys. A soft barrier, not security: the password is in the client bundle. A new walled page uses this, never a fourth copy. |
 | `public/lexicon/words.json` | Word list for Lexicon page |

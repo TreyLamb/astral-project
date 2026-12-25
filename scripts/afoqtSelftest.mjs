@@ -11,8 +11,8 @@
 // Runs on plain Node (no vite, no test runner), which is why every import inside the AFOQT
 // engine carries an explicit .js extension.
 
-import '../src/pages/theknowledgebase/afoqt/templates/index.js';
-import { auditAll, DEFAULT_SAMPLES } from '../src/pages/theknowledgebase/afoqt/engine/templateAudit.js';
+import '../src/pages/knowledgeBase/afoqt/templates/index.js';
+import { auditAll, DEFAULT_SAMPLES } from '../src/pages/knowledgeBase/afoqt/engine/templateAudit.js';
 
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const samples = Number(arg('samples', DEFAULT_SAMPLES));

@@ -5,8 +5,8 @@
 // proves the MATH and the wording are right, and that the distractors are the plausible
 // mistakes they claim to be rather than obvious throwaways.
 
-import '../src/pages/theknowledgebase/afoqt/templates/index.js';
-import { allTemplates, generateInstance } from '../src/pages/theknowledgebase/afoqt/engine/generator.js';
+import '../src/pages/knowledgeBase/afoqt/templates/index.js';
+import { allTemplates, generateInstance } from '../src/pages/knowledgeBase/afoqt/engine/generator.js';
 
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1] ?? d;
 const ONLY = arg('only', null);

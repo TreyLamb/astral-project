@@ -71,7 +71,7 @@ definition before it earns screen space.
 
 ## 7. Gaps in the shared species dataset — affects MedalDex and POGO Accs too
 
-Found while sourcing the legendary/mythical data. **`src/pages/pogoaccs/data/species.json` is
+Found while sourcing the legendary/mythical data. **`src/pages/pogoRaids/data/species.json` is
 missing released species**, and every app that reads it inherits the gap. In PogoFilters the
 consequence is direct: `SPECIES_ROWS` is built from that file, so a missing species **cannot be
 assigned a CP tier at all** — it simply never appears in the matrix.

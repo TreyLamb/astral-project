@@ -1,7 +1,7 @@
-// Prints the study plan (src/pages/fitnesstracker/studyPlan.js) as a phone-friendly list page.
+// Prints the study plan (src/pages/fitnessTracker/studyPlan.js) as a phone-friendly list page.
 // Usage: node scripts/planToHtml.mjs <output.html>
 import fs from 'node:fs';
-import { PLAN, KIND_COLORS, KIND_LABELS, clock, minutesOf, workHoursByDay } from '../src/pages/fitnesstracker/studyPlan.js';
+import { PLAN, KIND_COLORS, KIND_LABELS, clock, minutesOf, workHoursByDay } from '../src/pages/fitnessTracker/studyPlan.js';
 
 const out = process.argv[2];
 if (!out) { console.error('usage: node scripts/planToHtml.mjs <output.html>'); process.exit(1); }
