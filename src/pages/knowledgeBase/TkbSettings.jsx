@@ -83,7 +83,7 @@ export default function TkbSettings() {
   return (
     <div className="tkb-settings">
       <div className="tkb-settings-section">
-        <h3>Subject Weights</h3>
+        <h3>Deck Weights</h3>
         {subjects.map(s => (
           <div className="tkb-slider-row" key={s.id}>
             <label>{s.name}</label>
@@ -220,7 +220,7 @@ export default function TkbSettings() {
             onChange={(e) => updateSettings({ colorMode: e.target.value })}
           >
             <option value="pool">Pool</option>
-            <option value="subject">Subject</option>
+            <option value="subject">Deck</option>
           </select>
         </div>
       </div>

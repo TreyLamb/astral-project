@@ -1,11 +1,11 @@
-import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect, useCallback, createContext, useContext, useRef } from 'react';
 import { useAuth } from '../../AuthContext';
 import { TkbStorage } from './tkbStorage';
 import { TkbFirestore } from './tkbFirestore';
 import TkbHome from './TkbHome';
 import TkbReview from './TkbReview';
-import TkbBubbles from './TkbBubbles';
+import TkbDecks from './TkbDecks';
 import TkbSettings from './TkbSettings';
 import AfoqtApp from './afoqt/AfoqtApp';
 import AsvabView from './asvab/AsvabView';
@@ -318,7 +318,7 @@ export default function TkbApp() {
   const tabs = [
     { path: '/TKB', label: 'Home', match: (p) => p === '/TKB' },
     { path: '/TKB/review', label: 'Review', match: (p) => p.startsWith('/TKB/review') },
-    { path: '/TKB/subjects', label: 'Subjects', match: (p) => p.startsWith('/TKB/subjects') },
+    { path: '/TKB/decks', label: 'Decks', match: (p) => p.startsWith('/TKB/decks') },
     { path: '/TKB/afoqt', label: 'AFOQT', match: (p) => p.startsWith('/TKB/afoqt') },
     { path: '/TKB/asvab', label: 'ASVAB', match: (p) => p.startsWith('/TKB/asvab') },
     { path: '/TKB/courses', label: 'Courses', match: (p) => p.startsWith('/TKB/courses') },
@@ -364,7 +364,8 @@ export default function TkbApp() {
             <Routes>
               <Route index element={<TkbHome />} />
               <Route path="review" element={<TkbReview />} />
-              <Route path="subjects" element={<TkbBubbles />} />
+              <Route path="decks" element={<TkbDecks />} />
+              <Route path="subjects" element={<Navigate to="/TKB/decks" replace />} />
               <Route path="settings" element={<TkbSettings />} />
               <Route path="afoqt/*" element={<AfoqtApp />} />
               <Route path="asvab" element={<AsvabView />} />

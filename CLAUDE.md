@@ -57,6 +57,9 @@ code or a test where you can. Say in your reply which file got the rule.
   by an abbreviation use an UPPERCASE `caseSensitive` route listed in `src/routeAliases.js`.
 - **CSS:** one scoped CSS file per page; a sub-app prefixes every class (mymdb `mdb-`, RS Market `rs-`); global styles only
   in `src/index.css` and `src/App.css`.
+- **One thing, one name** (Trey, 2026-12-25): no two features with near-identical names, and a folder, its entry file, its
+  route and its nav name all say the same thing. Rename the label and the folder, never a storage key or Firestore path;
+  old routes redirect through `src/routeAliases.js`. Story: `LESSONS.md`.
 - **Never edit** `dist/` or `node_modules/`. `public/` is served byte for byte (standalone tools, plain `<a href>`).
 - Windows resolves imports case-insensitively: never two files in one folder whose names differ only by case.
 ## Code style preferences

@@ -20,7 +20,8 @@ matches your work BEFORE you start it (2026-12-23: this file had grown to ~16k t
 | Route | What |
 |---|---|
 | `/TKB` | General-knowledge rapid-review flashcards (the original tool) |
-| `/TKB/review`, `/TKB/subjects`, `/TKB/settings` | Original tool — **do not redesign, additive changes only** |
+| `/TKB/review`, `/TKB/decks`, `/TKB/settings` | Original tool — **do not redesign, additive changes only** |
+| (naming) | A flashcard set is a **Deck** on screen (was "Subject", too close to Courses; Trey, 2026-12-25). Code and stored data keep `subject`/`subjectId`: never rename those keys. `/TKB/subjects` redirects. |
 | `/TKB/asvab` | Parked ASVAB module, read-only entry onto the existing deck |
 | `/TKB/afoqt/*` | AFOQT training module (MK, AR, TR, AI, IC, BC live) |
 | `/TKB/afoqt/subtest/:code` | One page per subtest. Anything owned by ONE subtest lives here, not on the dashboard (`OWNED` in `views/SubtestHub.jsx`). |

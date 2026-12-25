@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTkbData } from './TkbApp';
 import { PROFILES } from './tkbPresets';
-import './TkbBubbles.css';
+import './TkbDecks.css';
 
 const TIERS = ['basic', 'intermediate', 'advanced'];
 
@@ -54,7 +54,7 @@ function staleColor(days) {
   return 'hsl(9, 60%, 50%)';
 }
 
-export default function TkbBubbles() {
+export default function TkbDecks() {
   const { subjects, questions, updateSubject, removeSubject, mergeSubjects } = useTkbData();
   const [viewMode, setViewMode] = useState('coverage');
   const [openPopoverId, setOpenPopoverId] = useState(null);
@@ -185,7 +185,7 @@ export default function TkbBubbles() {
                     <button
                       className="tkb-btn tkb-btn-secondary"
                       onClick={() => {
-                        if (window.confirm('Delete this subject and all its questions?')) {
+                        if (window.confirm('Delete this deck and all its questions?')) {
                           removeSubject(subject.id);
                           setOpenPopoverId(null);
                         }
