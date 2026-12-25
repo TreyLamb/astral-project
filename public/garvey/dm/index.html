@@ -219,8 +219,8 @@ function rskip(r,i){const f=S.fight,key=W(r)[i];if(!key||!key.startsWith('k:'))r
 function later(){const f=S.fight;return(f.arrived||[]).some(x=>x>f.round)}
 function idleAny(){const f=S.fight,key=f.turn&&f.turn.key;if(!key)return false;if(key.startsWith('k:'))return idle();if(f.res&&f.res.key===key)return false;
   if(key.startsWith('m:'))return!rolled().includes(+key.slice(2));if(key==='swarm')return!(f.swarmBy||{})[f.round];if(key==='garvey')return!((f.ghBy||{})[f.round])&&!Object.keys((f.protBy||{})[f.round]||{}).length;return true}
-function unjump(r,key,keep){const f=S.fight,p=((f.jt||{})[r]||{})[key];if(!p)return;const jm=(f.jumped||{})[r]||[];
-  for(const k of p.filter(x=>!keep||!keep(x))){const i=jm.indexOf(k);if(i>=0)jm.splice(i,1)}f.jt[r][key]=keep?p.filter(keep):[];if(!f.jt[r][key].length)delete f.jt[r][key]}
+function unjump(r,key,keep){const f=S.fight,p=((f.jt||{})[r]||{})[key];if(!p)return;const jm=(f.jumped||{})[r]||[],fr=((f.freed=f.freed||{})[r]=f.freed[r]||[]);
+  for(const k of p.filter(x=>!keep||!keep(x))){const i=jm.indexOf(k);if(i>=0)jm.splice(i,1);if(!fr.includes(k))fr.push(k)}f.jt[r][key]=keep?p.filter(keep):[];if(!f.jt[r][key].length)delete f.jt[r][key]}
 function undoJump(){const f=S.fight,w=W(),key=f.turn&&f.turn.key;if(!key||f.pos!==w.length-1||w[f.pos]!==key||!((f.jt||{})[f.round]||{})[key]||!idleAny())return false;
   if(key.startsWith('k:'))unstart();w.pop();unjump(f.round,key);f.pos=w.length-1;return true}
 function deadBefore(x){const f=S.fight,jm=((f.jumped=f.jumped||{})[f.round]=f.jumped[f.round]||[]),w=W();
@@ -229,8 +229,8 @@ function next(){
   const f=S.fight;if(!order().some(x=>!x.out))return;endTurn();f.pos=f.pos??W().length-1;
   for(let g=0;g<60;g++){const w=W(),all=order();
     while(f.pos<w.length-1){f.pos++;const t=all.find(x=>x.key===w[f.pos]);if(t&&!t.out&&!rskip(f.round,f.pos)){go(t);return}}
-    if(!later()){const jm=(f.jumped||{})[f.round]||[];
-    for(const x of all){if(w.includes(x.key)||jm.includes(x.key))continue;if(x.out){jm.push(x.key);(f.jumped=f.jumped||{})[f.round]=jm;continue}
+    {const lt=later(),fr=(f.freed||{})[f.round]||[],jm=(f.jumped||{})[f.round]||[];
+    for(const x of all){if(w.includes(x.key)||jm.includes(x.key)||lt&&!fr.includes(x.key))continue;if(x.out){jm.push(x.key);(f.jumped=f.jumped||{})[f.round]=jm;continue}
       const kk=x.kind==='kid'&&S.kids.find(y=>y.id===x.id);if(kk&&skips(kk,f.round)){f.skipLog=f.skipLog||[];const sl=f.round+'|'+x.key;if(!f.skipLog.includes(sl)){f.skipLog.push(sl);log(`${who(kk.id)} is getting up and skips this turn.`)}continue}
       deadBefore(x);w.push(x.key);f.pos=w.length-1;go(x);return}}
     f.round++;f.news='';f.arrived=f.arrived||[1];if(!f.arrived.includes(f.round)){f.arrived.push(f.round);arrivals(f.round)}f.pos=-1}
@@ -259,7 +259,7 @@ function jump(key){const f=S.fight,all=order(),t=all.find(x=>x.key===key);if(!t|
   if(f.turn&&f.turn.key.startsWith('k:')&&idle()&&back)unstart();else endTurn();
   if(i>=0){f.pos=i;go(t);return}
   const jm=((f.jumped=f.jumped||{})[f.round]=f.jumped[f.round]||[]),ps=all.filter(x=>cmp(x,t)<0&&!w.includes(x.key)&&!jm.includes(x.key));ps.forEach(x=>jm.push(x.key));
-  if(ps.length){((f.jt=f.jt||{})[f.round]=f.jt[f.round]||{})[key]=ps.filter(x=>!x.out).map(x=>x.key);const kp=ps.filter(x=>x.kind==='kid'&&!x.out);if(kp.length)log(`Jumped to ${t.name}: ${kp.map(x=>who(x.id)).join(', ')} won't go this round. Tap their name or Previous to undo.`)}
+  if(ps.length){((f.jt=f.jt||{})[f.round]=f.jt[f.round]||{})[key]=ps.filter(x=>!x.out).map(x=>x.key);const kp=ps.filter(x=>x.kind==='kid'&&!x.out);if(kp.length)log(`Jumped to ${t.name}: ${kp.map(x=>who(x.id)).join(', ')} won't go this round. Tap a name to give them their turn back.`)}
   w.push(key);f.pos=w.length-1;go(t)}
 function cur(){const f=S.fight;if(!f||!f.turn)return null;return order().find(x=>x.key===f.turn.key)||null}
 
@@ -477,7 +477,7 @@ const A={
     s.n=Math.max(0,s.n-k);log(`${by?by+' ':''}${how==='a'?`area attack rolls ${k}: `:''}kills ${k} critter${k>1?'s':''}${w>0?` (wave ${w})`:''}, ${s.n} left.`);S.fight.lastKill=how==='a'?`Area roll: ${k}`:''},
   kid:x=>{const [id,d]=x.split('|'),k=S.kids.find(y=>y.id===id),mx=kd(id).max,was=k.hp;if(S.fight&&was<=0&&+d>0)return;snap();k.hp=Math.max(0,Math.min(mx,k.hp+ +d));if(S.fight&&was>0&&k.hp===0)fell(id)},
   standup:x=>{const k=S.kids.find(y=>y.id===x);if(k.out)return;const f=S.fight,c=f&&cur(),h=c&&c.kind==='kid'&&c.id!==x&&kd(c.id).hp>0?c.id:null;if(f&&(!h||acts(h)))return;snap();k.hp=2;k.fx=null;if(!f)return;k.up={round:f.round,pos:f.pos,at:{init:f.turn.init,ally:f.turn.ally,ix:f.turn.ix}};if(W().indexOf('k:'+x)>f.pos)k.up.went=true;
-    if(h){const hc=cs(h);hc.u=hc.u||{};hc.u.up=1;hc.u.a=1;hc.done=`picked up ${who(x)}`}log(`${h?who(h)+' uses their whole turn to pick up '+who(x):who(x)+' is picked up'} at 2 HP. ${who(x)} skips their next turn while getting up.`);peekId=null;if(h)next()},
+    if(h){const hc=cs(h);hc.u=hc.u||{};hc.u.up=1;hc.u.a=1;hc.done=`picked up ${who(x)}`}log(`${h?who(h)+' uses their whole turn to pick up '+who(x):who(x)+' is picked up'} at 2 HP. ${who(x)} skips their next turn while getting up.`);peekId=null;if(h){next();pickT=Date.now()}},
   rest:()=>{snap();S.kids.forEach(k=>{if(!(S.fight&&k.hp<=0))k.hp=Math.min(kd(k.id).max,k.hp+4)})},
   full:()=>{snap();S.kids.forEach(k=>{if(!(S.fight&&k.hp<=0))k.hp=kd(k.id).max})},
   addm:()=>{const t=$('addt').value,n=Math.max(1,Math.min(30,+$('addn').value||1));snap();const f=S.fight;add(t,n,null,f&&f.finale&&f.waves.length?Math.max(...f.waves):0);log(`Added ${n} ${T[t].n}${n>1?'s':''}.`)},
@@ -669,10 +669,10 @@ function render0(){
   if(!ft.hidden)ft.innerHTML=`<div class="row sp"><span>Now: <b>${c?esc(c.name):'nobody'}</b> · round ${f.round}</span><div class="row"><button data-a="prev">Previous turn</button><button class="go big" data-a="next">Next turn</button></div></div>`;
   $('sheet').innerHTML=sheetView()||peekView();
 }
-let lastTap={k:'',t:0};
+let lastTap={k:'',t:0},pickT=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(['end','reset','resetkeep'].includes(a)&&armed===a&&Date.now()-armAt<400)return;
-  if(['next','prev','kill','killn','rest','full','jump','gheal','tswipe','swarm','wave','start'].includes(a)){const k=a+'|'+(a==='wave'?'':b.dataset.x||''),now=Date.now();if(lastTap.k===k&&now-lastTap.t<400)return;lastTap={k,t:now}}if((a==='close'||a==='unpeek')&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(!['end','reset','resetkeep','capply','cat','zap','rollOne','gheal'].includes(a))armed=null;else if(a==='capply'&&armed&&armed[0]==='w'&&!armed.endsWith(b.dataset.x))armed=null;save();render()});
+  if(a==='next'&&Date.now()-pickT<1000)return;if(['next','prev','kill','killn','rest','full','jump','gheal','tswipe','swarm','wave','start'].includes(a)){const k=a+'|'+(a==='wave'?'':b.dataset.x||''),now=Date.now();if(lastTap.k===k&&now-lastTap.t<400)return;lastTap={k,t:now}}if((a==='close'||a==='unpeek')&&e.target!==b&&b.classList.contains('sheet'))return;if(!A[a])return;A[a](b.dataset.x);if(!['end','reset','resetkeep','capply','cat','zap','rollOne','gheal'].includes(a))armed=null;else if(a==='capply'&&armed&&armed[0]==='w'&&!armed.endsWith(b.dataset.x))armed=null;save();render()});
 document.addEventListener('change',e=>{const ft=e.target.dataset.ft,ct=e.target.dataset.ct;
   if(ft){const f=S.fight;f.force=f.force||{};if(e.target.value)f.force[ft]=e.target.value;else delete f.force[ft];save();render();return}
   if(ct!==undefined){const f=S.fight,l=f.res&&f.res.lines[+ct],id=e.target.value;if(!l||!id||id===l.tgt)return;snap();
@@ -695,10 +695,15 @@ function boot(d){
   if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   S=s&&s.kids?s:fresh();try{const ii=JSON.parse(localStorage.getItem(IKEY));if(ii){S.kids.forEach(k=>{if(k.init===''&&ii.kids&&ii.kids[k.id])k.init=ii.kids[k.id]});if(S.garvey.init===''&&ii.garvey)S.garvey.init=ii.garvey;S.kids.forEach(k=>{if(!k.max&&ii.max&&ii.max[k.id])k.max=ii.max[k.id]})}}catch(e){}if(!S.floor8){const old={mack:7,calen:6};S.kids.forEach(k=>{if(old[k.id]&&k.hp>=old[k.id])k.hp=8});S.floor8=true}S.items=S.items||{};S.calc=S.calc||{};const f=S.fight;if(f){f.sid=f.sid||Date.now();const oldv=!f.walk&&!f.acted&&S.v!==8;let mig=false;if(oldv){f.mons.forEach(m=>{if(!m.init)m.init=T[m.type].init});if(!f.sInit)f.sInit=2}f.mons.forEach(m=>{if(!m.init)m.init=d6()});if(!f.sInit&&f.swarm.length)f.sInit=d6();
     const g2m=k=>k&&k.startsWith('g:')?f.mons.filter(m=>'g:'+m.label===k&&m.hp>0).map(m=>'m:'+m.u):[k];
-    if(f.acted)f.acted=f.acted.flatMap(g2m);if(!f.walk){f.walk={[f.round]:(f.acted||(f.turn?[f.turn.key]:[])).filter(k=>!(f.skipped||[]).includes(f.round+'|'+k)&&!(f.passed||[]).includes(f.round+'|'+k))};f.pos=f.turn?f.walk[f.round].lastIndexOf(f.turn.key):-1;S.kids.forEach(k=>{if(k.skip&&f.turn){k.up={round:f.round,at:{init:f.turn.init,ally:f.turn.ally,ix:f.turn.ix}};k.skip=false}});mig=true}if(f.turn&&f.turn.key.startsWith('g:')){const k=g2m(f.turn.key)[0];f.turn=k?{...f.turn,key:k}:null}
+    if(f.acted)f.acted=f.acted.flatMap(g2m);if(!f.walk){f.walk={[f.round]:(f.acted||(f.turn?[f.turn.key]:[])).filter(k=>!(f.skipped||[]).includes(f.round+'|'+k)&&!(f.passed||[]).includes(f.round+'|'+k))};f.pos=f.turn?f.walk[f.round].lastIndexOf(f.turn.key):-1;S.kids.forEach(k=>{if(k.skip&&f.turn){k.up={round:f.round,at:{init:f.turn.init,ally:f.turn.ally,ix:f.turn.ix}};k.skip=false}});mig=true}let lw=null;
+    if(oldv&&f.turn){const le=[];S.kids.forEach((k,i)=>le.push({key:'k:'+k.id,init:+k.init||0,ally:1,ix:i}));if(S.garvey.on)le.push({key:'garvey',init:+S.garvey.init||0,ally:1,ix:8});
+      (f.gorder||[]).forEach((g,i)=>{if(g==='swarm'){if(critters()>0)le.push({key:g,init:2,ally:0,ix:100+i})}else{const ms=g2m(g);if(ms.length)le.push({key:g,init:T[f.mons.find(m=>'m:'+m.u===ms[0]).type].init,ally:0,ix:100+i})}});
+      const tg=f.turn.key,done=f.res&&f.res.key===tg,mem=g2m(tg);lw=le.filter(x=>cmp(x,f.turn)<0&&x.key!==tg).sort(cmp).flatMap(x=>g2m(x.key));
+      if(done){const us=(f.res.lines||[]).map(l=>l.u).filter(Boolean),rr=((f.rolledBy=f.rolledBy||{})[f.round]=f.rolledBy[f.round]||[]);(us.length?us:mem.map(k=>+k.slice(2))).forEach(u=>{if(!rr.includes(u))rr.push(u)});if(tg==='swarm')(f.swarmBy=f.swarmBy||{})[f.round]=true;lw.push(...mem.slice(1))}}
+    if(f.turn&&f.turn.key.startsWith('g:')){const k=g2m(f.turn.key)[0];f.turn=k?{...f.turn,key:k}:null}
     if(mig&&f.turn){const tk=order().find(x=>x.key===f.turn.key)||f.turn,o=order().filter(x=>cmp(x,tk)<0);let w=f.walk[f.round].filter(k=>k!==f.turn.key&&!k.startsWith('g:'));
-      if(oldv)w=o.map(x=>x.key);w.push(f.turn.key);f.walk[f.round]=w;f.pos=w.length-1;
-      const jm=((f.jumped=f.jumped||{})[f.round]=f.jumped[f.round]||[]);o.filter(x=>!w.includes(x.key)&&!jm.includes(x.key)).forEach(x=>jm.push(x.key))}S.v=8;if(f.res&&f.res.key&&f.res.key.startsWith('g:'))f.res=null;f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=3;if(!f.arrived){f.arrived=[];for(let r=1;r<=f.round;r++)f.arrived.push(r)}f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
+      if(lw)w=lw.filter(k=>k!==f.turn.key);w.push(f.turn.key);f.walk[f.round]=w;f.pos=w.length-1;
+      const jm=((f.jumped=f.jumped||{})[f.round]=f.jumped[f.round]||[]);if(!lw)o.filter(x=>!w.includes(x.key)&&!jm.includes(x.key)).forEach(x=>jm.push(x.key))}S.v=8;if(f.res&&f.res.key&&f.res.key.startsWith('g:'))f.res=null;f.cnt=f.cnt||{};f.fb=f.fb||{};if(f.ts===undefined)f.ts=null;f.tsGap=3;if(!f.arrived){f.arrived=[];for(let r=1;r<=f.round;r++)f.arrived.push(r)}f.used=f.used||{};if(f.owl===undefined)f.owl=null}render();
   render();
   window.claude?.hot?.snapshot?.(()=>S);
 }
