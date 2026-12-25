@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garvey: player screen</title>
+<meta name="claude:search" content="The players' screen for a kids' dice adventure about finding a lost dinosaur named Garvey. Shows a fogged world map, the current place with its picture and paths, the battle map and the heroes' hit points. It has no controls: the game master's screen drives it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stage.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d1220}#stage{position:fixed;inset:0}body.idle{cursor:none}</style>
+</head><body>
+<div id="stage" class="stage"></div>
+<script src="../game.js"></script><script src="../world.js"></script><script src="../stage.js"></script>
+<script>
+{
+const Wd=GarveyWorld,st=GarveyStage.mount(document.getElementById('stage'),{base:'../'});
+let ws=Wd.read(),sh=Wd.shared();
+const draw=()=>st.render(ws,sh);
+Wd.listen(w=>{ws=w;draw()});
+let bc=null;try{bc=new BroadcastChannel('garvey')}catch(e){}
+bc&&(bc.onmessage=e=>{if(e.data&&e.data.type==='kids'&&e.data.from==='dm'){sh=e.data;draw()}});
+addEventListener('storage',e=>{if(e.key==='garvey-shared-v1'){sh=Wd.shared();draw()}});
+// no buttons on this screen: double-click (or F11) toggles full screen, and the mouse hides when it stops moving
+addEventListener('dblclick',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})});
+let it;const wake=()=>{document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),2500)};addEventListener('pointermove',wake);wake();
+setInterval(draw,60000);
+draw();
+}
+</script>
+</body></html>
