@@ -195,7 +195,7 @@ function dueWave(){
 function scatter(m){
   const f=S.fight;if(!f.finale||!m.wave||m.type==='king')return;
   if(f.mons.some(x=>x.wave===m.wave&&x.type!=='king'&&x.hp>0))return;
-  const s=f.swarm.find(x=>x.wave===m.wave);if(s&&s.n>0){log(`Wave ${m.wave}'s last goblin fell: its ${s.n} critters scatter.`);s.n=0}
+  const s=f.swarm.find(x=>x.wave===m.wave);if(s&&s.n>0){log(`Wave ${m.wave}'s last goblin fell: its ${s.n} critters scatter.`);s.scat={u:m.u,n:s.n};s.n=0}
 }
 
 const cmp=(a,b)=>b.init-a.init||b.ally-a.ally||a.ix-b.ix;
@@ -216,6 +216,7 @@ function next(){
   acted();let t;
   for(;;){t=act.find(x=>!f.acted.includes(x.key));
     if(!t){f.round++;f.news='';f.arrived=f.arrived||[1];if(!f.arrived.includes(f.round)){f.arrived.push(f.round);arrivals(f.round)}act=order().filter(x=>!x.out);f.acted=[];t=act[0];if(!t)return}
+    order().filter(x=>x.out&&cmp(x,t)<0&&!f.acted.includes(x.key)).forEach(x=>f.acted.push(x.key));
     const kk=t.kind==='kid'&&S.kids.find(y=>y.id===t.id);if(kk&&kk.skip){kk.skip=false;f.acted.push(t.key);(f.skipped=f.skipped||[]).push(t.key);log(`${who(kk.id)} is getting up and skips this turn.`);continue}
     break}
   f.acted.push(t.key);setTurn(t);startTurn(t);
@@ -224,7 +225,7 @@ function endTurn(){const f=S.fight;if(f.turn&&f.turn.key.startsWith('k:')){const
 function idle(){const f=S.fight;if(!f.turn||!f.turn.key.startsWith('k:'))return f.turn&&f.turn.kind!=='mon';const id=f.turn.key.slice(2),c=cs(id);return!Object.keys(c.u||{}).length&&!c.done}
 function unstart(){const f=S.fight,ts=f.tsnap;if(!ts||!f.turn||ts.key!==f.turn.key)return;const id=ts.key.slice(2),k=S.kids.find(x=>x.id===id);f.cnt[id]=ts.cnt;if(k&&k.fx)k.fx.seen=ts.seen;if(ts.c)S.calc[id]=JSON.parse(ts.c);f.tsnap=null}
 function startTurn(t){const f=S.fight;f.tsnap=null;
-  if(t.kind==='garvey'&&f.ghR!==f.round){f.protect={};f.gh=0;f.ghLast='';f.ghR=f.round}
+  if(t.kind==='garvey'){f.ghBy=f.ghBy||{};if(!f.ghBy[f.round]){f.ghBy[f.round]=1;f.protect={};f.gh=0;f.ghLast=''}}
   if(t.kind==='kid'){const kk=S.kids.find(x=>x.id===t.id),c=cs(t.id),rk=f.sid+':'+f.round;if(c.r===rk)return;
     f.tsnap={key:t.key,cnt:f.cnt[t.id]||0,seen:!!(kk.fx&&kk.fx.seen),c:JSON.stringify(c)};
     if(kk.fx)kk.fx.seen=true;f.cnt[t.id]=(f.cnt[t.id]||0)+1;c.d=[];c.adj=[];c.done='';c.mz=0;c.u={};c.atk='';c.r=rk}}
@@ -234,9 +235,9 @@ function prev(){
   else{if(f.round<=1)return;const act=all.filter(x=>!x.out);if(!act.length)return;f.round--;f.acted=act.map(x=>x.key);t=act[act.length-1]}
   if(f.turn.key.startsWith('k:')&&idle())unstart();
   if(f.cleared&&f.cleared.key===t.key){const k=S.kids.find(x=>'k:'+x.id===t.key);if(k&&!k.fx)k.fx=f.cleared.fx;f.cleared=null}
-  setTurn(t);f.tsnap=null;if(t.kind==='garvey'&&f.ghR!==f.round)startTurn(t);
+  setTurn(t);f.tsnap=null;
 }
-function jump(key){const f=S.fight,all=order(),t=all.find(x=>x.key===key);if(!t||t.out||(f.turn&&f.turn.key===key))return;if(t.kind==='kid'&&S.kids.find(k=>k.id===t.id).skip)return;if(f.turn&&f.turn.key.startsWith('k:')&&idle())unstart();else endTurn();f.acted=all.filter(x=>cmp(x,t)<=0).map(x=>x.key);setTurn(t);startTurn(t)}
+function jump(key){const f=S.fight,all=order(),t=all.find(x=>x.key===key);if(!t||t.out||(f.turn&&f.turn.key===key))return;if(t.kind==='kid'&&S.kids.find(k=>k.id===t.id).skip)return;if(f.turn&&f.turn.key.startsWith('k:')&&idle()&&cmp(t,f.turn)<0)unstart();else endTurn();f.acted=all.filter(x=>cmp(x,t)<=0).map(x=>x.key);setTurn(t);startTurn(t)}
 function cur(){const f=S.fight;if(!f||!f.turn)return null;return order().find(x=>x.key===f.turn.key)||null}
 
 function tie(c){
@@ -452,7 +453,7 @@ const A={
     const k=how==='a'?d6():+how;const c=cur(),by=c&&c.kind!=='mon'&&c.kind!=='swarm'?(c.kind==='garvey'?'Garvey':c.name):'';
     s.n=Math.max(0,s.n-k);log(`${by?by+' ':''}${how==='a'?`area attack rolls ${k}: `:''}kills ${k} critter${k>1?'s':''}${w>0?` (wave ${w})`:''}, ${s.n} left.`);S.fight.lastKill=how==='a'?`Area roll: ${k}`:''},
   kid:x=>{const [id,d]=x.split('|'),k=S.kids.find(y=>y.id===id),mx=kd(id).max,was=k.hp;if(S.fight&&was<=0&&+d>0)return;snap();k.hp=Math.max(0,Math.min(mx,k.hp+ +d));if(S.fight&&was>0&&k.hp===0)fell(id)},
-  standup:x=>{const k=S.kids.find(y=>y.id===x);if(k.out)return;const f=S.fight,c=f&&cur(),h=c&&c.kind==='kid'&&c.id!==x?c.id:null;if(f&&(!h||acts(h)))return;snap();k.hp=2;k.fx=null;if(!f)return;k.skip=true;
+  standup:x=>{const k=S.kids.find(y=>y.id===x);if(k.out)return;const f=S.fight,c=f&&cur(),h=c&&c.kind==='kid'&&c.id!==x?c.id:null;if(f&&(!h||acts(h)))return;snap();k.hp=2;k.fx=null;if(!f)return;if(f.turn&&cmp({init:+k.init||0,ally:1,ix:k.id==='teagan'?7.5:S.kids.indexOf(k)},f.turn)<0&&!acted().includes('k:'+x))f.acted.push('k:'+x);k.skip=true;
     if(h){const hc=cs(h);hc.u=hc.u||{};hc.u.up=1;hc.u.a=1;hc.done=`picked up ${who(x)}`}log(`${h?who(h)+' uses their whole turn to pick up '+who(x):who(x)+' is picked up'} at 2 HP. ${who(x)} skips their next turn while getting up.`);peekId=null;if(h)next()},
   rest:()=>{snap();S.kids.forEach(k=>{if(!(S.fight&&k.hp<=0))k.hp=Math.min(kd(k.id).max,k.hp+4)})},
   full:()=>{snap();S.kids.forEach(k=>{if(!(S.fight&&k.hp<=0))k.hp=kd(k.id).max})},
@@ -692,7 +693,7 @@ function takeEvs(list){if(!S||!Array.isArray(list))return;let seen=0;try{seen=+l
     else if(f&&e.sid&&e.sid===f.sid){
       if(e.e==='down'){const x=e.u?f.mons.find(y=>y.u===e.u):f.mons.find(y=>y.mapU===e.mu);if(!x)continue;
         if(e.on&&x.hp>0){x.mapKilled=x.hp;x.hp=0;log(`${mname(x)} is marked down on the battle map.`);scatter(x);ch=true}
-        else if(!e.on&&!x.hp&&x.mapKilled){x.hp=x.mapKilled;delete x.mapKilled;log(`${mname(x)} is back up on the battle map.`);ch=true}}
+        else if(!e.on&&!x.hp&&x.mapKilled){x.hp=x.mapKilled;delete x.mapKilled;log(`${mname(x)} is back up on the battle map.`);const sw=f.swarm.find(y=>y.scat&&y.scat.u===x.u);if(sw&&!sw.n){sw.n=sw.scat.n;delete sw.scat;log(`Wave ${sw.wave}'s ${sw.n} critters are back.`)}ch=true}}
       else if(e.e==='crit'){const d=Math.round(+e.d||0);if(!d)continue;const sw=f.swarm.find(y=>y.wave===(+e.w||0));
         if(!sw){if(d>0&&f.id==='custom'){add('critter',d);log(`${d} critters added on the battle map.`);ch=true}continue}
         const was=sw.n;sw.n=Math.max(0,sw.n+d);if(sw.n!==was){log(`Battle map: ${sw.n<was?`${was-sw.n} critters down`:`${sw.n-was} critters added`}, ${sw.n} left.`);ch=true}}

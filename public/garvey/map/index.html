@@ -430,9 +430,9 @@ function startBoard(f,dm){const b={pieces:[],uid:0,seq:{},stage:0};if(dm){b.dm=1
  if(!dm)f.mons.forEach(mm=>addMon(b,f,...mm));return b}
 function spot(b,f,type){const pool=[...f.mons,...(f.stages||[]).flat()];b.used=b.used||[];const i=pool.findIndex((e,j)=>e[0]==type&&!b.used.includes(j));if(i<0)return[f.cols-1,Math.floor(f.rows/2)];b.used.push(i);return[pool[i][1],pool[i][2]]}
 // follow the DM page: new fight -> this board; DM monsters and critters -> pieces; kills -> down
-function takeFight(d){if(!d||!d.fight||!d.fight.id)return false;const mid=DM2MAP[d.fight.id];if(!mid||!FID[mid])return false;let ch=false;
- if(d.fight.sid&&d.fight.sid!==S.dmSid){S.dmSid=d.fight.sid;if(mid!='blank')S.boards[mid]=startBoard(FID[mid],true);(S.boards[mid]||(S.boards[mid]=startBoard(FID[mid]))).sid=d.fight.sid;if(S.fight!=mid){S.fight=mid;setBg(FID[mid].bg)}closeMenu();ch=true}
- if(ch&&mid=='blank'){const b=board();b.pieces=b.pieces.filter(p=>!(p.k=='mon'&&p.down));b.pieces.forEach(p=>{delete p.dmU;delete p.dmW;delete p.nm});
+function takeFight(d){let keep=false;if(!d||!d.fight||!d.fight.id)return false;const mid=DM2MAP[d.fight.id];if(!mid||!FID[mid])return false;let ch=false;
+ if(d.fight.sid&&d.fight.sid!==S.dmSid){S.dmSid=d.fight.sid;keep=S.boards[mid]&&S.boards[mid].sid===d.fight.sid;if(mid!='blank'&&!keep)S.boards[mid]=startBoard(FID[mid],true);(S.boards[mid]||(S.boards[mid]=startBoard(FID[mid]))).sid=d.fight.sid;if(S.fight!=mid){S.fight=mid;setBg(FID[mid].bg)}closeMenu();ch=true}
+ if(ch&&mid=='blank'&&!keep){const b=board();b.pieces=b.pieces.filter(p=>!(p.k=='mon'&&p.down));b.pieces.forEach(p=>{delete p.dmU;delete p.dmW;delete p.nm});
   const evs=b.pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>({e:'add',type:p.type,mu:p.u})),n=b.pieces.filter(p=>p.type=='critter').reduce((a,p)=>a+p.n,0);if(n)evs.push({e:'crit',w:0,d:n});sendEv(evs);return ch}
  if(S.fight!=mid)return ch;const f=FID[mid],b=board(),mons=d.monsters||[],crit=d.critters||[];if(!b.sid&&(b.dm||mid=='blank')){b.sid=d.fight.sid;ch=true}
  for(const x of mons){if(x.type=='critter')continue;let p=b.pieces.find(q=>q.dmU===x.u)||(x.mapU&&b.pieces.find(q=>q.u===x.mapU&&q.k=='mon'));
@@ -538,7 +538,7 @@ $('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=F
 document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>sheet('',false));
 
 $('fight').innerHTML=[...new Set(FIGHTS.map(f=>f.g))].map(g=>`<optgroup label="${g}">${FIGHTS.filter(f=>f.g==g).map(f=>`<option value="${f.id}">${f.name}</option>`).join('')}</optgroup>`).join('');
-$('fight').onchange=e=>{S.fight=e.target.value;setBg(FID[S.fight].bg);save();closeMenu();render()};
+$('fight').onchange=e=>{S.fight=e.target.value;setBg(FID[S.fight].bg);try{const s0=JSON.parse(localStorage.getItem(SHARED));if(s0&&s0.from=='dm')takeFight(s0)}catch(x){}save();closeMenu();render()};
 for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
 $('next').onclick=()=>{const f=FID[S.fight],b=board(),st=(f.stages||[])[b.stage];if(!st)return;st.forEach(mm=>addMon(b,f,...mm));b.stage++;save();render()};
 $('reset').onclick=()=>{if($('reset').dataset.sure){const wasDm=S.boards[S.fight]&&S.boards[S.fight].dm;delete S.boards[S.fight];if(wasDm){S.boards[S.fight]=startBoard(FID[S.fight],true);S.boards[S.fight].sid=S.dmSid;try{const s0=JSON.parse(localStorage.getItem(SHARED));if(s0&&s0.from=='dm')takeFight(s0)}catch(x){}}delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
