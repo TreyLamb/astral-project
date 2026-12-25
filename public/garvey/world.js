@@ -14,7 +14,7 @@ function shared(){try{return JSON.parse(localStorage.getItem('garvey-shared-v1')
 // ---------- graph ----------
 const onMap=p=>p.kind!=='intro'&&p.kind!=='end';
 function exitsOf(p){
-  if(p.exits)return p.exits.map(e=>({...e,dest:BY[e.to]}));
+  if(p.exits)return p.exits.map(e=>({...e,dest:BY[e.to]}));if(p.kind!=='wrong')return[];
   const next=G.places.filter(q=>q.from===p.id&&q.kind==='wrong'),fork=root(p);
   return[...next.map(q=>({to:q.id,label:q.name,dest:q})),{to:fork.id,label:'Back to '+fork.name,dest:fork,back:1}]}
 function root(p){let q=p;while(q.kind==='wrong')q=BY[q.from];return q}

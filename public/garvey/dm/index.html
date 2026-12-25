@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../stage.css">
 <style>
 :root{--bg:#0f1a17;--card:#15302a;--ink:#eaf3ee;--mute:#a2bbb0;--line:#28493e;--acc:#ff7a1a;--soft:#1e3b33;--bad:#ff7262;--good:#5fd48a;--pw:40vw}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
 button{font:600 14px Inter,sans-serif;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:6px 12px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--acc)}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
@@ -67,7 +67,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 {
 const Wd=GarveyWorld,G=GARVEY,BY=G.byId,esc=Wd.esc,$=id=>document.getElementById(id);
 const st=GarveyStage.mount($('stage'),{dm:true,base:'../'});
-const UI_KEY='garvey-dmui-v1';let ui={tab:'notes',pw:40,panel:true};try{Object.assign(ui,JSON.parse(localStorage.getItem(UI_KEY))||{})}catch(e){}
+const UI_KEY='garvey-dmui-v1';let ui={tab:'notes',pw:36,panel:true};try{Object.assign(ui,JSON.parse(localStorage.getItem(UI_KEY))||{})}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UI_KEY,JSON.stringify(ui))}catch(e){}};
 let ws=Wd.read(),sh=Wd.shared();
 const helper=()=>{try{return $('helper').contentWindow.GarveyDM||null}catch(e){return null}};
@@ -178,7 +178,7 @@ $('togp').onclick=()=>{ui.panel=!ui.panel;saveUI();draw()};
 {let dr=null;$('drag').addEventListener('pointerdown',e=>{dr=e.pointerId;$('drag').setPointerCapture(e.pointerId)});
  $('drag').addEventListener('pointermove',e=>{if(dr!==e.pointerId)return;ui.pw=Math.max(24,Math.min(70,100*(innerWidth-e.clientX)/innerWidth));document.documentElement.style.setProperty('--pw',ui.pw+'vw')});
  $('drag').addEventListener('pointerup',e=>{dr=null;saveUI()})}
-$('helper').addEventListener('load',()=>{sh=Wd.shared();draw()});
+$('helper').addEventListener('load',()=>{const h=helper();if(h)h.publish();sh=Wd.shared();draw()});
 Wd.listen(w=>{if((w.t||0)>(ws.t||0)){ws=w;draw()}});
 takeShared(Wd.shared());draw();setInterval(draw,60000);
 }

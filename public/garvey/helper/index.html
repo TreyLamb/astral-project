@@ -441,7 +441,7 @@ function kidCard(kid){
   ${k.hp>0?body:''}${bonus&&k.hp>0?`<div class="bonus">${bonus}</div>`:''}</li>`;
 }
 
-window.GarveyDM={start(id){if(!F.some(x=>x.id===id))return false;A.start(id);armed=null;S.tab='fight';save();render();return true},fightId:()=>S.fight&&S.fight.id,fights:()=>F.map(f=>({id:f.id,name:f.name,path:f.path})),setItem(kid,on){if(!KIDS.some(k=>k.id===kid))return;S.items=S.items||{};if(!!S.items[kid]===!!on)return;S.items[kid]=!!on;const c=cs(kid);c.atk='';c.d=[];save();render()},items:()=>({...(S.items||{})})};
+window.GarveyDM={start(id){if(!F.some(x=>x.id===id))return false;A.start(id);armed=null;S.tab='fight';save();render();return true},fightId:()=>S.fight&&S.fight.id,fights:()=>F.map(f=>({id:f.id,name:f.name,path:f.path})),setItem(kid,on){if(!KIDS.some(k=>k.id===kid))return;S.items=S.items||{};if(!!S.items[kid]===!!on)return;S.items[kid]=!!on;const c=cs(kid);c.atk='';c.d=[];save();render()},items:()=>({...(S.items||{})}),publish(){window.GarveySync?.publish(shared())}};
 const A={
   tab:x=>{S.tab=x},
   undo:()=>{if(hist.length){const ki=S.kids.map(k=>[k.id,k.init]),gi=S.garvey.init;S=JSON.parse(hist.pop());ki.forEach(([id,v])=>{const k=S.kids.find(k=>k.id===id);if(v)k.init=v});if(gi)S.garvey.init=gi;sheet=null}},
