@@ -8,7 +8,8 @@ function mount(el,opt){const dm=!!opt.dm,base=opt.base||'../';
 <section class="pane battle" data-s="battle"><iframe title="Battle map" src="${base}map/index.html?embed=1${dm?'&dm=1':''}"></iframe></section>
 <aside class="railbox"></aside>`;
   const $=s=>el.querySelector(s);let last={};
-  function render(ws,sh){const st=ws.stage||'place',p=BY[ws.place]||BY.intro;
+  let args=null;try{new ResizeObserver(()=>{if(args){last.local='';render(...args)}}).observe(el.querySelector('.local'))}catch(e){}
+  function render(ws,sh){args=[ws,sh];const st=ws.stage||'place',p=BY[ws.place]||BY.intro;
     el.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.dataset.s===st));el.dataset.stage=st;
     const found={};if(sh&&sh.kids)for(const k in sh.kids)if(sh.kids[k].itemOn)found[k]=1;
     const mapKey=JSON.stringify([ws.seen,ws.party,dm]);
@@ -16,8 +17,8 @@ function mount(el,opt){const dm=!!opt.dm,base=opt.base||'../';
     if(st==='place'){const i=(ws.pic||{})[p.id]||0,pk=JSON.stringify([p.id,i,found,dm]);
       $('.ptitle h1').textContent=p.name;$('.ptime').textContent=p.time||'';
       if(last.pic!==pk){$('.pic').innerHTML=Wd.picHTML(base,p,i,found,dm);last.pic=pk}
-      const lk=mapKey+p.id;if(last.local!==lk){const here=Wd.onMap(p)?p:BY[ws.party]||BY.cabin;
-        $('.local').innerHTML=Wd.onMap(p)||p.kind==='end'?Wd.mapSVG({...ws,party:Wd.onMap(p)?p.id:ws.party},{dm,uid:'l',view:Wd.localView(here),signs:true}):'';last.local=lk}
+      const lc=$('.local'),asp=lc.clientWidth&&lc.clientHeight?lc.clientWidth/lc.clientHeight:1.4,lk=mapKey+p.id+asp.toFixed(2);if(last.local!==lk){const here=Wd.onMap(p)?p:BY[ws.party]||BY.cabin;
+        lc.innerHTML=Wd.onMap(p)||p.kind==='end'?Wd.mapSVG({...ws,party:Wd.onMap(p)?p.id:ws.party},{dm,uid:'l',view:Wd.localView(here,asp),signs:true}):'';last.local=lk}
       el.querySelector('.place').classList.toggle('nolocal',!(Wd.onMap(p)||p.kind==='end'))}
     const sk=JSON.stringify([sh&&sh.kids,ws.kid,Math.floor(Date.now()/300000)]);if(last.rail!==sk){$('.railbox').innerHTML=Wd.rail(base,ws,sh,dm);last.rail=sk}}
   return{render,el}}

@@ -88,7 +88,7 @@ function mapSVG(ws,opt){const dm=!!opt.dm,seen=ws.seen||{},here=BY[ws.party]||BY
     if(opt.labels!==false){const ly=p.y+(p.num?42:30);lab+=`<text x="${p.x}" y="${ly}" text-anchor="middle" class="lab${p.num?' big':''}${hid?' hid':''}" data-id="${p.id}">${esc(p.name)}</text>`;
       if(dm&&p.kind==='wrong')lab+=`<text x="${p.x}" y="${ly+18}" text-anchor="middle" class="dmtag">${p.stop?'HARD STOP':`wrong ${p.step}/${p.of}`}</text>`}}
   // exit signs on the local map
-  let signs='';if(opt.signs)for(const e of exitsOf(here)){const B=e.dest;if(!B||!onMap(B)||e.back)continue;const[x,y]=midOf(here,B,.42);
+  let signs='';if(opt.signs)for(const e of exitsOf(here)){const B=e.dest;if(!B||!onMap(B)||e.back||seen[B.id])continue;const[x,y]=midOf(here,B,.5);
     const tag=dm?(B.kind==='wrong'?(B.stop&&!B.path?' (hard stop here)':` (wrong path, ${B.of} maps)`):B.kind==='right'?' (right path)':''):'';
     signs+=`<g class="sign"><rect x="${x-4}" y="${y-2}" width="8" height="26" fill="#5a3a1e"/><text x="${x}" y="${y-8}" text-anchor="middle" class="signt">${esc(e.label)}</text>${tag?`<text x="${x}" y="${y+40}" text-anchor="middle" class="dmtag ${B.kind==='right'?'ok':''}">${esc(tag.trim())}</text>`:''}</g>`}
   const party=`<g class="party" transform="translate(${here.x} ${here.y-(here.num?22:13)})"><path d="M0 0C-14-14-22-26-22-36a22 22 0 0 1 44 0c0 10-8 22-22 36z" fill="#ff7a1a" stroke="#fff" stroke-width="3"/><circle cy="-36" r="9" fill="#fff"/></g>`;
@@ -98,7 +98,11 @@ ${terrain()}<g>${tr}</g><g>${mk}</g><g>${lab}</g>${signs}${party}
 <rect width="${W}" height="${H}" fill="#1a1f2e" mask="url(#fm${opt.uid||''})" opacity="${dm?.42:1}" class="fog"/>
 ${dm?'':''}</svg>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function localView(p){const w=620,h=420;let x=p.x-w/2,y=p.y-h/2;x=Math.max(0,Math.min(W-w,x));y=Math.max(0,Math.min(H-h,y));return[x,y,w,h]}
+function localView(p,aspect){const pts=[[p.x,p.y]];for(const e of exitsOf(p))if(e.dest&&onMap(e.dest))pts.push(midOf(p,e.dest,.6));
+  let x0=Math.min(...pts.map(q=>q[0]))-130,x1=Math.max(...pts.map(q=>q[0]))+130,y0=Math.min(...pts.map(q=>q[1]))-110,y1=Math.max(...pts.map(q=>q[1]))+110;
+  let w=Math.max(480,x1-x0),h=Math.max(330,y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2,a=aspect||1.4;
+  if(w/h<a)w=h*a;else h=w/a;if(w>W){w=W;h=w/a}if(h>H){h=H;w=h*a}
+  const x=Math.max(0,Math.min(W-w,cx-w/2)),y=Math.max(0,Math.min(H-h,cy-h/2));return[x,y,w,h].map(v=>+v.toFixed(1))}
 
 // ---------- pictures ----------
 const ART={title:'r01',meet:'meet',cabin:'r03',lockbox:'r04',woods:'r07',footprint:'r08',stream:'r09',bridge:'r11',crabs:'r13',campfire:'r15',

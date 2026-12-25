@@ -6,7 +6,7 @@
 .stage .wmap .num{font:700 22px Fredoka,sans-serif;fill:#fff}
 .stage .wmap .lab{font:700 22px Cinzel,Georgia,serif;fill:#1d2418;paint-order:stroke;stroke:#f6efdc;stroke-width:5px;stroke-linejoin:round}
 .stage .wmap .lab.big{font-size:27px}
-.stage .wmap .signt{font:700 21px Cinzel,Georgia,serif;fill:#fff6e0;paint-order:stroke;stroke:#5a3a1e;stroke-width:7px;stroke-linejoin:round}
+.stage .wmap .signt{font:700 19px Cinzel,Georgia,serif;fill:#fff6e0;paint-order:stroke;stroke:#5a3a1e;stroke-width:7px;stroke-linejoin:round}
 .stage .wmap .dmtag{font:700 15px Fredoka,sans-serif;fill:#ffd0c0;paint-order:stroke;stroke:#5a0d12;stroke-width:5px}
 .stage .wmap .dmtag.ok{fill:#d8ffd0;stroke:#1d5a2a}
 .stage .wmap .party{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
