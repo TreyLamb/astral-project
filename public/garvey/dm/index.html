@@ -201,7 +201,7 @@ function scatter(m){
 const cmp=(a,b)=>b.init-a.init||b.ally-a.ally||a.ix-b.ix;
 function order(){
   const e=[],f=S.fight;
-  S.kids.forEach((k,i)=>e.push({key:'k:'+k.id,kind:'kid',id:k.id,init:+k.init||0,ally:1,ix:i,name:kd(k.id).name+(k.out?' (out)':k.skip?' (getting up)':''),out:k.hp<=0}));
+  S.kids.forEach((k,i)=>e.push({key:'k:'+k.id,kind:'kid',id:k.id,init:+k.init||0,ally:1,ix:k.id==='teagan'?7.5:i,name:kd(k.id).name+(k.out?' (out)':k.skip?' (getting up)':''),out:k.hp<=0}));
   if(S.garvey.on)e.push({key:'garvey',kind:'garvey',init:+S.garvey.init||0,ally:1,ix:8,name:'Garvey'});
   if(f){if(critters()>0)e.push({key:'swarm',kind:'swarm',init:f.sInit||2,ally:0,ix:99,name:`Critter swarm (${critters()})`});
     f.mons.forEach(m=>{if(m.hp>0)e.push({key:'m:'+m.u,kind:'mon',u:m.u,init:m.init||T[m.type].init,ally:0,ix:100+m.u,name:mname(m)})})}
@@ -393,6 +393,7 @@ function kidCard(kid){
   <button data-a="kid" data-x="${kid}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button>${S.fight&&k.hp<=0?'':`<button data-a="kid" data-x="${kid}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button>`}
   ${upBtn(kid)}</div>
   ${k.fx?`<div class="fxtag row sp"><span><b>${FX[k.fx.type].n}:</b> ${FX[k.fx.type].d}${k.fx.type==='slow'?` (move ${Math.floor(mv/2)})`:k.fx.type==='down'?` (${Math.ceil(mv/2)} tiles to stand)`:''}. Ends after ${k.fx.seen?'this turn':'their next turn'}.</span><button data-a="clearfx" data-x="${kid}">Clear</button></div>`:''}
+  ${PERK[kid]&&f?`<div class="row"><button class="chip${f.used['rr'+kid]?' on':''}" data-a="rr" data-x="${kid}" aria-pressed="${!!f.used['rr'+kid]}">${f.used['rr'+kid]?'Reroll used this fight':'Reroll one die: ready'}</button>${k.role==='Ranger'?`<span class="mute small">${(f.dodge||{})[kid]?'Dodge used this fight':'Dodge ready'}</span>`:''}</div>`:k.role==='Ranger'&&f?`<p class="mute small" style="margin:0">${(f.dodge||{})[kid]?'Dodge used this fight':'Dodge ready'}</p>`:''}
   <p class="small" style="margin:0"><b>Can do:</b> ${CAN[k.role]}${PERK[kid]?' '+PERK[kid]:''}${has?`<br><b>${ITEM[kid]}:</b> ${ICAN[kid]}`:''}</p>
   ${k.hp>0?body:''}${bonus&&k.hp>0?`<div class="bonus">${bonus}</div>`:''}</li>`;
 }
@@ -418,6 +419,15 @@ const A={
   prot:x=>{const f=S.fight;f.protect=f.protect||{};if(f.protect[x])delete f.protect[x];else if(Object.keys(f.protect).length<2)f.protect[x]=true},
   mkid:x=>{S.fight.mk=x},
   mhit:x=>{const f=S.fight;if(!f.mk)return;snap();const d=cut(f.mk,+x);hurt(f.mk,d);log(`${who(f.mk)} takes ${d} by hand${d!==+x?` (${x} less melee or Protect)`:''}.`);f.mkDone=`${who(f.mk)} took ${d}`},
+  dodge:x=>{const f=S.fight,l=f.res.lines[+x];if(!l||!l.tgt||(f.dodge||{})[l.tgt])return;snap();f.dodge=f.dodge||{};f.dodge[l.tgt]=true;
+    if(l.applied){const k=S.kids.find(y=>y.id===l.tgt);k.hp=Math.min(kd(l.tgt).max,k.hp+l.dmg)}l.dmg=0;l.applied=false;l.done=true;l.fx=null;l.why+=' · dodged';log(`${who(l.tgt)} dodges ${l.name}'s hit.`)},
+  alt:x=>{const f=S.fight,m=f.mons.find(y=>y.u===+x);if(!m||!m.hp)return;if(m.type==='witch'&&m.altUsed)return;snap();
+    let ks=up();if(m.type==='king'){const fk=(f.force||{})[m.u],first=ks.find(k=>k.id===fk),rest=ks.filter(k=>k!==first).sort(()=>Math.random()-.5);ks=[...(first?[first]:[]),...rest].slice(0,2)}
+    const base=m.type==='witch'?1:2,why=m.type==='witch'?'hex: 1 to every kid':'2 to two kids';
+    const lines=ks.map(k=>({u:m.u,name:mname(m),tgt:k.id,r:0,hit:true,dmg:cut(k.id,base),base,why,done:false,fx:null}));
+    if(m.type==='witch')m.altUsed=true;f.res={key:'m:'+m.u,lines};f.rolled=[...(f.rolled||[]),m.u];if(f.force)delete f.force[m.u];autoApply();
+    log(`${mname(m)} uses ${why}: `+lines.map(l=>`${who(l.tgt)} ${l.dmg}`).join(', '))},
+  rr:x=>{const f=S.fight;if(!f)return;snap();f.used['rr'+x]=!f.used['rr'+x]},
   guard:x=>{
     snap();const f=S.fight,l=f.res.lines[+x],g=up().find(k=>k.role==='Melee'&&k.buddy===l.tgt),m=f.mons.find(y=>y.u===l.u);
     if(l.applied){const k=S.kids.find(y=>y.id===l.tgt);k.hp=Math.min(kd(l.tgt).max,k.hp+l.dmg)}
@@ -508,7 +518,7 @@ function resLines(f){
     const g=l.hit&&(l.applied||!l.done)&&l.u&&up().find(k=>k.role==='Melee'&&k.buddy===l.tgt&&f.guard[k.id]!==f.round);
     return`<li class="item${l.done&&!l.applied?' done':''}"><div><b>${esc(l.name)}</b> → ${l.tgt?esc(who(l.tgt)):'nobody'}${l.r?` <span class="mute small">hit roll ${l.r}</span>`:''}<br>${l.why?`<span class="mute small">${esc(l.why)}</span>`:''}</div>
     <div class="row">${l.hit?(l.dmg?`<span class="hit">${l.dmg} damage${l.applied?', taken off':''}</span>`:`<span class="miss">0, ${S.fight.protect&&S.fight.protect[l.tgt]?'Garvey protects them':'melee takes 1 less'}</span>`):'<span class="miss">misses</span>'}
-    ${g?`<button data-a="guard" data-x="${i}">${esc(g.name)} guards</button>`:''}
+    ${g?`<button data-a="guard" data-x="${i}">${esc(g.name)} guards</button>`:''}${l.hit&&l.dmg&&l.tgt&&kd(l.tgt).role==='Ranger'&&!(f.dodge||{})[l.tgt]?`<button data-a="dodge" data-x="${i}">${esc(who(l.tgt))} dodges (once a fight)</button>`:''}
     ${l.u&&l.hit?`<select data-ct="${i}" aria-label="Change target"><option value="">Change target</option>${up().filter(k=>k.id!==l.tgt).map(k=>`<option value="${k.id}">${esc(k.name)}</option>`).join('')}</select>`:''}${l.applied?`<button data-a="undoHit" data-x="${i}">Undo hit</button>`:''}</div></li>${l.fx?fxBlock(l,i):''}`}).join('');
   const any=f.res.lines.some(l=>!l.done&&l.hit&&l.dmg);
   return`<ul class="list" style="margin-top:10px">${lines}</ul>${any?`<div class="row" style="margin-top:8px"><button class="go" data-a="all">Apply all hits</button></div>`:''}`;
@@ -522,7 +532,7 @@ function nowCard(f){
     ${f.res&&f.res.key==='swarm'?resLines(f):`<button class="go big" data-a="swarm">Spread it for me</button>`}`}
   else{const all=live(c.key),T0=T[all[0].type],nn=needsNear(c.key),ms=all.filter(m=>!(f.rolled||[]).includes(m.u)),mine=f.res&&f.res.key===c.key;
     body=`<h2>${esc(c.name)}'s turn</h2><p class="mute small">Hidden d6: 4 or more hits for ${T0.hit}. It keeps its target on 1 to 4, and switches to whoever hit it hardest on 5 or 6.${T0.wolf?' Wolves always go for the kid with the least HP.':''}</p>
-    ${T0.alt?`<p class="small"><b>${T0.alt}</b></p>`:''}
+    ${T0.alt?`<p class="small"><b>${T0.alt}</b></p>${!mine&&!(all[0].type==='witch'&&all[0].altUsed)?`<div class="row"><button data-a="alt" data-x="${all[0].u}">${all[0].type==='witch'?'Use it: 1 to every kid':'Use it: 2 to two kids'}</button></div>`:all[0].type==='witch'&&all[0].altUsed?'<p class="mute small">The hex is used up this fight.</p>':''}`:''}
     ${T0.spear?'<p class="small"><b>Can throw a spear up to 4 tiles instead of walking up.</b></p>':''}${T0.charge?`<p class="small"><b>Once a fight an ogre can Charge: double move, then smash.</b> ${all[0].charged?'This one already used it.':'This one still can.'}</p>`:''}
     ${mine?resLines(f):''}${ms.length?`${nn?`<p><b>Who is nearest to it?</b> Tap one or more, and a d6 breaks a tie.</p><div class="row">${up().map(k=>`<button class="chip${f.near.includes(k.id)?' on':''}" data-a="near" data-x="${k.id}" aria-pressed="${f.near.includes(k.id)}">${esc(k.name)}</button>`).join('')}</div>`:''}
     <ul class="list" style="margin-top:10px">${ms.map(m=>{const fk=(f.force||{})[m.u];return`<li class="item"><b>${esc(mname(m))}</b><div class="row"><span class="small mute">${m.target&&kd(m.target).hp>0?`now after ${esc(who(m.target))}`:'no target yet'}</span><select data-ft="${m.u}" aria-label="Who it attacks"><option value="">Let the roll pick</option>${up().map(k=>`<option value="${k.id}"${fk===k.id?' selected':''}>Attack ${esc(k.name)}</option>`).join('')}</select></div></li>`}).join('')}</ul>
@@ -548,6 +558,7 @@ function fightView(){
   const o=order(),c=f.turn&&f.turn.key,dw=dueWave();
   const ck=cur(),cid=ck&&ck.kind==='kid'?ck.id:null;
   return`<div class="hpbar" role="list" aria-label="Kids' HP">${KIDS.map(x=>{const k=kd(x.id);return`<button role="listitem" class="hpc${k.hp<=0?' down':k.hp<=Math.ceil(k.max/3)?' low':''}${cid===x.id?' cur':''}${peekId===x.id?' on':''}" data-a="peek" data-x="${x.id}"><span>${esc(k.name)}<span class="ini">${k.init?' · '+k.init:' · ?'}</span></span><b>${k.hp<=0?'down':k.hp+'/'+k.max}</b>${k.fx?`<span class="fxs">${FX[k.fx.type].tag}</span>`:''}${(f.protect||{})[x.id]?'<span class="fxs">protected</span>':''}</button>`}).join('')}</div>
+  <p class="mute small" style="margin:2px 0 0">Tap a kid's name above for their HP, pick-up and effects.</p>
   <ol class="order strip" aria-label="Turn order, tap to jump">${o.map(e=>`<li class="${e.key===c?'cur':''}${e.ally?'':' foe'}${e.out?' out':''}" data-a="jump" data-x="${esc(e.key)}" role="button" tabindex="0"><b>${e.init||'?'}</b>${esc(e.name)}</li>`).join('')}</ol>
   <div class="row sp"><div><h2 style="margin:0">${esc(f.name)}</h2><span class="mute">Round ${f.round}${f.finale?` · waves in: ${f.waves.join(', ')}`:''}</span></div>
   <button data-a="end">${armed==='end'?'Tap again to end':'End fight'}</button></div>
@@ -559,7 +570,7 @@ function fightView(){
   <div class="cols"><div style="display:grid;gap:16px;align-content:start">${nowCard(f)}</div><div style="display:grid;gap:16px;align-content:start">${monCard(f)}</div></div>
   <details class="card"><summary><b>Change initiatives, what happened, rests, reset</b></summary>
   <ul class="list" style="margin-top:10px">${o.map(e=>`<li class="item${e.key===c?' cur':''}"><label for="oi-${esc(e.key)}"><b>${esc(e.name)}</b>${e.ally?'':' <span class="mute small">monster</span>'}</label><input type="number" id="oi-${esc(e.key)}" data-i="${esc(e.key)}" min="1" max="6" inputmode="numeric" aria-label="Initiative for ${esc(e.name)}" value="${e.init||''}"></li>`).join('')}</ul>
-  <p class="mute small">Change any number to move them in the order. The order updates when you leave the box. Kids win ties with monsters. Kids who tie each other go oldest first. Knocked-down kids are skipped.</p>
+  <p class="mute small">Change any number to move them in the order. The order updates when you leave the box. Kids win ties with monsters. Kids who tie each other go oldest first, so Teagan goes last. Knocked-down kids are skipped.</p>
   <div class="row"><button data-a="rest">Short rest +4</button><button data-a="full">Garvey's roar: all full</button><button data-a="resetkeep">${armed==='resetkeep'?'Tap again to reset':'Reset saved game, keep the rolls'}</button></div>
   <ul class="log" style="margin-top:10px">${f.log.slice(0,12).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`;
 }

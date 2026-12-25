@@ -27,7 +27,7 @@ body.noui #show{display:block}
 .pc{position:absolute;left:calc(var(--t)*var(--x));top:calc(var(--t)*var(--y));width:var(--t);height:var(--t);display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none;transition:left .12s,top .12s;z-index:1}
 .pc>svg{width:84%;height:84%;display:block;pointer-events:none}
 .pc.boss>svg{width:96%;height:96%}
-.pc.drag{z-index:9;cursor:grabbing;transition:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}.pc.drag>svg{transform:scale(1.12)}
+.pc.drag{z-index:99!important;cursor:grabbing;transition:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}.pc.drag>svg{transform:scale(1.12)}
 .pc.down>svg{filter:grayscale(1) brightness(.75);opacity:.75;transform:rotate(-80deg) scale(.85)}
 #dmfairy{position:fixed;left:8px;top:8px;width:clamp(90px,14vw,190px);height:auto;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .xo{position:absolute;inset:8%;width:84%;height:84%;pointer-events:none}
@@ -466,10 +466,10 @@ function drawBoard(){const f=FID[S.fight],th=BGS.find(b=>b.id==S.bg)||BGS[0],lig
 function hpTag(id){const k=KID[id],hp=S.hp[id];return `<span class="hp${hp<=Math.ceil(k.max/3)?' low':''}">${hp}/${k.max}</span>`}
 function fxTags(id){const fx=S.fx[id]||[];return fx.length?`<span class="fx">${fx.map(f=>`<i title="${FX.find(x=>x.id==f).n}" style="background:${FX_C[f]}"><svg viewBox="0 0 22 22">${FX_G[f]}</svg></i>`).join('')}</span>`:''}
 function pieceHTML(p){
- if(p.k=='kid'){const k=KID[p.id],down=p.down||S.hp[p.id]<=0;return `<div class="pc kid${down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};--c:${k.c}"><span class="base"></span>${spr(p.id)}${hpTag(p.id)}${fxTags(p.id)}<b class="nm" style="background:${k.c};color:${k.dark?'#2a1e00':'#fff'}">${k.name}</b></div>`}
- if(p.k=='garvey')return `<div class="pc gar${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y}">${garveySVG()}<b class="nm" style="background:#3f7a2a">Garvey</b></div>`;
+ if(p.k=='kid'){const k=KID[p.id],down=p.down||S.hp[p.id]<=0;return `<div class="pc kid${down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};--c:${k.c};z-index:${60-p.y}"><span class="base"></span>${spr(p.id)}${hpTag(p.id)}${fxTags(p.id)}<b class="nm" style="background:${k.c};color:${k.dark?'#2a1e00':'#fff'}">${k.name}</b></div>`}
+ if(p.k=='garvey')return `<div class="pc gar${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};z-index:${60-p.y}">${garveySVG()}<b class="nm" style="background:#3f7a2a">Garvey</b></div>`;
  const nm=SHORT[p.type]+(p.type!='critter'&&board().seq[p.type]>1?' '+p.num:'');
- return `<div class="pc mon${BOSS[p.type]?' boss':''}${BIG[p.type]?' big':''}${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y}"><span class="base"></span>${spr(SPR[p.type])}${p.type=='critter'?`<span class="cnt">${p.n}</span>`:''}${p.down?'<svg class="xo" viewBox="0 0 100 100"><path d="M20 20L80 80M80 20L20 80" stroke="#e0102a" stroke-width="12" stroke-linecap="round"/></svg>':''}<b class="nm mn">${nm}</b></div>`}
+ return `<div class="pc mon${BOSS[p.type]?' boss':''}${BIG[p.type]?' big':''}${p.down?' down':''}" data-u="${p.u}" style="--x:${p.x};--y:${p.y};z-index:${60-p.y}"><span class="base"></span>${spr(SPR[p.type])}${p.type=='critter'?`<span class="cnt">${p.n}</span>`:''}${p.down?'<svg class="xo" viewBox="0 0 100 100"><path d="M20 20L80 80M80 20L20 80" stroke="#e0102a" stroke-width="12" stroke-linecap="round"/></svg>':''}<b class="nm mn">${nm}</b></div>`}
 function drawPieces(){const b=board();$('pieces').innerHTML=b.pieces.map(pieceHTML).join('')}
 
 function applySize(){const c=S.custom;if(!c)return;FID.blank.cols=c.cols;FID.blank.rows=c.rows;const b=S.boards.blank;if(b)b.pieces.forEach(p=>{const z=sz(p);p.x=Math.max(0,Math.min(c.cols-z,p.x));p.y=Math.max(0,Math.min(c.rows-z,p.y))})}
