@@ -8,6 +8,7 @@ Loads when work touches `src/pages/eftShopping/`. The raid map has its own file:
 Trey: *"Hit it all. Get it all as automatic as possible."* Every snapshot that can refresh without a person does, in
 `.github/workflows/eft-data.yml`: daily, each run starting with a patch watch, plus a weekly watch (BSG's Steam posts and a fingerprint of
 tarkov.dev's hideout, crafts and barters, `scripts/eftPatchWatch.mjs`). `npm run eft:refresh` is the same run by hand.
+**Read `DATA.md` first:** every source and fallback, the workflow, rerunning by hand, what stays manual, known gaps.
 - **json.tarkov.dev is the primary source** for hideout, crafts, barters, item names, gear and the quest tree
   (`scripts/eftSources.mjs`, mapping in `eftTarkovDevJson.js`, tested). Its GraphQL API was retired in July 2026; never
   re-add a GraphQL call. The SPT mirror froze in August 2026 (before patch 1.3.0) and is only a fallback.
