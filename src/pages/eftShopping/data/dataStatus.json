@@ -1,10 +1,10 @@
 {
  "categories": {
   "hideout": {
-   "generatedAt": "2026-12-24T16:35:36.288Z",
+   "generatedAt": "2026-12-25T16:39:40.488Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-24T16:35:36.307Z",
+    "at": "2026-12-25T16:39:40.502Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -12,10 +12,10 @@
    }
   },
   "barters": {
-   "generatedAt": "2026-12-24T16:35:36.744Z",
+   "generatedAt": "2026-12-25T16:39:40.944Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-24T16:35:36.763Z",
+    "at": "2026-12-25T16:39:40.954Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -23,32 +23,32 @@
    }
   },
   "prices": {
-   "generatedAt": "2026-12-24T16:35:39.319Z",
+   "generatedAt": "2026-12-25T16:39:46.503Z",
    "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
    "lastRun": {
-    "at": "2026-12-24T16:35:39.946Z",
+    "at": "2026-12-25T16:39:47.518Z",
     "ok": true,
     "changed": true,
-    "seconds": 1,
+    "seconds": 5,
     "error": null
    }
   },
   "quests": {
-   "generatedAt": "2026-12-24T16:35:47.538Z",
+   "generatedAt": "2026-12-25T16:39:54.815Z",
    "source": "fandom-wiki",
    "lastRun": {
-    "at": "2026-12-24T16:35:47.571Z",
+    "at": "2026-12-25T16:39:54.845Z",
     "ok": true,
     "changed": true,
-    "seconds": 8,
+    "seconds": 7,
     "error": null
    }
   },
   "questTree": {
-   "generatedAt": "2026-12-24T16:35:47.958Z",
+   "generatedAt": "2026-12-25T16:39:55.218Z",
    "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.195 (2026-11-28T23:06:40.088Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
    "lastRun": {
-    "at": "2026-12-24T16:35:48.140Z",
+    "at": "2026-12-25T16:39:55.376Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -56,10 +56,10 @@
    }
   },
   "items": {
-   "generatedAt": "2026-12-24T16:35:38.007Z",
+   "generatedAt": "2026-12-25T16:39:41.675Z",
    "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
    "lastRun": {
-    "at": "2026-12-24T16:35:38.022Z",
+    "at": "2026-12-25T16:39:41.686Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -67,10 +67,10 @@
    }
   },
   "gear": {
-   "generatedAt": "2026-12-24T16:35:38.451Z",
+   "generatedAt": "2026-12-25T16:39:42.034Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-24T16:35:38.468Z",
+    "at": "2026-12-25T16:39:42.046Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -78,10 +78,10 @@
    }
   },
   "ammo": {
-   "generatedAt": "2026-12-24T16:35:48.371Z",
+   "generatedAt": "2026-12-25T16:39:55.566Z",
    "source": "eft-ammo.com",
    "lastRun": {
-    "at": "2026-12-24T16:35:48.413Z",
+    "at": "2026-12-25T16:39:55.600Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -89,10 +89,10 @@
    }
   },
   "space": {
-   "generatedAt": "2026-12-24T16:35:52.855Z",
+   "generatedAt": "2026-12-25T16:39:59.717Z",
    "source": "SP-Tushonka/server-csharp templates/items.json (BSG item templates)",
    "lastRun": {
-    "at": "2026-12-24T16:35:52.876Z",
+    "at": "2026-12-25T16:39:59.732Z",
     "ok": true,
     "changed": true,
     "seconds": 4,
@@ -100,13 +100,13 @@
    }
   },
   "gameSpots": {
-   "generatedAt": "2026-12-24T16:35:53.284Z",
+   "generatedAt": "2026-12-25T16:40:00.040Z",
    "source": "questDetail.json objectives (Fandom wiki); spots from the committed map markers + gameSpots.json",
    "lastRun": {
-    "at": "2026-12-24T16:35:55.474Z",
+    "at": "2026-12-25T16:40:02.579Z",
     "ok": true,
     "changed": true,
-    "seconds": 2,
+    "seconds": 3,
     "error": null
    }
   },
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-24T16:35:55.683Z",
+  "at": "2026-12-25T16:40:02.734Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -200,7 +200,7 @@
    {
     "check": "fresh:mapMarkers",
     "level": "ok",
-    "message": "Map markers and locks: 8 days old."
+    "message": "Map markers and locks: 9 days old."
    },
    {
     "check": "barters",
@@ -256,5 +256,5 @@
   "title": "Patch 1.3.5.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-24T16:35:55.475Z"
+ "lastRefreshAt": "2026-12-25T16:40:02.580Z"
 }
