@@ -15,11 +15,7 @@ button,select{font:600 15px Fredoka,system-ui,sans-serif;color:var(--ink);backgr
 button:hover,select:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #next{background:#7a2a1a;border-color:#c0502a}
 select{font-size:16px;max-width:240px}
-#bgname{font-size:13px;opacity:.75}
 #size input{width:64px;font-size:16px;min-height:36px}#size label{font-size:14px}
-body.noui #bar{display:none}
-#show{position:fixed;top:8px;right:8px;z-index:5;opacity:.25;min-height:32px;font-size:13px;display:none}#show:hover{opacity:1}
-body.noui #show{display:block}
 #stage{position:fixed;left:0;right:0;bottom:0;top:0;display:grid;place-items:center;padding-top:calc(var(--t,60px)*.25)}
 #board{position:relative;--t:60px;border-radius:6px;box-shadow:0 0 0 4px rgba(0,0,0,.35),0 18px 50px rgba(0,0,0,.55)}
 .grid{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -49,34 +45,19 @@ body.noui #show{display:block}
 .fx i{display:grid;place-items:center;width:max(16px,calc(var(--t)*.27));height:max(16px,calc(var(--t)*.27));border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.7)}
 .fx svg{width:82%;height:82%}
 .cnt{position:absolute;right:2%;top:0;font-size:max(13px,calc(var(--t)*.24));font-weight:700;background:#4a1a6a;border:2px solid #fff;border-radius:999px;padding:0 6px;pointer-events:none}
-#menu{position:fixed;z-index:8;background:var(--panel);border:2px solid var(--acc);border-radius:14px;padding:10px 12px;width:min(330px,94vw);box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#menu h3{margin:0 0 8px;font-size:18px}#menu .sub{margin:8px 0 4px;font-size:13px;opacity:.75}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.row button{flex:1 1 auto;min-height:44px}
 button.on{background:var(--acc);color:#2a1600;border-color:#fff}button.ghost{background:transparent}
-.sheet{position:fixed;z-index:7;inset:64px 4% 4%;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.7)}
-.sheet header{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sheet h2{margin:0;font-size:22px;flex:1}
-.gridlist{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-.thumb{padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:12px;background:#000}.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.thumb span{padding:6px 8px;text-align:start}
-.thumb.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
-#adds .gridlist{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 .add{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px}.add svg,.add img{width:64px;height:64px;object-fit:contain}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:10px 16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.pc{transition:none}.hp.low{animation:none}}
 </style></head><body>
 <div id="bg"></div>
-<div id="bar"><h1>Garvey battle map</h1>
-<select id="fight" aria-label="Fight"></select><button id="next" hidden>Next wave</button><span id="size" hidden><label>Width <input id="cols" type="number" min="4" max="24" inputmode="numeric"></label> <label>Height <input id="rows" type="number" min="4" max="20" inputmode="numeric"></label></span>
+<div id="bar"><h1>Garvey battle map</h1><span id="boardname" aria-live="polite">Waiting for the DM page</span>
 <span class="sp"></span>
-<button id="bgbtn">Background</button><span id="bgname"></span>
-<button id="addbtn">Add piece</button><button id="heal">Kids to full HP</button><button id="clearfx">Clear effects</button><button id="reset">Reset fight</button>
-<button id="full">Full screen</button><button id="hide">Hide controls</button></div>
-<button id="show">Controls</button>
+<button id="full">Full screen</button></div>
 <img id="dmfairy" src="sprites/dm-fairy.webp" alt="">
 <main id="stage"><div id="board"><div id="pieces"></div></div></main>
-<div id="menu" hidden></div>
-<section id="bgs" class="sheet" hidden><header><h2>Pick a background</h2><button class="close">Close</button></header><div id="bggrid" class="gridlist"></div></section>
-<section id="adds" class="sheet" hidden><header><h2>Add a piece</h2><button class="close">Close</button></header><div id="addgrid" class="gridlist"></div></section>
 <div id="toast" hidden></div>
 <script>
 {
@@ -414,10 +395,6 @@ let bc=null;try{bc=new BroadcastChannel('garvey')}catch(e){}
 function readShared(){try{const s=JSON.parse(localStorage.getItem(SHARED));if(s&&s.kids)return s.kids}catch(e){}
  try{const d=JSON.parse(localStorage.getItem(DMKEY));if(d&&Array.isArray(d.kids))return Object.fromEntries(d.kids.map(k=>[k.id,{hp:k.hp,fx:k.fx||[]}]))}catch(e){}return null}
 function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.max=='number'&&k.max>=1){KID[id].max=k.max;S.max=S.max||{};S.max[id]=k.max}if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
-const QKEY='garvey-mapq-v1';let lastEv=0;
-function sendEv(list){if(!list.length)return;const sid=board().sid||null,fight=S.fight;const evs=list.map(e=>{lastEv=Math.max(Date.now()*100,lastEv+1);return{...e,id:lastEv,sid,fight}});
- try{const q=JSON.parse(localStorage.getItem(QKEY)||'[]');for(const e of q)lastEv=Math.max(lastEv,e.id);localStorage.setItem(QKEY,JSON.stringify(q.concat(evs).slice(-300)))}catch(x){}
- try{bc&&bc.postMessage({type:'ev',evs,from:'map'})}catch(x){}}
 addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());let s=null;try{s=JSON.parse(localStorage.getItem(SHARED))}catch(x){}const ch=s&&s.from=='dm'&&takeFight(s);save();ch?render():drawPieces()}});
 bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);const ch=takeFight(e.data);save();ch?render():drawPieces();
  }});
@@ -430,19 +407,14 @@ function startBoard(f,dm){const b={pieces:[],uid:0,seq:{},stage:0};if(dm){b.dm=1
  if(!dm)f.mons.forEach(mm=>addMon(b,f,...mm));return b}
 function spot(b,f,type){const pool=[...f.mons,...(f.stages||[]).flat()];b.used=b.used||[];const i=pool.findIndex((e,j)=>e[0]==type&&!b.used.includes(j));if(i<0)return[f.cols-1,Math.floor(f.rows/2)];b.used.push(i);return[pool[i][1],pool[i][2]]}
 // follow the DM page: new fight -> this board; DM monsters and critters -> pieces; kills -> down
-function takeFight(d){let keep=false;if(!d||!d.fight||!d.fight.id)return false;const mid=DM2MAP[d.fight.id];if(!mid||!FID[mid])return false;let ch=false;
- if(d.fight.sid&&d.fight.sid!==S.dmSid){S.dmSid=d.fight.sid;keep=S.boards[mid]&&S.boards[mid].sid===d.fight.sid;if(mid!='blank'&&!keep)S.boards[mid]=startBoard(FID[mid],true);(S.boards[mid]||(S.boards[mid]=startBoard(FID[mid]))).sid=d.fight.sid;if(S.fight!=mid){S.fight=mid;setBg(FID[mid].bg)}closeMenu();ch=true}
- if(ch&&mid=='blank'&&!keep){const b=board();b.pieces=b.pieces.filter(p=>!(p.k=='mon'&&p.down));b.pieces.forEach(p=>{delete p.dmU;delete p.dmW;delete p.nm});
-  const evs=b.pieces.filter(p=>p.k=='mon'&&p.type!='critter').map(p=>({e:'add',type:p.type,mu:p.u})),n=b.pieces.filter(p=>p.type=='critter').reduce((a,p)=>a+p.n,0);if(n)evs.push({e:'crit',w:0,d:n});sendEv(evs);return ch}
+function takeFight(d){let keep=false;if(d&&d.fight===null){const was=S.dmName;S.dmName=null;return was!==null}if(!d||!d.fight||!d.fight.id)return false;const mid=DM2MAP[d.fight.id];if(!mid||!FID[mid])return false;let ch=false;if(S.dmName!==d.fight.name){S.dmName=d.fight.name;ch=true}
+ if(d.fight.sid&&d.fight.sid!==S.dmSid){S.dmSid=d.fight.sid;keep=S.boards[mid]&&S.boards[mid].sid===d.fight.sid;if(!keep)S.boards[mid]=startBoard(FID[mid],true);(S.boards[mid]||(S.boards[mid]=startBoard(FID[mid]))).sid=d.fight.sid;if(S.fight!=mid){S.fight=mid;setBg(FID[mid].bg)}ch=true}
  if(S.fight!=mid)return ch;const f=FID[mid],b=board(),mons=d.monsters||[],crit=d.critters||[];if(!b.sid&&(b.dm||mid=='blank')){b.sid=d.fight.sid;ch=true}
  for(const x of mons){if(x.type=='critter')continue;let p=b.pieces.find(q=>q.dmU===x.u)||(x.mapU&&b.pieces.find(q=>q.u===x.mapU&&q.k=='mon'));
   if(!p){if((b.gone||[]).includes(x.u)||!b.dm&&mid!='blank')continue;const[sx,sy]=spot(b,f,x.type);p=addMon(b,f,x.type,sx,sy);ch=true}
   if(p.dmU!==x.u){p.dmU=x.u;ch=true}if(x.name&&p.nm!==x.name){p.nm=x.name;ch=true}const dn=x.hp<=0;if(!!p.down!==dn){p.down=dn;ch=true}}
  const live=new Set(mons.map(x=>x.u));const before=b.pieces.length;b.pieces=b.pieces.filter(p=>!(p.k=='mon'&&p.dmU&&!live.has(p.dmU)));if(b.pieces.length!==before)ch=true;
- if(mid=='blank'){const want=crit.reduce((a,c)=>a+c.n,0),cp=b.pieces.filter(p=>p.k=='mon'&&p.type=='critter');let have=cp.reduce((a,p)=>a+p.n,0);
-  if(want!==have){let diff=want-have;if(diff>0){if(cp[0])cp[0].n+=diff;else{const[sx,sy]=nearFree(b,f,f.cols-1,Math.floor(f.rows/2));addMon(b,f,'critter',sx,sy,diff)}}else for(const p of cp.slice().reverse()){const k=Math.min(p.n,-diff);p.n-=k;diff+=k;if(!diff)break}
-   b.pieces.forEach(p=>{if(p.type=='critter')p.down=p.n<=0});ch=true}}
- else if(b.dm)for(const s of crit){let p=b.pieces.find(q=>q.type=='critter'&&q.dmW===s.wave);
+ if(b.dm)for(const s of crit){let p=b.pieces.find(q=>q.type=='critter'&&q.dmW===s.wave);
   if(!p){if(s.n<=0||(b.gone||[]).includes('w'+s.wave))continue;const[sx,sy]=spot(b,f,'critter');p=addMon(b,f,'critter',sx,sy,s.n);p.dmW=s.wave;ch=true}
   if(p.n!==s.n){p.n=s.n;ch=true}const dn=s.n<=0;if(!!p.down!==dn){p.down=dn;ch=true}}
  return ch}
@@ -456,7 +428,7 @@ function addMon(b,f,type,x,y,n){let[a,c]=nearFree(b,f,x,y);if(BIG[type]){a=Math.
 
 // ---- layout ----
 let tile=60;
-function fit(){const f=FID[S.fight],bar=S.ui?$('bar').offsetHeight:0,W=innerWidth,H=innerHeight-bar;
+function fit(){const f=FID[S.fight],bar=$('bar').offsetHeight,W=innerWidth,H=innerHeight-bar;
  tile=Math.max(24,Math.floor(Math.min((W*.96)/f.cols,(H*.92)/(f.rows+.4))));const bd=$('board');
  bd.style.setProperty('--t',tile+'px');bd.style.width=f.cols*tile+'px';bd.style.height=f.rows*tile+'px';$('stage').style.top=bar+'px';$('dmfairy').style.top=(bar+8)+'px'}
 
@@ -476,23 +448,21 @@ function pieceHTML(p){
 function drawPieces(){const b=board();$('pieces').innerHTML=b.pieces.map(pieceHTML).join('')}
 
 function applySize(){const c=S.custom;if(!c)return;FID.blank.cols=c.cols;FID.blank.rows=c.rows;const b=S.boards.blank;if(b)b.pieces.forEach(p=>{const z=sz(p);p.x=Math.max(0,Math.min(c.cols-z,p.x));p.y=Math.max(0,Math.min(c.rows-z,p.y))})}
-function render(){const f=FID[S.fight];$('size').hidden=f.id!='blank';if(f.id=='blank'){$('cols').value=f.cols;$('rows').value=f.rows}$('fight').value=f.id;document.body.classList.toggle('noui',!S.ui);
- const left=(f.stages||[]).length-board().stage;$('next').hidden=left<=0||!!board().dm;$('next').textContent=f.wave?`Next wave (${left} left)`:`Next round's monsters (${left} left)`;
- fit();drawBoard();drawPieces()}
+function render(){$('boardname').textContent=S.dmName?`DM board: ${S.dmName}`:S.dmName===null?'No fight running on the DM page':'Waiting for the DM page';fit();drawBoard();drawPieces()}
 
 // ---- background ----
 const bgUrl={};
 function bgURL(id){if(!bgUrl[id]){const th=BGS.find(b=>b.id==id)||BGS[0];bgUrl[id]=URL.createObjectURL(new Blob([bgSVG(th)],{type:'image/svg+xml'}))}return bgUrl[id]}
-function setBg(id){S.bg=id;$('bg').style.backgroundImage=`url("${bgURL(id)}")`;save();drawBoard();$('bgname').textContent=(BGS.find(b=>b.id==id)||BGS[0]).name}
+function setBg(id){S.bg=id;$('bg').style.backgroundImage=`url("${bgURL(id)}")`;save();drawBoard()}
 
 // ---- dragging and tapping ----
 let drag=null;
-$('pieces').addEventListener('pointerdown',e=>{const el=e.target.closest('.pc');if(!el)return;e.preventDefault();closeMenu();
+$('pieces').addEventListener('pointerdown',e=>{const el=e.target.closest('.pc');if(!el)return;e.preventDefault();
  const p=board().pieces.find(q=>q.u==el.dataset.u);drag={el,p,x0:e.clientX,y0:e.clientY,moved:false,id:e.pointerId};el.setPointerCapture(e.pointerId)});
 $('pieces').addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
  if(!drag.moved&&Math.hypot(dx,dy)>6){drag.moved=true;drag.el.classList.add('drag')}if(drag.moved)drag.el.style.translate=`${dx}px ${dy}px`});
 function endDrag(e){if(!drag||e.pointerId!=drag.id)return;const{el,p,moved}=drag;drag=null;el.classList.remove('drag');el.style.translate='';
- if(!moved){openMenu(p,el);return}
+ if(!moved)return;
  const f=FID[S.fight],r=$('board').getBoundingClientRect(),s2=sz(p),gx=(e.clientX-r.left)/tile-(s2-1)/2,gy=(e.clientY-r.top)/tile-(s2-1)/2;let x=Math.floor(gx),y=Math.floor(gy);
  if(s2>1&&gx>=-1&&gy>=-1&&gx<f.cols&&gy<f.rows){x=Math.max(0,Math.min(f.cols-s2,x));y=Math.max(0,Math.min(f.rows-s2,y))}
  if(x>=0&&y>=0&&x<f.cols&&y<f.rows&&(x!=p.x||y!=p.y)){const other=s2>1?null:board().pieces.find(q=>q!==p&&sz(q)==1&&q.x==x&&q.y==y);if(other){other.x=p.x;other.y=p.y}p.x=x;p.y=y;save();snap()}
@@ -500,54 +470,7 @@ function endDrag(e){if(!drag||e.pointerId!=drag.id)return;const{el,p,moved}=drag
 $('pieces').addEventListener('pointerup',endDrag);$('pieces').addEventListener('pointercancel',e=>{if(drag){drag.el.classList.remove('drag');drag.el.style.translate='';drag=null}});
 function snap(){try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
 
-// ---- piece menu ----
-let menuP=null;
-function openMenu(p,el){menuP=p;const mu=$('menu');let h='';
- if(p.k=='kid'){const k=KID[p.id];h=`<h3 style="color:${k.c}">${k.name} · ${k.hero}</h3><div class="row"><button data-a="hp-1">−1 HP</button><button data-a="hp+1">+1 HP</button><button data-a="full">Full</button></div><p class="sub">Effects</p><div class="row">`+
-  FX.map(f=>`<button data-a="fx:${f.id}" class="${(S.fx[p.id]||[]).includes(f.id)?'on':''}">${f.n}</button>`).join('')+`</div><div class="row"><button data-a="del" class="ghost">Take off board</button></div>`}
- else if(p.k=='garvey')h=`<h3>Garvey</h3><div class="row"><button data-a="down">${p.down?'Back up':'Mark down'}</button><button data-a="del" class="ghost">Take off board</button></div>`;
- else{h=`<h3>${p.type=='critter'?'Swarm':MT[p.type]+(board().seq[p.type]>1?' '+p.num:'')}</h3>`;if(p.type=='critter')h+=`<div class="row"><button data-a="n-1">−1</button><button data-a="n-5">−5</button><button data-a="n+1">+1</button><button data-a="n+5">+5</button></div>`;
-  h+=`<div class="row">${p.type=='critter'?'':`<button data-a="down">${p.down?'Back up':'Mark down'}</button>`}<button data-a="del" class="ghost">Remove</button></div>`}
- mu.innerHTML=h;mu.hidden=false;const r=el.getBoundingClientRect(),mw=mu.offsetWidth,mh=mu.offsetHeight;
- let x=r.right+8,y=r.top;if(x+mw>innerWidth-8)x=r.left-mw-8;if(x<8)x=8;if(y+mh>innerHeight-8)y=innerHeight-mh-8;mu.style.left=x+'px';mu.style.top=Math.max(8,y)+'px'}
-function closeMenu(){$('menu').hidden=true;menuP=null}
-$('menu').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!menuP)return;const p=menuP,b=board();
- if(a.startsWith('hp')){const was=S.hp[p.id];S.hp[p.id]=Math.max(0,Math.min(KID[p.id].max,S.hp[p.id]+(+a.slice(2))));if(S.hp[p.id]>0)p.down=false;sendEv([{e:'hp',kid:p.id,d:S.hp[p.id]-was}])}
- else if(a=='full'){const was=S.hp[p.id];S.hp[p.id]=KID[p.id].max;p.down=false;sendEv([{e:'hp',kid:p.id,d:S.hp[p.id]-was}])}
- else if(a.startsWith('fx:')){const id=a.slice(3),l=S.fx[p.id]||(S.fx[p.id]=[]);S.fx[p.id]=l.includes(id)?l.filter(x=>x!=id):[...l,id];sendEv([{e:'fx',kid:p.id,fx:S.fx[p.id]}])}
- else if(a.startsWith('n')){const was=p.n;p.n=Math.max(0,p.n+(+a.slice(1)));if(!p.n)p.down=true;if(p.dmW!=null||S.fight=='blank')sendEv([{e:'crit',w:p.dmW??0,d:p.n-was}])}
- else if(a=='down'){p.down=!p.down;if(p.k=='mon'&&(p.dmU||S.fight=='blank'))sendEv([{e:'down',u:p.dmU||null,mu:p.u,on:p.down}])}
- else if(a=='del'){if(p.dmU)(b.gone=b.gone||[]).push(p.dmU);if(p.dmW!=null)(b.gone=b.gone||[]).push('w'+p.dmW);b.pieces=b.pieces.filter(q=>q!==p);save();
-  if(p.k=='mon'&&S.fight=='blank')sendEv([p.type=='critter'?{e:'crit',w:0,d:-p.n}:{e:'del',u:p.dmU||null,mu:p.u}]);drawPieces();closeMenu();return}
- save();snap();drawPieces();const el=$('pieces').querySelector(`[data-u="${p.u}"]`);el?openMenu(p,el):closeMenu()});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.pc'))closeMenu()});
-
-// ---- sheets ----
-function sheet(id,open){document.querySelectorAll('.sheet').forEach(s=>s.hidden=s.id!=id||!open)}
-$('bgbtn').onclick=()=>{const g=$('bggrid');if(!g.children.length)g.innerHTML=BGS.map(b=>`<button class="thumb" data-bg="${b.id}"><img alt="" src="${bgURL(b.id)}"><span>${b.name}</span></button>`).join('');
- g.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('on',t.dataset.bg==S.bg));sheet('bgs',true)};
-$('bggrid').onclick=e=>{const t=e.target.closest('.thumb');if(!t)return;setBg(t.dataset.bg);sheet('bgs',false)};
-$('addbtn').onclick=()=>{const b=board(),on=new Set(b.pieces.filter(p=>p.k!='mon').map(p=>p.id));
- $('addgrid').innerHTML=KIDS.filter(k=>!on.has(k.id)).map(k=>`<button class="add" data-k="kid" data-id="${k.id}"><img src="sprites/${k.id}.webp" alt="" width="64" height="64"><span>${k.name}</span></button>`).join('')+
-  (on.has('garvey')?'':`<button class="add" data-k="garvey" data-id="garvey">${garveySVG()}<span>Garvey</span></button>`)+
-  Object.keys(MT).filter(t=>t!='decoy').map(t=>`<button class="add" data-k="mon" data-id="${t}"><img src="sprites/${SPR[t]}.webp" alt="" width="64" height="64"><span>${MT[t]}</span></button>`).join('');sheet('adds',true)};
-$('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=FID[S.fight],b=board();
- if(t.dataset.k=='mon')addMon(b,f,t.dataset.id,f.cols-1,Math.floor(f.rows/2),10);
- else{const[x,y]=nearFree(b,f,0,Math.floor(f.rows/2));b.pieces.push({u:++b.uid,k:t.dataset.k,id:t.dataset.id,x,y})}
- save();if(t.dataset.k=='mon'&&S.fight=='blank'){const p=b.pieces[b.pieces.length-1];sendEv([p.type=='critter'?{e:'crit',w:0,d:p.n}:{e:'add',type:p.type,mu:p.u}])}drawPieces();sheet('adds',false)};
-document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>sheet('',false));
-
-$('fight').innerHTML=[...new Set(FIGHTS.map(f=>f.g))].map(g=>`<optgroup label="${g}">${FIGHTS.filter(f=>f.g==g).map(f=>`<option value="${f.id}">${f.name}</option>`).join('')}</optgroup>`).join('');
-$('fight').onchange=e=>{S.fight=e.target.value;setBg(FID[S.fight].bg);try{const s0=JSON.parse(localStorage.getItem(SHARED));if(s0&&s0.from=='dm')takeFight(s0)}catch(x){}save();closeMenu();render()};
-for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
-$('next').onclick=()=>{const f=FID[S.fight],b=board(),st=(f.stages||[])[b.stage];if(!st)return;st.forEach(mm=>addMon(b,f,...mm));b.stage++;save();render()};
-$('reset').onclick=()=>{if($('reset').dataset.sure){const wasDm=S.boards[S.fight]&&S.boards[S.fight].dm;delete S.boards[S.fight];if(wasDm){S.boards[S.fight]=startBoard(FID[S.fight],true);S.boards[S.fight].sid=S.dmSid;try{const s0=JSON.parse(localStorage.getItem(SHARED));if(s0&&s0.from=='dm')takeFight(s0)}catch(x){}}delete $('reset').dataset.sure;$('reset').textContent='Reset fight';save();render()}
- else{$('reset').dataset.sure=1;$('reset').textContent='Tap again to reset';setTimeout(()=>{delete $('reset').dataset.sure;$('reset').textContent='Reset fight'},3000)}};
-$('heal').onclick=()=>{const evs=KIDS.map(k=>({e:'hp',kid:k.id,d:k.max-S.hp[k.id]})).filter(e=>e.d);KIDS.forEach(k=>S.hp[k.id]=k.max);board().pieces.forEach(p=>{if(p.k=='kid')p.down=false});sendEv(evs);save();drawPieces();toast('Every kid is back to full HP')};
-$('clearfx').onclick=()=>{const evs=KIDS.filter(k=>(S.fx[k.id]||[]).length).map(k=>({e:'fx',kid:k.id,fx:[]}));S.fx={};sendEv(evs);save();drawPieces()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Full screen is blocked here. Press F11 instead.')}};
-$('hide').onclick=()=>{S.ui=false;save();render()};$('show').onclick=()=>{S.ui=true;save();render()};
-addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.key=='h'||e.key=='H'){S.ui=!S.ui;save();render()}if(e.key=='Escape'){closeMenu();sheet('',false)}});
 addEventListener('resize',()=>{fit()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 

@@ -421,9 +421,10 @@ function kidCard(kid){
   <div class="row sp"><div><b>${esc(k.name)}</b> <span class="mute small">${esc(k.hero)} · ${k.role} · move ${mv} tiles${kid==='melody'&&has?' (12 once with boots)':''}</span></div>
   <button class="chip${has?' on':''}" data-a="item" data-x="${kid}" aria-pressed="${has}">${ITEM[kid]}: ${has?'on':'off'}</button></div>
   <div class="row"><div class="bar${low?' low':''}"><i style="width:${pct}%"></i></div><b>${k.hp}/${k.max} HP</b>
-  <button data-a="kid" data-x="${kid}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button>${S.fight&&k.hp<=0?'':`<button data-a="kid" data-x="${kid}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button>`}
+  <button data-a="kid" data-x="${kid}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button>${S.fight&&k.hp<=0?'':`<button data-a="kid" data-x="${kid}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button><button data-a="kfull" data-x="${kid}" aria-label="${esc(k.name)} to full HP">Full</button>`}
   ${upBtn(kid)}</div>
   ${k.fx?`<div class="fxtag row sp"><span><b>${FX[k.fx.type].n}:</b> ${FX[k.fx.type].d}${k.fx.type==='slow'?` (move ${Math.floor(mv/2)})`:k.fx.type==='down'?` (${Math.ceil(mv/2)} tiles to stand)`:''}. Ends after ${k.fx.seen?'this turn':'their next turn'}.</span><button data-a="clearfx" data-x="${kid}">Clear</button></div>`:''}
+  <div class="row"><span class="mute small">Set effect:</span>${Object.keys(FX).map(x=>{const on=(k.fx&&k.fx.type===x)||(k.xfx||[]).includes(MAPFX[x]);return`<button class="chip${on?' on':''}" data-a="setfx" data-x="${kid}|${x}" aria-pressed="${!!on}">${FX[x].n}</button>`}).join('')}</div>
   ${PERK[kid]&&f?`<div class="row"><button class="chip${f.used['rr'+kid]?' on':''}" data-a="rr" data-x="${kid}" aria-pressed="${!!f.used['rr'+kid]}">${f.used['rr'+kid]?'Reroll used this fight':'Reroll one die: ready'}</button>${k.role==='Ranger'?`<span class="mute small">${(f.dodge||{})[kid]?'Dodge used this fight':'Dodge ready'}</span>`:''}</div>`:k.role==='Ranger'&&f?`<p class="mute small" style="margin:0">${(f.dodge||{})[kid]?'Dodge used this fight':'Dodge ready'}</p>`:''}
   <p class="small" style="margin:0"><b>Can do:</b> ${CAN[k.role]}${PERK[kid]?' '+PERK[kid]:''}${has?`<br><b>${ITEM[kid]}:</b> ${ICAN[kid]}`:''}</p>
   ${k.hp>0?body:''}${bonus&&k.hp>0?`<div class="bonus">${bonus}</div>`:''}</li>`;
@@ -476,6 +477,11 @@ const A={
     const k=how==='a'?d6():+how;const c=cur(),by=c&&c.kind!=='mon'&&c.kind!=='swarm'?(c.kind==='garvey'?'Garvey':c.name):'';
     s.n=Math.max(0,s.n-k);log(`${by?by+' ':''}${how==='a'?`area attack rolls ${k}: `:''}kills ${k} critter${k>1?'s':''}${w>0?` (wave ${w})`:''}, ${s.n} left.`);S.fight.lastKill=how==='a'?`Area roll: ${k}`:''},
   kid:x=>{const [id,d]=x.split('|'),k=S.kids.find(y=>y.id===id),mx=kd(id).max,was=k.hp;if(S.fight&&was<=0&&+d>0)return;snap();k.hp=Math.max(0,Math.min(mx,k.hp+ +d));if(S.fight&&was>0&&k.hp===0)fell(id)},
+  kfull:x=>{const k=S.kids.find(y=>y.id===x),mx=kd(x).max;if(!k||k.hp>=mx||(S.fight&&k.hp<=0))return;snap();k.hp=mx},
+  setfx:x=>{const [id,ty]=x.split('|'),k=S.kids.find(y=>y.id===id);if(!k||!FX[ty])return;snap();const m=MAPFX[ty],xf=k.xfx||[];if(k.fx&&k.fx.type===ty)k.fx=null;else if(xf.includes(m))k.xfx=xf.filter(y=>y!==m);else if(!k.fx)k.fx={type:ty,seen:false};else k.xfx=[...xf,m]},
+  mdown:x=>{const f=S.fight,m=f&&f.mons.find(y=>y.u===+x);if(!m||!m.hp)return;snap();m.markedDown=m.hp;m.hp=0;log(`${mname(m)} is marked down.`);scatter(m)},
+  mup:x=>{const f=S.fight,m=f&&f.mons.find(y=>y.u===+x);if(!m||m.hp)return;snap();m.hp=m.markedDown||m.max;delete m.markedDown;log(`${mname(m)} is back up.`);const sw=m.wave&&m.type!=='king'&&f.swarm.find(y=>y.scat&&y.wave===m.wave);if(sw&&!sw.n){sw.n=sw.scat.n;delete sw.scat;log(`Wave ${sw.wave}'s ${sw.n} critters are back.`)}},
+  mdel:x=>{const f=S.fight,m=f&&f.id==='custom'&&f.mons.find(y=>y.u===+x);if(!m)return;snap();f.mons=f.mons.filter(y=>y!==m);log(`${mname(m)} taken off the board.`)},
   standup:x=>{const k=S.kids.find(y=>y.id===x);if(k.out)return;const f=S.fight,c=f&&cur(),h=c&&c.kind==='kid'&&c.id!==x&&kd(c.id).hp>0?c.id:null;if(f&&(!h||acts(h)))return;snap();k.hp=2;k.fx=null;if(!f)return;k.up={round:f.round,pos:f.pos,at:{init:f.turn.init,ally:f.turn.ally,ix:f.turn.ix}};if(W().indexOf('k:'+x)>f.pos)k.up.went=true;
     if(h){const hc=cs(h);hc.u=hc.u||{};hc.u.up=1;hc.u.a=1;hc.done=`picked up ${who(x)}`}log(`${h?who(h)+' uses their whole turn to pick up '+who(x):who(x)+' is picked up'} at 2 HP. ${who(x)} skips their next turn while getting up.`);peekId=null;if(h){next();pickT=Date.now()}},
   rest:()=>{snap();S.kids.forEach(k=>{if(!(S.fight&&k.hp<=0))k.hp=Math.min(kd(k.id).max,k.hp+4)})},
@@ -528,7 +534,7 @@ function hpRow(k,f){
   const pct=Math.round(k.hp/k.max*100),low=k.hp<=Math.ceil(k.max/3);
   return`<li class="item${k.hp<=0?' dead':''}"><div><b>${esc(k.name)}</b> <span class="mute small">${esc(k.hero)} · ${k.role}</span></div>
   <div class="row"><div class="bar${low?' low':''}"><i style="width:${pct}%"></i></div><b>${k.hp}/${k.max}</b>
-  <button data-a="kid" data-x="${k.id}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button>${S.fight&&k.hp<=0?'':`<button data-a="kid" data-x="${k.id}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button>`}
+  <button data-a="kid" data-x="${k.id}|-1" aria-label="${esc(k.name)} lose 1 HP">−1</button>${S.fight&&k.hp<=0?'':`<button data-a="kid" data-x="${k.id}|1" aria-label="${esc(k.name)} gain 1 HP">+1</button><button data-a="kfull" data-x="${k.id}" aria-label="${esc(k.name)} to full HP">Full</button>`}
   ${upBtn(k.id)}</div></li>`;
 }
 function kidsCard(){
@@ -583,9 +589,9 @@ function nowCard(f){
 function monCard(f){
   const groups=f.gorder.map(g=>{
     if(g==='swarm')return f.swarm.map(s=>`<li class="item${s.n?'':' dead'}"><div><b>Critters${s.wave?` · wave ${s.wave}`:''}</b> <span class="mute small">every 5 deal 1</span></div>
-      <div class="row"><b class="dice">${s.n}</b>${s.n?`<button data-a="kill" data-x="${s.wave}|1">Hit −1</button><button data-a="kill" data-x="${s.wave}|2">Crit −2</button><button data-a="kill" data-x="${s.wave}|a">Area −d6</button><input type="number" id="kn-${s.wave}" min="1" max="${s.n}" inputmode="numeric" aria-label="How many critters" style="width:5em"><button data-a="killn" data-x="${s.wave}">Kill that many</button>`:''}</div></li>`).join('');
+      <div class="row"><b class="dice">${s.n}</b>${s.n?`<button data-a="kill" data-x="${s.wave}|1">Hit −1</button><button data-a="kill" data-x="${s.wave}|2">Crit −2</button><button data-a="kill" data-x="${s.wave}|5">Hit −5</button><button data-a="kill" data-x="${s.wave}|a">Area −d6</button><input type="number" id="kn-${s.wave}" min="1" max="${s.n}" inputmode="numeric" aria-label="How many critters" style="width:5em"><button data-a="killn" data-x="${s.wave}">Kill that many</button>`:''}</div></li>`).join('');
     return f.mons.filter(m=>'g:'+m.label===g).map(m=>{const pct=Math.round(m.hp/m.max*100);return`<li class="item${m.hp?'':' dead'}"><div><b>${esc(mname(m))}</b> <span class="mute small">${m.wave?`wave ${m.wave} · `:''}init ${m.init||T[m.type].init} · hits ${T[m.type].hit}${T[m.type].spear?' · spear 4 tiles':''}${T[m.type].shell?' · shell: arrows and bolts do 1 less':''}${T[m.type].charge?` · Charge ${m.charged?'used':'ready'}`:''}</span><br><span class="small">${m.hp?(m.target?`after ${esc(who(m.target))}${kd(m.target).hp<=0?' (down)':''}`:'no target yet'):'down'}</span></div>
-      <div class="row"><div class="bar${pct<34?' low':''}"><i style="width:${pct}%"></i></div><b>${m.hp}/${m.max}</b>${m.hp?`<button class="go" data-a="rollOne" data-x="${m.u}">${armed==='ro'+m.u?'Already attacked this round. Tap again':rolled().includes(m.u)?'Attacked this round':'Roll attack'}</button>`:''}${m.hp&&T[m.type].charge&&!m.charged?`<button data-a="charge" data-x="${m.u}">Charge</button>`:''}${m.hp?`<button class="pick" data-a="open" data-x="${m.u}">Hit</button>`:''}</div></li>`}).join('');
+      <div class="row"><div class="bar${pct<34?' low':''}"><i style="width:${pct}%"></i></div><b>${m.hp}/${m.max}</b>${m.hp?`<button class="go" data-a="rollOne" data-x="${m.u}">${armed==='ro'+m.u?'Already attacked this round. Tap again':rolled().includes(m.u)?'Attacked this round':'Roll attack'}</button>`:''}${m.hp&&T[m.type].charge&&!m.charged?`<button data-a="charge" data-x="${m.u}">Charge</button>`:''}${m.hp?`<button class="pick" data-a="open" data-x="${m.u}">Hit</button>`:''}${m.hp?`<button data-a="mdown" data-x="${m.u}">Mark down</button>`:`<button data-a="mup" data-x="${m.u}">Back up</button>`}${f.id==='custom'?`<button data-a="mdel" data-x="${m.u}">Remove</button>`:''}</div></li>`}).join('');
   }).join('');
   const c0=cur(),last=f.res&&f.res.key!=='swarm'&&(!c0||c0.key!==f.res.key)?`<h3 style="margin:4px 0">Last monster roll</h3>${resLines(f)}`:'';
   const manual=`<details style="margin-top:12px"><summary><b>Hit a kid by hand</b></summary><p class="small mute">Pick the kid, then tap the damage. Melee and Protect take less off.</p><div class="row">${up().map(k=>`<button class="chip${f.mk===k.id?' on':''}" data-a="mkid" data-x="${k.id}">${esc(k.name)}</button>`).join('')}</div><div class="row" style="margin-top:8px">${[1,2,3,4,5,6].map(v=>`<button data-a="mhit" data-x="${v}" ${f.mk?'':'disabled'}>${v}</button>`).join('')}</div>${f.mkDone?`<p class="small" style="color:var(--good)">${esc(f.mkDone)}</p>`:''}</details>`;
@@ -714,27 +720,5 @@ addEventListener('focus',fresher);document.addEventListener('visibilitychange',(
 {const me=Math.random().toString(36).slice(2);let dc=null;try{dc=new BroadcastChannel('garvey-dm')}catch(e){}
  if(dc){dc.onmessage=e=>{const d=e.data||{};if(d.from===me)return;if(d.hi){others.add(d.hi);dc.postMessage({here:me,from:me});render()}else if(d.here){others.add(d.here);render()}else if(d.bye){others.delete(d.bye);render()}};
   dc.postMessage({hi:me,from:me});addEventListener('pagehide',()=>dc.postMessage({bye:me,from:me}))}}
-const SEENKEY='garvey-mapseen-v1';
-function takeEvs(list){if(!S||!Array.isArray(list))return;let seen=0;try{seen=+localStorage.getItem(SEENKEY)||0}catch(x){}
-  const todo=list.filter(e=>e&&e.id>seen).sort((a,b)=>a.id-b.id);if(!todo.length)return;
-  const before=JSON.stringify(S),f=S.fight;let ch=false;
-  for(const e of todo){seen=Math.max(seen,e.id);const k=e.kid&&S.kids.find(x=>x.id===e.kid);
-    if(e.e==='hp'&&k){const d=+e.d||0;if(!d||(f&&k.hp<=0&&d>0))continue;const was=k.hp;k.hp=Math.max(0,Math.min(kd(k.id).max,k.hp+d));if(k.hp!==was){ch=true;if(f&&was>0&&k.hp===0)fell(k.id)}}
-    else if(e.e==='fx'&&k){const l=(e.fx||[]).filter(x=>DMFX[x]),ts=l.map(x=>DMFX[x]),nf=!ts.length?null:k.fx&&ts.includes(k.fx.type)?k.fx:{type:ts[0],seen:false},xf=l.filter(x=>!nf||x!==MAPFX[nf.type]);
-      if(JSON.stringify(nf)!==JSON.stringify(k.fx||null)||JSON.stringify(xf)!==JSON.stringify(k.xfx||[])){k.fx=nf;k.xfx=xf;ch=true}}
-    else if(f&&e.sid&&e.sid===f.sid){
-      if(e.e==='down'){const x=e.u?f.mons.find(y=>y.u===e.u):f.mons.find(y=>y.mapU===e.mu);if(!x)continue;
-        if(e.on&&x.hp>0){x.mapKilled=x.hp;x.hp=0;log(`${mname(x)} is marked down on the battle map.`);scatter(x);ch=true}
-        else if(!e.on&&!x.hp&&x.mapKilled){x.hp=x.mapKilled;delete x.mapKilled;log(`${mname(x)} is back up on the battle map.`);const sw=x.wave&&x.type!=='king'&&f.swarm.find(y=>y.scat&&y.wave===x.wave);if(sw&&!sw.n){sw.n=sw.scat.n;delete sw.scat;log(`Wave ${sw.wave}'s ${sw.n} critters are back.`)}ch=true}}
-      else if(e.e==='crit'){const d=Math.round(+e.d||0);if(!d)continue;const sw=f.swarm.find(y=>y.wave===(+e.w||0));
-        if(!sw){if(d>0&&f.id==='custom'){add('critter',d);log(`${d} critters added on the battle map.`);ch=true}continue}
-        const was=sw.n;sw.n=Math.max(0,sw.n+d);if(sw.n!==was){log(`Battle map: ${sw.n<was?`${was-sw.n} critters down`:`${sw.n-was} critters added`}, ${sw.n} left.`);ch=true}}
-      else if(e.e==='add'&&f.id==='custom'&&T[e.type]&&!T[e.type].swarm&&!f.mons.some(y=>y.mapU===e.mu)){add(e.type,1);const x=f.mons[f.mons.length-1];x.mapU=e.mu;log(`${mname(x)} added on the battle map.`);ch=true}
-      else if(e.e==='del'&&f.id==='custom'){const x=f.mons.find(y=>(e.u&&y.u===e.u)||(e.mu&&y.mapU===e.mu));if(x){f.mons=f.mons.filter(y=>y!==x);log(`${mname(x)} taken off on the battle map.`);ch=true}}}}
-  try{localStorage.setItem(SEENKEY,String(seen))}catch(x){}
-  if(ch){hist.push(before);if(hist.length>40)hist.shift();save();render()}else window.GarveySync?.publish(shared());
-}
-window.GarveySync?.onEvents(takeEvs);
-takeEvs(window.GarveySync?.queue());
 }
 </script></body></html>
