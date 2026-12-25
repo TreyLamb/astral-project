@@ -2,7 +2,7 @@
 name: project-standard
 description: Trey's layout standard for every repo and project: where a new project goes, the four project files (CLAUDE.md, PROJECT.md, STATE.md, LESSONS.md), folder maps, naming, protected game folders, templates, and how universal skills stay synced. Use before creating or reorganizing any project, folder, repo, plan or state file, and whenever unsure where something belongs.
 ---
-<!-- Generated copy of trey-ops/universal/skills/project-standard @ ea4125c3b40e; edit it there, never here. -->
+<!-- Generated copy of trey-ops/universal/skills/project-standard @ 6749291d41d0; edit it there, never here. -->
 
 # Project standard
 
@@ -129,7 +129,9 @@ project's own `PROJECT.md` and `STATE.md`.
 - His background sets the pitch, never the limit: research the field and bring the full range.
 - Update `STATE.md` RESUME HERE after every step. Compact near 100k tokens (see `/handoff`).
 - Side branches push freely. Work he must review: Vercel preview link first, merge to `main` after he says it works.
-  Work he doesn't need to review: merge to `main` on push.
+  Work he doesn't need to review: merge to `main` without asking.
+- One merge per repo: combine all ready side branches into one branch and merge it to `main` once. Keep each source
+  branch until live is confirmed not broken. (2026-12-23)
 - If the session-start skill check reports a problem, fix it first (section 11).
 
 ## Protected (never move, rename or reformat)
@@ -177,25 +179,13 @@ Loads when work touches `<path>/`. Read `PROJECT.md` and `STATE.md` here first. 
 ## Requirements (R1..Rn, each with status)
 ```
 
-```markdown
-# <Project>: state
-
-## RESUME HERE (updated <YYYY-MM-DD HH:MM>, by <PC | cloud>)
-- **Stage:** <Defining | Building | Live | Paused | Done>
-- **Branch:** <branch> @ <short sha>   **Live?** <yes, at /route | no>
-- **Just done:** <one or two lines>
-- **Next step:** <the exact next action, specific enough to start cold>
-- **Waiting on Trey:** <question, or "nothing">
-- **Keep in mind:** <up to 5 lines a fresh agent would otherwise get wrong>
-
-## Active work
-## Questions for Trey (open first, then answered with his answer and date)
-## Back burner (ideas he parked for later, dated)
-## Change log (newest first, one line per working block)
-```
+The STATE.md template is `templates/STATE.md` in this skill: copy it. It starts with a fixed header, keeps the summary under 30
+lines (`tests/stateMd.test.mjs` in trey-ops fails over that), and moves questions, back burner and the change log into detail files
+listed under `## Details`.
 
 Rules for `STATE.md`:
-- `RESUME HERE` is rewritten, not appended, and stays under 25 lines. What it no longer needs moves to the change log.
+- Everything above `## Details` is rewritten, not appended, and stays under 30 lines. A finished item becomes one line (a date and
+  about 15 words, no details) in `state/archive-<year>.md`; anything still useful goes to CLAUDE.md or LESSONS.md first.
 - Update it after every step that changes the state, before any push, and before compacting.
 - A fresh agent starts from `RESUME HERE` + `git log --oneline -10` + `git status`. It never digs through old chat transcripts.
 - When Trey changes the goal or a rule of the app, that goes in `PROJECT.md`, not here.
