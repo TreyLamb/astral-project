@@ -30,10 +30,24 @@ describe('battle map is display-only', () => {
 
   it('never writes anything back to the DM page', () => {
     expect(mapScript).not.toMatch(/sendEv|garvey-mapq|type:'ev'|\.postMessage\(/);
-    expect(mapScript).not.toMatch(/openMenu|closeMenu|\.onchange=/);
-    expect([...mapScript.matchAll(/\.onclick=/g)]).toHaveLength(1);
     expect(mapScript).not.toContain("setItem(SHARED");
     expect(mapScript).not.toContain('setItem(DMKEY');
+  });
+
+  it('the plain page cannot save, drag or pick anything', () => {
+    expect(mapScript).toContain('function save(){if(!DM_MODE)return;');
+    expect(mapScript).toContain("addEventListener('pointerdown',e=>{if(!DM_MODE)return;");
+  });
+
+  it('every control exists only in the ?dm=1 window', () => {
+    const i = mapScript.indexOf('if(DM_MODE){');
+    expect(i).toBeGreaterThan(0);
+    const plain = mapScript.slice(0, i);
+    expect(plain).not.toMatch(/bgbtn|addbtn|id="cols"|id="menu"/);
+    expect([...plain.matchAll(/\.onclick=|\.onchange=/g)]).toHaveLength(1); // Full screen
+    const dmPart = mapScript.slice(i);
+    for (const id of ['bgbtn', 'addbtn', 'cols', 'rows', 'menu']) expect(dmPart, id).toContain(id);
+    expect(mapScript).toContain("/[?&]dm(=|&|$)/.test(location.search)");
   });
 
   it('shows which board the DM is on and when no fight is running', () => {
@@ -60,6 +74,11 @@ describe('DM page broadcasts the board and holds every control the map had', () 
   it('publishes the fight id and name, or null when no fight', () => {
     expect(dm).toMatch(/fight:f\?\{sid:f\.sid,id:f\.id,name:f\.name/);
     expect(dm).toContain('GarveySync?.publish(shared())');
+  });
+
+  it('links to the DM map window and the view-only map', () => {
+    expect(dm).toContain('href="../map/index.html?dm=1"');
+    expect(dm).toContain('href="../map/index.html" target="garvey-map"');
   });
 
   it('no longer reads events from the map', () => {

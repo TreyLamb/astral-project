@@ -51,6 +51,15 @@ button.on{background:var(--acc);color:#2a1600;border-color:#fff}button.ghost{bac
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:var(--panel);border:2px solid var(--acc);border-radius:12px;padding:10px 16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.pc{transition:none}.hp.low{animation:none}}
+#bgname{font-size:13px;opacity:.75}
+#menu{position:fixed;z-index:8;background:var(--panel);border:2px solid var(--acc);border-radius:14px;padding:10px 12px;width:min(330px,94vw);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#menu h3{margin:0 0 8px;font-size:18px}#menu .sub{margin:8px 0 4px;font-size:13px;opacity:.75}
+.sheet{position:fixed;z-index:7;inset:64px 4% 4%;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.sheet header{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sheet h2{margin:0;font-size:22px;flex:1}
+.gridlist{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.thumb{padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:12px;background:#000}.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.thumb span{padding:6px 8px;text-align:start}
+.thumb.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+#adds .gridlist{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 </style></head><body>
 <div id="bg"></div>
 <div id="bar"><h1>Garvey battle map</h1><span id="boardname" aria-live="polite">Waiting for the DM page</span>
@@ -383,19 +392,20 @@ const DM2MAP={raccoons:'cabin',rcrabs:'bridge',ridge:'ridge',pond:'pond',sign:'s
 
 // State, board rendering, drag and controls
 const $=id=>document.getElementById(id);
+const DM_MODE=/[?&]dm(=|&|$)/.test(location.search);
 const KEY='garvey-map-v1',SHARED='garvey-shared-v1',DMKEY='garvey-dm-v1';
 const KID=Object.fromEntries(KIDS.map(k=>[k.id,k]));
 let S;
 const fresh=()=>({bg:'sunny-woods',fight:'bridge',boards:{},hp:Object.fromEntries(KIDS.map(k=>[k.id,k.max])),fx:{},ui:true});
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.boards)return Object.assign(fresh(),s)}catch(e){}return fresh()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){if(!DM_MODE)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 // ---- kid HP and effects shared with the DM page (same site only) ----
 let bc=null;try{bc=new BroadcastChannel('garvey')}catch(e){}
 function readShared(){try{const s=JSON.parse(localStorage.getItem(SHARED));if(s&&s.kids)return s.kids}catch(e){}
  try{const d=JSON.parse(localStorage.getItem(DMKEY));if(d&&Array.isArray(d.kids))return Object.fromEntries(d.kids.map(k=>[k.id,{hp:k.hp,fx:k.fx||[]}]))}catch(e){}return null}
 function takeShared(kids){if(!kids)return;for(const id in kids){if(!KID[id])continue;const k=kids[id];if(typeof k.max=='number'&&k.max>=1){KID[id].max=k.max;S.max=S.max||{};S.max[id]=k.max}if(typeof k.hp=='number')S.hp[id]=Math.max(0,Math.min(KID[id].max,k.hp));if(Array.isArray(k.fx))S.fx[id]=k.fx.filter(f=>FX.some(x=>x.id==f))}}
-addEventListener('storage',e=>{if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());let s=null;try{s=JSON.parse(localStorage.getItem(SHARED))}catch(x){}const ch=s&&s.from=='dm'&&takeFight(s);save();ch?render():drawPieces()}});
+addEventListener('storage',e=>{if(!DM_MODE&&e.key==KEY){S=load();for(const id in (S.max||{}))if(KID[id])KID[id].max=S.max[id];applySize();setBg(S.bg);render();return}if(e.key==SHARED||e.key==DMKEY){takeShared(readShared());let s=null;try{s=JSON.parse(localStorage.getItem(SHARED))}catch(x){}const ch=s&&s.from=='dm'&&takeFight(s);save();ch?render():drawPieces()}});
 bc&&(bc.onmessage=e=>{if(e.data&&e.data.type=='kids'&&e.data.from!='map'){takeShared(e.data.kids);const ch=takeFight(e.data);save();ch?render():drawPieces();
  }});
 
@@ -448,21 +458,21 @@ function pieceHTML(p){
 function drawPieces(){const b=board();$('pieces').innerHTML=b.pieces.map(pieceHTML).join('')}
 
 function applySize(){const c=S.custom;if(!c)return;FID.blank.cols=c.cols;FID.blank.rows=c.rows;const b=S.boards.blank;if(b)b.pieces.forEach(p=>{const z=sz(p);p.x=Math.max(0,Math.min(c.cols-z,p.x));p.y=Math.max(0,Math.min(c.rows-z,p.y))})}
-function render(){$('boardname').textContent=S.dmName?`DM board: ${S.dmName}`:S.dmName===null?'No fight running on the DM page':'Waiting for the DM page';fit();drawBoard();drawPieces()}
+function render(){$('boardname').textContent=S.dmName?`DM board: ${S.dmName}`:S.dmName===null?'No fight running on the DM page':'Waiting for the DM page';syncSize();fit();drawBoard();drawPieces()}
 
 // ---- background ----
 const bgUrl={};
 function bgURL(id){if(!bgUrl[id]){const th=BGS.find(b=>b.id==id)||BGS[0];bgUrl[id]=URL.createObjectURL(new Blob([bgSVG(th)],{type:'image/svg+xml'}))}return bgUrl[id]}
-function setBg(id){S.bg=id;$('bg').style.backgroundImage=`url("${bgURL(id)}")`;save();drawBoard()}
+function setBg(id){S.bg=id;$('bg').style.backgroundImage=`url("${bgURL(id)}")`;save();drawBoard();const bn=$('bgname');if(bn)bn.textContent=(BGS.find(b=>b.id==id)||BGS[0]).name}
 
 // ---- dragging and tapping ----
 let drag=null;
-$('pieces').addEventListener('pointerdown',e=>{const el=e.target.closest('.pc');if(!el)return;e.preventDefault();
+$('pieces').addEventListener('pointerdown',e=>{if(!DM_MODE)return;const el=e.target.closest('.pc');if(!el)return;e.preventDefault();
  const p=board().pieces.find(q=>q.u==el.dataset.u);drag={el,p,x0:e.clientX,y0:e.clientY,moved:false,id:e.pointerId};el.setPointerCapture(e.pointerId)});
 $('pieces').addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
  if(!drag.moved&&Math.hypot(dx,dy)>6){drag.moved=true;drag.el.classList.add('drag')}if(drag.moved)drag.el.style.translate=`${dx}px ${dy}px`});
 function endDrag(e){if(!drag||e.pointerId!=drag.id)return;const{el,p,moved}=drag;drag=null;el.classList.remove('drag');el.style.translate='';
- if(!moved)return;
+ if(!moved){openMenu(p,el);return}
  const f=FID[S.fight],r=$('board').getBoundingClientRect(),s2=sz(p),gx=(e.clientX-r.left)/tile-(s2-1)/2,gy=(e.clientY-r.top)/tile-(s2-1)/2;let x=Math.floor(gx),y=Math.floor(gy);
  if(s2>1&&gx>=-1&&gy>=-1&&gx<f.cols&&gy<f.rows){x=Math.max(0,Math.min(f.cols-s2,x));y=Math.max(0,Math.min(f.rows-s2,y))}
  if(x>=0&&y>=0&&x<f.cols&&y<f.rows&&(x!=p.x||y!=p.y)){const other=s2>1?null:board().pieces.find(q=>q!==p&&sz(q)==1&&q.x==x&&q.y==y);if(other){other.x=p.x;other.y=p.y}p.x=x;p.y=y;save();snap()}
@@ -471,6 +481,37 @@ $('pieces').addEventListener('pointerup',endDrag);$('pieces').addEventListener('
 function snap(){try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
 
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Full screen is blocked here. Press F11 instead.')}};
+// ---- DM controls: only when this page is opened with ?dm=1 (the DM page links to it). The plain page is view-only. ----
+function sheet(id,open){document.querySelectorAll('.sheet').forEach(s=>s.hidden=s.id!=id||!open)}
+let menuP=null;
+function closeMenu(){const m=$('menu');if(m)m.hidden=true;menuP=null}
+function openMenu(p,el){const mu=$('menu');if(!mu)return;menuP=p;const nm=p.k=='kid'?KID[p.id].name:p.k=='garvey'?'Garvey':p.type=='critter'?'Swarm':MT[p.type];
+ mu.innerHTML=`<h3>${nm}</h3><div class="row"><button data-a="del" class="ghost">Take off board</button></div>`;mu.hidden=false;
+ const r=el.getBoundingClientRect(),mw=mu.offsetWidth,mh=mu.offsetHeight;let x=r.right+8,y=r.top;if(x+mw>innerWidth-8)x=r.left-mw-8;if(x<8)x=8;if(y+mh>innerHeight-8)y=innerHeight-mh-8;mu.style.left=x+'px';mu.style.top=Math.max(8,y)+'px'}
+function syncSize(){const s=$('size');if(!s)return;const f=FID[S.fight];s.hidden=f.id!='blank';if(f.id=='blank'){$('cols').value=f.cols;$('rows').value=f.rows}}
+if(DM_MODE){
+ document.title='Garvey battle map: DM controls';document.querySelector('#bar h1').textContent='Garvey map: DM controls';
+ $('boardname').insertAdjacentHTML('afterend','<span id="size" hidden><label>Width <input id="cols" type="number" min="4" max="24" inputmode="numeric"></label> <label>Height <input id="rows" type="number" min="4" max="20" inputmode="numeric"></label></span>');
+ $('full').insertAdjacentHTML('beforebegin','<button id="bgbtn">Background</button><span id="bgname"></span><button id="addbtn">Add piece</button>');
+ document.body.insertAdjacentHTML('beforeend','<div id="menu" hidden></div><section id="bgs" class="sheet" hidden><header><h2>Pick a background</h2><button class="close">Close</button></header><div id="bggrid" class="gridlist"></div></section><section id="adds" class="sheet" hidden><header><h2>Add a piece</h2><button class="close">Close</button></header><div id="addgrid" class="gridlist"></div></section>');
+ $('bgbtn').onclick=()=>{const g=$('bggrid');if(!g.children.length)g.innerHTML=BGS.map(b=>`<button class="thumb" data-bg="${b.id}"><img alt="" src="${bgURL(b.id)}"><span>${b.name}</span></button>`).join('');
+  g.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('on',t.dataset.bg==S.bg));sheet('bgs',true)};
+ $('bggrid').onclick=e=>{const t=e.target.closest('.thumb');if(!t)return;setBg(t.dataset.bg);sheet('bgs',false)};
+ $('addbtn').onclick=()=>{const b=board(),on=new Set(b.pieces.filter(p=>p.k!='mon').map(p=>p.id));
+  $('addgrid').innerHTML=KIDS.filter(k=>!on.has(k.id)).map(k=>`<button class="add" data-k="kid" data-id="${k.id}"><img src="sprites/${k.id}.webp" alt="" width="64" height="64"><span>${k.name}</span></button>`).join('')+
+   (on.has('garvey')?'':`<button class="add" data-k="garvey" data-id="garvey">${garveySVG()}<span>Garvey</span></button>`)+
+   Object.keys(MT).filter(t=>t!='decoy').map(t=>`<button class="add" data-k="mon" data-id="${t}"><img src="sprites/${SPR[t]}.webp" alt="" width="64" height="64"><span>${MT[t]}</span></button>`).join('');sheet('adds',true)};
+ $('addgrid').onclick=e=>{const t=e.target.closest('.add');if(!t)return;const f=FID[S.fight],b=board();
+  if(t.dataset.k=='mon')addMon(b,f,t.dataset.id,f.cols-1,Math.floor(f.rows/2),10);
+  else{const[x,y]=nearFree(b,f,0,Math.floor(f.rows/2));b.pieces.push({u:++b.uid,k:t.dataset.k,id:t.dataset.id,x,y})}
+  save();drawPieces();sheet('adds',false)};
+ document.querySelectorAll('.sheet .close').forEach(b=>b.onclick=()=>sheet('',false));
+ for(const id of ['cols','rows'])$(id).onchange=()=>{const c=Math.max(4,Math.min(24,+$('cols').value||12)),r=Math.max(4,Math.min(20,+$('rows').value||10));S.custom={cols:c,rows:r};applySize();save();render()};
+ $('menu').addEventListener('click',e=>{if(e.target.closest('button')?.dataset.a!='del'||!menuP)return;const p=menuP,b=board();
+  if(p.dmU)(b.gone=b.gone||[]).push(p.dmU);if(p.dmW!=null)(b.gone=b.gone||[]).push('w'+p.dmW);b.pieces=b.pieces.filter(q=>q!==p);save();drawPieces();closeMenu()});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.pc'))closeMenu()});
+ addEventListener('keydown',e=>{if(e.key=='Escape'){closeMenu();sheet('',false)}});
+}
 addEventListener('resize',()=>{fit()});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 
