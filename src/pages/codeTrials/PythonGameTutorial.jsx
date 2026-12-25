@@ -144,7 +144,7 @@ export default function PythonGameTutorial() {
     if (idx < tutorialData.length - 1) {
       setIdx(idx + 1);
     } else {
-      navigate('/python-game');
+      navigate('/code-trials');
     }
   }
 

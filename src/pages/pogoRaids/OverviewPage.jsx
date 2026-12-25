@@ -31,9 +31,9 @@ export default function OverviewPage() {
               <span className="pgoa-stat-value">{megaCount}</span>
             </div>
             <div className="pgoa-card-links">
-              <Link className="pgoa-link" to={`/POGO-ACCS/box/${account.id}`}>Open Box</Link>
-              <Link className="pgoa-link" to="/POGO-ACCS/megas">Megas</Link>
-              <Link className="pgoa-link" to="/POGO-ACCS/raids">Raids</Link>
+              <Link className="pgoa-link" to={`/POGO-RAIDS/box/${account.id}`}>Open Box</Link>
+              <Link className="pgoa-link" to="/POGO-RAIDS/megas">Megas</Link>
+              <Link className="pgoa-link" to="/POGO-RAIDS/raids">Raids</Link>
             </div>
           </div>
         );

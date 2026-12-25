@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { isWidgetRoute } from '../widgetRoutes';
-import { firstSegment, segmentLabel } from '../routeAliases';
+import { firstSegment, segmentLabel, RENAMED_SEGMENTS } from '../routeAliases';
 import './NotesPanel.css';
 
 // A scratch-note pad, reachable from every page regardless of whether that page hides the
@@ -26,7 +26,15 @@ function readStored(currentSection) {
   try {
     const raw = localStorage.getItem(KEY);
     const parsed = raw ? JSON.parse(raw) : null;
-    if (parsed) return { open: !!parsed.open, notes: parsed.notes ?? {} };
+    if (parsed) {
+      const notes = { ...(parsed.notes ?? {}) };
+      for (const [from, to] of Object.entries(RENAMED_SEGMENTS)) {
+        if (!notes[from]) continue;
+        notes[to] = notes[to] ? `${notes[to]}\n\n${notes[from]}` : notes[from];
+        delete notes[from];
+      }
+      return { open: !!parsed.open, notes };
+    }
   } catch {
     /* fall through to legacy/default */
   }

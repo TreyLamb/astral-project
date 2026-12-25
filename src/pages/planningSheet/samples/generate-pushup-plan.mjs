@@ -286,7 +286,7 @@ function readmeSheet() {
     ['Why this reading over the literal total-preserving one', 'The user\'s own example ("15,16,15,16" -> "16,16,16,16") already shows a same-slot-count, uniform-high result rather than a smaller slot count with redistributed totals — a strict "preserve total volume across fewer sets" reading produces awkward, unstated fractional-remainder rules and doesn\'t match the example as cleanly. Flagged as an ambiguity ruling, not a literal derivation.'],
     [''],
     ['HOW TO LOAD THIS INTO THE PLANNING TOOL'],
-    ['Local file', 'Open /planning-tool, click "Upload .xlsx", and select this file (samples/pushup-plan.xlsx in the repo, also served at /planning-tool-samples/pushup-plan.xlsx).'],
+    ['Local file', 'Open /planning-sheet, click "Upload .xlsx", and select this file (samples/pushup-plan.xlsx in the repo, also served at /planning-tool-samples/pushup-plan.xlsx).'],
     ['One-click sample load', 'The planning tool\'s empty state also has a "Load push-up plan sample" button that fetches this exact file from public/ and opens it directly — no manual file hunting needed.'],
     ['Dashboard view', 'Once loaded, click "Dashboard view" in the toolbar to see the read-only KPI/chart dashboard built for this feature (works for any saved workbook, not just this one).'],
   ];

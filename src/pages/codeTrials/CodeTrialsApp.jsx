@@ -44,7 +44,7 @@ function CampaignStub() {
       <div className="pg-stub-desc">
         Story-driven chapters are coming soon. Complete the Tutorial to prepare.
       </div>
-      <button className="pg-btn" onClick={() => navigate('/python-game')}>← Back</button>
+      <button className="pg-btn" onClick={() => navigate('/code-trials')}>← Back</button>
     </div>
   );
 }
@@ -58,7 +58,7 @@ function TrialsStub() {
       <div className="pg-stub-desc">
         Arcade challenges are coming soon. Reach Level 6 to unlock.
       </div>
-      <button className="pg-btn" onClick={() => navigate('/python-game')}>← Back</button>
+      <button className="pg-btn" onClick={() => navigate('/code-trials')}>← Back</button>
     </div>
   );
 }

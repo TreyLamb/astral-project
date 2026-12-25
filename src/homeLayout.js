@@ -15,6 +15,7 @@
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db, firebaseReady } from './firebase';
 import { SITE_LINKS, LINK_BY_TO } from './siteLinks';
+import { RENAMED_PATHS } from './routeAliases';
 
 const LS_KEY = 'astral_home_layout_v1';
 
@@ -22,10 +23,11 @@ export const DEFAULT_LAYOUT = { order: SITE_LINKS.map((l) => l.to), hidden: [] }
 
 function sanitize(raw) {
   if (!raw || typeof raw !== 'object') return DEFAULT_LAYOUT;
-  const order = (Array.isArray(raw.order) ? raw.order : []).filter((t) => LINK_BY_TO.has(t));
+  const renamed = (list) => (Array.isArray(list) ? list : []).map((t) => RENAMED_PATHS[t] ?? t);
+  const order = renamed(raw.order).filter((t) => LINK_BY_TO.has(t));
   const seen = new Set(order);
   for (const l of SITE_LINKS) if (!seen.has(l.to)) order.push(l.to);
-  const hidden = (Array.isArray(raw.hidden) ? raw.hidden : []).filter((t) => LINK_BY_TO.has(t));
+  const hidden = renamed(raw.hidden).filter((t) => LINK_BY_TO.has(t));
   return { order, hidden };
 }
 

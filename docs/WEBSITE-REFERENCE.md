@@ -152,7 +152,7 @@ canonical casing. Legacy paths redirect the same way. Both live in
 | `/QA` | QATracker.jsx | was `/qa-tracker` |
 | `/RS` | RSMarket.jsx | was `/rs-market` |
 | `/POGO` | pgotracker/PgoTracker.jsx | **POGO Tracker** — was `/pgo-tracker` |
-| `/POGO-ACCS/*` | pogoaccs/PogoAccsApp.jsx | was `/pogo-accs` |
+| `/POGO-RAIDS/*` | pogoRaids/PogoRaidsApp.jsx | was `/pogo-accs`, `/POGO-ACCS` |
 | `/EFTsh/*` | eftShopping/EftShoppingApp.jsx | **EFT Shopping** — Tarkov hideout shopping list + raid companion. Built from BSG's own game files (SPT mirror) with tarkov.dev layered on top for prices only. `npm run eft:snapshot` regenerates the committed snapshot. Includes `/EFTsh/crafts`, a left-to-right craft flow chart — see the craft-data note below. `/EFTsh/uses` is the one-stop "what is this item used for" search (hideout/craft/quest/barter/armor) — see the barters + gear catalog note below. `/EFTsh/loops` finds the semi-infinite craft loops from data — see the craft-loops note below. |
 | `/TT` | TranscriptTool/TranscriptToolApp.jsx | **Transcript / GPA what-if calculator.** Deliberately NOT in `SITE_LINKS` — URL-only, at Trey's request, so it appears in neither the navbar dropdown nor Home. `TT` is still in `CANONICAL_SEGMENTS` so `/tt` redirects rather than 404s. See the transcript-parsing note below. |
 | `/AFROTC` | afrotc/AfrotcApp.jsx | **AFROTC page — ALL AFROTC lives here, never under TKB (moved 2026-10-25).** Study tabs (`study/`): recitation, rank drill, knowledge cards, song & creed memorizer, airframe briefs; reference docs in `fundamentals/`. Old `/TKB/afoqt/afrotc` links redirect. **AFROTC document hub** — tabs for the QRC study packet (23 pages as images in `public/afrotc/qrc/`, source PDF beside it; a MARCH cross-reference page plus AFTTP 3-4 pages 64-76, 13 (QRC 7.1 only) and 51-58 — all of TCCC 19.1-19.14, MEDEVAC, weapon safety, 5-Cs/IED/UXO), the Det 855 handbook transcript (markdown), and links into TKB's AFROTC study tools. Add a document = one entry in `DOCS` in `AfrotcApp.jsx`. **Air Force Library + How-to's (2026-11-17):** `src/pages/afrotc/library/` — `pubCatalog.js` lists every publication; `npm run afrotc:pubs` copies each PDF found under Drive `SupplementalCourseDocs/AFROTC/Publications/` to `public/afrotc/pubs/` and splits its text into numbered paragraphs (`pubText.js`), searchable from the page's search box. e-Publishing and every .mil host 403 to scripts (WebFetch too): Trey saves those by hand. Two Drive 'PDFs' (AFH 1, AFH 36-2647 in the AEROS 110 folder) were Access Denied pages saved as .pdf; the script now refuses non-PDFs. `howTos.js` holds the how-to's; `howTos.test.js` fails if a citation does not resolve. Drill citations point at the 2013 AFMAN 36-2203 only until DAFPAM 34-1203 is saved: then re-point them. `?doc=refs` redirects to the library. |
@@ -162,8 +162,8 @@ canonical casing. Legacy paths redirect the same way. Both live in
 | `/timer-tool/*` | TimerTool/TimerToolApp.jsx | |
 | `/league-build/*` | leagueBuild/LeagueBuildApp.jsx | |
 | `/orbit/*` | orbit/OrbitApp.jsx | |
-| `/planning-tool` | planningTool/PlanningToolApp.jsx | |
-| `/pokered/*`, `/gitmon/*`, `/bashmon/*`, `/signal-lost/*`, `/python-game/*` | games | |
+| `/planning-sheet` | planningSheet/PlanningSheetApp.jsx | was `/planning-tool` |
+| `/pokered/*`, `/gitmon/*`, `/bashmon/*`, `/signal-lost/*`, `/code-trials/*` | games | `/code-trials` was `/python-game` |
 | `/shelfdb/*` | shelfdb/ShelfDbApp.jsx | **ShelfDB** — local store prices and price history. Plan: `src/pages/shelfDb/PROJECT.md`. |
 | `*` | RouteFallback.jsx | Alias redirect, else a real 404 |
 

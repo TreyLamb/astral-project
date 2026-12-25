@@ -19,16 +19,23 @@ export const LEGACY_SEGMENTS = {
   'rs-market': 'RS',
   'pgo-tracker': 'POGO',
   'pgo': 'POGO',
-  'pogo-accs': 'POGO-ACCS',
+  'pogo-accs': 'POGO-RAIDS',
+  'python-game': 'code-trials',
+  'planning-tool': 'planning-sheet',
 };
+
+// Pages renamed on 2026-12-25 (refactor #4), as first segments. Saved per-page state keyed by the old segment (the
+// notes panel) or by the old path (the Home layout) moves to the new one instead of being lost.
+export const RENAMED_SEGMENTS = { 'pogo-accs': 'pogo-raids', 'python-game': 'code-trials', 'planning-tool': 'planning-sheet' };
+export const RENAMED_PATHS = { '/POGO-ACCS': '/POGO-RAIDS', '/python-game': '/code-trials', '/planning-tool': '/planning-sheet' };
 
 // Every first segment the app actually routes, in its canonical casing.
 export const CANONICAL_SEGMENTS = [
-  'MFT', 'VV', 'TKB', 'DLAB', 'QA', 'RS', 'POGO', 'POGO-ACCS', 'EFTsh', 'TT', 'AFROTC',
+  'MFT', 'VV', 'TKB', 'DLAB', 'QA', 'RS', 'POGO', 'POGO-RAIDS', 'EFTsh', 'TT', 'AFROTC',
   'daily-idiom', 'daily-idiom-widget', 'schedule-widget', 'lexicon', 'google-photos', 'mymdb',
-  'gitmon', 'bashmon', 'signal-lost', 'pokered', 'python-game',
+  'gitmon', 'bashmon', 'signal-lost', 'pokered', 'code-trials',
   'antiquityquest', 'stashmap', 'medaldex', 'timer-tool', 'league-build',
-  'orbit', 'planning-tool',
+  'orbit', 'planning-sheet',
 ];
 
 const BY_LOWER = new Map(CANONICAL_SEGMENTS.map((s) => [s.toLowerCase(), s]));

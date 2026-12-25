@@ -17,11 +17,11 @@ import './PogoAccs.css';
 import HubLink from '../../components/HubLink';
 
 const TABS = [
-  { to: '/POGO-ACCS', label: 'Overview', match: (p) => p === '/POGO-ACCS' || p.startsWith('/POGO-ACCS/box') },
-  { to: '/POGO-ACCS/megas', label: 'Megas', match: (p) => p.startsWith('/POGO-ACCS/megas') },
-  { to: '/POGO-ACCS/raids', label: 'Raids', match: (p) => p.startsWith('/POGO-ACCS/raids') },
-  { to: '/POGO-ACCS/groups', label: 'Groups', match: (p) => p.startsWith('/POGO-ACCS/groups') },
-  { to: '/POGO-ACCS/import', label: 'Import', match: (p) => p.startsWith('/POGO-ACCS/import') },
+  { to: '/POGO-RAIDS', label: 'Overview', match: (p) => p === '/POGO-RAIDS' || p.startsWith('/POGO-RAIDS/box') },
+  { to: '/POGO-RAIDS/megas', label: 'Megas', match: (p) => p.startsWith('/POGO-RAIDS/megas') },
+  { to: '/POGO-RAIDS/raids', label: 'Raids', match: (p) => p.startsWith('/POGO-RAIDS/raids') },
+  { to: '/POGO-RAIDS/groups', label: 'Groups', match: (p) => p.startsWith('/POGO-RAIDS/groups') },
+  { to: '/POGO-RAIDS/import', label: 'Import', match: (p) => p.startsWith('/POGO-RAIDS/import') },
 ];
 
 export default function PogoRaidsApp() {
@@ -256,7 +256,7 @@ export default function PogoRaidsApp() {
           <Route path="raids/:bossId" element={<RaidBossDetail />} />
           <Route path="groups" element={<GroupsView />} />
           <Route path="import" element={<ImportView />} />
-          <Route path="*" element={<Navigate to="/POGO-ACCS" replace />} />
+          <Route path="*" element={<Navigate to="/POGO-RAIDS" replace />} />
         </Routes>
 
         {toast && <div className={`pgoa-toast${toast.type ? ' ' + toast.type : ''}`}>{toast.message}</div>}

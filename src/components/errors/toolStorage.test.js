@@ -22,10 +22,10 @@ describe('prefixesForRoute', () => {
     expect(prefixesForRoute('/MFT/dashboard').prefixes).toContain('fitness_');
   });
 
-  // /POGO-ACCS starts with /POGO. Shortest-match-wins would hand the accounts
+  // /POGO-RAIDS starts with /POGO. Shortest-match-wins would hand the accounts
   // tool the tracker's keys and vice versa.
   it('prefers the more specific route', () => {
-    expect(prefixesForRoute('/POGO-ACCS/boxes').prefixes).toEqual(['pogoaccs_']);
+    expect(prefixesForRoute('/POGO-RAIDS/boxes').prefixes).toEqual(['pogoaccs_']);
     expect(prefixesForRoute('/POGO').prefixes).toEqual(['pgo_']);
   });
 

@@ -70,7 +70,7 @@ function App() {
             <Route path="/bashmon/*"    element={<BashmonApp />} />
             <Route path="/signal-lost/*" element={<SignalLostApp />} />
             <Route path="/pokered/*"    element={<PokeredApp />} />
-            <Route path="/python-game/*" element={<CodeTrialsApp />} />
+            <Route path="/code-trials/*" element={<CodeTrialsApp />} />
             <Route path="/antiquityquest/*" element={<AntiquityQuestApp />} />
             <Route path="/stashmap/*" element={<StashMapApp />} />
             <Route path="/medaldex/*" element={<MedalDexApp />} />
@@ -78,7 +78,7 @@ function App() {
             <Route path="/timer-tool/*" element={<TimerToolApp />} />
             <Route path="/league-build/*" element={<LeagueBuildApp />} />
             <Route path="/orbit/*" element={<OrbitApp />} />
-            <Route path="/planning-tool" element={<PlanningSheetApp />} />
+            <Route path="/planning-sheet" element={<PlanningSheetApp />} />
             <Route path="/listen" element={<ListenPage />} />
             <Route path="/shelfdb/*" element={<ShelfDbApp />} />
 
@@ -96,7 +96,7 @@ function App() {
             <Route path="/QA" caseSensitive element={<QATracker />} />
             <Route path="/RS" caseSensitive element={<RSMarket />} />
             <Route path="/POGO" caseSensitive element={<PogoTracker />} />
-            <Route path="/POGO-ACCS/*" caseSensitive element={<PogoRaidsApp />} />
+            <Route path="/POGO-RAIDS/*" caseSensitive element={<PogoRaidsApp />} />
             <Route path="/EFTsh/*" caseSensitive element={<EftShoppingApp />} />
             <Route path="/AFROTC/*" caseSensitive element={<AfrotcApp />} />
             {/* Deliberately absent from SITE_LINKS — this one is reached by

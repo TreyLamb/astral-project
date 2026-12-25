@@ -39,10 +39,10 @@ const GAME_ROUTES = ['/bashmon', '/gitmon', '/signal-lost', '/pokered', '/antiqu
 const OWN_TOPBAR_ROUTES = [
   '/AFROTC', '/DLAB', '/EFTsh', '/MFT', '/POGO', '/RS', '/TKB', '/TT', '/VV',
   '/google-photos', '/league-build', '/lexicon', '/listen', '/medaldex', '/shelfdb', '/mymdb',
-  '/orbit', '/planning-tool', '/pogo-filters', '/python-game', '/stashmap',
+  '/orbit', '/planning-sheet', '/pogo-filters', '/code-trials', '/stashmap',
   '/timer-tool',
 ];
-// '/POGO' also covers '/POGO-ACCS' by prefix, which is what we want — both
+// '/POGO' also covers '/POGO-RAIDS' by prefix, which is what we want — both
 // render their own bar.
 
 function Navbar() {

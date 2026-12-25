@@ -32,6 +32,7 @@ export default defineConfig({
       'src/pages/listen/**/*.test.js',
       'src/pages/shelfDb/**/*.test.js',
       'api/_lib/**/*.test.js',
+      'src/*.test.js',
     ],
     environment: 'node',
   },

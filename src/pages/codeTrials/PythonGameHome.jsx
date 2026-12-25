@@ -5,7 +5,7 @@ import tutorialData from './content/tutorial.json';
 const MODES = [
   {
     id:       'tutorial',
-    path:     '/python-game/tutorial',
+    path:     '/code-trials/tutorial',
     icon:     '📖',
     name:     'Tutorial',
     desc:     'Learn Python one concept at a time. Guided, gated, free hints.',
@@ -15,7 +15,7 @@ const MODES = [
   },
   {
     id:       'campaign',
-    path:     '/python-game/campaign',
+    path:     '/code-trials/campaign',
     icon:     '🗺️',
     name:     'Campaign',
     desc:     'Story-driven chapters with real-world Python problems.',
@@ -24,7 +24,7 @@ const MODES = [
   },
   {
     id:       'trials',
-    path:     '/python-game/trials',
+    path:     '/code-trials/trials',
     icon:     '⚡',
     name:     'Trials',
     desc:     'Replayable arcade challenges. Scored on speed and elegance.',
