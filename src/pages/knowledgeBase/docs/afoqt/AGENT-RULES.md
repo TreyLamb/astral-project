@@ -192,7 +192,7 @@ banding** (SIFT is adaptive, ASTB norms differently).
 
 Read a book with:
 ```
-node scripts/extractBook.mjs "G:/My Drive/<file>" --pages 226-240 --out <scratchpad>/x.txt
+node scripts/book-extract.mjs "G:/My Drive/<file>" --pages 226-240 --out <scratchpad>/x.txt
 ```
 Always write extracted text to the **scratchpad, never the repo**.
 
@@ -253,7 +253,7 @@ structural check. Both are cheap to prevent:
    built to an uncited line in `RESEARCH.md` and was wrong about the single most important
    property of the artifact (the field is gradual, not random). Phase 6 found the dossier wrong
    about the bank pointer too. The AFPC pamphlet extracts cleanly with
-   `node scripts/extractBook.mjs <pdf>` — it takes two minutes.
+   `node scripts/book-extract.mjs <pdf>` — it takes two minutes.
    ⚠ That pamphlet is the **Form S** edition (it lists Rotated Blocks, Hidden Figures and General
    Science). Table Reading, Instrument Comprehension and Block Counting were unchanged in the
    Form T transition, so their directions carry over; anything else from it needs corroboration.

@@ -1,7 +1,7 @@
 // Data layer for EFT Shopping.
 //
 // The committed snapshot is the source of truth. It is generated from BSG's
-// own game files (see scripts/fetchEftHideout.mjs), so hideout requirements
+// own game files (see scripts/eft-fetch-hideout.mjs), so hideout requirements
 // are exactly what the game says and nothing at runtime can take them away —
 // no network call on load, no spinner, no outage. A wipe means re-running the
 // generator and committing the result.

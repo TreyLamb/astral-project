@@ -19,7 +19,7 @@ instead of going stale in a PNG.
   `eft:markers` or `eft:items`, i.e. once a wipe.
 - **The descriptions are wiki markdown, not a schema.** Every lock keeps its `raw`
   description, so a parse miss degrades to "shown verbatim", never to "silently gone" —
-  the same contract `fetchEftQuests.mjs` has.
+  the same contract `eft-fetch-quests.mjs` has.
 - **The key→item join is fuzzy because mapgenie's wording is not the game's**
   ("Rogue USEC barracks key" vs "barrack", "RB-VO Key" vs "RB-VO marked key", "Key to
   Utility Room of OLI Outlet" vs "OLI outlet utility room key"). 188 of 201 named keys
@@ -116,7 +116,7 @@ every join and the ~64 old names left unmatched (still searchable as written). R
 
 mapgenie's Ground Zero default-v2 answers 200 for every tile and is four broken fragments. It was pinned to v1 on
 09-11, but only inside `ground-zero.json`, so the 10-19 `eft:markers` re-run wrote v2 straight back and Trey found the
-map broken again. `fetchEftMapMarkers.mjs` now carries any `tiles.pinnedVersion` from the committed file into the new
+map broken again. `eft-fetch-map-markers.mjs` now carries any `tiles.pinnedVersion` from the committed file into the new
 one, and `eftMapSource.test.js` fails if Ground Zero leaves v1.
 
 🔴 **A refresh never overwrites a committed map (Trey, 2026-11-29: "we should be referencing their changes first and
@@ -133,7 +133,7 @@ loads from outside (item pictures, voice models, Tesseract, Pyodide, sprites, fo
 `_StoragePlan/Cloudflare-Site-Independence-Plan.md`: one PMTiles file per map in Cloudflare R2 behind a free Worker (the
 Worker's free daily cap keeps reads under R2's free tier). Cloudflare Pages does NOT fit: 20,000 files per free site, and the
 tiles run to hundreds of thousands. Waiting on Trey's Cloudflare sign-up.
-**Our copy exists now: `npm run eft:tiles [-- <map>...]`** (`scripts/backupEftTiles.mjs`) crawls each map's pyramid into
+**Our copy exists now: `npm run eft:tiles [-- <map>...]`** (`scripts/eft-backup-tiles.mjs`) crawls each map's pyramid into
 `.cache/eft-tiles/<map>.mbtiles` (gitignored, resumable) and copies it to Drive `_SiteBackups/eft-map-tiles/`. mapgenie pads
 every map to a full square with ONE repeated filler image (73% of Icebreaker's tiles) and every child of a filler tile is filler
 (checked: 15,712 of 15,712), so the crawl stops under filler and stores the filler image in the archive's metadata
@@ -141,7 +141,7 @@ every map to a full square with ONE repeated filler image (73% of Icebreaker's t
 All 12 maps were backed up 2026-11-30: about 2.0 GB, about 152,000 tiles, about 2 hours at 6 requests in flight; Reserve
 (579 MB) and the Lab (550 MB) are most of it. The crawl also found that **Shoreline and the Lab declare z16 but serve none of
 it** (every z16 tile answers 403), so full zoom drew blank squares. `tiles.nativeMaxZoom` (15 on both) feeds Leaflet's
-`maxNativeZoom`, and `fetchEftMapMarkers.mjs` measures it on every refresh (`nativeMaxZoom()`) instead of trusting the
+`maxNativeZoom`, and `eft-fetch-map-markers.mjs` measures it on every refresh (`nativeMaxZoom()`) instead of trusting the
 range mapgenie declares.
 
 ### 🧭 Quests on more than one map (2026-11-29)

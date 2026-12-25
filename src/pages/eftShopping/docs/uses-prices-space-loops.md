@@ -102,7 +102,7 @@ reads BSG's templates from **`SP-Tushonka/server-csharp`** (pushed 2026-10-12), 
 objects are served by **its own server**, `lfs.sp-tushonka.com/sp-tushonka/server-csharp/objects/<oid>`
 — no GitHub quota. Raw path:
 `raw.githubusercontent.com/SP-Tushonka/server-csharp/main/Libraries/SPTushonka.Server.Assets/SPT_Data/database/`.
-`fetchMaybeLfs()` in `scripts/fetchEftSpace.mjs` resolves a pointer to the blob. That gives the
+`fetchMaybeLfs()` in `scripts/eft-fetch-space.mjs` resolves a pointer to the blob. That gives the
 full 19.6 MB templates file (every Width/Height/ExtraSize/slot filter/grid), the locale, and the
 handbook. Other EFT scripts still use the old sp-tarkov paths; switch them over only when one
 actually needs the newer data.

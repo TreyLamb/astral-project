@@ -7,10 +7,10 @@ Loads when work touches `src/pages/eftShopping/`. The raid map has its own file:
 ## 🔄 Where each kind of EFT data comes from, and how it stays current (2026-12-22)
 Trey: *"Hit it all. Get it all as automatic as possible."* Every snapshot that can refresh without a person does, in
 `.github/workflows/eft-data.yml`: daily, each run starting with a patch watch, plus a weekly watch (BSG's Steam posts and a fingerprint of
-tarkov.dev's hideout, crafts and barters, `scripts/eftPatchWatch.mjs`). `npm run eft:refresh` is the same run by hand.
+tarkov.dev's hideout, crafts and barters, `scripts/eft-patch-watch.mjs`). `npm run eft:refresh` is the same run by hand.
 **Read `DATA.md` first:** every source and fallback, the workflow, rerunning by hand, what stays manual, known gaps.
 - **json.tarkov.dev is the primary source** for hideout, crafts, barters, item names, gear and the quest tree
-  (`scripts/eftSources.mjs`, mapping in `eftTarkovDevJson.js`, tested). Its GraphQL API was retired in July 2026; never
+  (`scripts/eft-sources.mjs`, mapping in `eftTarkovDevJson.js`, tested). Its GraphQL API was retired in July 2026; never
   re-add a GraphQL call. The SPT mirror froze in August 2026 (before patch 1.3.0) and is only a fallback.
 - A fetch that fails, or comes back smaller than its `mustHave` floor, keeps the committed file. Never lower a floor
   to make a run pass.
@@ -19,7 +19,7 @@ tarkov.dev's hideout, crafts and barters, `scripts/eftPatchWatch.mjs`). `npm run
 - Saved hideout progress is keyed by station `normalizedName`, so `keepStationKeys` keeps an existing station's key
   whatever a new source calls it.
 - **`data/dataStatus.json`** records each category's build time, source, last refresh and the accuracy audit
-  (`scripts/auditEftData.mjs`, checks in `eftAudit.js`). Settings shows it; the top bar says how many are out of date.
+  (`scripts/eft-audit-data.mjs`, checks in `eftAudit.js`). Settings shows it; the top bar says how many are out of date.
   Anything built before the latest patch counts as out of date whatever its age. Run fetch scripts through `npm run
   eft:*` (they update the status file); a test fails if the status file no longer matches the snapshots.
 - Not automatic: map markers (mapgenie's bot check, and Trey reviews marker changes first, `map/CLAUDE.md`).
@@ -49,7 +49,7 @@ and that reasoning is worth keeping:
   the hideout search needs it on the first keystroke) and `questDetail.json`
   (~1.3 MB, dynamically imported on first quest-detail open). Prose is 4/5 of
   the bytes; do not merge them back into one blob.
-- The wiki is **prose, not a schema**, so `scripts/fetchEftQuests.mjs` parses it
+- The wiki is **prose, not a schema**, so `scripts/eft-fetch-quests.mjs` parses it
   and every quest keeps its raw objective/requirement lines alongside the parsed
   fields — a parse miss degrades to "shown verbatim", never to "silently gone".
 - **"Find 3 X in raid" + "Hand over the 3 X" is ONE requirement**, not two. Counts

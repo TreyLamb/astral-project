@@ -1,7 +1,7 @@
 // Turns a UVU registrar transcript text dump into structured course records.
 //
 // Pure — no imports, no fs, no network. The same function runs in
-// scripts/parseTranscript.mjs (build-time) and in the browser when a new
+// scripts/transcript-parse.mjs (build-time) and in the browser when a new
 // transcript is pasted in, so it must stay free of anything Node-only.
 //
 // WHY A REGEX SCAN AND NOT A LINE SPLIT: the source is OCR'd two-column PDF

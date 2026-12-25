@@ -17,7 +17,7 @@ The scripts themselves live at the **repo root**, beside `src/`:
 c:\Projects\astral-project\
 ├── scripts\
 │   ├── canvasFetch.mjs
-│   ├── courseSourceScan.mjs
+│   ├── course-source-scan.mjs
 │   └── browser\canvasCapture.js     <- the file you copy into the browser console
 ├── src\
 └── package.json

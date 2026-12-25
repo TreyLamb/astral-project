@@ -5,7 +5,7 @@
 //
 // Registers passages only - template registration is centralised elsewhere. This file is not
 // wired into templates/index.js; it is linted standalone via
-// `node scripts/afoqtRcLint.mjs --file=src/pages/knowledgeBase/afoqt/templates/rc/ch03-passages-set-C.js`.
+// `node scripts/afoqt-rc-lint.mjs --file=src/pages/knowledgeBase/afoqt/templates/rc/ch03-passages-set-C.js`.
 
 import { registerPassages } from '../../engine/passage.js';
 

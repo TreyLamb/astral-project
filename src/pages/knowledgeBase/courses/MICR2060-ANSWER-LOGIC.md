@@ -8,7 +8,7 @@ Written 2026-10-13 after the instructor's **"MCI for OLQs 5-8 Answered & Explain
 
 - File: `G:\My Drive\SupplementalCourseDocs\MICR2060\files\MCI for OLQs 5-8 Answered & Explained.pdf`
   (the 1-4 key is next to it). Applying it is one command:
-  `node scripts/importMicrKey.mjs "<key.pdf>" --worksheet <worksheet.json> [--apply]` — dry run by default,
+  `node scripts/micr-import-key.mjs "<key.pdf>" --worksheet <worksheet.json> [--apply]` — dry run by default,
   refuses to write unless every question matches by number, stem and option text.
 - **When it opens (syllabus, "Ans to OLQ ... opens"):** OLQs 1-4 on Sep 13 (Exam 1 starts Sep 13); OLQs 5-8
   on Oct 11 (Exam 2 starts Oct 11); **OLQs 9-12 on Nov 8** (Exam 3 starts Nov 8); **OLQs 13-16 on Dec 6**

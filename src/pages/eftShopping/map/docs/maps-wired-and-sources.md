@@ -50,7 +50,7 @@ Consequences worth knowing before touching this:
 
 - 🔴 **2026-11-23: the Pro-map path is shut, and Lighthouse is pre-rework.** `/api/v1/maps/{id}/data` now
   answers 200 with `locations: []` for all five Pro maps (Woods, a free map, still returns its 809). The
-  committed Pro snapshots are the last good copies; `fetchEftMapMarkers.mjs` now refuses to overwrite a map
+  committed Pro snapshots are the last good copies; `eft-fetch-map-markers.mjs` now refuses to overwrite a map
   with zero markers. Separately, **mapgenie never updated Lighthouse for patch 1.1.5's rework** (its
   `locations_count` is still 1,209, the same as our 10-19 snapshot): it still shows Rogues and machine guns at
   the water treatment plant, which 1.1.5 removed, and it has **no BTR Stop category on Lighthouse at all**,
@@ -62,7 +62,7 @@ Consequences worth knowing before touching this:
   every time doesn't mean it doesn't exist."* One extended web search for "Lighthouse BTR stops interactive map"
   turned up five trackers; **tarkovquestie.com/tarkov-tools/btr-tracker/lighthouse embeds all eight stops in
   GAME coordinates** in its Next.js page data (verified against the game files on Woods/Streets, same to 2 m).
-  `npm run eft:gamespots` (`scripts/buildEftGameSpots.mjs`, `map/eftGameSpots.js`) converts them onto
+  `npm run eft:gamespots` (`scripts/eft-build-game-spots.mjs`, `map/eftGameSpots.js`) converts them onto
   mapgenie's basemap (fit from locked doors: 1 m median on Lighthouse) and merges them at load, together with
   tarkov.dev's quest zones (from `json.tarkov.dev/regular/*`, which stays up while the API is down). 🔴 **CORRECTED 2026-11-29: the art was never the problem, the locked doors were.** This used to say Customs,
   Reserve and Streets could not be placed because "mapgenie's art is not to scale". Fitted on extracts, transits and
@@ -86,7 +86,7 @@ Consequences worth knowing before touching this:
   2026-12-16: *"There's no reason not to try and get around it or worst case scenario i can click the button"*): load
   the site in a real browser (Playwright) so the check runs as it would for him; if it needs a click, open a visible
   window and ask him to click it. Never report a source as lost because a script was challenged.
-  `fetchEftMapMarkers.mjs` now does exactly that (headless Chromium, ~3 s; every mapgenie.io request goes out from
+  `eft-fetch-map-markers.mjs` now does exactly that (headless Chromium, ~3 s; every mapgenie.io request goes out from
   inside the page; tiles stay on plain fetch). Same day: the 7 free maps refreshed, only Customs had changed (Gate Near
   Medblock added; RUAF Roadblock dropped by mapgenie but kept, because the game data still lists it). The 5 Pro maps
   still return 0 markers: that is mapgenie's paywall, not the bot check, and reading them needs a Pro account.

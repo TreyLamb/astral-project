@@ -1,6 +1,6 @@
 // Registered worksheets available at /TKB/courses/worksheets. Each entry's
 // `data` comes straight from a JSON file produced by a parser script under
-// scripts/ (e.g. scripts/parseMciWorksheet.mjs for the MCI doc family) —
+// scripts/ (e.g. scripts/mci-parse-worksheet.mjs for the MCI doc family) —
 // nothing here fetches or parses source PDFs at runtime.
 //
 // To add a new worksheet from a future SupplementalCourseDocs file: run the

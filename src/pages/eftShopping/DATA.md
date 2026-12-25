@@ -6,7 +6,7 @@ Read this before touching any EFT fetch script, snapshot or the refresh workflow
 
 ## Sources, one row per category
 
-Each category is one entry in `DATA_CATEGORIES` (`eftDataStatus.js`) and one or two steps in `scripts/eftRefresh.mjs`.
+Each category is one entry in `DATA_CATEGORIES` (`eftDataStatus.js`) and one or two steps in `scripts/eft-refresh.mjs`.
 All files are in `data/` unless a path says otherwise.
 
 | Category | Files | Primary source | Fallback | Command |
@@ -27,7 +27,7 @@ Trader cash offers are not from the wiki: they are the `offers` list in the pric
 turns into `bestTraderBuy`. The wiki is only the barter fallback. tarkov.dev's JSON has cash offers inside
 `items[].buyFromTrader` too, but nothing reads them yet.
 
-A fetch that fails, or comes back below its `mustHave` floor (`scripts/eftSources.mjs`), throws; `eftRefresh.mjs`
+A fetch that fails, or comes back below its `mustHave` floor (`scripts/eft-sources.mjs`), throws; `eft-refresh.mjs`
 then puts that step's files back as they were, so one broken upstream never ships a half-written file.
 
 ## The automatic refresh: `.github/workflows/eft-data.yml`
@@ -35,8 +35,8 @@ then puts that step's files back as they were, so one broken upstream never ship
 - **When:** daily at 09:17 UTC (full refresh), and Mondays at 15:47 UTC (patch watch; refreshes only if it saw
   something). GitHub can start scheduled runs late. GitHub turns off schedules in a repo with no commits for 60 days;
   the daily run commits whenever data changes, so that should not happen.
-- **Order:** patch watch (`scripts/eftPatchWatch.mjs`), refresh (`scripts/eftRefresh.mjs`), audit
-  (`scripts/auditEftData.mjs`), then `npx vitest run src/pages/eftShopping && npm run build`.
+- **Order:** patch watch (`scripts/eft-patch-watch.mjs`), refresh (`scripts/eft-refresh.mjs`), audit
+  (`scripts/eft-audit-data.mjs`), then `npx vitest run src/pages/eftShopping && npm run build`.
 - **Commit rule:** it commits `src/pages/eftShopping/data/` and pushes to the branch it ran on (main for the schedule)
   **only if the EFT tests and the build passed**. If either fails, nothing is committed and the live data stays as
   it was. Only the EFT suites gate it, so an unrelated failing test elsewhere on the site does not block it.
@@ -48,8 +48,8 @@ then puts that step's files back as they were, so one broken upstream never ship
 ## Status, audit and the UI
 
 - `data/dataStatus.json` holds, per category: build time, source, last automatic run (ok, changed, error), plus the
-  latest patch, the recipe errata state and the audit findings. `scripts/eftStatus.mjs` writes it; every `npm run
-  eft:*` fetch goes through `scripts/eftRun.mjs`, which updates it after the script succeeds.
+  latest patch, the recipe errata state and the audit findings. `scripts/eft-status.mjs` writes it; every `npm run
+  eft:*` fetch goes through `scripts/eft-run.mjs`, which updates it after the script succeeds.
 - `eftDataStatus.test.js` fails if the status file no longer matches the snapshots' own build times. Fix: `npm run
   eft:status`.
 - **The audit** (`eftAudit.js`, offline) checks: hideout source (an error if it fell back to SPT), each category's age
@@ -61,8 +61,8 @@ then puts that step's files back as they were, so one broken upstream never ship
 
 ## Running it by hand
 
-- Everything: `npm run eft:refresh` (refresh, then audit). Some categories: `node scripts/eftRefresh.mjs
-  --only=hideout,barters` (keys are the `category` values in `eftRefresh.mjs`), then `npm run eft:audit`.
+- Everything: `npm run eft:refresh` (refresh, then audit). Some categories: `node scripts/eft-refresh.mjs
+  --only=hideout,barters` (keys are the `category` values in `eft-refresh.mjs`), then `npm run eft:audit`.
 - One script: its `npm run eft:*` command from the table (it updates the status file). Then `npm run eft:audit`.
 - Patch watch alone: `npm run eft:watch`.
 - On GitHub without a local checkout: Actions → "EFT data refresh" → Run workflow, with an optional comma-separated

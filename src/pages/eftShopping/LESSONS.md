@@ -43,7 +43,7 @@ was built). `crafts` is no longer in the snapshot's `gaps` list.
   "Kite" — no RDG-2B at all. (The next link in that reported chain, Zarya →
   23x75mm Zvezda flashbang round, checked out exactly against Zvezda's own
   page and was left alone — not everything flagged as "old" turns out wrong.)
-  Fixed via `KNOWN_ERRATA` in `scripts/fetchEftHideout.mjs`, applied to the
+  Fixed via `KNOWN_ERRATA` in `scripts/eft-fetch-hideout.mjs`, applied to the
   raw SPT data on every fetch so a plain `npm run eft:snapshot` re-run can't
   silently reintroduce it. **Also surfaced a second, separate gap**: SPT's
   `production.json` has no recipe at all for RDG-2B smoke grenade itself

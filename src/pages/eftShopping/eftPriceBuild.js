@@ -1,6 +1,6 @@
 // Turns the upstream's two raw payloads into the compact price snapshot.
 //
-// Shared by `scripts/fetchEftPrices.mjs` (Node, writes the committed file) and the in-app
+// Shared by `scripts/eft-fetch-prices.mjs` (Node, writes the committed file) and the in-app
 // Refresh button (browser, keeps the result locally), so a number means the same thing
 // whichever one produced it. Pure and import-free on purpose — it must run in both. Every
 // trap this encodes (FX derived not hardcoded, weapon flea averages being for builds, an

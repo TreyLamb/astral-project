@@ -429,7 +429,7 @@ work per section 4's not-farmable column; do a live session, never zip this one 
   practice book was extracted and its table of contents read directly - neither of its two
   practice tests lists a Situational Judgment section at all, so it has zero SJT content to check.
   The AFPC pamphlet (afpt-997) was fetched fresh via WebSearch/WebFetch (the first attempt 404'd on
-  a stale URL; a corrected one was found by search) and extracted with `scripts/extractBook.mjs` -
+  a stale URL; a corrected one was found by search) and extracted with `scripts/book-extract.mjs` -
   it carries exactly two official worked SJT situations with real answer keys, and neither is about
   innovation (one is a leadership/information-gathering situation, the other is an integrity/
   honest-reporting situation). `afoqt/data/realQuestions.json` has zero SJ-subtest rows. Three
@@ -1910,7 +1910,7 @@ both, the way VA needed both PART 8 and PART 9. This is the record for whoever p
 
 **Grounded in the primary source, read directly, not reasoned about from RESEARCH.md's summary.**
 Barron's 4th Ed's full Practice Test #1 SJT section (PDF 251-263) was extracted with
-`scripts/extractBook.mjs` to the scratchpad (never the repo — copyright rule) and read in full: all
+`scripts/book-extract.mjs` to the scratchpad (never the repo — copyright rule) and read in full: all
 25 numbered situations, their five lettered actions each, and the SUBTEST #6/#7 directions verbatim.
 This is the same "check the figure-bearing subtest's actual source before designing" discipline
 Table Reading and Instrument Comprehension needed the hard way — nothing here was inferred from an

@@ -4,7 +4,7 @@
 // the instructor's actual wording, his actual distractors, and the answer he marked correct.
 //
 // ⚠️ HOW TO READ THOSE PDFs (2026-09-09 — a wrong call cost a round-trip)
-// They have NO text layer, so `extractBook.mjs` returns blank pages, AND pages 1-2 are only the
+// They have NO text layer, so `book-extract.mjs` returns blank pages, AND pages 1-2 are only the
 // Canvas quiz header plus an empty `<iframe>` shell onto learn-ai-DanielScott26.replit.app.
 // The graded attempt review — every question, every option, the marked answer and the
 // per-distractor feedback — starts on PAGE 3. Render them as images and read from page 3:

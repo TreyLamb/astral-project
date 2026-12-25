@@ -76,7 +76,7 @@ real limitations, and the format inconsistencies handled: `AGENT-PROMPT.md` §3 
   citation (each PPT states its own OpenStax-equivalent chapter), not interleaved into the reading.
 - 15 chapters processed (1-14, 16 — chapter 15 does not exist in this course). Data lives at
   `courses/micr2060/reader/data/ch01.json`…`ch16.json`, committed, built by
-  `scripts/buildMmahpReader.mjs` (re-run it, or `--only N`, if Trey ever replaces a source file).
+  `scripts/mmahp-build-reader.mjs` (re-run it, or `--only N`, if Trey ever replaces a source file).
 - ✂️ Not built: OpenStax content actually merged into the reading (linked only); per-user
   progress/highlighting on the reader.
 
@@ -84,7 +84,7 @@ real limitations, and the format inconsistencies handled: `AGENT-PROMPT.md` §3 
 chunk of words... not fit for a human to read"* + *"is it not possible to have pictures put
 in?"* + *"holding onto this dark depressing css is not the way."* All three addressed:
 - Chapter text is now real **blocks** (`paragraph` / `subheading` / `figure`), not one joined
-  string — `parseMmahpChapter.mjs`'s header explains the three text-reflow signals used (short
+  string — `mmahp-parse-chapter.mjs`'s header explains the three text-reflow signals used (short
   line + terminal punctuation = paragraph end; short line + long line after = subheading; a line
   starting `Fig./Table` = its own block). No blank lines survive PDF extraction to split on, so
   this is real signal-based reconstruction, not a guess.
@@ -112,9 +112,9 @@ in?"* + *"holding onto this dark depressing css is not the way."* All three addr
   title-parser only ever kept the first line, so all nine showed the identical truncated title
   with empty-looking bodies (their content is a wrapped multi-column table with no `•` bullets,
   which the renderer only ever showed via `bullets`, never `other`). Fixed two ways:
-  `parseMmahpSlides.mjs` now joins up to 2 title lines and rejects ANY tab character as a
+  `mmahp-parse-slides.mjs` now joins up to 2 title lines and rejects ANY tab character as a
   disqualifier (was 2+ tabs, which let 2-column table rows slip through as "titles"); and
-  `buildMmahpReader.mjs` now drops a slide entirely when it has zero real bullets, rather than
+  `mmahp-build-reader.mjs` now drops a slide entirely when it has zero real bullets, rather than
   rendering a garbled table dump - a missing box reads better than 9 empty/near-duplicate ones.
   149 slides dropped this way across all 15 chapters (was 642 slide-boxes rendered, now 564, all
   of them carrying real content).
@@ -146,7 +146,7 @@ identical information." Explicitly authorized doing this for real (not just link
 confirming his professor doesn't require OpenStax and accepting the volume trade-off. Built and
 verified on chapter 4 only, per his own "do it for chapter 4 first, we can work from there":
 
-- **`scripts/parseOpenstaxChapter.mjs`** - a SEPARATE parser from `parseMmahpChapter.mjs`.
+- **`scripts/openstax-parse-chapter.mjs`** - a SEPARATE parser from `mmahp-parse-chapter.mjs`.
   OpenStax's format differs enough to need its own rules: alternating header/footer order by
   page side, a "Chapter Outline" up front that looks exactly like real headings and must be
   skipped (it isn't a real section), a "Learning Objectives" bullet list under every heading
@@ -161,14 +161,14 @@ verified on chapter 4 only, per his own "do it for chapter 4 first, we can work 
   variant that let it through.
 - 🔴 **Two of the folder's own OpenStax filenames are wrong** - `OpenStax Micro Ch 7 Acellular
   Microbes.pdf` is actually real chapter 6 (confirmed by reading its own "Chapter 6" line); the
-  real chapter 7 is `OpenStax Micro Ch 7 Molecules.pdf`. `scripts/buildOpenstaxMatch.mjs`'s
+  real chapter 7 is `OpenStax Micro Ch 7 Molecules.pdf`. `scripts/openstax-build-match.mjs`'s
   `OPENSTAX_FILES` map is keyed by the VERIFIED internal number, not the filename's claim.
 - 🔴 **The PPT's stated equivalence and the OLQ quiz's stated equivalence disagree** - MMAHP ch4's
   PPT says "OpenStax Chapters 7 & 8," but the actual OLQ 4 quiz title only names "M2OS Ch 8."
   Both candidate chapters were included in the matching pool regardless, since matching is by
   real content overlap, not by trusting either label - a chapter that turns out irrelevant just
   won't win any matches.
-- **The matcher (`buildOpenstaxMatch.mjs`) needed real tuning, not just a threshold.** A broad
+- **The matcher (`openstax-build-match.mjs`) needed real tuning, not just a threshold.** A broad
   foundational OpenStax section ("8.1 Energy, Matter, and Enzymes") shares enough generic
   vocabulary with nearly every later topic to win as "best match" for far more MMAHP sections
   than it's really specifically about (7 of 17, in the first pass). Fixed with a hard rule: each
@@ -182,7 +182,7 @@ verified on chapter 4 only, per his own "do it for chapter 4 first, we can work 
   caught and fixed by hand, not automatically** - read the actual content of the top few
   candidates for each doubtful pairing, and reassigned or dropped as appropriate. **This manual
   verification pass is required for every chapter, not just chapter 4** - do not trust
-  `buildOpenstaxMatch.mjs`'s raw output as final for any future chapter without reading the
+  `openstax-build-match.mjs`'s raw output as final for any future chapter without reading the
   matched pairs against the real text first. Final chapter 4 result: 9 of 17 sections matched,
   8 correctly left unmatched (no forced pairing).
 - **Schema**: `section.openstax` is a same-shaped sibling to `section.slides` - an array (kept
@@ -203,7 +203,7 @@ verified on chapter 4 only, per his own "do it for chapter 4 first, we can work 
   those chapters' PPTs just don't state one, or the parser missed a differently-worded line).
 
 **Third fix, same day: end-of-chapter self-test questions removed from every chapter.** Every
-MMAHP chapter PDF ends with a huge back-matter block `parseMmahpChapter.mjs` was previously
+MMAHP chapter PDF ends with a huge back-matter block `mmahp-parse-chapter.mjs` was previously
 parsing as if it were real chapter content: a "Short [and] Objective Questions (SOQs)" bank
 (numbered short-answer + lettered multiple-choice items, real exam-style questions, not reading
 material), then a "Reflections" real-world case study, then discussion "Questions" about it, then
@@ -242,7 +242,7 @@ filter dropdown — both already built into `WorksheetViewer.jsx`) extended to t
   parse bug, kept verbatim; ch6 "Microbial Genetic and Biotechnology" [64]; ch7 "How to Grow and
   Control Microbial Growth" [60]; ch8 "Antimicrobial Chemotherapy" [63]). Registered in
   `worksheetsRegistry.js` alongside `mmahpCh14`. All 251 now answered, same derived standard.
-  - `scripts/parseMciWorksheet.mjs` needed two small extensions for this file, confirming the
+  - `scripts/mci-parse-worksheet.mjs` needed two small extensions for this file, confirming the
     original "written for the whole MCI family, re-run it" design note: (1) a handful of option
     lines (10 of 251, all in ch7's range) carry a leading `*` marking the source's OWN correct
     answer — the option regex now captures that as `sourceMarkedCorrect: true` instead of
@@ -324,7 +324,7 @@ the whole book with a graded checkpoint.
 
 Corrected 2026-09-09 after this session first wrote them off as empty. They are graded attempt
 reviews: the instructor's exact wording, exact distractors, the marked answer, and per-distractor
-feedback. No text layer (so `extractBook.mjs` returns blank) AND pages 1-2 are just the Canvas
+feedback. No text layer (so `book-extract.mjs` returns blank) AND pages 1-2 are just the Canvas
 header plus an unrendered iframe — read them as page images from page 3. Full recipe in
 `theknowledgebase/CLAUDE.md` and in `templates/quiz-ch01-observed.js`'s header.
 
@@ -419,7 +419,7 @@ Files tab and the fix resolves them through module items instead).
 | Trey-facing how-to | `courses/INGEST-HOWTO.md` | ✅ Canvas capture, chem-book capture, file handling |
 | Canvas capture (browser) | `scripts/browser/canvasCapture.js` | ✅ No token needed — UVU disables student tokens |
 | Canvas import | `scripts/canvasFetch.mjs` (`npm run canvas`) | ✅ Both capture and token modes |
-| Ingest ledger | `scripts/courseSourceScan.mjs` (`npm run courses:scan`) | ✅ Never re-read an ingested doc |
+| Ingest ledger | `scripts/course-source-scan.mjs` (`npm run courses:scan`) | ✅ Never re-read an ingested doc |
 | Dashboard | `/TKB/courses/dashboard` | ✅ Verified in browser |
 | Syllabus template | `/TKB/courses/syllabus` | ✅ CHEM done; MICR ×2 pending |
 | Chem curriculum | `/TKB/courses/chem` | ✅ 9 chapters, 88 templates (`npm run chem:selftest`) |
@@ -556,7 +556,7 @@ produced no files**. Nothing from it was committed — the tree is clean, not ha
 - **UVU packs section + term into `course_code`** → folder names must be normalized to `CHEM 1210`.
 - **`npm run` works from any folder; bare `node scripts/...` only from the repo root.**
 - ⚠️ **Commit `scripts/` selectively.** A `git add -A scripts` in this session swept three
-  unrelated OATTS files (`oattsText.mjs`, `parseOattsAnswers.mjs`, `repairOattsBank.mjs`) into
+  unrelated OATTS files (`oatts-text.mjs`, `oatts-parse-answers.mjs`, `oatts-repair-bank.mjs`) into
   commit `890973d` under a Canvas message. Not lost, just mislabeled — offer to split if asked.
 
 ---
@@ -737,7 +737,7 @@ produced no files**. Nothing from it was committed — the tree is clean, not ha
   materials incl. banned calculators, weekly topic schedule, office hours, exam logistics. A
   **syllabus quiz counts as a syllabus source**, and the items he missed are the policies he has
   already demonstrated he doesn't know.
-- **Incremental ingest ledger built** (`scripts/courseSourceScan.mjs`, `npm run courses:scan`),
+- **Incremental ingest ledger built** (`scripts/course-source-scan.mjs`, `npm run courses:scan`),
   per Trey: *"those docs will grow in size over time. Agents will need to know what has already
   been mapped and what's new, or else a lot of usage will be wasted with each pass reviewing
   information already incorporated."* It extracts each source's **text** (not container bytes — a
@@ -859,7 +859,7 @@ produced no files**. Nothing from it was committed — the tree is clean, not ha
   - Reusable by design: `worksheets/worksheetEngine.js` (pure — flatten + mark-cycle logic)
     and `views/WorksheetViewer.jsx` (rendering + persistence) don't know about "MCI" or
     "MMAHP" — only `worksheetsRegistry.js` and the specific parser script are per-document.
-  - `scripts/parseMciWorksheet.mjs` is written for the whole MCI-family PDF layout (numbered
+  - `scripts/mci-parse-worksheet.mjs` is written for the whole MCI-family PDF layout (numbered
     questions, lettered options, chapter/section headers), not just this one file — re-run it
     for the next PDF in the series. It hard-fails (non-zero exit) on any structural mismatch
     rather than silently mis-parsing; a couple of genuine gaps in the source PDF itself

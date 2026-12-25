@@ -1,6 +1,6 @@
 // Pure data/search layer for the MMAHP combined reader. No React here on purpose - the view
 // imports this for the chapter list and the search index, and it's the thing a test would import
-// too. Chapter data itself is committed JSON built by scripts/buildMmahpReader.mjs (see that
+// too. Chapter data itself is committed JSON built by scripts/mmahp-build-reader.mjs (see that
 // script's header for why the PDFs themselves never enter the repo).
 
 import ch01 from './data/ch01.json';

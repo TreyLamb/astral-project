@@ -68,7 +68,7 @@ export function buildCraftIndex(data) {
     for (const c of st.crafts || []) push(c, st.name, st.normalizedName, st.normalizedName);
   }
   // Areas with recipes but no build stages (the Christmas Tree) live here so
-  // their recipes are not lost — see scripts/fetchEftHideout.mjs.
+  // their recipes are not lost — see scripts/eft-fetch-hideout.mjs.
   for (const group of data?.extraCrafts || []) {
     for (const c of group.crafts || []) push(c, group.stationName, group.stationKey, null);
   }

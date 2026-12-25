@@ -161,18 +161,18 @@ and a global search over chapters NOT currently open with a popup preview.
   server-side at all (see the 2026-09-18 trap entry above) — getting the real 76 files onto disk
   needed the separate `canvasDownloadFiles.js` browser script + `npm run canvas:import-zip`.
   **Don't assume a Canvas capture means the files are on disk — check for the `files/` folder.**
-- **`scripts/parseMmahpChapter.mjs`** parses one chapter PDF (via `extractBook.mjs`) into
+- **`scripts/mmahp-parse-chapter.mjs`** parses one chapter PDF (via `book-extract.mjs`) into
   `{ title, lead, sections: [{ number, heading, text }] }`, splitting on the book's own numbered
   headings (`7.1 How microbes grow…`). Two real format inconsistencies, both handled: some
   headings have a trailing period before the space ("1.3. The species concept") and some don't;
   chapters 1-6 repeat the running title before every `Page N of M`, chapters 7-16 don't repeat it
   at all (fallback: the short lines right after the bare chapter-number line, before real prose
   starts around ~70+ chars/line).
-- **`scripts/parseMmahpSlides.mjs`** parses one "PowerPoint Lecture Outline" PDF (one slide per
+- **`scripts/mmahp-parse-slides.mjs`** parses one "PowerPoint Lecture Outline" PDF (one slide per
   PDF page) into `{ chapterTitle, openstaxEquivalent, slides: [{ title, bullets }] }`. The title
   slide always states the OpenStax-equivalent chapter ("Equivalent: OpenStax Microbiology 2nd Ed.
   Chapter 1") — captured and shown as a reference tag, not merged into the reading.
-- **`scripts/buildMmahpReader.mjs`** is the orchestrator + matcher. Chapter-to-file mapping is a
+- **`scripts/mmahp-build-reader.mjs`** is the orchestrator + matcher. Chapter-to-file mapping is a
   **hand-written table**, not glob-matched — the same folder holds 26 OpenStax reference chapters
   whose filenames collide on "Ch N" patterns, and chapter 5's PPT is the one file in the set named
   completely differently (`MICR 2060 MMAHP Lecture 5.pdf`). 🔴 **The matcher scores a slide against
@@ -238,7 +238,7 @@ All of these were verified 2026-08-31 against the real folder. Do not re-derive 
 | Format | Readable? | How |
 |---|---|---|
 | `.md`, `.txt` | ✅ | Read tool. |
-| `.pdf` **with** a text layer | ✅ | `node scripts/extractBook.mjs "<path>" --pages 15-40 --out <scratchpad>/x.txt` |
+| `.pdf` **with** a text layer | ✅ | `node scripts/book-extract.mjs "<path>" --pages 15-40 --out <scratchpad>/x.txt` |
 | `.pdf` **scanned** (no text layer) | ⚠️ render it | `pdf-parse` v2's `getScreenshot({first,last,scale:5})` → PNG → **Read the PNG**. Full recipe in `theknowledgebase/docs/AGENT-TOOLING.md`. `MICR 2065/SyllabusQuiz.pdf` is one of these — it returns empty text, it is *not* an empty file. |
 | `.docx` | ✅ | It is a zip. `unzip -q file.docx -d out/` then parse `word/document.xml` (`<w:p>` → `<w:t>` runs). Images are in `word/media/`. Working snippet in §4.1. |
 | `.xlsx` | ✅ | Also a zip. Parse `xl/sharedStrings.xml` + `xl/worksheets/sheetN.xml`. Snippet in §4.1. |
@@ -354,9 +354,9 @@ workflow, and he has called it out explicitly. There is a ledger so you don't ha
 
 ```bash
 npm run courses:scan                                    # what's NEW / CHANGED / UNCHANGED
-node scripts/courseSourceScan.mjs --show "chem/chem1210.docx"   # print ONLY the new paragraphs
-node scripts/courseSourceScan.mjs --mark                 # after ingesting: record it
-node scripts/courseSourceScan.mjs --mark "chem/chem1210.docx"   # ...one file only
+node scripts/course-source-scan.mjs --show "chem/chem1210.docx"   # print ONLY the new paragraphs
+node scripts/course-source-scan.mjs --mark                 # after ingesting: record it
+node scripts/course-source-scan.mjs --mark "chem/chem1210.docx"   # ...one file only
 ```
 
 How it works: it extracts the **text** (not the container bytes — a `.docx` zip changes on every
@@ -816,7 +816,7 @@ Vocabulary-dominant → system **A** is the primary fit, with worksheets (**C**)
   Explained.pdf") was downloaded 2026-10-13 and applied: **every `mmahp-ch5-8` answer is now
   `answerSource: 'official'`**, with his explanation as the rationale. The key opens with the exam
   (OLQs 9-12 on Nov 8, 13-16 on Dec 6) and appears to need the OLQs submitted first. Apply a new one with
-  `node scripts/importMicrKey.mjs "<key.pdf>" --worksheet <file> [--apply]` (dry run by default). 🔴 **Read
+  `node scripts/micr-import-key.mjs "<key.pdf>" --worksheet <file> [--apply]` (dry run by default). 🔴 **Read
   `MICR2060-ANSWER-LOGIC.md` first**: in the key the `*` is the answer and the "Ans is X" letter can be
   stale; it also records the five questions the study guide got wrong and the professor's logic behind each.
 - **Best ground truth for a worksheet answer, in order:** (1) the instructor's Answered &
@@ -829,7 +829,7 @@ Vocabulary-dominant → system **A** is the primary fit, with worksheets (**C**)
 - Worksheet `answerSource` values: `graded` (confirmed by a graded attempt), `official`
   (instructor-marked in the source), `corrected` (key was wrong, fixed against the chapter text),
   `checked` (verified against the chapter text), `derived` (an AI guess, untrusted).
-- Already parsed as worksheet `mmahp-ch1-4` via `scripts/parseMciWorksheet.mjs`. That script is
+- Already parsed as worksheet `mmahp-ch1-4` via `scripts/mci-parse-worksheet.mjs`. That script is
   written for the whole MCI *family* — re-run it for the next file in the series rather than
   writing a new parser. It hard-fails on structural mismatch by design.
 - `MICR 2065/microsyllabusquiz.md` is **0 bytes**. `MicroOQL's.gdoc` is **unreadable** (§4).
@@ -847,7 +847,7 @@ module for a 0.5-credit lab. The AERO courses are `trackingLevel: 'light'` by de
 
 | Date | Trap |
 |---|---|
-| 2026-09-18 | **Captured Canvas file URLs do not work with a plain server-side download on this tenant.** `canvasFetch.mjs --from-capture` failed 76/76 on MICR 2060 with an unauthenticated fetch — every captured `url` redirected into UVU's SAML login. Checked directly: 0 of 76 URLs carried Canvas's usual `?verifier=` signed token, so this is NOT an expired-link issue and re-capturing reproduces it identically. Fix: `scripts/browser/canvasDownloadFiles.js` (also at the Drive root) fetches file bytes from inside the browser tab, where the session cookie authenticates same-origin requests normally, zips them client-side, and `npm run canvas:import-zip -- <zip> --course "<NAME>"` (`scripts/importCanvasZip.mjs`, uses the already-installed `jszip`) unpacks the zip into `<course>/files/`. |
+| 2026-09-18 | **Captured Canvas file URLs do not work with a plain server-side download on this tenant.** `canvasFetch.mjs --from-capture` failed 76/76 on MICR 2060 with an unauthenticated fetch — every captured `url` redirected into UVU's SAML login. Checked directly: 0 of 76 URLs carried Canvas's usual `?verifier=` signed token, so this is NOT an expired-link issue and re-capturing reproduces it identically. Fix: `scripts/browser/canvasDownloadFiles.js` (also at the Drive root) fetches file bytes from inside the browser tab, where the session cookie authenticates same-origin requests normally, zips them client-side, and `npm run canvas:import-zip -- <zip> --course "<NAME>"` (`scripts/canvas-import-zip.mjs`, uses the already-installed `jszip`) unpacks the zip into `<course>/files/`. |
 | 2026-08-31 | **`.gdoc` files cannot be read by any local tool** — OS-level failure, not an empty file. Four real workarounds in §4.2; the Google Drive connector is the one that removes the manual step. |
 | 2026-08-31 | **Never re-read a whole source document.** Run `npm run courses:scan` first and read only `--show` output. Trey flagged repeat-reading of already-ingested material as wasted budget. |
 | 2026-08-31 | **`coursesSeed.js` disagrees with the registrar.** The xlsx lists 10 registered courses / 17.5 hrs including **AERO 1430R** (Air Force Physical Training) and **AERO 1100** (DAF Professionalism A), which the seed lacks; the seed lists **PHIL 2050G**, which is not in the registration. The spreadsheet is authoritative. Flag it — do not silently rewrite the seed, it is edit-once and may already be customized in his account. |

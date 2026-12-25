@@ -9,7 +9,7 @@
 // you in the wrong unit). Band 5 = three-plus chained steps, or two ideas at once.
 //
 // `section: null` on every template: the course-section coordinate is assigned by
-// scripts/chemTagSections.mjs from the concepts, not written by hand.
+// scripts/chem-tag-sections.mjs from the concepts, not written by hand.
 
 import { registerChemTemplate } from '../generator.js';
 

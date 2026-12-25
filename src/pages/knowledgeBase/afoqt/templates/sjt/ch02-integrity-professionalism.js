@@ -1,7 +1,7 @@
 // Chapter 2 - Integrity and professionalism.
 //
 // PART 25 of docs/afoqt/HANDOFF.md, against engine/judgment.js (PART 24). Grounded in Barron's
-// 4th Ed's Practice Test #1 SJT section (25 situations, read in full via scripts/extractBook.mjs
+// 4th Ed's Practice Test #1 SJT section (25 situations, read in full via scripts/book-extract.mjs
 // to the scratchpad, never the repo - copyright rule, CLAUDE.md rule 2). Original scenarios only,
 // in the same register: a first/second-person military workplace situation ending in an implicit
 // "what do you do?", five distinct plausible actions.

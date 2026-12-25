@@ -3,7 +3,7 @@
 # the Monday run between dailies only refreshes when the watch saw something (Trey, 2026-12-22:
 # "1 check a week is sufficient"). Runs the audit, then the EFT
 # tests and a full build, and commits only when all of that passed. A step whose
-# upstream failed keeps its committed file (scripts/eftRefresh.mjs).
+# upstream failed keeps its committed file (scripts/eft-refresh.mjs).
 name: EFT data refresh
 
 on:
@@ -38,16 +38,16 @@ jobs:
 
       - name: Patch watch
         id: watch
-        run: node scripts/eftPatchWatch.mjs
+        run: node scripts/eft-patch-watch.mjs
 
       - name: Refresh
         id: refresh
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 9 * * *' || steps.watch.outputs.changed == 'true'
-        run: node scripts/eftRefresh.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+        run: node scripts/eft-refresh.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
 
       - name: Accuracy audit
         if: steps.refresh.outcome == 'success'
-        run: node scripts/auditEftData.mjs
+        run: node scripts/eft-audit-data.mjs
 
       # Only the EFT suites gate this commit: a broken test elsewhere on the site must not
       # stop the EFT data from refreshing. The full build still has to pass.

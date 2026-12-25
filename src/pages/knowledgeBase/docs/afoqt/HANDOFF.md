@@ -96,7 +96,7 @@ passages. Measured against 300 real generated 5-question gates per chapter:
 
 So the check was wrong in both directions: eight false alarms, and blind to the one real defect.
 Its root cause was an engine bug, not the curriculum (see below). Both `curriculum.test.js` and
-`afoqtCoverage.mjs` now assert only what template-counting honestly supports — at least one
+`afoqt-coverage.mjs` now assert only what template-counting honestly supports — at least one
 in-band template — and whether a gate actually repeats is verified against real drills in
 `engine/__tests__/drillDedup.test.js`. **Do not re-add a template-count threshold.**
 

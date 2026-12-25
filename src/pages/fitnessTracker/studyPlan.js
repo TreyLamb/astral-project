@@ -1,7 +1,7 @@
 // The day-by-day plan for Fri 10-23 to Sat 10-31 (2026): ROTC fixed events, classes, travel and the work
 // blocks that get every deadline done. ONE source, two views: the MFT calendar draws these as read-only
 // chips (CalendarView merges PLAN_BY_DATE with the Google overlay), and `npm run`-free script
-// `scripts/planToHtml.mjs` prints the same data as a list page.
+// `scripts/plan-to-html.mjs` prints the same data as a list page.
 //
 // Maintained by the agent from what Trey has said (STATE.md in Drive is the source of truth for WHY).
 // Rules it was built to: the 5 hr/day cap he set is LIFTED for the 10-26 to 10-30 catch-up push (2026-10-25: he
@@ -835,7 +835,7 @@ export const PLAN = [
 ];
 
 // Dates that matter beyond the day-by-day blocks: exams, ROTC events, windows. Drawn on the MFT calendar
-// as all-day ★ chips (planOverlayByDate) and included in the phone feed (scripts/exportSchedule.mjs). `tbc` marks a date that is a best estimate.
+// as all-day ★ chips (planOverlayByDate) and included in the phone feed (scripts/schedule-export.mjs). `tbc` marks a date that is a best estimate.
 export const IMPORTANT_DATES = [
   { date: '2026-11-05', title: 'Presidential Review (practice 0600, review 1000)', course: 'AFROTC' },
   { date: '2026-11-06', title: 'Holy War run (your leg 0845-0935)', course: 'AFROTC', tbc: true },

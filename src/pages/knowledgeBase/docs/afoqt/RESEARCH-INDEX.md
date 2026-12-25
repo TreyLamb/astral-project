@@ -47,7 +47,7 @@ two-thirds of the file is a different subtest.
 
 | File | Source | Entries | Notes |
 |---|---|---:|---|
-| `GLOSSARY-terms.md` | Merged from `quizlet1,2,4,5,6,7,10,11,12,13.md` by `scripts/mergeQuizletGlossaries.mjs` | 1405 | Deduped, alphabetized `term :: definition` pairs. Spot-checked across the file (start, middle, end) — it is Aviation Information cover to cover (airfoils, ATC signals, instruments, weight and balance, weather). The 10 original quizletN.md files this was built from are **gone** — this glossary and the two files below are all that remains of them. |
+| `GLOSSARY-terms.md` | Merged from `quizlet1,2,4,5,6,7,10,11,12,13.md` by `scripts/quizlet-merge-glossaries.mjs` | 1405 | Deduped, alphabetized `term :: definition` pairs. Spot-checked across the file (start, middle, end) — it is Aviation Information cover to cover (airfoils, ATC signals, instruments, weight and balance, weather). The 10 original quizletN.md files this was built from are **gone** — this glossary and the two files below are all that remains of them. |
 | `GLOSSARY-qa.md` | Same 10-file merge | 68 | Actual question-phrased Q/A pairs recovered from the same dumps (fuller sentences than the terms glossary, e.g. "An aircraft has a ground speed of 120 knots. How long will it take to travel 20 NM :: 10 minutes"). Better model for an AI question STEM than `GLOSSARY-terms.md` is. |
 | `GLOSSARY-review.md` | Same 10-file merge | 4 | Fragments the merge script could not cleanly split — one is literally tagged `UNPARSED`. Skim only if a specific gap shows up nowhere else; not worth building a part around. |
 

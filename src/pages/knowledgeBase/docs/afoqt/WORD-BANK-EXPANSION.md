@@ -153,7 +153,7 @@ before this and now holds 73 words.
 Word Knowledge went from 36 templates to **60**, and from 631 distinct questions to **895**
 (band 2: 206, band 3: 216, band 4: 329, band 5: 144). The jump is smaller than 132 x 5 because
 the method frames (`wk-opposite-*`, `wk-connotation-*`) draw across a whole band rather than a
-chapter, so they widen rather than multiply. Lessons are GENERATED (`scripts/afoqtWordLessons.mjs`) so their tables cannot drift
+chapter, so they widen rather than multiply. Lessons are GENERATED (`scripts/afoqt-word-lessons.mjs`) so their tables cannot drift
 from the rows the questions actually use.
 
 ### Three defects found while building, all worth keeping
@@ -236,7 +236,7 @@ is also a fair antonym, `wk-opposite-*` ships two right answers. `overt`/covertâ
 given different confusables. The rule: **check the confusable against the ANTONYM, not just
 against the answer.**
 
-**`npm run afoqt:words-lint`** (`scripts/afoqtWordLint.mjs`, written here) catches the mechanical
+**`npm run afoqt:words-lint`** (`scripts/afoqt-word-lint.mjs`, written here) catches the mechanical
 half across a whole batch at once instead of `registerWords` throwing on the first row: POS
 outliers, length tells, headword giveaways, and one check `registerWords` cannot do - **a
 sentence containing one of its own options.** Six rows in the pre-existing bank had that, and

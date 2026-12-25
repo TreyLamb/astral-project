@@ -1,4 +1,4 @@
-// Turns a publication's extracted page text into searchable sections. Pure; used by scripts/afrotcPubs.mjs and
+// Turns a publication's extracted page text into searchable sections. Pure; used by scripts/afrotc-pubs.mjs and
 // tested in pubText.test.js.
 //
 // Air Force publications number every paragraph (1.10., 3.2.1.), so a section is one numbered paragraph and a

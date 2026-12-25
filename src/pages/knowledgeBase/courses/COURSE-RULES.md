@@ -75,7 +75,7 @@ PAGE 3.** Six graded attempt-reviews in `SupplementalCourseDocs/CHEM1210/`, carr
 instructor's exact wording, his exact distractors, the marked correct answer AND per-distractor
 feedback. Two traps stack, and hitting both got them written off as empty on 2026-09-09:
 
-1. **There is no text layer.** `extractBook.mjs` returns ~8 characters per page. That looks like
+1. **There is no text layer.** `book-extract.mjs` returns ~8 characters per page. That looks like
    a broken extraction, not a scanned page.
 2. **Pages 1-2 really are empty.** They are the Canvas quiz header plus an unrendered `<iframe>`
    onto `learn-ai-DanielScott26.replit.app`, complete with an "if the embed is blocked, open it

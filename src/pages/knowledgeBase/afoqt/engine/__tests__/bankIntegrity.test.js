@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import REAL from '../../data/realQuestions.json';
 import { bankItems } from '../bank.js';
-import { splitFusedChoice } from '../../../../../../scripts/oattsText.mjs';
+import { splitFusedChoice } from '../../../../../../scripts/oatts-text.mjs';
 
 // Why this file exists.
 //

@@ -1,7 +1,7 @@
 // The tarkov.dev queries and the raw-response -> app-shape normalizer.
 //
 // Imported by BOTH the browser data layer (eftApi.js) and the snapshot
-// generator (scripts/fetchEftHideout.mjs). Keeping them on one copy is the
+// generator (scripts/eft-fetch-hideout.mjs). Keeping them on one copy is the
 // point: a live fetch and the committed snapshot must be indistinguishable to
 // every component downstream, or every view needs two code paths.
 //
@@ -64,7 +64,7 @@ export const provisionQuery = (mode) => `{
 
 // The 7 wearable/protective ItemTypes — the "is this gear" universe for the
 // Item Uses tab's Armor tag. Not the full item catalog; see
-// scripts/fetchEftGearCatalog.mjs for why the wiki, not this query, seeds the
+// scripts/eft-fetch-gear-catalog.mjs for why the wiki, not this query, seeds the
 // committed snapshot while tarkov.dev is down.
 export const GEAR_TYPES = ['armor', 'armorPlate', 'backpack', 'glasses', 'headphones', 'helmet', 'rig'];
 

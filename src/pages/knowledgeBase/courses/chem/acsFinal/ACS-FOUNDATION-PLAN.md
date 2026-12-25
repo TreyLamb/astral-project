@@ -90,7 +90,7 @@ point of PQ-30.
 
 ## 4. How big the problem is (measured 2026-12-07)
 
-To re-run the measurement: `node scripts/chemAcsFrameAudit.mjs`.
+To re-run the measurement: `node scripts/chem-acs-frame-audit.mjs`.
 
 - 86 topics, 341 real questions, 145 generators (6 switched off, 139 in use).
 - The main "ACS practice final (70)": 0 of 70 questions are real. Ten-question topic sets across all 86 topics: 341 of
@@ -267,7 +267,7 @@ For every real item of every topic you are given (skip topics where every item a
 
 ## 9. Log
 
-- 2026-12-07: plan drafted. Measurement script `scripts/chemAcsFrameAudit.mjs` added. Stopgap: the MO bond-order stem
+- 2026-12-07: plan drafted. Measurement script `scripts/chem-acs-frame-audit.mjs` added. Stopgap: the MO bond-order stem
   in `t7-bonding.js` now states the orbital order (not committed).
 - 2026-12-07: **frame gate live in code** (`acsFinal/frame.js`): `siblingQuestion` drops
   any generated question scoring under 0.6 against the real questions of its generator (the 5,592 of 17,883 measured in
@@ -321,4 +321,4 @@ For every real item of every topic you are given (skip topics where every item a
 - `acsFinal/acsFinal.test.js`: today's tests.
 - `views/ChemAcsFinal.jsx` (final buttons and topic sets), `views/ChemExamPrep.jsx` (paired final button),
   `views/ChemDrillRunner.jsx` (the runner and "Stuck? Practice this").
-- `scripts/chemAcsFrameAudit.mjs`: the measurement in section 4.
+- `scripts/chem-acs-frame-audit.mjs`: the measurement in section 4.

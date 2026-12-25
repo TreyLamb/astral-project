@@ -77,7 +77,7 @@ const lcm = (a, b) => (a / gcd(a, b)) * b;
 // --- Reading the price snapshot --------------------------------------------
 //
 // The snapshot ships as positional arrays to keep it under half a megabyte (see
-// scripts/fetchEftPrices.mjs `format`). Unpacking it once here means nothing downstream
+// scripts/eft-fetch-prices.mjs `format`). Unpacking it once here means nothing downstream
 // has to remember which slot is which.
 
 /**

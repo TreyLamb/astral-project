@@ -249,7 +249,7 @@ plan at the time it paused.)*
 - [x] `RESEARCH.md` — all sourced AFOQT facts + URLs
 - [x] `CONTRIBUTING-QUESTIONS.md` — hand-off format for Trey / outside AIs
 - [x] Folder-scoped `src/pages/knowledgeBase/CLAUDE.md` (registered in root CLAUDE.md) + slim memory pointers
-- [x] `pdf-parse` v2 installed + `scripts/extractBook.mjs` written and verified on all three books
+- [x] `pdf-parse` v2 installed + `scripts/book-extract.mjs` written and verified on all three books
 - [x] `.gitignore` — `*.pdf` / `*.epub` blocked under the TKB folder
 - [x] Tooling documented in the folder-scoped CLAUDE.md
 - [x] OATTS ingestion → **89 official questions** in `afoqt/data/realQuestions.json`
@@ -478,10 +478,10 @@ probably-scored.** See `RESEARCH.md` → "Composite count is DISPUTED".
 Also independently confirms **Block Counting = 4.5 minutes**.
 
 ### Tooling
-`scripts/extractBook.mjs` handles both PDF (pdf-parse v2) and EPUB (jszip, already a dep):
+`scripts/book-extract.mjs` handles both PDF (pdf-parse v2) and EPUB (jszip, already a dep):
 ```
-node scripts/extractBook.mjs "G:/My Drive/<file>" --info
-node scripts/extractBook.mjs "G:/My Drive/<file>" --pages 226-240 --out <scratchpad>/x.txt
+node scripts/book-extract.mjs "G:/My Drive/<file>" --info
+node scripts/book-extract.mjs "G:/My Drive/<file>" --pages 226-240 --out <scratchpad>/x.txt
 ```
 **Always write extracted text to the scratchpad, never the repo** (copyright line).
 
@@ -638,8 +638,8 @@ subtest and needs no real seed. RC states answers in prose (*"Answer choice C �
 correct answer"*) and its passages live in the Captivate lesson modules as images. Both are
 **deferred, not abandoned** — revisit if RC calibration proves thin.
 
-**Scripts added:** `scripts/extractBook.mjs` (PDF+EPUB text), `scripts/fetchOatts.mjs`
-(manifest → answer-key zips), `scripts/parseOattsAnswers.mjs` (5 different PDF layouts →
+**Scripts added:** `scripts/book-extract.mjs` (PDF+EPUB text), `scripts/oatts-fetch.mjs`
+(manifest → answer-key zips), `scripts/oatts-parse-answers.mjs` (5 different PDF layouts →
 JSON). Deps added: `pdf-parse`, `yaml`.
 
 ### ⚠ TOOLING TRAP — cost ~40 minutes, do not repeat
@@ -757,8 +757,8 @@ the template gets fixed instead.
 | `quizlet14.md` | - | **Word Knowledge** MC practice with answer explanations |
 | `instruments/` | 25 img + key | ⭐ IC validation set (see above) |
 
-Merged by `scripts/mergeQuizletGlossaries.mjs` (handles 4 source layouts, skips question
-dumps). Cleaned by `scripts/cleanQuizletDump.mjs` (strips Quizlet page chrome).
+Merged by `scripts/quizlet-merge-glossaries.mjs` (handles 4 source layouts, skips question
+dumps). Cleaned by `scripts/quizlet-clean-dump.mjs` (strips Quizlet page chrome).
 
 **TODO:** `scripts/parseQuizletQuestions.mjs` for the four MC dumps - they carry stems,
 five options AND answer keys, so they become `provenance: derived` calibration anchors.
@@ -807,7 +807,7 @@ The original plan had Phase 2 soft-retiring junk **inside** the ASVAB deck via
 **The ASVAB deck is read-only.** Phase 2 is therefore:
 1. `/TKB/asvab` - a dedicated read-only entry point that launches a review session scoped
    to `subj-asvab`, reusing the existing `buildSessionQueue`. No new engine, no data change.
-2. `scripts/migrateAsvabToAfoqt.mjs` - reads `asvabQuestions.json` and writes a **separate**
+2. `scripts/asvab-migrate-to-afoqt.mjs` - reads `asvabQuestions.json` and writes a **separate**
    `afoqt/data/migratedAsvab.json`. All filtering, re-filing, choice-splitting and
    difficulty work happens **in the copy only**.
 3. Nothing writes back to `asvabQuestions.json`, `asvabSubject.js`, `REMOVED_QUESTION_IDS`
@@ -829,7 +829,7 @@ Two small additive changes made that possible without writing to settings or dat
 - `TkbReview.jsx` reads **`?subject=`** and **`?n=`** so an entry point can scope and size a
   session without persisting anything.
 
-**Migration is a COPY.** `scripts/migrateAsvabToAfoqt.mjs` reads `asvabQuestions.json` and
+**Migration is a COPY.** `scripts/asvab-migrate-to-afoqt.mjs` reads `asvabQuestions.json` and
 writes a separate `afoqt/data/migratedAsvab.json`. It never writes back.
 
 ```
@@ -1557,13 +1557,13 @@ Every AR item and every WK item is affected, plus one MK and one IC: **10 AR, 10
 1 IC**. `explanation` was left `null` on almost all of them, so the study screen had no
 explanation either.
 
-- `scripts/parseOattsAnswers.mjs` now exports `splitFusedChoice()` and `unmangleQuotes()` and
+- `scripts/oatts-parse-answers.mjs` now exports `splitFusedChoice()` and `unmangleQuotes()` and
   applies both. The split boundary is `Solution Walkthrough:` / `Walkthrough:` / `Step 1:` /
   `The correct answer is X`; the head is the option, the tail becomes the explanation.
 - ✂️ **`afoqt/data/realQuestions.json` is NOT yet repaired** - the parser is fixed but the
   committed bank still carries the fused text, because the source PDFs are gitignored and were
-  not re-fetched before this session ended. Either re-run `scripts/fetchOatts.mjs` then
-  `scripts/parseOattsAnswers.mjs`, or apply `splitFusedChoice`/`unmangleQuotes` to the JSON
+  not re-fetched before this session ended. Either re-run `scripts/oatts-fetch.mjs` then
+  `scripts/oatts-parse-answers.mjs`, or apply `splitFusedChoice`/`unmangleQuotes` to the JSON
   directly. **Until then the fused options are still in the app.**
 - The mangled `U+FFFD` characters are the source PDFs' curly quotes, which pdf-parse cannot
   decode. Only two shapes are recoverable without guessing (an apostrophe between two word
@@ -1748,7 +1748,7 @@ do NOT build the SDI as an interactive tool.
 ### SJT design + a new engine (PART 24)
 
 Read Barron's 4th Ed's SJT section directly rather than working from `RESEARCH.md`'s summary -
-extracted PDF 251-263 with `scripts/extractBook.mjs` to the scratchpad (never the repo). That is
+extracted PDF 251-263 with `scripts/book-extract.mjs` to the scratchpad (never the repo). That is
 the full Practice Test #1 SJT subtest: 25 numbered situations, five lettered actions each, plus the
 SUBTEST #6/#7 directions verbatim and 20 sample SDI statements.
 
@@ -2050,7 +2050,7 @@ measurement error, not a limitation.** The check counted TEMPLATES, but a templa
 question - one SJT template holds ~30 scenarios. Measured against real generated drills, all six
 SJT chapters and two of the three RC chapters dealt a clean 5 of 5, while the check happily
 passed `rc-02-main-idea`, which was the one genuinely broken chapter. Both the vitest check and
-`afoqtCoverage.mjs` now assert only what template-counting can honestly support (at least one
+`afoqt-coverage.mjs` now assert only what template-counting can honestly support (at least one
 in-band template); whether a gate repeats is verified against real drills instead.
 
 **`npx vitest run` is now 3225/3225 and `npm run afoqt:check` reports "coverage holds in both

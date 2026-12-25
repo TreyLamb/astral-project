@@ -238,7 +238,7 @@ distinct subject, and must not overlap the topics already used:
 Then run, from the repo root, pointing it at **your own file only**:
 
 ```
-node scripts/afoqtRcLint.mjs --file=src/pages/knowledgeBase/afoqt/templates/rc/<your-file>.js --verbose
+node scripts/afoqt-rc-lint.mjs --file=src/pages/knowledgeBase/afoqt/templates/rc/<your-file>.js --verbose
 ```
 
 It checks line references, word counts, type spread, length tells and choice hygiene, and reports
@@ -292,6 +292,6 @@ Two traps:
 ## 8. What to report back
 
 - The file you wrote and the passage ids in it.
-- The final `afoqtRcLint.mjs` output.
+- The final `afoqt-rc-lint.mjs` output.
 - Anything you could not do, and why. **Do not silently drop a passage or a question type** — if
   you cannot make one work, say so explicitly and say what you tried.

@@ -121,7 +121,7 @@ Don't re-check this every session, and never hand-edit the date — a stale date
 - 🔴 **NEVER run `vercel remove <project-name>`.** With a project name it **deletes the whole
   project** unless `--safe` is passed, and `--safe` only skips deployments holding an active
   preview URL or production domain — that is NOT the same guard as the retention exceptions, so it
-  deletes recent builds too. `scripts/pruneVercelDeployments.mjs` deletes by explicit URL for
+  deletes recent builds too. `scripts/vercel-prune-deployments.mjs` deletes by explicit URL for
   exactly this reason, keeping the newest 30 with a hard 7-day age floor.
 - Deletions are recoverable for 30 days under Settings → Security → Recently Deleted.
 

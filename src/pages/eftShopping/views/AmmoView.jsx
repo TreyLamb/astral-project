@@ -18,7 +18,7 @@ import ammoSnapshot from '../data/ammoSnapshot.json';
  * and velocity sit alongside for the cases where the rating is not enough.
  *
  * Data and the ratings themselves come from eft-ammo.com — see
- * scripts/fetchEftAmmo.mjs for why that source and not the usual two.
+ * scripts/eft-fetch-ammo.mjs for why that source and not the usual two.
  */
 
 const SORTS = [
