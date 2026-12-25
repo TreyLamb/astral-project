@@ -1,29 +1,31 @@
 # Astral project: state
 
-## RESUME HERE (updated 2026-12-25 19:40 UTC, by cloud)
-Project #4 (front end refactor and architecture), phase 0 (guardrails) is on branch `claude/project-thread-vo94pv`,
-built on top of `claude/project-thread-op6ggf`. The plan lives in the project's shared folder:
-`astral-refactor/PLAN.md` (multiproject-plan channel). Next: phase 1, lazy-loaded routes.
+**Purpose:** where work on the website stands right now, so any session can pick it up. What the site is for lives in
+`PROJECT.md`; how to work on the code lives in `CLAUDE.md`. The summary below stays under 30 lines.
 
-## Active work
-- #4 refactor, phase 0 done: Protected section and test, this file and `PROJECT.md`, `knip.json`. A `.vercelignore`
-  made the Vercel preview fail and was taken out; it needs the Vercel build log before it comes back.
-- Waiting for the next combined astral merge: `claude/project-thread-op6ggf` (CLAUDE.md trims),
-  `claude/project-thread-ncn0i3` (EFT data docs), and this branch.
-
-## Baseline before #4 (2026-12-25, `vite build` at op6ggf)
-- `dist/` 158M: `public/` copy about 100M, `dist/assets/` 59M.
-- Main bundle `index-*.js` 16.2M (4.5M gzipped), loaded on every first visit, because no route is lazy-loaded.
-- Two ONNX `.wasm` files (text to speech) 34M; `kokoro` 2.2M; EFT `questDetail` 1.4M.
-- `npm run lint:unused`: 13 unused files, 179 unused exports, 1 unlisted dependency (`sharp`).
+## RESUME HERE (updated 2026-12-25 20:30 UTC, by cloud)
+- Project #4, the front end refactor, is on branch `claude/project-thread-vo94pv`. It is built on top of
+  `claude/project-thread-op6ggf` (CLAUDE.md trims) and has `claude/project-thread-ncn0i3` (EFT data docs) merged in.
+  The plan is `astral-refactor/PLAN.md` in the multiproject-plan channel's shared folder.
+- Done: phase 0 guardrails; 6 AFROTC PDFs linked to their source copies; folder renames to camelCase; routes renamed
+  (`/code-trials`, `/planning-sheet`, `/POGO-RAIDS`); TKB Subjects are now Decks; Lexicon merged into Vocab Vault;
+  shared code in `src/shared/`, `src/lib/`, `tests/`; every CLAUDE.md and SKILL.md under 200 lines.
+- Next: move the calendar out of MyFitnessTracker (waits on one design answer), `src/data/` into page folders,
+  scripts renamed, then phase 1 (lazy-loaded routes).
 
 ## Questions waiting on Trey
-- AFROTC PDFs, option 3 (2026-12-25): 6 publications now open their source copies. 6 files (39.9M) wait for Firebase
-  Storage, which needs Trey to put the Firebase project on the Blaze plan; then `npm run afrotc:pdfs-upload -- --go`.
+- AFROTC PDFs: 6 files (39.9M) wait for Firebase Storage, which needs the Firebase project on the Blaze plan. Then
+  `npm run afrotc:pdfs-upload -- --go`.
+- The calendar move: what `/MFT` and the phone home-screen icon open to once the calendar has its own page.
+- `.vercelignore` made the Vercel preview fail; it needs the Vercel build log before it comes back.
+
+## Baseline before #4 (2026-12-25, `vite build`)
+- `dist/` 158M: `public/` copy about 100M, `dist/assets/` 59M.
+- Main bundle `index-*.js` 16.2M (4.5M gzipped), loaded on every first visit, because no route is lazy-loaded.
+- `npm run lint:unused`: 13 unused files, 179 unused exports.
 
 ## Back burner
 - Move the remaining quiz screens onto the shared runner (with project #2, the look).
 
 ## Change log
-- 2026-12-25: phase 0 guardrails added.
-- 2026-12-25: 6 AFROTC PDFs (14M) replaced by links to their source copies; Firebase upload script ready, not run.
+- 2026-12-25: phase 0, AFROTC PDF links, renames, shared-code homes, 200-line split (see git log on the branch).

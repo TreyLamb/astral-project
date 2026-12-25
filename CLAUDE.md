@@ -1,6 +1,8 @@
 # CLAUDE.md: Astral Project (the website)
 
-Loads every session in this repo. **Hard limit: 100 lines (a test enforces it).** A rule about one tool lives in that
+Loads every session in this repo. **Hard limit: 100 lines (a test enforces it).** No CLAUDE.md or SKILL.md anywhere passes
+200 lines (Trey, 2026-12-25; `tests/claudeMdLimits.test.js`): one that reaches it means stopping to talk with him about
+re-organizing it, never trimming it silently or raising the limit. A rule about one tool lives in that
 tool's own folder and loads only when work touches it. Backstories live in `LESSONS.md` files that never load by
 themselves. How to work with Trey in any repo: the global `C:\Users\Trey\.claude\CLAUDE.md`.
 Read `PROJECT.md` (what the site is for) and `STATE.md` (RESUME HERE, active work, questions) first.

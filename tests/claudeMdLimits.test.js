@@ -16,10 +16,22 @@ const HARD = { 'CLAUDE.md': 100, 'PREFERENCES.md': 40 };
 // split happened (2026-12-02): they may not grow, and each cap should be LOWERED as its backstories move to LESSONS.md.
 const DEFAULT_AREA_LIMIT = 150;
 const GRANDFATHERED = {
-  'src/pages/eftShopping/map/CLAUDE.md': 470,
-  'src/pages/pokeredPage/CLAUDE.md': 445,
-  'src/pages/eftShopping/CLAUDE.md': 285,
+  'src/pages/eftShopping/map/CLAUDE.md': 160,
 };
+
+// Trey (2026-12-25): no CLAUDE.md or SKILL.md anywhere may pass 200 lines. One that reaches it means stopping to talk
+// about how to re-organize it: never trim it silently and never raise this number.
+const ABSOLUTE = 200;
+
+function instructionFiles(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (['node_modules', 'dist', '.git', 'worktrees'].includes(e.name)) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) instructionFiles(p, out);
+    else if (e.name === 'CLAUDE.md' || e.name === 'SKILL.md') out.push(p);
+  }
+  return out;
+}
 
 function areaFiles(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -46,6 +58,14 @@ describe('instruction file sizes', () => {
       const n = lines(p);
       if (n > max) over.push(`${rel}: ${n} lines, limit ${max}. Move the backstory into a LESSONS.md beside it.`);
     }
+    expect(over).toEqual([]);
+  });
+
+  it(`no CLAUDE.md or SKILL.md passes ${ABSOLUTE} lines`, () => {
+    const over = instructionFiles(ROOT)
+      .map((p) => [path.relative(ROOT, p).split(path.sep).join('/'), lines(p)])
+      .filter(([, n]) => n > ABSOLUTE)
+      .map(([rel, n]) => `${rel}: ${n} lines. Stop and talk to Trey about re-organizing it.`);
     expect(over).toEqual([]);
   });
 
