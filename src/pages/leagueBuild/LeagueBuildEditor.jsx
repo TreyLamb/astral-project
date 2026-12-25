@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import champions from '../../data/leagueBuild/champions.json';
-import items from '../../data/leagueBuild/items.json';
-import ddragonMeta from '../../data/leagueBuild/ddragonMeta.json';
-import filterCategories from '../../data/leagueBuild/filterCategories.json';
+import champions from './data/champions.json';
+import items from './data/items.json';
+import ddragonMeta from './data/ddragonMeta.json';
+import filterCategories from './data/filterCategories.json';
 import { Storage, uid } from './leagueBuildStorage';
 import HubLink from '../../components/HubLink';
 

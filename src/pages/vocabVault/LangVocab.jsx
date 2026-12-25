@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import languages from '../../data/lang/languages.json';
+import languages from './data/languages.json';
 import { useLang } from './langContext';
 
-const allVocabFiles = import.meta.glob('/src/data/lang/*/vocab/*.json', { eager: true });
+const allVocabFiles = import.meta.glob('/src/pages/vocabVault/data/*/vocab/*.json', { eager: true });
 const POS_OPTIONS = ['noun', 'verb', 'adjective', 'adverb', 'phrase', 'pronoun', 'number', 'particle'];
 
 function speak(word, langCode) {
@@ -162,7 +162,7 @@ export default function LangVocab() {
   if (!lang) return <div className="lang-error">Language not found.</div>;
 
   const customWords = getByLangCategory(langId, category);
-  const staticWords = (allVocabFiles[`/src/data/lang/${langId}/vocab/${category}.json`]?.default ?? [])
+  const staticWords = (allVocabFiles[`/src/pages/vocabVault/data/${langId}/vocab/${category}.json`]?.default ?? [])
     .map(w => ({ ...w, custom: false }));
   const words = [...staticWords, ...customWords];
   const categoryLabel = category.charAt(0).toUpperCase() + category.slice(1).replace(/[-_]/g, ' ');

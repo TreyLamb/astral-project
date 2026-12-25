@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import champions from '../../data/leagueBuild/champions.json';
-import items from '../../data/leagueBuild/items.json';
-import ddragonMeta from '../../data/leagueBuild/ddragonMeta.json';
+import champions from './data/champions.json';
+import items from './data/items.json';
+import ddragonMeta from './data/ddragonMeta.json';
 import { Storage } from './leagueBuildStorage';
 
 // Prefers the live in-progress edit (kept current by the main editor window

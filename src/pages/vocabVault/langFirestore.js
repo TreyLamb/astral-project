@@ -2,7 +2,7 @@
 // Same per-user collection pattern as fitnessFirestore.js / planningToolFirestore.js:
 //   users/{uid}/lang_vocab/{id}    (one doc per user-added word — same shape as langStorage's VocabStorage items)
 //   users/{uid}/lang_stats/{key}   (one doc per quiz statKey — same shape as langStorage's StatsStorage entries)
-// Only ever touches user-added content. The static seed JSON under src/data/lang/
+// Only ever touches user-added content. The static seed JSON under src/pages/vocabVault/data/
 // is build-time content bundled with the app — it is never read from or written here.
 import { collection, doc, getDocs, getDoc, setDoc, deleteDoc } from 'firebase/firestore';
 import { db } from '../../firebase';

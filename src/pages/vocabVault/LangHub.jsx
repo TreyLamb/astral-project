@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import languages from '../../data/lang/languages.json';
+import languages from './data/languages.json';
 import { useLang } from './langContext';
 
-const allVocabFiles = import.meta.glob('/src/data/lang/*/vocab/*.json', { eager: true });
+const allVocabFiles = import.meta.glob('/src/pages/vocabVault/data/*/vocab/*.json', { eager: true });
 
 function slugify(name) {
   return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');

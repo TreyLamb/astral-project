@@ -1,10 +1,10 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import languages from '../../data/lang/languages.json';
+import languages from './data/languages.json';
 import { statKey } from './langStorage';
 import { useLang } from './langContext';
 
-const allVocabFiles = import.meta.glob('/src/data/lang/*/vocab/*.json', { eager: true });
+const allVocabFiles = import.meta.glob('/src/pages/vocabVault/data/*/vocab/*.json', { eager: true });
 
 function shuffle(arr) {
   const a = [...arr];
@@ -26,7 +26,7 @@ function buildPool(langIds, getByLang) {
   const pool = [];
   for (const [path, mod] of Object.entries(allVocabFiles)) {
     const segs = path.split('/');
-    const langId = segs[segs.indexOf('lang') + 1];
+    const langId = segs[segs.indexOf('data') + 1];
     if (!langIds.includes(langId)) continue;
     const lang = languages.find(l => l.id === langId);
     const category = categoryFromPath(path);

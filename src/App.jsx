@@ -9,7 +9,7 @@ import DailyIdiom from './pages/DailyIdiom';
 import DailyIdiomWidget from './pages/DailyIdiomWidget';
 import ScheduleWidget from './pages/ScheduleWidget';
 import Lexicon from './pages/vocabVault/Lexicon';
-import QATracker from './pages/QATracker';
+import QATracker from './pages/qaTracker/QATracker';
 import RSMarket from './pages/RSMarket';
 import GooglePhotos from './pages/GooglePhotos';
 import MymdbApp from './pages/myMdb/MymdbApp';

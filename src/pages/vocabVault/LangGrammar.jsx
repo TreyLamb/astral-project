@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import languages from '../../data/lang/languages.json';
+import languages from './data/languages.json';
 
 export default function LangGrammar() {
   const { langId } = useParams();

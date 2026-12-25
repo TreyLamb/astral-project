@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import languages from '../../data/lang/languages.json';
+import languages from './data/languages.json';
 
 export default function LangHome() {
   const navigate = useNavigate();

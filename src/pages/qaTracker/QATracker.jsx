@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import trackerData from '../data/qaSkillsTracker.json';
-import { checkPassword, readUnlock, writeUnlock } from '../components/SiteGate';
+import trackerData from './data/qaSkillsTracker.json';
+import { checkPassword, readUnlock, writeUnlock } from '../../components/SiteGate';
 import './QATracker.css';
 
 const LS_KEY = 'qa-tracker-comfort-levels';

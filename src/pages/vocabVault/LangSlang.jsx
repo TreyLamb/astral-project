@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import languages from '../../data/lang/languages.json';
+import languages from './data/languages.json';
 
-const allSlangFiles = import.meta.glob('/src/data/lang/*/slang/*.json', { eager: true });
+const allSlangFiles = import.meta.glob('/src/pages/vocabVault/data/*/slang/*.json', { eager: true });
 
 export default function LangSlang() {
   const { langId } = useParams();
@@ -10,7 +10,7 @@ export default function LangSlang() {
 
   if (!lang) return <div className="lang-error">Language not found.</div>;
 
-  const words = allSlangFiles[`/src/data/lang/${langId}/slang/general.json`]?.default ?? [];
+  const words = allSlangFiles[`/src/pages/vocabVault/data/${langId}/slang/general.json`]?.default ?? [];
 
   return (
     <div>
@@ -28,7 +28,7 @@ export default function LangSlang() {
       {words.length === 0 ? (
         <div className="lang-placeholder">
           <p>No slang entries yet for {lang.name}.</p>
-          <p>Add entries to <code>src/data/lang/{langId}/slang/general.json</code></p>
+          <p>Add entries to <code>src/pages/vocabVault/data/{langId}/slang/general.json</code></p>
         </div>
       ) : (
         <table className="lang-word-table">
