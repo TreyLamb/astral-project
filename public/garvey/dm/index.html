@@ -307,7 +307,7 @@ function hurt(id,d){const k=S.kids.find(x=>x.id===id),was=k.hp;k.hp=Math.max(0,k
 function fell(id){const k=S.kids.find(x=>x.id===id),f=S.fight;if(!f){log(`${who(id)} is knocked down.`);return}f.downs=f.downs||{};f.downs[id]=(f.downs[id]||0)+1;k.up=null;
   if(f.downs[id]>=2){k.out=true;log(`${who(id)} is knocked down a second time and is out until the fight ends.`)}else log(`${who(id)} is knocked down. A kid next to them can use their whole turn to pick them up.`)}
 function unfell(id){const f=S.fight,k=S.kids.find(x=>x.id===id);if(!f||!f.downs||!f.downs[id]||k.hp<=0)return;f.downs[id]--;if(k.out&&f.downs[id]<2)k.out=false;log(`${who(id)} isn't knocked down after all.`)}
-function backIn(){S.kids.forEach(k=>{k.fx=null;k.xfx=[];if(k.out){k.out=false;k.hp=kd(k.id).max;if(S.fight)log(`${who(k.id)} is back at full HP.`)}k.skip=false;k.up=null})}
+function backIn(){S.kids.forEach(k=>{k.fx=null;k.xfx=[];const mx=kd(k.id).max;if(k.out||k.hp<mx){const was=k.out||k.hp<=0;k.out=false;k.hp=mx;if(S.fight&&was)log(`${who(k.id)} is back at full HP.`)}k.skip=false;k.up=null})}
 function damage(u,by,d){
   const f=S.fight,m=f.mons.find(x=>x.u===u);
   if(m.type==='king'&&by==='garvey'&&d>=m.hp){d=m.hp-1;log('Garvey leaves the Cave King at 1 HP so a kid gets the last hit.');if(!d)return}
@@ -328,7 +328,7 @@ const ITEM={london:'Stormsong Dagger',lincoln:'Shadow Cat',meili:'Moon Owl',mack
 const MOVE={london:5,lincoln:7,meili:5,mack:3,teagan:4,calen:5,duncan:9,melody:6};
 const CAN={Ranger:'Shoot twice, up to 6 tiles. Dodge one hit a fight.',Melee:'Hit next to them for d6 + 1. Takes 1 less from hits. Guard their buddy once a round.',Mage:'Bolt up to 4 tiles for a d6. Fireball every 3rd turn.'};
 const PERK={london:'Reroll one die a fight.',meili:'Reroll one die a fight.',melody:'Reroll one die a fight.'};
-const ICAN={london:'Stab d6 + 2, or spark bolt 6 tiles for d6 + 2 with 2 splash.',lincoln:'Cat scratches a monster for 2, free every turn.',meili:'Owl makes a monster miss, then rests 3 rounds.',mack:'+2 on every hit, bolts and Fireballs too.',teagan:'Thunder Strike every 3rd turn (the hammer needs to recharge): 2d6, plus a d6 to monsters within 2 tiles. Throw 6 tiles.',calen:'Mouse zaps on 4 to 6: 1 damage, and that monster does 2 less next hit.',duncan:'Arrows +1 each. Moon Arrow once a fight: d6 + 3, any range.',melody:'Double move once a fight.'};
+const ICAN={london:'Stab d6 + 2, or spark bolt 6 tiles for d6 + 2 with 2 splash.',lincoln:'Cat scratches a monster for 2, free every turn.',meili:'Owl makes a monster miss, then rests 3 rounds.',mack:'+2 on every hit, bolts and Fireballs too.',teagan:'Thunder Strike every 3rd turn (the hammer needs to recharge): 2d6, plus a d6 to monsters within 2 tiles. Throw 6 tiles.',calen:'Mouse zaps on 4 to 6: 1 damage, and that monster does 2 less next hit.',duncan:'Arrows +1 each. Moon Arrow once a fight: d6 + 3, any range; kills 2 critters of a swarm.',melody:'Double move once a fight.'};
 const FX={down:{n:'Knocked over',d:'uses half their move to stand up',stat:0,tag:'knocked over'},slow:{n:'Slowed',d:'half move',stat:1,tag:'slowed'},stuck:{n:'Stuck',d:"can't move, but can still attack",stat:0,tag:'stuck'},weak:{n:'Weakened',d:'their next attack does half',stat:2,tag:'weakened'}};
 const CRIT={wolf:['down'],beetle:['down'],bear:['down'],goblin:['slow'],decoy:['slow'],runt:['slow'],warrior:['slow'],rcrab:['slow'],icrab:['slow'],zombie:['stuck','grabbed'],brute:['stuck','grabbed'],ogre:['down','and pushed 2 tiles'],troll:['down','and pushed 2 tiles'],witch:['weak','hex'],king:['slow','roar: slows the 2 nearest kids']};
 const resist=(id,t)=>{const v=kd(id).s[FX[t].stat];return{stat:STAT[FX[t].stat],v,need:v>=5?3:v>=3?4:5}};
@@ -341,7 +341,7 @@ function atkList(k){
   if(k.role==='Ranger'){
     const bow=k.id==='duncan'&&has;
     out.push({id:'arrows',n:'2 arrows',two:1,dice:()=>['Arrow 1','Arrow 2'],run:d=>{const s1=half(d[0])+(bow?1:0),cr=d[1]>=5,s2=(cr?2*half(d[1]):half(d[1]))+(bow?1:0);return{hits:[{t:c.t1,d:s1,kill:1,shell:1,txt:`Arrow 1: ${s1}`},{t:c.t2||c.t1,d:s2,kill:cr?2:1,shell:1,txt:`Arrow 2: ${s2}${cr?', crit':''}`}]}}});
-    if(bow)out.push({id:'moon',n:'Moon Arrow',note:f&&f.used.moon?'already used this fight':'once a fight, any range',warn:!!(f&&f.used.moon),dice:()=>['Moon Arrow'],run:d=>({hits:[{t:c.t1,d:d[0]+3,kill:1,shell:1,txt:`Moon Arrow: ${d[0]+3}`}],use:()=>{f.used.moon=true}})});
+    if(bow)out.push({id:'moon',n:'Moon Arrow',note:f&&f.used.moon?'already used this fight':'once a fight, any range',warn:!!(f&&f.used.moon),dice:()=>['Moon Arrow'],run:d=>({hits:[{t:c.t1,d:d[0]+3,kill:2,shell:1,txt:`Moon Arrow: ${d[0]+3}`}],use:()=>{f.used.moon=true}})});
   }else if(k.role==='Melee'){
     const mj=has;
     if(mj){const gap=3,rdy=!f||f.ts==null||cnt-f.ts>=gap;
@@ -456,7 +456,7 @@ const A={
     let ks=up();if(m.type==='king'){const fk=(f.force||{})[m.u],first=ks.find(k=>k.id===fk),rest=ks.filter(k=>k!==first).sort(()=>Math.random()-.5);ks=[...(first?[first]:[]),...rest].slice(0,2)}
     let base=m.type==='witch'?1:2,why=m.type==='witch'?'hex: 1 to every kid':'2 to two kids';const miss=!!m.miss;m.miss=false;
     if(m.minus&&!miss){base=Math.max(0,base-m.minus);why+=' · zapped, 2 less'}m.minus=0;if(miss)why+=' · the owl makes it miss';
-    const lines=ks.map(k=>({u:m.u,name:mname(m),tgt:k.id,r:0,hit:!miss,dmg:miss?0:cut(k.id,base),base,why,done:false,fx:null}));
+    const lines=ks.map(k=>({u:m.u,name:mname(m),tgt:k.id,r:0,hit:!miss,dmg:miss?0:(m.type==='witch'?base:cut(k.id,base)),base,why,done:false,fx:null}));
     if(m.type==='witch')m.altUsed=true;f.res={key:'m:'+m.u,lines};rolled().push(m.u);if(f.force)delete f.force[m.u];autoApply();
     log(`${mname(m)} uses ${why}: `+lines.map(l=>`${who(l.tgt)} ${l.dmg}`).join(', '))},
   rr:x=>{const f=S.fight;if(!f)return;snap();f.used['rr'+x]=!f.used['rr'+x]},
