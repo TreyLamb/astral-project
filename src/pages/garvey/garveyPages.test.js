@@ -1,12 +1,15 @@
-// Contract tests for the two static Garvey pages in public/garvey/:
-// the DM helper owns the game, the battle map only shows what the DM page broadcasts.
+// Contract tests for the static Garvey site in public/garvey/:
+// the fight tracker (helper/) owns the fight, the DM view (dm/) owns the world map and drives the player screen (play/),
+// and the battle map only shows what they broadcast.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const dir = path.resolve(process.cwd(), 'public/garvey');
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
-const dm = read('dm/index.html');
+const dm = read('helper/index.html');
+const dmView = read('dm/index.html');
+const play = read('play/index.html');
 const sync = read('garvey-sync.js');
 // the map embeds a huge base64 picture on one line; drop it so assertions read the real code
 const map = read('map/index.html').split('\n').filter((l) => !l.startsWith('const GARVEY_IMG=')).join('\n');
@@ -76,9 +79,10 @@ describe('DM page broadcasts the board and holds every control the map had', () 
     expect(dm).toContain('GarveySync?.publish(shared())');
   });
 
-  it('links to the DM map window and the view-only map', () => {
-    expect(dm).toContain('href="../map/index.html?dm=1"');
-    expect(dm).toContain('href="../map/index.html" target="garvey-map"');
+  it('lives inside the DM view, which also holds the DM battle map', () => {
+    expect(dmView).toContain('src="../helper/index.html?embed=1"');
+    expect(read('stage.js')).toContain("map/index.html?embed=1${dm?'&dm=1':''}");
+    expect(dm).toContain('href="../dm/index.html"');
   });
 
   it('no longer reads events from the map', () => {
@@ -136,5 +140,73 @@ describe('rule picks', () => {
     expect(dm).toContain("dmg:miss?0:(m.type==='witch'?base:cut(k.id,base))");
     expect(dm).toContain("let ks=up();");
     expect(dm).toMatch(/base=m\.type==='witch'\?1:2/);
+  });
+});
+
+describe('the player screen has no controls', () => {
+  it('has no buttons, inputs or actions of its own', () => {
+    expect(play).not.toMatch(/<button|<input|<select|data-a=/);
+    expect(play).not.toMatch(/publish\(|setItem\(/);
+  });
+  it('the stage only draws DM marks and buttons in the DM view', () => {
+    const w = read('world.js');
+    expect(w).toMatch(/data-a="iused"/);
+    expect(w).toMatch(/\$\{dm\?` data-a="iused"/);
+  });
+});
+
+describe('game content', () => {
+  const window = {};
+  new Function('window', read('game.js'))(window);
+  const G = window.GARVEY, BY = G.byId;
+  const rightMaps = ['cabin', 'woods', 'bridge', 'hill', 'snowy', 'hollow', 'door'];
+
+  it('every exit and every from points at a real place', () => {
+    for (const p of G.places) {
+      for (const e of p.exits || []) expect(BY[e.to], `${p.id} -> ${e.to}`).toBeTruthy();
+      if (p.from) expect(BY[p.from], `${p.id} from`).toBeTruthy();
+    }
+  });
+
+  it('every right-path map to the Stone Door has 2 wrong paths: one stops at once, one runs 2 or 3 maps', () => {
+    for (const id of rightMaps) {
+      const wrong = BY[id].exits.map((e) => BY[e.to]).filter((q) => q.kind === 'wrong');
+      expect(wrong, id).toHaveLength(2);
+      const now = wrong.filter((q) => q.stop && !q.path), long = wrong.filter((q) => q.path);
+      expect(now, id).toHaveLength(1);
+      expect(long, id).toHaveLength(1);
+      const chain = G.places.filter((q) => q.path === long[0].path).sort((a, b) => a.step - b.step);
+      expect([2, 3], id).toContain(chain.length);
+      chain.forEach((q, i) => { expect(q.step).toBe(i + 1); expect(q.of).toBe(chain.length); expect(!!q.stop).toBe(i === chain.length - 1) });
+    }
+  });
+
+  it('every wrong map has turn-back lines, and every hard stop says what stops them and the way back', () => {
+    for (const p of G.places.filter((q) => q.kind === 'wrong')) {
+      expect(p.dm.turn && p.dm.turn.length, p.id).toBeGreaterThan(0);
+      if (p.stop) { expect(p.dm.stop, p.id).toBeTruthy(); expect(p.dm.back, p.id).toBeTruthy() }
+    }
+  });
+
+  it('every fight a place starts exists in the fight tracker', () => {
+    const f = dm.slice(dm.indexOf('const F=['), dm.indexOf('\n];', dm.indexOf('const F=[')));
+    const ids = [...f.matchAll(/\{id:'([a-z0-9]+)',/g)].map((m) => m[1]);
+    for (const p of G.places) for (const [id] of p.fights || []) expect(ids, `${p.id}: ${id}`).toContain(id);
+  });
+
+  it('no hint, turn-back line or hard stop leans on a treasure before the kids can have it', () => {
+    const order = ['cabin', 'woods', 'bridge', 'hill', 'snowy', 'hollow', 'door', 'cave', 'gate'];
+    const root = (q) => (q.kind === 'wrong' ? root(BY[q.from]) : q);
+    for (const p of G.places) {
+      const i = order.indexOf(root(p).id);
+      if (i < 0) continue;
+      const d = p.dm || {}, text = [...(d.hints || []), ...(d.turn || []), d.stop || '', d.back || ''].join(' ');
+      const also = { mack: 'sword', duncan: 'bow|rope arrow', teagan: 'hammer', london: 'dagger|wand' };
+      for (const [kid, it] of Object.entries(G.items)) {
+        if (!new RegExp(`\\b(${it.name.split(' ').pop()}${also[kid] ? '|' + also[kid] : ''})s?\\b`, 'i').test(text)) continue;
+        const at = order.indexOf(it.at), ok = at < i || (p.kind === 'wrong' && at === i && it.at !== 'cabin');
+        expect(ok, `${p.id} leans on the ${it.name}, found at ${it.at}`).toBe(true);
+      }
+    }
   });
 });

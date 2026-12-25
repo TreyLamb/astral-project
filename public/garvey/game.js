@@ -122,7 +122,7 @@ const places=[
 // Cabin A: hard stop on its own map
 {id:'cabinA',name:'The Town Road',kind:'wrong',from:'cabin',stop:true,x:1015,y:935,pics:[P('w-snowbank','The town road')],
  dm:{say:'A wide road runs downhill toward town. It\'s buried in fresh snow, and there isn\'t a single footprint on it.',
-  turn:['Say: "The map scrap points into the woods, not down the road."','Say: "Garvey\'s big prints start at the back door, not the front."','Do: Meili\'s owl flies back over the cabin toward the woods and hoots.'],
+  turn:['Say: "The map scrap points into the woods, not down the road."','Say: "Garvey\'s big prints start at the back door, not the front."','Do: a crow flaps back over the cabin toward the woods and caws.'],
   stop:'A snowplow pushed all the snow into one huge wall across the road, taller than the cabin. It crumbles under every hand and boot.',
   back:'They walk back to the cabin. No cost.'}},
 // Cabin B: 2 maps
