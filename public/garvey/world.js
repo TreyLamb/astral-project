@@ -92,7 +92,7 @@ function mapSVG(ws,opt){const dm=!!opt.dm,seen=ws.seen||{},here=BY[ws.party]||BY
     const tag=dm?(B.kind==='wrong'?(B.stop&&!B.path?' (hard stop here)':` (wrong path, ${B.of} maps)`):B.kind==='right'?' (right path)':''):'';
     signs+=`<g class="sign"><rect x="${x-4}" y="${y-2}" width="8" height="26" fill="#5a3a1e"/><text x="${x}" y="${y-8}" text-anchor="middle" class="signt">${esc(e.label)}</text>${tag?`<text x="${x}" y="${y+40}" text-anchor="middle" class="dmtag ${B.kind==='right'?'ok':''}">${esc(tag.trim())}</text>`:''}</g>`}
   const party=`<g class="party" transform="translate(${here.x} ${here.y-(here.num?22:13)})"><path d="M0 0C-14-14-22-26-22-36a22 22 0 0 1 44 0c0 10-8 22-22 36z" fill="#ff7a1a" stroke="#fff" stroke-width="3"/><circle cy="-36" r="9" fill="#fff"/></g>`;
-  return`<svg class="wmap" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${DEFS}
+  return`<svg class="wmap" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"${opt.signs?' aria-hidden="true"':' role="group" aria-label="World map"'}>${DEFS}
 <mask id="fm${opt.uid||''}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g filter="url(#soft)">${mask}</g></mask>
 ${terrain()}<g>${tr}</g><g>${mk}</g><g>${lab}</g>${signs}${party}
 <rect width="${W}" height="${H}" fill="#1a1f2e" mask="url(#fm${opt.uid||''})" opacity="${dm?.42:1}" class="fog"/>
