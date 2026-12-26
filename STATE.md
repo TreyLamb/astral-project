@@ -10,7 +10,8 @@
 - Done: phase 0 guardrails; 6 AFROTC PDFs linked to their source copies; folder renames to camelCase; routes renamed
   (`/code-trials`, `/planning-sheet`, `/POGO-RAIDS`); TKB Subjects are now Decks; Lexicon merged into Vocab Vault;
   shared code in `src/shared/`, `src/lib/`, `tests/`; every CLAUDE.md and SKILL.md under 200 lines.
-- Also done: `src/data/` moved into page folders, 61 scripts renamed. Next: phase 1 (lazy-loaded routes).
+- Also done: `src/data/` moved into page folders, 61 scripts renamed, phase 1 lazy routes (first-visit bundle 16.2M -> 616K;
+  `/TKB` 8.2M -> 748K, AFOQT and courses load when opened). Next: phase 2, delete dead code.
 
 ## Questions waiting on Trey
 - AFROTC PDFs: 6 files (39.9M) wait for Firebase Storage, which needs the Firebase project on the Blaze plan. Then

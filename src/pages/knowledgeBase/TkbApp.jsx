@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
-import { useState, useEffect, useCallback, createContext, useContext, useRef } from 'react';
+import { useState, useEffect, useCallback, createContext, useContext, useRef, lazy, Suspense } from 'react';
 import { useAuth } from '../../AuthContext';
 import { TkbStorage } from './tkbStorage';
 import { TkbFirestore } from './tkbFirestore';
@@ -7,11 +7,13 @@ import TkbHome from './TkbHome';
 import TkbReview from './TkbReview';
 import TkbDecks from './TkbDecks';
 import TkbSettings from './TkbSettings';
-import AfoqtApp from './afoqt/AfoqtApp';
-import AsvabView from './asvab/AsvabView';
-import CoursesApp from './courses/CoursesApp';
 import './Tkb.css';
 import HubLink from '../../components/HubLink';
+
+// The three big modules load only when opened, so /TKB review does not download every course and AFOQT bank.
+const AfoqtApp = lazy(() => import('./afoqt/AfoqtApp'));
+const AsvabView = lazy(() => import('./asvab/AsvabView'));
+const CoursesApp = lazy(() => import('./courses/CoursesApp'));
 
 export const TkbDataContext = createContext(null);
 export function useTkbData() {
@@ -361,6 +363,7 @@ export default function TkbApp() {
           </div>
 
           <div className="tkb-main">
+            <Suspense fallback={<div className="tkb-loading-screen">Loading…</div>}>
             <Routes>
               <Route index element={<TkbHome />} />
               <Route path="review" element={<TkbReview />} />
@@ -371,6 +374,7 @@ export default function TkbApp() {
               <Route path="asvab" element={<AsvabView />} />
               <Route path="courses/*" element={<CoursesApp />} />
             </Routes>
+            </Suspense>
           </div>
 
           <TkbToast toast={toast} />

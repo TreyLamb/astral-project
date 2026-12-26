@@ -1,47 +1,52 @@
 // Adding a page: the 5 steps are in the root CLAUDE.md ("New page = 5 steps") and docs/WEBSITE-REFERENCE.md.
 
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './AuthContext';
 import Navbar from './components/Navbar';
 import NotesPanel from './components/NotesPanel';
 import Home from './pages/Home';
-import DailyIdiom from './pages/DailyIdiom';
-import DailyIdiomWidget from './pages/DailyIdiomWidget';
-import ScheduleWidget from './pages/ScheduleWidget';
-import Lexicon from './pages/vocabVault/Lexicon';
-import QATracker from './pages/qaTracker/QATracker';
-import RSMarket from './pages/RSMarket';
-import GooglePhotos from './pages/GooglePhotos';
-import MymdbApp from './pages/myMdb/MymdbApp';
-import GitmonApp from './pages/gitmon/GitmonApp';
-import BashmonApp from './pages/bashmon/BashmonApp';
-import SignalLostApp from './pages/signalLost/SignalLostApp';
-import PokeredApp from './pages/pokeredPage/PokeredApp';
-import TkbApp from './pages/knowledgeBase/TkbApp';
 import SiteGate from './components/SiteGate';
-import DlabApp from './pages/dlab/DlabApp';
-import CodeTrialsApp from './pages/codeTrials/CodeTrialsApp';
-import PogoTracker from './pages/pogoTracker/PogoTracker';
-import PogoRaidsApp from './pages/pogoRaids/PogoRaidsApp';
-import AntiquityQuestApp from './pages/antiquityQuest/AntiquityQuestApp';
-import StashMapApp from './pages/stashMap/StashMapApp';
-import MedalDexApp from './pages/medalDex/MedalDexApp';
-import PogoFiltersApp from './pages/pogoFilters/PogoFiltersApp';
-import FitnessTrackerApp from './pages/fitnessTracker/FitnessTrackerApp';
-import TimerToolApp from './pages/timerTool/TimerToolApp';
-import LeagueBuildApp from './pages/leagueBuild/LeagueBuildApp';
-import OrbitApp from './pages/orbit/OrbitApp';
-import PlanningSheetApp from './pages/planningSheet/PlanningSheetApp';
-import VocabVaultApp from './pages/vocabVault/VocabVaultApp';
-import EftShoppingApp from './pages/eftShopping/EftShoppingApp';
-import TranscriptToolApp from './pages/transcriptTool/TranscriptToolApp';
-import AfrotcApp from './pages/afrotc/AfrotcApp';
-import ListenPage from './pages/listen/ListenPage';
-import ShelfDbApp from './pages/shelfDb/ShelfDbApp';
 import RouteFallback from './pages/RouteFallback';
-import CrashTest from './pages/CrashTest';
 import Boundary, { RouteBoundary } from './components/errors/Boundary';
 import './App.css';
+
+// Every page but Home loads on demand, so a first visit downloads Home and the nav, not every tool on the site.
+// A chunk that fails after a deploy reaches RouteBoundary, whose notifier reloads once
+// (components/errors/chunkReload.js).
+const DailyIdiom = lazy(() => import('./pages/DailyIdiom'));
+const DailyIdiomWidget = lazy(() => import('./pages/DailyIdiomWidget'));
+const ScheduleWidget = lazy(() => import('./pages/ScheduleWidget'));
+const Lexicon = lazy(() => import('./pages/vocabVault/Lexicon'));
+const QATracker = lazy(() => import('./pages/qaTracker/QATracker'));
+const RSMarket = lazy(() => import('./pages/RSMarket'));
+const GooglePhotos = lazy(() => import('./pages/GooglePhotos'));
+const MymdbApp = lazy(() => import('./pages/myMdb/MymdbApp'));
+const GitmonApp = lazy(() => import('./pages/gitmon/GitmonApp'));
+const BashmonApp = lazy(() => import('./pages/bashmon/BashmonApp'));
+const SignalLostApp = lazy(() => import('./pages/signalLost/SignalLostApp'));
+const PokeredApp = lazy(() => import('./pages/pokeredPage/PokeredApp'));
+const TkbApp = lazy(() => import('./pages/knowledgeBase/TkbApp'));
+const DlabApp = lazy(() => import('./pages/dlab/DlabApp'));
+const CodeTrialsApp = lazy(() => import('./pages/codeTrials/CodeTrialsApp'));
+const PogoTracker = lazy(() => import('./pages/pogoTracker/PogoTracker'));
+const PogoRaidsApp = lazy(() => import('./pages/pogoRaids/PogoRaidsApp'));
+const AntiquityQuestApp = lazy(() => import('./pages/antiquityQuest/AntiquityQuestApp'));
+const StashMapApp = lazy(() => import('./pages/stashMap/StashMapApp'));
+const MedalDexApp = lazy(() => import('./pages/medalDex/MedalDexApp'));
+const PogoFiltersApp = lazy(() => import('./pages/pogoFilters/PogoFiltersApp'));
+const FitnessTrackerApp = lazy(() => import('./pages/fitnessTracker/FitnessTrackerApp'));
+const TimerToolApp = lazy(() => import('./pages/timerTool/TimerToolApp'));
+const LeagueBuildApp = lazy(() => import('./pages/leagueBuild/LeagueBuildApp'));
+const OrbitApp = lazy(() => import('./pages/orbit/OrbitApp'));
+const PlanningSheetApp = lazy(() => import('./pages/planningSheet/PlanningSheetApp'));
+const VocabVaultApp = lazy(() => import('./pages/vocabVault/VocabVaultApp'));
+const EftShoppingApp = lazy(() => import('./pages/eftShopping/EftShoppingApp'));
+const TranscriptToolApp = lazy(() => import('./pages/transcriptTool/TranscriptToolApp'));
+const AfrotcApp = lazy(() => import('./pages/afrotc/AfrotcApp'));
+const ListenPage = lazy(() => import('./pages/listen/ListenPage'));
+const ShelfDbApp = lazy(() => import('./pages/shelfDb/ShelfDbApp'));
+const CrashTest = lazy(() => import('./pages/CrashTest'));
 
 function App() {
   return (
@@ -58,6 +63,7 @@ function App() {
             <NotesPanel />
           </Boundary>
           <RouteBoundary>
+          <Suspense fallback={<div style={{ padding: '80px 24px', textAlign: 'center', color: '#94a3b8' }}>Loading…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/daily-idiom" element={<DailyIdiom />} />
@@ -112,6 +118,7 @@ function App() {
 
             <Route path="*" element={<RouteFallback />} />
           </Routes>
+          </Suspense>
           </RouteBoundary>
         </div>
       </AuthProvider>
