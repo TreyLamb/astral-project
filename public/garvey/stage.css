@@ -31,8 +31,9 @@
 .stage .tcard.dmt:focus-visible{outline:4px solid #ffb340}
 .stage .battle iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .stage{--rail:clamp(190px,16cqw,290px)}
-.stage .pane{right:var(--rail)}
-.stage .railbox{position:absolute;top:0;right:0;bottom:0;width:var(--rail);padding:6px;background:#0a0e19;border-left:2px solid #2a3350}
+.stage .pane{left:var(--rail)}
+.stage .railbox{position:absolute;top:0;left:0;bottom:0;width:var(--rail);padding:6px;background:#0a0e19;border-right:2px solid #2a3350;display:flex;flex-direction:column;gap:6px}
+.stage .railk{flex:1;min-height:0}
 .stage .rail{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:5px;height:100%}
 .stage .rail.wait{display:grid;place-items:center;opacity:.6}
 .stage .rk{position:relative;background:#1c2438;border:2px solid #39456a;border-radius:10px;padding:3px 8px 4px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-size:clamp(11px,1cqw,15px);line-height:1.15}
@@ -44,11 +45,10 @@
 .stage .rtr{overflow:hidden;line-height:1.1}.stage .rtr .ago{font-size:.85em;white-space:nowrap}.stage .rtr .lbl{opacity:.7}.stage .rtr .ago{opacity:.7}
 .stage [data-a]{cursor:pointer}.stage .rit[data-a]:hover,.stage .rtr[data-a]:hover{outline:2px solid #ffb340;border-radius:6px}
 .stage .rtr .tk{font-size:11px;min-height:20px;min-width:20px;padding:0 4px;margin-right:4px;border-radius:6px}
-.stage .cluebar{position:absolute;left:0;right:var(--rail);bottom:0;height:0;overflow:hidden}
-.stage.hasclues .cluebar{height:var(--clue,62px)}.stage.hasclues .pane{bottom:var(--clue,62px)}
-.stage .clues{height:100%;display:flex;align-items:center;gap:8px;padding:6px 10px;overflow-x:auto;background:#141a2c;border-top:2px solid #2a3350}
-.stage .clt{font:700 clamp(14px,1.5cqw,20px) Cinzel,Georgia,serif;color:#ffd98a;margin-right:4px}
-.stage .clue{flex:none;display:flex;align-items:center;gap:6px;background:#2a2160;border:2px solid #cfc4ff;border-radius:999px;padding:3px 12px 3px 6px;font-size:clamp(13px,1.3cqw,19px);font-weight:600;animation:cpop .5s ease-out}
+.stage .cluebar{flex:none;max-height:34%;overflow-y:auto}.stage .cluebar:empty{display:none}
+.stage .clues{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px;background:#141a2c;border:2px solid #2a3350;border-radius:10px}
+.stage .clt{flex-basis:100%;font:700 clamp(13px,1.3cqw,18px) Cinzel,Georgia,serif;color:#ffd98a}
+.stage .clue{flex:none;display:flex;align-items:center;gap:6px;background:#2a2160;border:2px solid #cfc4ff;border-radius:999px;padding:2px 10px 2px 5px;font-size:clamp(11px,1.05cqw,16px);max-width:100%;font-weight:600;animation:cpop .5s ease-out}
 .stage .clue i{font-style:normal;font-size:1.5em;display:inline-block;animation:bob 3s ease-in-out infinite}
 @keyframes cpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1)}}@keyframes bob{50%{transform:translateY(-3px) rotate(-6deg)}}
 .stage .pic{position:relative}
@@ -57,3 +57,9 @@
 .stage .need{display:flex;align-items:center;gap:8px;opacity:.75}.stage .need i{font-style:normal;font-size:1.4em}
 .stage .need.met{opacity:1;color:#9ff0b4}.stage .need.met i{animation:cpop .5s ease-out}
 @media (prefers-reduced-motion:reduce){.stage .pane{transition:none}.stage .clue,.stage .clue i,.stage .need.met i{animation:none}}
+
+.stage .battle .turntop{position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#1d150c;border-bottom:3px solid #d9b45a;font-size:clamp(16px,2cqw,30px);font-weight:700}
+.stage .battle.fighting .turntop{height:var(--top,clamp(48px,6cqh,72px))}.stage .battle.fighting iframe{top:var(--top,clamp(48px,6cqh,72px));height:auto;bottom:0}
+.stage .tround{opacity:.7;font-weight:600}.stage .twho{color:#ffd98a}
+.stage .tcd{background:#3a2a1a;border-radius:10px;padding:2px 12px}.stage .tcd.rdy{background:#2f8a3a;animation:tpulse 1.4s ease-in-out infinite}@keyframes tpulse{50%{box-shadow:0 0 0 6px rgba(80,220,110,.35)}}
+@media (prefers-reduced-motion:reduce){.stage .tcd.rdy{animation:none}}

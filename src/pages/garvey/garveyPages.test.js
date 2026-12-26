@@ -247,3 +247,17 @@ describe('world map fog', () => {
     expect(t.join(' ')).toMatch(/town road/);
   });
 });
+
+describe('player screen borders', () => {
+  const css = read('stage.css'), js = read('stage.js');
+  it('kids, items, trail powers and clues sit on the left border', () => {
+    expect(css).toMatch(/\.railbox\{[^}]*left:0/);
+    expect(css).toMatch(/\.pane\{left:var\(--rail\)\}/);
+    expect(js).toMatch(/<aside class="railbox"><div class="railk"><\/div><div class="cluebar"><\/div><\/aside>/);
+  });
+  it('the turn strip runs across the top of the battle map', () => {
+    expect(js).toMatch(/class="pane battle"[^>]*><div class="turntop">/);
+    expect(js).toMatch(/until \$\{esc\(x\.n\)\}/);
+    expect(map).toMatch(/html\.embed #turnbar\{display:none/);
+  });
+});
