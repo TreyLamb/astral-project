@@ -20,7 +20,7 @@
 .stage .pic .scene,.stage .pic .signs{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:block}
 .stage .pic .signs{width:100%;height:auto}
 .stage .local{min-height:0;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6);background:#1a1f2e;display:grid}
-.stage .local .wmap{width:100%;height:100%}
+.stage .local{position:relative}.stage .local .wmap{position:absolute;inset:0;width:100%;height:100%}
 .stage .treasure{display:flex;gap:18px;justify-content:center;align-items:stretch;flex-wrap:wrap;max-height:100%}
 .stage .tcard{margin:0;width:clamp(150px,18cqw,300px);background:#1c1530;border:3px solid #d9b45a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(0,0,0,.6)}
 .stage .tcard img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
@@ -41,7 +41,19 @@
 .stage .rk.low{border-color:#e0503a}.stage .rk.low .hpb{background:linear-gradient(90deg,#e0503a var(--p),#2a3148 var(--p))}.stage .rk.down{background:#5a0d12;border-color:#ff8070}
 .stage .rit{display:flex;align-items:center;gap:6px;min-height:0}.stage .rit img{height:clamp(18px,2.2cqw,32px);aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #d9b45a}
 .stage .rit span{font-weight:600;color:#9ff0b4}.stage .rit.used span{color:#ffb0a0}.stage .rit.used img{filter:grayscale(1) brightness(.6)}
-.stage .rtr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stage .rtr .lbl{opacity:.7}.stage .rtr .ago{opacity:.7}
+.stage .rtr{overflow:hidden;line-height:1.1}.stage .rtr .ago{font-size:.85em;white-space:nowrap}.stage .rtr .lbl{opacity:.7}.stage .rtr .ago{opacity:.7}
 .stage [data-a]{cursor:pointer}.stage .rit[data-a]:hover,.stage .rtr[data-a]:hover{outline:2px solid #ffb340;border-radius:6px}
 .stage .rtr .tk{font-size:11px;min-height:20px;min-width:20px;padding:0 4px;margin-right:4px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){.stage .pane{transition:none}}
+.stage .cluebar{position:absolute;left:0;right:var(--rail);bottom:0;height:0;overflow:hidden}
+.stage.hasclues .cluebar{height:var(--clue,62px)}.stage.hasclues .pane{bottom:var(--clue,62px)}
+.stage .clues{height:100%;display:flex;align-items:center;gap:8px;padding:6px 10px;overflow-x:auto;background:#141a2c;border-top:2px solid #2a3350}
+.stage .clt{font:700 clamp(14px,1.5cqw,20px) Cinzel,Georgia,serif;color:#ffd98a;margin-right:4px}
+.stage .clue{flex:none;display:flex;align-items:center;gap:6px;background:#2a2160;border:2px solid #cfc4ff;border-radius:999px;padding:3px 12px 3px 6px;font-size:clamp(13px,1.3cqw,19px);font-weight:600;animation:cpop .5s ease-out}
+.stage .clue i{font-style:normal;font-size:1.5em;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes cpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1)}}@keyframes bob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.stage .pic{position:relative}
+.stage .needs{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;background:rgba(13,18,32,.85);border:2px solid #d9b45a;border-radius:14px;padding:8px 12px;font-size:clamp(13px,1.4cqw,20px)}
+.stage .needs b{font-family:Cinzel,Georgia,serif;color:#ffd98a}
+.stage .need{display:flex;align-items:center;gap:8px;opacity:.75}.stage .need i{font-style:normal;font-size:1.4em}
+.stage .need.met{opacity:1;color:#9ff0b4}.stage .need.met i{animation:cpop .5s ease-out}
+@media (prefers-reduced-motion:reduce){.stage .pane{transition:none}.stage .clue,.stage .clue i,.stage .need.met i{animation:none}}

@@ -10,7 +10,7 @@ const items={
   lincoln:{name:'Shadow Cat',hear:'A black cat with glowing eyes',pic:'items/lincoln',at:'cabin',
     fight:'Bonus action every turn: the cat scratches one monster for 2.',trail:'Squeezes into gaps, sniffs out hidden things, leads Lincoln in the dark.'},
   meili:{name:'Moon Owl',hear:'A silver owl that lands on Meili\'s shoulder',pic:'items/meili',at:'cabin',
-    fight:'Swoop (bonus action): one monster misses its next attack, then the owl rests 3 rounds. Owl\'s Eye (free, once every 3 rounds): the owl circles one monster and everyone sees how hurt it is: Healthy, Hurt or Nearly down.',
+    fight:'Swoop (bonus action): one monster misses its next attack, then the owl rests 3 rounds. Owl\'s Eye (free, once every 3 rounds): the owl circles one monster and everyone sees if it has more or less than half its health.',
     trail:'Spots things from up high, flies a vine across the Broken Bridge, spots thin ice, lights one cave tunnel.'},
   duncan:{name:'Bow of Artemis',hear:'A tiger-striped bow with a golden paw print',pic:'items/duncan',at:'cabin',
     fight:'Each of Duncan\'s 2 arrows does +1. Once a fight, in place of both shots, a Moon Arrow: d6 + 3 at any range (kills 2 critters of a swarm).',trail:'Shoots a rope arrow across gaps, knocks down things out of reach.'},

@@ -5,7 +5,7 @@
 window.GarveyWorld=(()=>{
 const G=window.GARVEY,BY=G.byId,KEY='garvey-world-v1',W=1600,H=1000;
 let ch=null;try{ch=new BroadcastChannel('garvey-world')}catch(e){}
-const fresh=()=>({v:1,stage:'place',place:'intro',party:'cabin',pic:{},seen:{cabin:1},tally:{adj:0,kills:[]},kid:{},t:0});
+const fresh=()=>({v:1,stage:'place',place:'intro',party:'cabin',pic:{},seen:{cabin:1},tally:{adj:0,kills:[]},kid:{},clues:[],needs:{},t:0});
 function read(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(fresh(),s)}catch(e){}return fresh()}
 function publish(s){s.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}try{ch&&ch.postMessage(s)}catch(e){}}
 function listen(fn){ch&&(ch.onmessage=e=>e.data&&e.data.v===1&&fn(e.data));addEventListener('storage',e=>{if(e.key===KEY)fn(read())})}
@@ -128,5 +128,12 @@ function rail(base,ws,sh,dm){const k=sh&&sh.kids;if(!k)return'<div class="rail w
     trail=`<div class="rtr">${dm?`<button class="tk" data-a="tknow" data-x="${id}" title="${kv.known?'They have not found it yet':'They found out their trail power'}">${kv.known?'✓':'?'}</button>`:''}<span${dm?` data-a="tused" data-x="${id}" role="button" tabindex="0" title="Mark the trail power used now"`:''}><span class="lbl">Trail power</span> ${kv.known?(kv.at?`${clock(kv.at)} <span class="ago">(${ago(kv.at)})</span>`:'not used yet'):'???'}</span></div>`;
     return`<div class="rk${x.hp<=0?' down':pct<=34?' low':''}"><div class="rtop"><b>${esc(x.name)}</b><span class="hpn">${x.hp}/${x.max}</span></div><i class="hpb" style="--p:${pct}%"></i>${item}${trail}</div>`}).join('')}</div>`}
 
-return{KEY,read,publish,listen,shared,fresh,mapSVG,localView,picHTML,rail,exitsOf,root,edges,onMap,esc,W,H};
+// ---------- clue board (DM types a name and picks a picture) and Garvey's needs (Echo Cave only) ----------
+const CLUE_ICONS=['👣','🐾','🦖','🦕','🥚','📜','🗺️','✏️','🪵','🟠','⛓️','🔑','🗝️','🧭','🔦','🕯️','🪨','💎','🦴','📦','🔔','🎺','🪶','🍄','🌲','❄️','🔥','💧','⚡','🧣','🍪','🧸','🦉','🐈‍⬛','🐭','🏹','⚔️','🔨','👑','❓'];
+const CLUE_PRESETS=[['Three-toed footprint','👣'],['Journal page','📜'],['Orange scale','🟠'],['Tally stick','🪵'],['Map with 3 X\'s','🗺️'],['Toe sketch','✏️'],['Chain links','⛓️'],['Goblin prints going in','🐾'],['Dino crackers','🍪'],['Garvey\'s toy','🧸'],['Wool blanket','🧣']];
+function clueBar(ws){const c=ws.clues||[];return c.length?`<div class="clues"><span class="clt">Clues</span>${c.map(x=>`<span class="clue" data-id="${esc(x.id)}"><i>${esc(x.icon)}</i>${esc(x.name)}</span>`).join('')}</div>`:''}
+const NEEDS=[['cold','Cold','🧣','Blanket'],['hungry','Hungry','🍪','Snack'],['scared','Scared','🧸','Toy or a song']];
+function needsHTML(ws,dm){const n=ws.needs||{};return`<div class="needs"><b>Garvey needs</b>${NEEDS.map(([k,l,ic,fix])=>`<span class="need${n[k]?' met':''}"${dm?` data-a="need" data-x="${k}" role="button" tabindex="0"`:''}><i>${n[k]?ic:'❔'}</i><span>${l}${n[k]?`: ${fix}!`:''}</span></span>`).join('')}</div>`}
+
+return{CLUE_ICONS,CLUE_PRESETS,NEEDS,clueBar,needsHTML,KEY,read,publish,listen,shared,fresh,mapSVG,localView,picHTML,rail,exitsOf,root,edges,onMap,esc,W,H};
 })();
