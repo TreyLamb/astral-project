@@ -224,3 +224,26 @@ describe("Owl's Eye", () => {
     expect(dm).toMatch(/Owl makes a monster miss/);
   });
 });
+
+describe('world map fog', () => {
+  const window = {};
+  new Function('window', read('game.js'))(window);
+  new Function('window', 'BroadcastChannel', 'addEventListener', 'localStorage', read('world.js'))(window, undefined, () => {}, { getItem: () => null });
+  const Wd = window.GarveyWorld, G = window.GARVEY;
+  const ws = { ...Wd.fresh(), party: 'cabin', seen: { cabin: 1 } };
+  const names = (svg) => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].toLowerCase());
+  for (const signs of [false, true]) {
+    it(`players see only the cabin and its exit signs (${signs ? 'local' : 'world'} map)`, () => {
+      const t = names(Wd.mapSVG(ws, { signs }));
+      const signsHere = signs ? G.byId.cabin.exits.map((e) => e.label.toLowerCase()) : [];
+      for (const p of G.places) if (p.id !== 'cabin' && !signsHere.includes(p.name.toLowerCase())) expect(t, p.name).not.toContain(p.name.toLowerCase());
+      expect(t.join(' ')).not.toMatch(/town road/);
+      if (signs) expect(t).toContain('into the woods');
+    });
+  }
+  it('the DM still sees every place', () => {
+    const t = names(Wd.mapSVG(ws, { dm: true, signs: true }));
+    expect(t).toContain('the fox track');
+    expect(t.join(' ')).toMatch(/town road/);
+  });
+});

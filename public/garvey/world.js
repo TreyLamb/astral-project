@@ -74,13 +74,15 @@ function mapSVG(ws,opt){const dm=!!opt.dm,seen=ws.seen||{},here=BY[ws.party]||BY
   const vis=id=>dm||!!seen[id];
   let tr='',mask='',mk='',lab='';
   // trails: drawn for every edge; fog hides what players haven't found
-  for(const[a,b]of edges){const A=BY[a],B=BY[b],d=curve(A,B);
+  for(const[a,b]of edges){if(!dm&&!seen[a]&&!seen[b])continue;const A=BY[a],B=BY[b],d=curve(A,B);
     tr+=`<path d="${d}" fill="none" stroke="#f3e3c3" stroke-width="9" stroke-linecap="round" opacity=".7"/><path d="${d}" fill="none" stroke="#7a5230" stroke-width="4.5" stroke-linecap="round"/>`;
     if(seen[a]&&seen[b])mask+=`<path d="${d}" fill="none" stroke="#000" stroke-width="70" stroke-linecap="round"/>`}
   // the party's exits show as stubs even when the place beyond is still hidden
   for(const e of exitsOf(here)){const B=e.dest;if(!B||!onMap(B)||seen[B.id])continue;const d=curve(here,B);
     mask+=`<path d="${d}" pathLength="100" stroke-dasharray="42 100" fill="none" stroke="#000" stroke-width="60" stroke-linecap="round"/>`}
   for(const p of G.places){if(!onMap(p))continue;
+    // players get nothing about a place until they reach it: no dot, no name, even inside the cleared ring
+    if(!dm&&!seen[p.id])continue;
     if(seen[p.id])mask+=`<circle cx="${p.x}" cy="${p.y}" r="${p.num?110:90}" fill="#000"/>`;
     const hid=!seen[p.id],dmk=dm?(p.kind==='wrong'?(p.stop?' stopk':' wrongk'):' rightk'):'';
     if(p.num)mk+=`<g class="mk${hid?' hid':''}${dmk}" data-id="${p.id}"><circle cx="${p.x}" cy="${p.y}" r="19" fill="url(#mk)" stroke="#fff" stroke-width="3"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle" class="num">${p.num}</text></g>`;
@@ -90,7 +92,8 @@ function mapSVG(ws,opt){const dm=!!opt.dm,seen=ws.seen||{},here=BY[ws.party]||BY
   // exit signs on the local map
   let signs='';if(opt.signs)for(const e of exitsOf(here)){const B=e.dest;if(!B||!onMap(B)||e.back||seen[B.id])continue;const[x,y]=midOf(here,B,.5);
     const tag=dm?(B.kind==='wrong'?(B.stop&&!B.path?' (hard stop here)':` (wrong path, ${B.of} maps)`):B.kind==='right'?' (right path)':''):'';
-    signs+=`<g class="sign"><rect x="${x-4}" y="${y-2}" width="8" height="26" fill="#5a3a1e"/><text x="${x}" y="${y-8}" text-anchor="middle" class="signt">${esc(e.label)}</text>${tag?`<text x="${x}" y="${y+40}" text-anchor="middle" class="dmtag ${B.kind==='right'?'ok':''}">${esc(tag.trim())}</text>`:''}</g>`}
+    if(e.nameless&&!dm)continue;
+    signs+=`<g class="sign"><rect x="${x-4}" y="${y-2}" width="8" height="26" fill="#5a3a1e"/><text x="${x}" y="${y-8}" text-anchor="middle" class="signt">${esc(e.label)}${e.nameless?' (no sign for players)':''}</text>${tag?`<text x="${x}" y="${y+40}" text-anchor="middle" class="dmtag ${B.kind==='right'?'ok':''}">${esc(tag.trim())}</text>`:''}</g>`}
   const party=`<g class="party" transform="translate(${here.x} ${here.y-(here.num?22:13)})"><path d="M0 0C-14-14-22-26-22-36a22 22 0 0 1 44 0c0 10-8 22-22 36z" fill="#ff7a1a" stroke="#fff" stroke-width="3"/><circle cy="-36" r="9" fill="#fff"/></g>`;
   return`<svg class="wmap" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"${opt.signs?' aria-hidden="true"':' role="group" aria-label="World map"'}>${DEFS}
 <mask id="fm${opt.uid||''}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g filter="url(#soft)">${mask}</g></mask>

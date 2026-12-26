@@ -38,7 +38,7 @@ const places=[
 {id:'cabin',name:'Garvey\'s Cabin',num:1,kind:'right',time:'Evening',x:800,y:870,
  pics:[P('cabin','The cabin'),P('lockbox','The locked box'),P('treasure','Treasure')],
  treasure:['lincoln','meili','duncan'],fights:[['raccoons','Only on a 3rd wrong try at the lockbox']],
- exits:[{to:'woods',label:'Into the woods'},{to:'cabinA',label:'The town road'},{to:'cabinB1',label:'The dark pines'}],
+ exits:[{to:'woods',label:'Into the woods'},{to:'cabinA',label:'The town road',nameless:1},{to:'cabinB1',label:'The dark pines'}],
  dm:{say:'You reach Garvey\'s cabin. The door is open and the place is a mess. Chairs are tipped over, a big bookshelf is lying on the floor, and upstairs something has scratched the balcony rail. On the kitchen table there\'s a locked box with three dials, and next to it, Garvey\'s journal.',
   steps:['Let them search. Every kid who searches finds something.','They MUST read the journal: "Garvey drags his tail when he\'s sad" and "Garvey won\'t go near ice since he slipped last winter." Both lines matter at the Snowy Trail.','Snack (dino crackers) in the kitchen. His favorite toy is upstairs on his bed. Remind them once: Garvey will be cold, hungry and scared.','Open the lockbox (2-7-3). Inside is the map scrap pointing into the woods.'],
   jobs:['STRONG: lift the toppled bookshelf. Under it: the 2nd food bowl (bowl dial = 2) and the Shadow Cat, hiding.','QUICK: climb to the upstairs balcony. The rail has 3 scratches (paw dial = 3) and the Moon Owl is perched on it.','SMART: read the journal, and notice the wall clock stopped at 7 (clock dial = 7). The Bow of Artemis hangs right under the clock.'],
