@@ -87,7 +87,7 @@ function mapSVG(ws,opt){const dm=!!opt.dm,seen=ws.seen||{},here=BY[ws.party]||BY
     const hid=!seen[p.id],dmk=dm?(p.kind==='wrong'?(p.stop?' stopk':' wrongk'):' rightk'):'';
     if(p.num)mk+=`<g class="mk${hid?' hid':''}${dmk}" data-id="${p.id}"><circle cx="${p.x}" cy="${p.y}" r="19" fill="url(#mk)" stroke="#fff" stroke-width="3"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle" class="num">${p.num}</text></g>`;
     else mk+=`<g class="mk${hid?' hid':''}${dmk}" data-id="${p.id}"><circle cx="${p.x}" cy="${p.y}" r="10" fill="${dm&&p.kind==='wrong'?(p.stop?'#b0122a':'#a0601a'):'#5a4a32'}" stroke="#fff" stroke-width="3"/></g>`;
-    if(opt.labels!==false){const ly=p.y+(p.num?42:30);lab+=`<text x="${p.x}" y="${ly}" text-anchor="middle" class="lab${p.num?' big':''}${hid?' hid':''}" data-id="${p.id}">${esc(p.name)}</text>`;
+    if(opt.labels!==false&&!(opt.signs&&p.id===here.id)){const ly=p.y+(p.num?42:30);lab+=`<text x="${p.x}" y="${ly}" text-anchor="middle" class="lab${p.num?' big':''}${hid?' hid':''}" data-id="${p.id}">${esc(p.name)}</text>`;
       if(dm&&p.kind==='wrong')lab+=`<text x="${p.x}" y="${ly+18}" text-anchor="middle" class="dmtag">${p.stop?'HARD STOP':`wrong ${p.step}/${p.of}`}</text>`}}
   // exit signs on the local map
   let signs='';if(opt.signs)for(const e of exitsOf(here)){const B=e.dest;if(!B||!onMap(B)||e.back||seen[B.id])continue;const[x,y]=midOf(here,B,.5);
