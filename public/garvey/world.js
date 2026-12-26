@@ -97,15 +97,15 @@ function mapSVG(ws,opt){const dm=!!opt.dm,seen=ws.seen||{},here=BY[ws.party]||BY
   const party=`<g class="party" transform="translate(${here.x} ${here.y-(here.num?22:13)})"><path d="M0 0C-14-14-22-26-22-36a22 22 0 0 1 44 0c0 10-8 22-22 36z" fill="#ff7a1a" stroke="#fff" stroke-width="3"/><circle cy="-36" r="9" fill="#fff"/></g>`;
   return`<svg class="wmap" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"${opt.signs?' aria-hidden="true"':' role="group" aria-label="World map"'}>${DEFS}
 <mask id="fm${opt.uid||''}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g filter="url(#soft)">${mask}</g></mask>
-${terrain()}<g>${tr}</g><g>${mk}</g><g>${lab}</g>${signs}${party}
-<rect width="${W}" height="${H}" fill="#1a1f2e" mask="url(#fm${opt.uid||''})" opacity="${dm?.42:1}" class="fog"/>
+${terrain()}<g>${tr}</g><g>${mk}</g><g>${lab}</g>
+<rect width="${W}" height="${H}" fill="#1a1f2e" mask="url(#fm${opt.uid||''})" opacity="${dm?.42:1}" class="fog"/>${signs}${party}
 ${dm?'':''}</svg>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function localView(p,aspect){const pts=[[p.x,p.y]];for(const e of exitsOf(p))if(e.dest&&onMap(e.dest))pts.push(midOf(p,e.dest,.6));
   let x0=Math.min(...pts.map(q=>q[0]))-130,x1=Math.max(...pts.map(q=>q[0]))+130,y0=Math.min(...pts.map(q=>q[1]))-110,y1=Math.max(...pts.map(q=>q[1]))+110;
   let w=Math.max(480,x1-x0),h=Math.max(330,y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2,a=aspect||1.4;
   if(w/h<a)w=h*a;else h=w/a;if(w>W){w=W;h=w/a}if(h>H){h=H;w=h*a}
-  const x=Math.max(0,Math.min(W-w,cx-w/2)),y=Math.max(0,Math.min(H-h,cy-h/2));return[x,y,w,h].map(v=>+v.toFixed(1))}
+  const x=cx-w/2,y=cy-h/2;return[x,y,w,h].map(v=>+v.toFixed(1))}
 
 // ---------- pictures ----------
 const ART={title:'r01',meet:'meet',cabin:'r03',lockbox:'r04',woods:'r07',footprint:'r08',stream:'r09',bridge:'r11',crabs:'r13',campfire:'r15',
