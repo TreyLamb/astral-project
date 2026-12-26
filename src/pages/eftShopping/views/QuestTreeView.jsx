@@ -12,8 +12,10 @@ import { useEft } from '../eftContext';
 import { buildQuestIndex } from '../eftQuestLogic';
 import {
   buildQuestTree, questStatuses, tickQuest, untickQuest, searchTreeQuests, layoutQuestLanes, routesOf,
-  lockReasons, counterCount, prerequisitesOf, TRADER_ORDER, NODE_W, NODE_H, LANE_LABEL_W,
+  lockReasons, counterCount, prerequisitesOf, fillFromActive, TRADER_ORDER, NODE_W, NODE_H, LANE_LABEL_W,
 } from '../eftQuestTree';
+import { readQuestNames } from '../map/eftQuestLayer';
+import { readScreenshotLines, imagesFrom } from '../map/questScreenshot';
 import { Seg } from '../EftBits';
 import { QuestDetail } from './QuestLookup';
 
@@ -80,6 +82,68 @@ function QuestNode({ node, status, selected, onToggle, onOpen, movedRef, reasons
         </span>
       </label>
       <button type="button" className="eft-qt-info" onClick={() => onOpen(q.id)} aria-label={`${q.name} details`} title="Quest details">?</button>
+    </div>
+  );
+}
+
+// Fill from screenshots of the in-game quest list (Trey, 2026-12-22), the /EFTsh/map reader turned to the tree: each
+// paste adds to the list, a misread name comes off with ×, and nothing is ticked until "Fill the tree".
+function ShotFill({ shot, plan, names, onImages, onRemove, onFill, onClear }) {
+  const fileRef = useRef(null);
+  const [dragging, setDragging] = useState(false);
+  const steps = [
+    plan.added.length ? `tick ${plural(plan.added.length, 'earlier quest')}` : '',
+    plan.raiseLevel ? `set your level to ${plan.raiseLevel}` : '',
+    ...Object.entries(plan.raiseLoyalty).map(([t, ll]) => `${t} to LL${ll}`),
+    plan.started.length ? `ask about ${plural(plan.started.length, 'quest')} that only had to be started` : '',
+  ].filter(Boolean);
+  const ticked = plan.alreadyDone.length
+    ? ` ${plural(plan.alreadyDone.length, 'quest')} on your list ${plan.alreadyDone.length === 1 ? 'is' : 'are'} ticked done; untick if still running.` : '';
+  return (
+    <div className="eft-qt-shot">
+      <div
+        className={`eft-qt-shot-drop${dragging ? ' eft-is-on' : ''}`}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => { e.preventDefault(); setDragging(false); const f = imagesFrom(e.dataTransfer); if (f.length) onImages(f); }}
+      >
+        {shot.reading ? (
+          <span className="eft-qt-shot-status">{shot.label}{shot.progress ? ` ${Math.round(shot.progress * 100)}%` : ''}</span>
+        ) : (
+          <>
+            <span>Screenshot your quest list in game, then press <b>Ctrl+V</b>, drop the screenshots here, or choose them. Each one adds to the list.</span>
+            <button type="button" className="eft-btn eft-btn-sm" onClick={() => fileRef.current?.click()}>Choose images</button>
+          </>
+        )}
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+          onChange={(e) => { const f = [...(e.target.files || [])]; e.target.value = ''; if (f.length) onImages(f); }}
+        />
+      </div>
+      {shot.message ? <div className={`eft-qt-shot-msg${shot.error ? ' eft-is-bad' : ''}`}>{shot.message}</div> : null}
+      {names.length ? (
+        <>
+          <ul className="eft-qt-shot-list" aria-label="Quests on your list">
+            {names.map((n) => (
+              <li key={n.id}>
+                {n.name}
+                <button type="button" className="eft-qt-shot-x" onClick={() => onRemove(n.id)} aria-label={`Remove ${n.name}`} title="Remove a misread quest">×</button>
+              </li>
+            ))}
+          </ul>
+          <div className="eft-qt-shot-actions">
+            <button type="button" className="eft-btn eft-btn-sm" disabled={!steps.length} onClick={onFill}>Fill the tree</button>
+            <span className="eft-qt-shot-plan">
+              {steps.length ? `This will ${steps.join(', ')}. Your listed quests stay open.` : 'Nothing new to tick: the tree already has everything these quests prove.'}{ticked}
+            </span>
+            <button type="button" className="eft-btn eft-btn-sm" onClick={onClear}>Clear list</button>
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -183,7 +247,7 @@ export default function QuestTreeView() {
     let next = done;
     for (const x of extra) next = tickQuest(tree, next, x).done;
     update('questsDone', next);
-    setUndo({ prev: undo.prev, text: `${undo.text} Also ticked ${extra.map((x) => tree.byId.get(x)?.name || x).join(', ')}.` });
+    setUndo({ prev: undo.prev, ...('prevProfile' in undo ? { prevProfile: undo.prevProfile } : {}), text: `${undo.text} Also ticked ${extra.map((x) => tree.byId.get(x)?.name || x).join(', ')}.` });
   };
 
   const onDetailToggle = useCallback((idOrIds, force) => {
@@ -192,6 +256,75 @@ export default function QuestTreeView() {
     update('questsDone', next);
     setUndo({ prev: done, text: `Ticked ${plural(next.length - done.length, 'earlier quest')}.` });
   }, [toggle, done, update]);
+
+  // --- fill from screenshots -------------------------------------------------------------------------------------------
+  const [shotOpen, setShotOpen] = useState(false);
+  const [shot, setShot] = useState({});
+  const [shotIds, setShotIds] = useState([]);
+  const shotNames = useMemo(() => shotIds.map((id) => ({ id, name: tree?.byId.get(id)?.name || id })), [shotIds, tree]);
+  const shotPlan = useMemo(() => (tree ? fillFromActive(tree, done, shotIds, gates) : null), [tree, done, shotIds, gates]);
+
+  const readShots = useCallback(async (files) => {
+    if (!tree) return;
+    setShotOpen(true);
+    setShot({ reading: true, label: 'Loading the text reader…', progress: 0 });
+    try {
+      const lines = await readScreenshotLines(files, ({ status, progress, shot: n, of }) => setShot({
+        reading: true,
+        label: /recogni/i.test(status) ? `Reading screenshot ${n} of ${of}…` : 'Loading the text reader…',
+        progress,
+      }));
+      const found = readQuestNames(lines, tree.quests);
+      if (!found.length) {
+        setShot({ error: true, message: 'No quest names found. Are these screenshots of the in-game quest list?' });
+        return;
+      }
+      const add = found.map((x) => x.id).filter((id) => !shotIds.includes(id));
+      const fresh = add.length;
+      setShotIds([...shotIds, ...add]);
+      const unsure = found.filter((x) => x.couldBe)
+        .map((x) => ` Could not read which part "${x.line.trim()}" is, so I listed ${x.name}; it could be ${x.couldBe.join(' or ')}.`);
+      setShot({ message: `Read ${plural(found.length, 'quest')}${fresh < found.length ? `, ${fresh} new` : ''}. Remove any that are wrong with ×.${unsure.join('')}` });
+    } catch (err) {
+      setShot({ error: true, message: `Could not read those images (${err?.message || err}).` });
+    }
+  }, [tree, shotIds]);
+
+  useEffect(() => {
+    const onPaste = (e) => {
+      const files = imagesFrom(e.clipboardData);
+      if (!files.length) return;
+      e.preventDefault();
+      readShots(files);
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, [readShots]);
+
+  const fillTree = () => {
+    const { done: next, added, started, alreadyDone, raiseLevel, raiseLoyalty } = shotPlan;
+    const prevProfile = profile;
+    update('questsDone', next);
+    if (raiseLevel || Object.keys(raiseLoyalty).length) {
+      update('profile', (p) => {
+        const traders = { ...p?.traders };
+        for (const [t, ll] of Object.entries(raiseLoyalty)) traders[traderKey(t)] = ll;
+        return { ...p, ...(raiseLevel ? { playerLevel: raiseLevel } : {}), traders };
+      });
+    }
+    const nameOf = (x) => tree.byId.get(x)?.name || x;
+    setUndo({
+      prev: done,
+      prevProfile,
+      text: `Filled from your quest list: ticked ${plural(added.length, 'earlier quest')}`
+        + `${raiseLevel ? `, level ${raiseLevel}` : ''}${Object.entries(raiseLoyalty).map(([t, ll]) => `, ${t} LL${ll}`).join('')}.`
+        + `${alreadyDone.length ? ` ${alreadyDone.map(nameOf).join(', ')} ${alreadyDone.length === 1 ? 'is' : 'are'} on your list but ticked done; untick ${alreadyDone.length === 1 ? 'it' : 'them'} if still running.` : ''}`,
+      started,
+      startedText: started.length
+        ? `${started.map(nameOf).join(', ')} only had to be started, so ${started.length === 1 ? 'it is' : 'they are'} not ticked.`
+        : '',
+    });
+  };
 
   // --- canvas size, pan and zoom -------------------------------------------------------------------------------------
   const [availH, setAvailH] = useState(0);
@@ -396,10 +529,26 @@ export default function QuestTreeView() {
           <input type="checkbox" checked={showLocked} onChange={(e) => setPref('questTreeLocked', e.target.checked)} />
           Show locked quests
         </label>
+        <button type="button" className={`eft-btn eft-btn-sm${shotOpen ? ' eft-is-on' : ''}`} onClick={() => setShotOpen((o) => !o)}
+          title="Read screenshots of your in-game quest list and tick what those quests prove you finished">
+          Fill from screenshots
+        </button>
         <span className="eft-qt-counts">
           <b>{counts.done}</b> done · <b>{counts.open}</b> open · <b>{counts.locked}</b> locked
         </span>
       </div>
+
+      {shotOpen && shotPlan ? (
+        <ShotFill
+          shot={shot}
+          plan={shotPlan}
+          names={shotNames}
+          onImages={readShots}
+          onRemove={(id) => setShotIds((prev) => prev.filter((x) => x !== id))}
+          onFill={fillTree}
+          onClear={() => { setShotIds([]); setShot({}); }}
+        />
+      ) : null}
 
       {undo ? (
         <div className="eft-qt-undo" role="status">
@@ -409,7 +558,13 @@ export default function QuestTreeView() {
               {undo.started.length === 1 ? 'I finished it too' : 'I finished those too'}
             </button>
           ) : null}
-          <button type="button" className="eft-btn eft-btn-sm" onClick={() => { update('questsDone', undo.prev); setUndo(null); }}>Undo</button>
+          <button
+            type="button"
+            className="eft-btn eft-btn-sm"
+            onClick={() => { update('questsDone', undo.prev); if ('prevProfile' in undo) update('profile', undo.prevProfile); setUndo(null); }}
+          >
+            Undo
+          </button>
           <button type="button" className="eft-btn eft-btn-sm" onClick={() => setUndo(null)}>Dismiss</button>
         </div>
       ) : null}
