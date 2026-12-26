@@ -196,7 +196,10 @@ His requirements so far, verbatim where quoted:
   (4) **Scanner hand-off**: "Send to Sell page" in the scanner opens `/EFTsh/sell#scan=<base64url JSON>`; the page
   saves the scan, fills hideout "have" counts from rows the scanner was sure of (Undo), and lists unsure rows to
   check by eye. The found-in-raid mark reader is in the scanner (trey-ops `eft/eftscan`, its README).
-- **Queued 2026-12-18 ("later"): fill the quest tree from a quest-list screenshot.** Trey: *"a tool that reviews my
+- **2026-12-21: the Sell page skips bags, rigs and cases** (Trey's Dogtag case was offered at 158,100). They are left
+  off every list, named in one line under the summary. `storageKindOf` in `eftSellLogic.js` decides by category, names
+  only for items newer than the snapshots. Branch `claude/eft-sell-skip-containers-m0lz4j`, merged to main 2026-12-25.
+- **Built 2026-12-22 on branch `claude/project-thread-oj11d9`, merged to main 2026-12-25: "Fill from screenshots" on the Quest Tree** (several screenshots per paste or drop, × removes a misread, one "Fill the tree" with Undo; ticks finished chains, raises level and loyalty, offers started-only quests). Needs Trey's check with real screenshots on live. Was: **Queued 2026-12-18 ("later"): fill the quest tree from a quest-list screenshot.** Trey: *"a tool that reviews my
   quests screenshots and automatically updates my quest tree for me with all the quests that I would have had to have
   finished in order to be actively on those given quests."* Reuse, do not rebuild: the map's reader
   (`map/questScreenshot.js`, Tesseract.js in the browser, free, no key) and `readQuestNames` in `map/eftQuestLayer.js`

@@ -1,9 +1,12 @@
 import { describe, it, expect } from 'vitest';
 
 import snapshot from './data/questTree.json';
+import spaceSnapshot from './data/spaceSnapshot.json';
+import gearCatalog from './data/gearCatalog.json';
+import { buildSpaceIndex } from './eftSpaceLogic';
 import { buildQuestTree } from './eftQuestTree';
 import { keepCounts } from './eftKeepLists';
-import { decodeScan, questHandIns, planSale, haveCountsFromScan } from './eftSellLogic';
+import { decodeScan, questHandIns, planSale, haveCountsFromScan, storageKindOf } from './eftSellLogic';
 
 // The scanner's side of the hand-off (trey-ops/eft/eftscan) builds exactly this; keep the two in step.
 const encode = (obj) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(obj))))
@@ -143,5 +146,49 @@ describe('haveCountsFromScan', () => {
     const { next, changed } = haveCountsFromScan(scan, [...hideoutRows, { itemId: 'a2', sources: [{}] }], { a: 1 });
     expect(next).toEqual({ a: 3, f: 1 });
     expect(changed).toEqual([{ itemId: 'a', from: 1, to: 3 }, { itemId: 'f', from: 0, to: 1 }]);
+  });
+});
+
+describe('storageKindOf: bags, rigs and cases never go on the sell list', () => {
+  const kindOf = storageKindOf(buildSpaceIndex(spaceSnapshot).containers, gearCatalog.items);
+
+  it('decides by category on the real data', () => {
+    expect(kindOf('5c093e3486f77430cb02e593')).toBe('case'); // Dogtag case, offered at 158,100 on 2026-12-21
+    expect(kindOf('56e33634d2720bd8058b456b')).toBe('bag'); // Duffle bag (a backpack)
+    expect(kindOf('544a5caa4bdc2d1a388b4568')).toBe('rig'); // Crye AVS plate carrier, a rig with pockets
+    expect(kindOf('5857a8bc2459772bad15db29')).toBe('case'); // Secure container Gamma (gearCatalog only)
+    expect(kindOf('5733279d245977289b77ec24')).toBe(null); // Car battery
+  });
+
+  it('an item newer than both snapshots falls back to its name', () => {
+    expect(kindOf('68948b118c57a8a52301d7ae', '6B45 armored rig (Assault, EMR)')).toBe('rig');
+    expect(kindOf('6a997ccf7343f4360100abe6', 'Item case')).toBe('case');
+    expect(kindOf('6937ecc3dbdccab44605fcf0', 'Twitch rare dogtag case')).toBe('case');
+    expect(kindOf('x', 'Mystery Ranch Terraplane backpack')).toBe('bag');
+  });
+
+  it('a name with "case" or "rig" in it is not enough', () => {
+    expect(kindOf('6489c8dba53c8c047c3dc36d', 'Sealed weapon case')).toBe(null);
+    expect(kindOf('671a406a6d315b526708f103', 'Stolen weapon case')).toBe(null);
+    expect(kindOf('67f924b1b07831a6ef0ce317', 'Unusual leather rig poster')).toBe(null);
+    expect(kindOf('x')).toBe(null);
+  });
+
+  it('planSale leaves them out entirely, even when the scanner was unsure', () => {
+    const plan = planSale({
+      stash: [
+        { itemId: '5c093e3486f77430cb02e593', count: 1, fir: null, sure: true },
+        { itemId: '56e33634d2720bd8058b456b', count: 2, fir: 0, sure: false },
+        { itemId: 'a', count: 1, fir: null, sure: true },
+      ],
+      priceOf: () => ({ avg24hPrice: 158100, bestTraderSell: { price: 50000, vendor: 'Therapist' } }),
+      nameOf: (id) => ({ '5c093e3486f77430cb02e593': 'Dogtag case', '56e33634d2720bd8058b456b': 'Duffle bag' })[id] || id,
+      storageKind: kindOf,
+    });
+    expect(plan.sell.map((r) => r.itemId)).toEqual(['a']);
+    expect(plan.keep).toEqual([]);
+    expect(plan.unsure).toEqual([]);
+    expect(plan.skipped.map((r) => [r.name, r.kind])).toEqual([['Dogtag case', 'case'], ['Duffle bag', 'bag']]);
+    expect(plan.total).toBe(158100);
   });
 });

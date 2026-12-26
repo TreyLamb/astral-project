@@ -241,12 +241,11 @@ It finds his exact loop without being told about it, and there is a test asserti
   real inventory item does. That cut is exact, not a threshold, and leaves
   4,137. The printed count is the canary.
 - (2026-12-18) **Quest tree `/EFTsh/quests`** (`eftQuestTree.js`, `views/QuestTreeView.jsx`, `npm run eft:questtree`):
-  quests, links, loyalty and items given at the start come from tarkov.dev's static json plus the **TarkovTracker data
-  overlay** (code MIT, data CC BY-NC 4.0), which names the quests behind each "N of trader T's loyalty-level-L quests"
-  counter. (Rewritten 2026-12-18) **Never take unlock links from a game file older than patch 1.1.0** (SP-Tushonka's
-  `quests.json` made Fuel Crisis tick Big Sale and Huntsman Path tick Tarkov Shooter Part 3). A counter is shown as
-  "have/need" and never ticks a named quest; an "active" link is offered ("I finished it too"), never ticked. Tested in
-  `eftQuestTree.test.js` (both of Trey's cases, every quest reachable). Ticks are the shared `questsDone`.
+  data is tarkov.dev's static json plus the **TarkovTracker overlay** (code MIT, data CC BY-NC 4.0, names each counter's
+  quests). **Never take unlock links from a game file older than patch 1.1.0** (story in `LESSONS.md`). A counter shows
+  "have/need" and never ticks a named quest; an "active" link is offered ("I finished it too"), never ticked. Ticks are
+  the shared `questsDone`. (2026-12-22) **"Fill from screenshots"** reuses the map's reader (`map/questScreenshot.js`,
+  `readQuestNames` against the tree's own quests) and `fillFromActive`: listed quests stay open, level/loyalty only rise.
 - (2026-12-18) **The bag scanner lives in the private trey-ops repo, `trey-ops/eft/eftscan`**, never back in this public
   repo (Trey: *"yes move it to trey-ops"*). It still reads this folder's item, price and ammo data and writes
   `data/itemNicknames.json`; its `astral.py` finds this repo as trey-ops' sibling folder (or `ASTRAL_DIR`).
@@ -256,4 +255,6 @@ It finds his exact loop without being told about it, and there is a test asserti
   found-in-raid need takes only found-in-raid copies; other copies are valued at a trader (the flea needs found in
   raid). The scanner sends `#scan=<base64url JSON>` (`decodeScan`; built by trey-ops `eft/eftscan`: change both or
   neither). Only rows the scanner was sure of are sold or fill hideout "have" counts. Tests: `eftSellLogic.test.js`.
+  (2026-12-21) **Bags, rigs and cases are never on the sell list** (a Dogtag case was offered at 158,100): decided by
+  category (`storageKindOf`: spaceSnapshot.json's BSG class, then gearCatalog.json), name only for items newer than both.
 - (2026-12-17) **The `/EFTsh/list` hideout list has exactly three columns, Total, Level 2, Level 3**: an item only level 2 or only level 3 wants goes in that column, everything else (several levels, level 1, level 4+) is summed under Total (`levelSections`, tested from a fresh save). A row is picture, name, need, have; hovering the picture or name shows "Station - lvlX" lines. **Check any EFT page against a save with unbuilt stations, never a fresh browser's defaults** (that hid a Level 1 column; `LESSONS.md`).

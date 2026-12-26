@@ -11,7 +11,9 @@ import { buildCraftIndex } from '../eftCraftGraph';
 import { buildQuestTree } from '../eftQuestTree';
 import { pendingLevels, buildShoppingList } from '../eftHideoutLogic';
 import { keepCounts, resolveCraft, resolveBarter } from '../eftKeepLists';
-import { decodeScan, questHandIns, planSale, haveCountsFromScan } from '../eftSellLogic';
+import { decodeScan, questHandIns, planSale, haveCountsFromScan, storageKindOf } from '../eftSellLogic';
+import { loadSpaceIndex } from '../eftSpaceLogic';
+import gearCatalog from '../data/gearCatalog.json';
 import barterSnapshot from '../data/barterSnapshot.json';
 import itemNames from '../data/itemNames.json';
 
@@ -68,6 +70,14 @@ export default function SellView() {
     return () => { live = false; };
   }, []);
 
+  // Bags, rigs and cases are told apart by category, so the list waits for the category data.
+  const [storageKind, setStorageKind] = useState(null);
+  useEffect(() => {
+    let live = true;
+    loadSpaceIndex().then((space) => { if (live) setStorageKind(() => storageKindOf(space.containers, gearCatalog.items)); });
+    return () => { live = false; };
+  }, []);
+
   const collector = prefs.sellCollector !== false;
   const lightkeeper = prefs.sellLightkeeper !== false;
   const questRows = useMemo(() => {
@@ -98,9 +108,9 @@ export default function SellView() {
   }, [arrival, stations.length, hideoutRows, inventory, update]);
 
   const nameOf = (id) => items[id]?.name || NAMES.get(id) || id;
-  const plan = useMemo(() => (stash ? planSale({
-    stash: stash.rows, hideoutRows, questRows, keeps, priceOf, nameOf: (id) => items[id]?.name || NAMES.get(id) || id,
-  }) : null), [stash, hideoutRows, questRows, keeps, priceOf, items]);
+  const plan = useMemo(() => (stash && storageKind ? planSale({
+    stash: stash.rows, hideoutRows, questRows, keeps, priceOf, nameOf: (id) => items[id]?.name || NAMES.get(id) || id, storageKind,
+  }) : null), [stash, hideoutRows, questRows, keeps, priceOf, items, storageKind]);
 
   const undoFill = () => {
     update('inventory', stash.haveFill.prev);
@@ -131,6 +141,8 @@ export default function SellView() {
     );
   }
 
+  if (!plan) return <Panel title="Sell" help={help}><div className="eft-empty">Loading…</div></Panel>;
+
   const fill = stash.haveFill;
   const when = stash.at ? new Date(stash.at).toLocaleString() : 'unknown time';
 
@@ -159,6 +171,9 @@ export default function SellView() {
           {plan.unsure.length ? `, ${plan.unsure.length} the scanner was not sure of` : ''}.
           {snapshot ? '' : ' Loading quests…'}
         </p>
+        {plan.skipped.length ? (
+          <p className="eft-sell-meta">Left out, since bags, rigs and cases are never sold: {plan.skipped.map((r) => r.name).join(', ')}.</p>
+        ) : null}
         {stash.mode !== gameMode ? (
           <div className="eft-banner">
             This scan used {MODE_LABEL[stash.mode]} prices and the page is on {MODE_LABEL[gameMode]}.{' '}
