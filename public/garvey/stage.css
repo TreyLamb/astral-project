@@ -59,7 +59,7 @@
 @media (prefers-reduced-motion:reduce){.stage .pane{transition:none}.stage .clue,.stage .clue i,.stage .need.met i{animation:none}}
 
 .stage .battle .turntop{position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#1d150c;border-bottom:3px solid #d9b45a;font-size:clamp(16px,2cqw,30px);font-weight:700}
-.stage .battle.fighting .turntop{height:var(--top,clamp(48px,6cqh,72px))}.stage .battle.fighting iframe{top:var(--top,clamp(48px,6cqh,72px));height:auto;bottom:0}
+.stage .battle{--top:clamp(48px,6cqh,72px)}.stage .battle.fighting .turntop{height:var(--top)}.stage .battle.fighting iframe{top:var(--top);height:calc(100% - var(--top))}
 .stage .tround{opacity:.7;font-weight:600}.stage .twho{color:#ffd98a}
 .stage .tcd{background:#3a2a1a;border-radius:10px;padding:2px 12px}.stage .tcd.rdy{background:#2f8a3a;animation:tpulse 1.4s ease-in-out infinite}@keyframes tpulse{50%{box-shadow:0 0 0 6px rgba(80,220,110,.35)}}
 @media (prefers-reduced-motion:reduce){.stage .tcd.rdy{animation:none}}
