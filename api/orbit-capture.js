@@ -10,6 +10,7 @@
 // api/_lib/auth.js and CLAUDE.md's "Backend / serverless functions" section.
 import { requireSecret } from './_lib/auth.js';
 import { adminDb } from './_lib/firebaseAdmin.js';
+import { newVideoItem } from './_lib/videoQueue.js';
 
 function newId() {
   return `i_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
@@ -31,6 +32,8 @@ function newInboxItem(rawText, now) {
 
 // Body can be { text: "..." }, { items: ["...", "..."] }, or a raw JSON
 // array of strings — whatever shape is easiest for a given Shortcut to send.
+// Adding "queue": "video" sends shared video links to users/{uid}/video_queue
+// for the PC transcriber (see api/video-queue.js) instead of Orbit's inbox.
 function extractStrings(body) {
   if (Array.isArray(body)) return body;
   if (body && typeof body === 'object') {
@@ -64,18 +67,20 @@ export default async function handler(req, res) {
     return;
   }
 
+  const queue = req.body && !Array.isArray(req.body) && req.body.queue === 'video' ? 'video' : 'inbox';
   const now = Date.now();
   let captured = 0;
   const errors = [];
   for (const rawText of strings) {
-    const item = newInboxItem(rawText, now);
+    const item = queue === 'video' ? newVideoItem(rawText, now) : newInboxItem(rawText, now);
+    const path = queue === 'video' ? `users/${uid}/video_queue/${item.id}` : `users/${uid}/orbit_inbox/${item.id}`;
     try {
-      await db.doc(`users/${uid}/orbit_inbox/${item.id}`).set(item);
+      await db.doc(path).set(item);
       captured++;
     } catch (e) {
       errors.push(e.message);
     }
   }
 
-  res.status(200).json({ captured, total: strings.length, errors });
+  res.status(200).json({ queue, captured, total: strings.length, errors });
 }

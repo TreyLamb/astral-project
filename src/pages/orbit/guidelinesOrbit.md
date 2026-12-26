@@ -51,7 +51,8 @@ that can't run in this Vite SPA; it's superseded here).
   screens under `views/`, one shared `TaskRow` (expand-in-place `TaskEditor`), scoped `Orbit.css`.
 - **Housekeeping-on-open** (once/day, replaces server cron): unpin stale pins, purge discarded inbox items past
   retention, generate recurring-task instances, reset trackers, auto-generate the Monday weekly review.
-- **Serverless (`api/`):** `orbit-capture` (iOS Shortcut/share-sheet → inbox, bearer-secret auth) and `orbit-ai-triage`
+- **Serverless (`api/`):** `orbit-capture` (iOS Shortcut/share-sheet → inbox, bearer-secret auth; with `"queue":"video"` it
+  writes `users/{uid}/video_queue` instead, which the PC transcriber reads and updates through `video-queue`) and `orbit-ai-triage`
   (browser button, Firebase-ID-token auth) using a free AI provider rotation (`_lib/aiProviders.js`: Groq → GitHub
   Models → Gemini).
 
