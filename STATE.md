@@ -10,13 +10,11 @@
 - Done: phase 0 guardrails; 6 AFROTC PDFs linked to their source copies; folder renames to camelCase; routes renamed
   (`/code-trials`, `/planning-sheet`, `/POGO-RAIDS`); TKB Subjects are now Decks; Lexicon merged into Vocab Vault;
   shared code in `src/shared/`, `src/lib/`, `tests/`; every CLAUDE.md and SKILL.md under 200 lines.
-- Next: move the calendar out of MyFitnessTracker (waits on one design answer), `src/data/` into page folders,
-  scripts renamed, then phase 1 (lazy-loaded routes).
+- Also done: `src/data/` moved into page folders, 61 scripts renamed. Next: phase 1 (lazy-loaded routes).
 
 ## Questions waiting on Trey
 - AFROTC PDFs: 6 files (39.9M) wait for Firebase Storage, which needs the Firebase project on the Blaze plan. Then
   `npm run afrotc:pdfs-upload -- --go`.
-- The calendar move: what `/MFT` and the phone home-screen icon open to once the calendar has its own page.
 - `.vercelignore` made the Vercel preview fail; it needs the Vercel build log before it comes back.
 
 ## Baseline before #4 (2026-12-25, `vite build`)
@@ -25,6 +23,8 @@
 - `npm run lint:unused`: 13 unused files, 179 unused exports.
 
 ## Back burner
+- Moving the calendar out of MyFitnessTracker. Trey, 2026-12-26: "its a workout calendar not an everything calendar",
+  and the move is a big change for no reason right now. MFT stays as it is.
 - Move the remaining quiz screens onto the shared runner (with project #2, the look).
 
 ## Change log
