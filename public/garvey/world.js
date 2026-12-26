@@ -102,7 +102,7 @@ ${terrain()}<g>${tr}</g><g>${mk}</g><g>${lab}</g>
 ${dm?'':''}</svg>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function localView(p,aspect){const pts=[[p.x,p.y]];for(const e of exitsOf(p))if(e.dest&&onMap(e.dest))pts.push(midOf(p,e.dest,.6));
-  let x0=Math.min(...pts.map(q=>q[0]))-130,x1=Math.max(...pts.map(q=>q[0]))+130,y0=Math.min(...pts.map(q=>q[1]))-110,y1=Math.max(...pts.map(q=>q[1]))+110;
+  let x0=Math.min(...pts.map(q=>q[0]))-250,x1=Math.max(...pts.map(q=>q[0]))+250,y0=Math.min(...pts.map(q=>q[1]))-110,y1=Math.max(...pts.map(q=>q[1]))+110;
   let w=Math.max(480,x1-x0),h=Math.max(330,y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2,a=aspect||1.4;
   if(w/h<a)w=h*a;else h=w/a;if(w>W){w=W;h=w/a}if(h>H){h=H;w=h*a}
   const x=cx-w/2,y=cy-h/2;return[x,y,w,h].map(v=>+v.toFixed(1))}
