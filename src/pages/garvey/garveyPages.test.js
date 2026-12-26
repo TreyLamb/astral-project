@@ -210,3 +210,17 @@ describe('game content', () => {
     }
   });
 });
+
+describe("Owl's Eye", () => {
+  it('shows three states: full, hurt, below half', () => {
+    const lvl = new Function(`${dm.match(/const lvl=m=>[^\n]*;/)[0]} return lvl;`)();
+    expect(lvl({ hp: 20, max: 20 })).toBe('full');
+    expect(lvl({ hp: 11, max: 20 })).toBe('hurt');
+    expect(lvl({ hp: 10, max: 20 })).toBe('low');
+    expect(lvl({ hp: 0, max: 20 })).toBe('beaten');
+    for (const k of ['full', 'hurt', 'low']) expect(mapScript).toMatch(new RegExp(`\\b${k}:\\['`));
+  });
+  it('keeps the swoop', () => {
+    expect(dm).toMatch(/Owl makes a monster miss/);
+  });
+});
