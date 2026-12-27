@@ -261,3 +261,26 @@ describe('player screen borders', () => {
     expect(map).toMatch(/html\.embed #turnbar\{display:none/);
   });
 });
+
+describe('DM view reaches everything', () => {
+  const window = {};
+  new Function('window', read('brief.js'))(window);
+  const B = window.GARVEY_BRIEF;
+  it('has the whole DM brief, stop by stop, with every monster', () => {
+    const t = B.sections.map((s) => s.t).join(' | ');
+    for (const k of ['Opening', 'The heroes', 'Stop 1', 'Stop 2', 'Stop 3', 'Stop 4', 'Stop 5', 'Finale', 'Stop 6', 'The Wrong Path']) expect(t).toContain(k);
+    expect(B.monsters.length).toBeGreaterThanOrEqual(15);
+    expect(t).not.toMatch(/Screen setup/);
+    expect(B.sections.map((s) => s.h).join('')).not.toMatch(/<script|<img|onerror/i);
+  });
+  it('has Brief, Kids and Monsters tabs and opens a sheet for any kid or monster', () => {
+    expect(dmView).toMatch(/\['brief','Brief'\],\['kids','Kids'\],\['mons','Monsters'\]/);
+    expect(dmView).toMatch(/kid:x=>openSheet/);
+    expect(dmView).toMatch(/mon:x=>openSheet/);
+    expect(read('world.js')).toMatch(/data-a="kid"/);
+    expect(dm).toMatch(/window\.GarveyDM=\{data:/);
+  });
+  it('the player view loads none of it', () => {
+    expect(play).not.toMatch(/brief\.js/);
+  });
+});

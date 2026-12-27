@@ -48,6 +48,14 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 .stage .mk.hid circle{stroke-dasharray:4 3}
 .stage .mk.stopk circle{stroke:#ff9a9a}
 #stage .tcard.dmt{outline:2px dashed #ffb340;outline-offset:3px}
+.bnav button{font-size:12px;min-height:30px;padding:3px 8px}.bnav button.bhere{box-shadow:inset 0 -3px 0 var(--good)}
+.brief p{margin:6px 0}.brief .bul{margin:2px 0 2px 12px}.brief h4{font:600 15px Fredoka,sans-serif;margin:12px 0 4px}.brief .bs,.brief .bsub,.brief .bc{font-size:13px;color:var(--mute)}
+.brief .say{font-style:italic}.brief table.bt{margin:8px 0}.brief table.bt th{background:#24443a}.brief .fix{background:#3a3010;border-left:4px solid #ffd98a;border-radius:10px;padding:8px 12px;margin:8px 0}
+#sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:grid;place-items:center}
+#sheet .sh{position:relative;width:min(560px,92vw);max-height:88vh;overflow:auto;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#sheet .x{position:absolute;right:10px;top:10px;min-height:32px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:10px 0}.kgrid div{background:var(--soft);border-radius:10px;padding:6px;text-align:center}.kgrid b{display:block;font:700 22px Fredoka,sans-serif}.kgrid span{font-size:12px;color:var(--mute)}
+#stage .rtop b[data-a]{text-decoration:underline dotted;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#15302a;border:2px solid var(--acc);border-radius:12px;padding:8px 14px;z-index:30}
 </style></head><body>
 <header id="top"><h1>Garvey · DM</h1>
@@ -58,12 +66,15 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 <aside id="panel"><nav id="ptabs"></nav>
 <section class="ptab" id="t-notes"></section>
 <section class="ptab" id="t-fight"><iframe id="helper" title="Fight tracker" src="../helper/index.html?embed=1"></iframe></section>
+<section class="ptab" id="t-brief"></section>
+<section class="ptab" id="t-kids"></section>
+<section class="ptab" id="t-mons"></section>
 <section class="ptab" id="t-places"></section>
 <section class="ptab" id="t-clues"></section>
 <section class="ptab" id="t-game"></section>
 </aside></div>
-<div id="pop" hidden></div><div class="toast" id="toast" hidden></div>
-<script src="../game.js"></script><script src="../world.js"></script><script src="../stage.js"></script>
+<div id="pop" hidden></div><div id="sheet" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shh"><button class="x" data-a="shut" aria-label="Close">✕</button><div id="shb"></div></div></div><div class="toast" id="toast" hidden></div>
+<script src="../game.js"></script><script src="../brief.js"></script><script src="../world.js"></script><script src="../stage.js"></script>
 <script>
 {
 const Wd=GarveyWorld,G=GARVEY,BY=G.byId,esc=Wd.esc,$=id=>document.getElementById(id);
@@ -118,6 +129,7 @@ function notesHTML(){const p=BY[ws.place]||BY.intro,d=p.dm||{},pi=(ws.pic||{})[p
   const ex=Wd.exitsOf(p);if(ex.length)h+=`<h3>Paths from here</h3>${ex.map(e=>`<div class="exit"><span><b>${esc(e.label)}</b> <span class="k">${esc(exitTag(e))}</span></span><button class="go" data-a="go" data-x="${e.to}">Go</button></div>`).join('')}`;
   if(p.id==='intro')h+=`<h3>Start</h3><div class="exit"><span><b>Garvey's Cabin</b> <span class="k">the first stop</span></span><button class="go" data-a="go" data-x="cabin">Go</button></div>`;
   if(d.notes)h+=`<details><summary>What changed from the old brief</summary>${li(d.notes)}</details>`;
+  const bs=briefFor(p);if(bs>=0)h+=`<p style="margin-top:14px"><button data-a="bopen" data-x="${bs}">Read this stop in the full brief</button></p>`;
   return h}
 
 // ---------- places list ----------
@@ -136,6 +148,52 @@ function gameHTML(){const g=G.game,i=BY.intro.dm;
   <h3>Start over</h3><p class="mute small">The fight tracker keeps its own rolls and has its own reset on its Setup tab.</p><button data-a="wreset">${armed==='wreset'?'Tap again to reset the map':'Reset the map'}</button><p class="mute small">Clears the fog, the party, the tally, the clues, Garvey's needs, the rail marks and every treasure found. Undo brings it back.</p>`;
   return h}
 let armed=null;
+// ---------- the full DM brief, every kid's stats and every monster's stats ----------
+const BR=window.GARVEY_BRIEF||{sections:[],monsters:[]};
+const BMAP={intro:'0 · Opening',cabin:'Stop 1',woods:'Travel · The woods',bridge:'Stop 2',hill:'Travel · Up the mountain',snowy:'Stop 3',hollow:'Fight 1',door:'Stop 4',cave:'Stop 5 · The Echo Cave',gate:'Finale · The Cave King',home:'Stop 6'};
+function briefFor(p){const r=Wd.root(p),key=p.kind==='wrong'?(r.id==='snowy'?'Snowy Trail detours':'The Wrong Path'):BMAP[p.id];return key?BR.sections.findIndex(x=>x.t.startsWith(key)):-1}
+let bsel=null;
+function briefHTML(){const here=briefFor(BY[ws.place]||BY.intro),i=bsel==null?Math.max(0,here):bsel,sec=BR.sections[i];if(!sec)return'<p class="mute">The brief did not load.</p>';
+  return`<h2>DM brief</h2><p class="mute small">Everything from the printed DM brief, stop by stop. Yellow boxes mark where the game changed it.</p>
+  <div class="row bnav">${BR.sections.map((x,j)=>`<button class="${j===i?'on':''}${j===here?' bhere':''}" data-a="bsec" data-x="${j}" style="border-left:5px solid ${x.c}">${esc(x.t)}</button>`).join('')}</div>
+  <div class="brief"><h3 style="color:${sec.c}">${esc(sec.t)}${i===here?' <span class="badge right">where they are</span>':''}</h3>${sec.h}</div>
+  <div class="row" style="margin-top:12px">${i>0?`<button data-a="bsec" data-x="${i-1}">◀ ${esc(BR.sections[i-1].t)}</button>`:''}${i<BR.sections.length-1?`<button data-a="bsec" data-x="${i+1}">${esc(BR.sections[i+1].t)} ▶</button>`:''}</div>`}
+const kdata=()=>{const h=helper();return h&&h.data?h.data():null};
+const shake=v=>v>=5?'3+':v>=3?'4+':'5+';
+function kidCard(id){const D=kdata();if(!D)return'<p class="mute">The fight tracker is still loading.</p>';const k=D.kids.find(x=>x.id===id);if(!k)return'';
+  const it=G.items[id],on=found(id),kv=(ws.kid||{})[id]||{},f=sh&&sh.fight,cd=f&&f.cd&&f.cd[id],b=D.kids.find(x=>x.id===k.buddy),six=D.stats.filter((n,i)=>k.s[i]===6),allr=k.s.every(v=>v>=3);
+  return`<h2 id="shh">${esc(k.name)} <span class="mute" style="font-weight:500">· ${esc(k.hero)}</span></h2>
+  <div class="kgrid"><div><b>${k.hp}/${k.max}</b><span>HP</span></div>${D.stats.map((n,i)=>`<div><b>${k.s[i]}</b><span>${n}</span></div>`).join('')}<div><b>${k.move}</b><span>Move (tiles)</span></div><div><b>${k.init||'?'}</b><span>Initiative</span></div></div>
+  <p><b>Role:</b> ${esc(k.role)}. ${esc(D.role[k.role])} ${esc(D.can[k.role])}</p>
+  <p><b>Buddy:</b> ${esc(b?b.name:'')}</p>
+  ${six.length||allr||D.perk[id]?`<p><b>Perks:</b> ${[...six.map(n=>`One free ${n} job per stop, no roll.`),allr?'All-rounder: reroll one die each fight, and on puzzles too.':''].filter(Boolean).join(' ')}</p>`:''}
+  <p><b>Shake off a monster's effect:</b> ${D.stats.map((n,i)=>`${n} ${shake(k.s[i])}`).join(', ')}.</p>
+  ${k.fx?`<p><b>Right now:</b> ${esc(D.fx[k.fx.type].n)} (${esc(D.fx[k.fx.type].d)})</p>`:''}
+  <h3>Treasure: ${esc(it.name)} ${on?'<span class="badge right">found</span>':'<span class="badge">not found yet</span>'}</h3>
+  <p class="small mute">${esc(it.hear)}. Found at ${esc((BY[it.at]||{}).name||it.at)}.</p>
+  <p><b>In a fight:</b> ${esc(it.fight)}</p><p><b>On the trail:</b> ${esc(it.trail)}</p>
+  ${on?`<p><b>This fight:</b> ${kv.used?'used':'not used yet'}</p>`:''}
+  <p><b>Trail power:</b> ${kv.known?(kv.at?'last used '+new Date(kv.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'found, not used yet'):'not found out yet (??? on the players\' screen)'}</p>
+  ${cd&&cd.length?`<p><b>Countdowns:</b> ${cd.map(x=>x.left?`${x.left} ${x.unit}${x.left>1?'s':''} until ${esc(x.n)}`:`${esc(x.n)} ready`).join(' · ')}</p>`:''}
+  <div class="row"><button data-a="tab" data-x="fight">Open the fight tracker</button></div>`}
+function kidsHTML(){const D=kdata();if(!D)return'<p class="mute">The fight tracker is still loading.</p>';
+  return`<h2>Kids</h2><p class="mute small">Tap a kid here, or a name on the left of the screen, for their full sheet.</p><table><tr><th>Kid</th><th>Hero</th><th>HP</th><th>Str / Qck / Smt</th><th>Role</th><th>Move</th><th>Init</th><th>Treasure</th></tr>${D.kids.map(k=>`<tr><td><button data-a="kid" data-x="${k.id}">${esc(k.name)}</button></td><td>${esc(k.hero)}</td><td>${k.hp}/${k.max}</td><td>${k.s.join(' / ')}</td><td>${esc(k.role)}</td><td>${k.move}</td><td>${k.init||'?'}</td><td>${esc(k.item)}${found(k.id)?' ✓':''}</td></tr>`).join('')}</table>
+  <h3>Garvey</h3>${BR.sections.filter(x=>x.t==='Finale · Garvey').map(x=>`<div class="brief">${x.h}</div>`).join('')}`}
+function typeOf(name){const D=kdata();if(!D)return null;const n=name.toLowerCase();let best=null;for(const[t,v]of Object.entries(D.types)){const tn=v.n.toLowerCase();if(n===tn)return t;if(n.includes(tn)||tn.includes(n.replace(/^cave /,'')))best=best||t}return best}
+function monCard(name){const D=kdata(),m=BR.monsters.find(x=>x.n===name),t=typeOf(name),T=D&&t?D.types[t]:null,cr=D&&t?D.crit[t]:null;if(!m&&!T)return'';
+  const fights=D&&t?D.fights.filter(f=>Object.values(f.r||{}).some(r=>r.some(x=>x[0]===t))).map(f=>f.name):[];
+  const sp=T?[T.spear&&'Can throw a spear up to 4 tiles instead of walking up.',T.charge&&'Once a fight: Charge, double move then smash.',T.shell&&'Hard shell: arrows and bolts do 1 less.',T.wolf&&'Goes for the kid with the least HP.',T.swarm&&'Swarm rule: every 5 left standing = 1 damage spread over the kids. Never crits.',T.alt].filter(Boolean):[];
+  return`<h2 id="shh">${esc(name)}</h2><div class="kgrid"><div><b>${esc(m?m.hp:T.hp)}</b><span>HP</span></div><div><b>${esc(m?m.hit:T.hit)}</b><span>Hits for</span></div><div><b>${esc(m?m.move:'?')}</b><span>Move</span></div><div><b>${esc((m&&m.init)||(T&&T.init)||'?')}</b><span>Initiative</span></div></div>
+  <p class="small mute">It hits on a hidden d6 of 4 or more.${cr?` A 6 is a crit: its normal hit, plus the kid is ${esc(D.fx[cr[0]].n.toLowerCase())}${cr[1]?' ('+esc(cr[1])+')':''} until the end of their next turn.`:''}</p>
+  ${sp.length?`<h3>What it can do</h3>${li(sp)}`:''}${m&&m.notes.length?`<h3>From the brief</h3>${li(m.notes)}`:''}${fights.length?`<h3>Fights it is in</h3>${li(fights)}`:''}`}
+function monsHTML(){const f=sh&&sh.fight,ms=(sh&&sh.monsters)||[];
+  let h=`<h2>Monsters</h2>`;
+  if(f){h+=`<h3>In this fight: ${esc(f.name)}</h3>${ms.map(m=>`<div class="exit"><span><b>${esc(m.name)}</b> <span class="k">${m.hp}/${m.max} HP${m.hp<=0?' · beaten':''}</span></span><button data-a="mon" data-x="${esc((BR.monsters.find(x=>typeOf(x.n)===m.type)||{n:m.name}).n)}">Stats</button></div>`).join('')}${((sh&&sh.critters)||[]).filter(c=>c.n).map(c=>`<div class="exit"><span><b>Critters${c.wave?' wave '+c.wave:''}</b> <span class="k">${c.n} left</span></span><button data-a="mon" data-x="Critter">Stats</button></div>`).join('')}`}
+  h+=`<h3>Every monster</h3><p class="mute small">Tap one for its full card.</p><table><tr><th>Monster</th><th>HP</th><th>Hits</th><th>Move</th><th>Init</th></tr>${BR.monsters.map(m=>`<tr><td><button data-a="mon" data-x="${esc(m.n)}">${esc(m.n)}</button></td><td>${esc(m.hp)}</td><td>${esc(m.hit)}</td><td>${esc(m.move)}</td><td>${esc(m.init||'?')}</td></tr>`).join('')}</table>`;
+  return h}
+let sheetFor=null;
+function openSheet(fn){sheetFor=fn;$('shb').innerHTML=fn();$('sheet').hidden=false;$('sheet').querySelector('.x').focus()}
+function shut(){$('sheet').hidden=true;sheetFor=null}
 // ---------- autosave (every change is saved as it happens) and undo of the DM's last actions ----------
 const HKEY='garvey-world-undo';let hist=[];try{hist=JSON.parse(sessionStorage.getItem(HKEY))||[]}catch(e){}
 const keepHist=()=>{try{sessionStorage.setItem(HKEY,JSON.stringify(hist.slice(-30)))}catch(e){}};
@@ -149,14 +207,14 @@ function cluesHTML(){return`<h2>Clue board</h2><p class="mute small">Clues show 
 <h3>On the board now</h3>${(ws.clues||[]).length?(ws.clues||[]).map(c=>`<div class="exit"><span style="font-size:18px">${esc(c.icon)} <b>${esc(c.name)}</b></span><button data-a="cdel" data-x="${esc(c.id)}">Remove</button></div>`).join(''):'<p class="mute">No clues yet.</p>'}`}
 
 // ---------- drawing ----------
-const TABS=[['notes','Notes'],['fight','Fight'],['clues','Clues'],['places','Places'],['game','Game']];
+const TABS=[['notes','Notes'],['fight','Fight'],['brief','Brief'],['kids','Kids'],['mons','Monsters'],['clues','Clues'],['places','Places'],['game','Game']];
 function draw(){st.render(ws,sh);const p=BY[ws.place]||BY.intro,f=sh&&sh.fight;
   setHTML('stagebtns',[['world','World map'],['place',p.name.length>22?p.name.slice(0,21)+'…':p.name],['battle',f?'Battle: on':'Battle map']].map(([k,n])=>`<button class="${ws.stage===k?'on':''}" data-a="stage" data-x="${k}" aria-pressed="${ws.stage===k}">${esc(n)}</button>`).join(''));
   const pic=(p.pics||[])[(ws.pic||{})[p.id]||0];
   $('see').textContent='Players see: '+(ws.stage==='world'?'the world map':ws.stage==='battle'?(f?'the battle: '+f.name:'the battle map (no fight running)'):p.name+(pic?' · '+pic.l:''));
   setHTML('ptabs',TABS.map(([k,n])=>`<button class="${ui.tab===k?'on':''}" data-a="tab" data-x="${k}">${n}</button>`).join(''));
   document.querySelectorAll('.ptab').forEach(t=>t.classList.toggle('on',t.id==='t-'+ui.tab));
-  if(ui.tab==='notes')keepScroll('t-notes',notesHTML());if(ui.tab==='places')keepScroll('t-places',placesHTML());if(ui.tab==='game')keepScroll('t-game',gameHTML());if(ui.tab==='clues'){const c=$('cname'),v=c?c.value:'',f=document.activeElement===c;keepScroll('t-clues',cluesHTML());const n=$('cname');if(n&&n.value!==v){n.value=v}if(f&&n)n.focus()}
+  if(ui.tab==='notes')keepScroll('t-notes',notesHTML());if(ui.tab==='places')keepScroll('t-places',placesHTML());if(ui.tab==='game')keepScroll('t-game',gameHTML());if(ui.tab==='brief')keepScroll('t-brief',briefHTML());if(ui.tab==='kids')keepScroll('t-kids',kidsHTML());if(ui.tab==='mons')keepScroll('t-mons',monsHTML());if(!$('sheet').hidden&&sheetFor)$('shb').innerHTML=sheetFor();if(ui.tab==='clues'){const c=$('cname'),v=c?c.value:'',f=document.activeElement===c;keepScroll('t-clues',cluesHTML());const n=$('cname');if(n&&n.value!==v){n.value=v}if(f&&n)n.focus()}
   setHTML('saved',ws.t?'Saved '+new Date(ws.t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'');$('undo').disabled=!hist.length;$('undo').textContent=hist.length?'Undo: '+hist[hist.length-1].what:'Undo';
   document.body.classList.toggle('nopanel',!ui.panel);$('togp').textContent=ui.panel?'Hide panel':'Show panel';$('togp').setAttribute('aria-pressed',ui.panel);
   document.documentElement.style.setProperty('--pw',ui.pw+'vw')}
@@ -183,13 +241,14 @@ const A={
   cpre:x=>{const[n,ic]=Wd.CLUE_PRESETS[+x];ws.clues=[...(ws.clues||[]),{id:Date.now().toString(36),name:n,icon:ic}];put()},
   cdel:x=>{ws.clues=(ws.clues||[]).filter(c=>c.id!==x);put()},
   undo:()=>{const e=hist.pop();if(!e)return;const h=helper(),cur=h?h.items():{};ws={...JSON.parse(e.ws),t:Date.now()};Wd.publish(ws);if(h)for(const k in G.items)if(!!cur[k]!==!!e.items[k])h.setItem(k,!!e.items[k]);keepHist();toast('Undid: '+e.what);setTimeout(()=>{sh=Wd.shared();draw()},60);draw()},
+  kid:x=>openSheet(()=>kidCard(x)),mon:x=>openSheet(()=>monCard(x)),shut:()=>shut(),bsec:x=>{bsel=+x;draw();$('t-brief').scrollTop=0},bopen:x=>{bsel=+x;ui.tab='brief';saveUI();draw();$('t-brief').scrollTop=0},
   reveal:x=>{A.seen(x);closePop()},show:x=>{ws.place=x;ws.stage='place';closePop();put()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){remember(b.dataset.a,b.dataset.x);A[b.dataset.a](b.dataset.x);return}
   const t=e.target.closest('#stage .tcard.dmt');if(t){remember('item',t.dataset.item);A.item(t.dataset.item);return}
   const m=e.target.closest('#stage .world .mk,#stage .world .lab');if(m){openPop(m.dataset.id,e);return}
-  if(!e.target.closest('#pop'))closePop()});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cname'){e.preventDefault();remember('cadd');A.cadd();return}if(e.key==='Escape')closePop();const r=e.target.closest&&e.target.closest('#stage [data-a]');if(r&&!r.matches('button')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[r.dataset.a](r.dataset.x);return}const t=e.target.closest&&e.target.closest('.tcard.dmt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.item(t.dataset.item)}});
+  if(!e.target.closest('#pop'))closePop();if(e.target.id==='sheet')shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cname'){e.preventDefault();remember('cadd');A.cadd();return}if(e.key==='Escape'){closePop();shut()}const r=e.target.closest&&e.target.closest('#stage [data-a]');if(r&&!r.matches('button')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[r.dataset.a](r.dataset.x);return}const t=e.target.closest&&e.target.closest('.tcard.dmt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.item(t.dataset.item)}});
 function openPop(id,e){const p=BY[id],pop=$('pop'),r=$('stage').getBoundingClientRect();
   pop.innerHTML=`<h4>${esc(p.name)}</h4><span class="small mute">${p.kind==='wrong'?(p.stop?'Wrong path, hard stop':`Wrong path, map ${p.step} of ${p.of}`):'Right path'}</span><button class="go" data-a="go" data-x="${id}">Move the party here</button><button data-a="show" data-x="${id}">Open its notes and picture</button><button data-a="reveal" data-x="${id}">${ws.seen[id]?'Hide it in fog':'Show it to the players'}</button>`;
   pop.hidden=false;pop.style.left=Math.min(e.clientX,innerWidth-250)+'px';pop.style.top=Math.min(e.clientY,innerHeight-200)+'px'}
