@@ -5265,3 +5265,12 @@
 .eft-sp-wipes { display: flex; flex-wrap: wrap; gap: 8px; }
 .eft-sell-simple td { font-size: 16px; }
 .eft-sell-simple .eft-num-cell { font-weight: 600; white-space: nowrap; }
+
+/* ---------- Idk: name the scanner's unknown items ---------- */
+.eft-idk { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.eft-idk-crop { min-width: 160px; max-width: 360px; image-rendering: pixelated; border: 1px solid var(--eft-line-bright); border-radius: var(--eft-r-sm); background: #000; }
+.eft-idk-side { flex: 1 1 280px; display: grid; gap: 8px; }
+.eft-idk-input { font-size: 18px; padding: 8px 10px; }
+.eft-idk-hits { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.eft-idk-hits li { padding: 4px 8px; border-radius: var(--eft-r-xs); color: var(--eft-text-dim); }
+.eft-idk-hits li.eft-is-on { background: var(--eft-raised); color: var(--eft-gold); }

@@ -15,6 +15,7 @@ import dataStatus from './data/dataStatus.json';
 
 import HideoutView from './views/HideoutView';
 import ShoppingListView from './views/ShoppingListView';
+import IdkView from './views/IdkView';
 import BuildOrderView from './views/BuildOrderView';
 import StationView from './views/StationView';
 import WatchlistView from './views/WatchlistView';
@@ -53,6 +54,7 @@ const TABS = [
   { to: '/uses', label: 'Item Uses' },
   { to: '/mycrafts', label: 'My Crafts' },
   { to: '/sell', label: 'Sell' },
+  { to: '/idk', label: 'Idk' },
   { to: '/space', label: 'Stash Space' },
   { to: '/list', label: 'Shopping List' },
   { to: '/order', label: 'Build Order' },
@@ -455,6 +457,7 @@ export default function EftShoppingApp() {
             <Route path="uses" element={<ItemUsesView />} />
             <Route path="mycrafts" element={<MyCraftsView />} />
             <Route path="sell" element={<Boundary title="The sell list stopped working."><SellView /></Boundary>} />
+            <Route path="idk" element={<Boundary title="The idk list stopped working."><IdkView /></Boundary>} />
             <Route path="space" element={<SpaceView />} />
             <Route path="list" element={<ShoppingListView />} />
             <Route path="order" element={<BuildOrderView />} />
