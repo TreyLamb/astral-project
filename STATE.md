@@ -13,7 +13,7 @@
 - Also done: `src/data/` moved into page folders, 61 scripts renamed, phase 1 lazy routes (first-visit bundle 16.2M -> 616K;
   `/TKB` 8.2M -> 748K, AFOQT and courses load when opened). Phase 2 done 2026-12-27: dead files and 77 unused
   functions deleted, `export` dropped from 197 own-file-only ones; unsure items kept (`astral-refactor/DELETIONS.md`).
-  Next: phase 3, move non-site files out.
+  Phase 3 is a list only (`docs/move-later.md`, Trey 2026-12-27: nothing moves now). Next step waits for Trey.
 
 ## Questions waiting on Trey
 - AFROTC PDFs: 6 files (39.9M) wait for Firebase Storage, which needs the Firebase project on the Blaze plan. Then
