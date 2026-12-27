@@ -14,8 +14,9 @@
   `/TKB` 8.2M -> 748K, AFOQT and courses load when opened). Phase 2 done 2026-12-27: dead files and 77 unused
   functions deleted, `export` dropped from 197 own-file-only ones; unsure items kept (`astral-refactor/DELETIONS.md`).
   Phase 3 is a list only (`docs/move-later.md`, Trey 2026-12-27: nothing moves now).
-- Project #2 (the look): Trey picked "Clean dark" (2026-12-27). Shared tokens `--ap-*` in `src/index.css`; tried on
-  /EFTsh/sell (side rail), Home (card grid) and /QA. Waits for Trey's review before it spreads to other pages.
+- Project #2 (the look): Trey picked "Clean dark" (2026-12-27). Shared tokens `--ap-*` in `src/index.css`; on every EFT
+  tab but the map (Sell has a side rail and a "Show a sample stash" button) and Home (card grid). QA Tracker stays as it
+  was (Trey 2026-12-27: "leave qa skills tracker format alone completely"). Waits for Trey's review of the EFT tabs.
 
 ## Questions waiting on Trey
 - AFROTC PDFs: 6 files (39.9M) wait for Firebase Storage, which needs the Firebase project on the Blaze plan. Then
