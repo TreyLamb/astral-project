@@ -45,7 +45,5 @@ export function useGoogleOverlay() {
   return useSyncExternalStore(subscribe, snapshot, snapshot);
 }
 
-export const overlaySyncedAt = () => state.syncedAt;
-
 /** Plain read for non-React callers (tests, the sync summary). */
 export const overlaySnapshot = () => byDate;

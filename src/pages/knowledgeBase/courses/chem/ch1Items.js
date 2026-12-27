@@ -820,5 +820,3 @@ export const CH1_FACT_ITEMS = CH1_FACT_LITERALS.map((item) => ({
     `Written by agent from the assigned reading — AcademiQ ch01-essential-ideas.md §${item.section}, cross-checked against OpenStax Chemistry 2e Ch1. Not a real quiz question.`,
 }));
 
-/** Every Chapter 1 item — real + fact pools combined, for a mixed practice run. */
-export const CH1_ALL_ITEMS = [...CH1_REAL_ITEMS, ...CH1_FACT_ITEMS];

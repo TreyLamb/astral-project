@@ -165,7 +165,7 @@ price by store. Every observation records whether it is an online or in-store pr
   top bar with `<HubLink />`, `/shelfdb` in `OWN_TOPBAR_ROUTES`, one `SITE_LINKS` entry. Pure logic in `engine/`
   (tested). Static catalog in `data/`.
 - **Storage:** Firestore under `users/{uid}/shelfdb/...` for observations and his picks, with localStorage for signed-out
-  use, following the per-sub-app storage module pattern (`mymdbStorage.js`, `rotcStore.jsx`). The free Spark plan's
+  use, following the per-sub-app storage module pattern (`pgoStorage.js`, `rotcStore.jsx`). The free Spark plan's
   daily write quota (20,000 at last check; verify) covers daily change-only collection for 10 stores easily.
 - **Collector (decision D5):** collecting prices automatically is an automation tool, and the repo rule (2026-11-18)
   sends those to **`trey-ops`**, unless it is a narrow serverless function in `api/`. Options:

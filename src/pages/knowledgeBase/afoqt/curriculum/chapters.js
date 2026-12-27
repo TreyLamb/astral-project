@@ -931,15 +931,11 @@ export const CHAPTER_BY_ID = Object.fromEntries(CHAPTERS.map((c) => [c.id, c]));
 export const getChapter = (id) => CHAPTER_BY_ID[id] ?? null;
 export const chaptersForTrack = (trackId) =>
   CHAPTERS.filter((c) => c.track === trackId).sort((a, b) => a.order - b.order);
-export const chaptersForSubtest = (code) =>
-  CHAPTERS.filter((c) => c.subtest === code).sort((a, b) => a.order - b.order);
 
 /** Which chapter claims a concept. Used by the coverage check and by "where was this taught?" */
 export function chapterForConcept(conceptId) {
   return CHAPTERS.find((c) => c.concepts.includes(conceptId)) ?? null;
 }
-
-export const ALL_CONCEPTS = [...new Set(CHAPTERS.flatMap((c) => c.concepts))];
 
 /** A chapter is available once every prerequisite is complete or tested out. */
 export function isUnlocked(chapter, chapterState = {}) {

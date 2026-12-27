@@ -109,9 +109,6 @@ export function buildCraftIndex(data) {
 }
 
 export const isCraftable = (index, itemId) => (index.byOutput.get(itemId)?.length || 0) > 0;
-export const isConsumed = (index, itemId) => (index.byInput.get(itemId)?.some(
-  (c) => c.inputs.some((i) => i.itemId === itemId),
-) || false);
 
 /** Item id -> display name, falling back to whatever the recipe called it. */
 export function itemName(index, itemId, fallback) {

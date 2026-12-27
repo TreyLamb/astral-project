@@ -186,9 +186,6 @@ export const pointerAngle = (bank) => (bank === 0 ? 0 : -bank); // ⚠ inverted:
  */
 export const horizonOffset = (pitch) => pitch / 90;
 
-export const isClimbing = (pitch) => pitch > 0;
-export const isDiving = (pitch) => pitch < 0;
-
 const deg360 = (d) => ((d % 360) + 360) % 360;
 export const headingName = (deg) => HEADINGS.find((h) => h.deg === deg360(deg))?.name ?? `${deg360(deg)} degrees`;
 export const bankName = (deg) => BANKS.find((b) => b.deg === deg)?.name ?? `banked ${Math.abs(deg)} degrees ${deg > 0 ? 'right' : 'left'}`;

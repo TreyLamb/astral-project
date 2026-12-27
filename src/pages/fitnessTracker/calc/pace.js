@@ -67,11 +67,6 @@ export function paceIn(secPerM, unit) {
   return secPerM * u.per;
 }
 
-export function speedKmh(distanceM, timeSec) {
-  if (!distanceM || !timeSec) return null;
-  return (distanceM / 1000) / (timeSec / 3600);
-}
-
 // The core solver: give any TWO of { distanceM, timeSec, secPerM } and it returns
 // all three filled in. `paceUnit` lets callers hand in pace as per-mile/km/etc.
 export function solve({ distanceM = null, timeSec = null, secPerM = null }) {

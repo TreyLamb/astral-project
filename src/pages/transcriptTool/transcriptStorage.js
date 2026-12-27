@@ -83,10 +83,4 @@ export function saveScenario(scenario) {
   }
 }
 
-export function clearScenario() {
-  try {
-    localStorage.removeItem(KEY);
-  } catch { /* ignore */ }
-}
-
-export { EMPTY as EMPTY_SCENARIO, EMPTY_VIEW };
+export { EMPTY_VIEW };

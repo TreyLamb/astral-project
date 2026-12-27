@@ -62,10 +62,6 @@ export function isChallengeComplete(state, challengeId) {
   return state.tutorialCompleted.includes(challengeId);
 }
 
-export function hasFeature(state, feature) {
-  return state.unlockedFeatures.includes(feature);
-}
-
 export function xpPercent(xp, tiers) {
   const next = xpForNextLevel(xp, tiers);
   if (!next) return 100;

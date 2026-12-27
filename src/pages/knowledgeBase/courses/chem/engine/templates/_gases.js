@@ -8,11 +8,9 @@
 export const R_ATM = 0.08206;   // L·atm/(mol·K)
 export const R_KPA = 8.314;     // L·kPa/(mol·K)
 export const R_BAR = 0.08314;   // L·bar/(mol·K)
-export const R_TORR = 62.36;    // L·torr/(mol·K)
 export const R_J = 8.314;       // J/(mol·K)
 
 export const cToK = (c) => c + 273.15;
-export const kToC = (k) => k - 273.15;
 
 /**
  * n significant figures as text. 1000 and up (and below 0.001) come out in scientific notation, because

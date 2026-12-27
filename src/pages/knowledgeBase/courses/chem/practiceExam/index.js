@@ -174,7 +174,3 @@ export function buildPracticeExam({ seed = Date.now(), only = null, chapters = n
   return shuffle(triples, mulberry32((seed * 13 + 7) >>> 0)).flat();
 }
 
-export const practiceExamCounts = () => {
-  const ex4 = STYLES.filter((s) => s.asked.some((a) => a.startsWith('ex4:'))).length;
-  return { styles: STYLES.length, questions: STYLES.length * 3, ex4Styles: ex4 };
-};

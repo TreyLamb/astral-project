@@ -186,9 +186,6 @@ export const DRILLABLE_BY_PRIORITY = [...DRILLABLE].sort(
  */
 export const TEST_LEVEL_BAND = 3;
 
-/** Rights-only scoring: a blank is strictly worse than a guess. Never penalise. */
-export const GUESSING_PENALTY = false;
-
 /**
  * Share of a drill drawn from the miss pool. Trey's number, and the right one: a heavier rate
  * turns every session into a punishment loop, which is how the ASVAB deck lost its user.
@@ -205,4 +202,3 @@ export const BREAKS = [
 ];
 
 export const TOTAL_QUESTIONS = SUBTESTS.reduce((n, s) => n + s.questions, 0);
-export const TOTAL_TEST_MINUTES = SUBTESTS.reduce((n, s) => n + s.minutes, 0);

@@ -1,5 +1,5 @@
-// POGO Tracker localStorage data layer. Mirrors mymdbStorage.js's API shape
-// (see src/pages/myMdb/mymdbStorage.js) so this can swap to Firestore later
+// POGO Tracker localStorage data layer. Uses the API shape MyMDB's old local layer had (removed
+// 2026-12-26, now Firestore only) so this can swap to Firestore later
 // without rewriting call sites.
 import { emptyStats, emptyInventory } from './pgoConfig';
 

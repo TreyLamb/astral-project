@@ -85,8 +85,6 @@ function build() {
 
 export const SPECIES_ROWS = build();
 
-export const SPECIES_BY_DEX = new Map(SPECIES_ROWS.map((s) => [s.dex, s]));
-
 export const ALL_TYPES = [...new Set(SPECIES_ROWS.flatMap((s) => s.types))].sort();
 
 // PokeAPI official artwork, same mirror and URL pattern MedalDex uses

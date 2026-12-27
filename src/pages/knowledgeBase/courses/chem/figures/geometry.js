@@ -15,28 +15,10 @@ export const subP = (x) => TY * Math.max(0, (x - PHASE.subStart) / (TX - PHASE.s
 export const vapP = (x) => TY + (CY - TY) * ((x - TX) / (CX - TX)) ** 1.6;
 /** Temperature of the solid-liquid line at pressure y (y >= triple). Positive slope unless `neg`. */
 export const fusX = (y, neg = false) => TX + (neg ? -0.04 : 0.04) * (y - TY) / (1 - TY);
-/** 'solid' | 'liquid' | 'gas' at a point of the standard diagram. */
-export function phaseAt(x, y, neg = false) {
-  if (y >= TY) {
-    if (x < fusX(y, neg)) return 'solid';
-    if (x <= CX && y > vapP(x)) return 'liquid';
-    if (x > CX) return y > CY ? 'liquid' : 'gas';
-    return 'gas';
-  }
-  if (x <= TX) return y > subP(x) ? 'solid' : 'gas';
-  return 'gas';
-}
-/** Name of the change going from phase a to phase b. */
-export const PHASE_CHANGE = {
-  'solid>liquid': 'melting', 'liquid>solid': 'freezing', 'liquid>gas': 'vaporization',
-  'gas>liquid': 'condensation', 'solid>gas': 'sublimation', 'gas>solid': 'deposition',
-};
 
 // ---- Maxwell-Boltzmann speed distribution. ---------------------------------------------------
 /** f(v) for most-probable speed vp, area 1. */
 export const mbf = (v, vp) => (4 / Math.sqrt(Math.PI)) * (v * v / vp ** 3) * Math.exp(-((v / vp) ** 2));
-/** Most-probable speed in relative units for molar mass M at the same temperature. */
-export const vpOf = (M) => 1 / Math.sqrt(M);
 
 // ---- Deterministic particle placement. ------------------------------------------------------
 export function hashStr(s) {

@@ -50,10 +50,6 @@ export function equivalentRaceTime(vdot, distanceM) {
   return ((lo + hi) / 2) * 60; // seconds
 }
 
-export function equivalentRaceTable(vdot, distances) {
-  return distances.map((d) => ({ ...d, timeSec: equivalentRaceTime(vdot, d.m) }));
-}
-
 // Training-pace intensities as fractions of VDOT (of VO2max), from Daniels'
 // published zone definitions (Daniels' Running Formula):
 //   E 59-74% | M 80-84% | T 86-88% | I 97-100% | R >100% (economy/anaerobic).

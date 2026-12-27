@@ -614,5 +614,3 @@ export const TkbStorage = {
     return { added, skipped, errors };
   },
 };
-
-export { KEYS as TKB_STORAGE_KEYS };

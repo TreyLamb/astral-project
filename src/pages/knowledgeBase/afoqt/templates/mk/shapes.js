@@ -64,4 +64,3 @@ export function sideVectors(h, kind) {
   return { kind: 'parallelogram', u: pt(h.int(2, 8) * sg(), h.int(-4, 4)), v: pt(h.int(-4, 4), h.int(2, 7) * sg()) };
 }
 
-export const KIND_NAME = { parallelogram: 'parallelogram', rectangle: 'rectangle', rhombus: 'rhombus', square: 'square' };

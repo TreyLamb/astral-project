@@ -88,6 +88,3 @@ export const SUBJECT_COLOR_PALETTE = [
   'hsl(230, 30%, 55%)', // indigo
 ];
 
-export function colorForIndex(i) {
-  return SUBJECT_COLOR_PALETTE[i % SUBJECT_COLOR_PALETTE.length];
-}

@@ -314,7 +314,3 @@ function acsFinalInOrder({ n, seed, real, inClassOnly }) {
   return out;
 }
 
-/** Counts for the topic page, in real units. */
-export function topicCounts(topic) {
-  return { real: topic.items.length, styles: topic.styles.length };
-}

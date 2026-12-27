@@ -31,7 +31,6 @@ export function registerCourseTemplate(t) {
 }
 
 export const courseTemplatesFor = (courseCode) => [...REGISTRY.values()].filter((t) => t.courseCode === courseCode);
-export const allCourseTemplates = () => [...REGISTRY.values()];
 
 /**
  * @param {string} templateId
@@ -66,8 +65,6 @@ export function generateBatch(templateId, count, startSeed = 1) {
   for (let i = 0; i < count; i++) out.push(generateFromTemplate(templateId, startSeed + i));
   return out;
 }
-
-export function _resetCourseTemplates() { REGISTRY.clear(); }
 
 // The "prove the reuse path end-to-end" example template, per the Courses
 // architecture plan — one worked CHEM 1210 problem, not a full content

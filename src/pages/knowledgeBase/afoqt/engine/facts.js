@@ -203,4 +203,3 @@ export function factTemplates({ subtest, chapter, band, idBase, name, calibrated
   return made;
 }
 
-export function _resetFacts() { REGISTRY.clear(); }

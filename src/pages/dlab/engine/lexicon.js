@@ -8,7 +8,6 @@
 
 import { makeStem, renderWord } from './phonology.js';
 import { makeAffix, rootLength } from './grammar.js';
-import { pick } from './rng.js';
 
 export const NOUNS = [
   'dog', 'cat', 'house', 'tree', 'water', 'stone', 'bird', 'fish', 'man', 'woman',
@@ -181,11 +180,3 @@ export function allContentWords(lex) {
   return out;
 }
 
-/**
- * @param {Lexicon} lex
- * @param {() => number} rng
- * @returns {string} a meaning key from NOUNS
- */
-export function pickNoun(lex, rng) { return pick(Object.keys(lex.nouns), rng); }
-export function pickVerb(lex, rng) { return pick(Object.keys(lex.verbs), rng); }
-export function pickAdjective(lex, rng) { return pick(Object.keys(lex.adjectives), rng); }

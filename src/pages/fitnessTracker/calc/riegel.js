@@ -15,10 +15,3 @@ export function riegelPredict(knownDistanceM, knownTimeSec, targetDistanceM, exp
   return knownTimeSec * Math.pow(targetDistanceM / knownDistanceM, exponent);
 }
 
-// Equivalent performances across a list of distances (for a prediction table).
-export function riegelTable(knownDistanceM, knownTimeSec, distances, exponent = RIEGEL_EXPONENT) {
-  return distances.map((d) => ({
-    ...d,
-    timeSec: riegelPredict(knownDistanceM, knownTimeSec, d.m, exponent),
-  }));
-}

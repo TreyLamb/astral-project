@@ -162,8 +162,6 @@ export function meanMissingValue(h, { lo = 9, hi = 44, count } = {}) {
   };
 }
 
-export const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47];
-
 /** n! — only ever called with small n here (permutations/combinations). */
 export function fact(n) {
   let r = 1;

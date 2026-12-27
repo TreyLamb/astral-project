@@ -73,4 +73,3 @@ export function isExcluded(species, dex) {
   return isExcludedByDefault(dex ?? species?.dex);
 }
 
-export const CLASSIFICATION_META = classification._meta || {};

@@ -414,5 +414,3 @@ export const TkbFirestore = {
     return { added, skipped, errors };
   },
 };
-
-export { SCHEMA_VERSION as TKB_FIRESTORE_SCHEMA_VERSION };

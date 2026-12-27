@@ -49,5 +49,3 @@ export const SEED_COURSES = RAW.map((c, i) => ({
   createdAt: new Date(0).toISOString(),
 }));
 
-/** 17.5 — matches the registrar's own total. A mismatch means this list drifted. */
-export const SEED_TOTAL_CREDITS = RAW.reduce((n, c) => n + c.credits, 0);

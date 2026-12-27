@@ -79,8 +79,6 @@ export function clockToSec(str) {
   return parts.reduce((acc, p) => acc * 60 + p, 0);
 }
 
-export const DISTANCE_UNIT_LABEL = { mi: 'mi', km: 'km', yd: 'yd', m: 'm' };
-
 // ---- elevation ----
 // Stored canonical in meters; displayed in feet for US (mile) preference, meters
 // for metric. 1 international foot = 0.3048 m exactly (1959 agreement).

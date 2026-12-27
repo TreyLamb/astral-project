@@ -73,9 +73,6 @@ export function subtestAccuracy(progress, code) {
   return { code, seen, correct, totalMs, accuracy: seen ? correct / seen : null };
 }
 
-export const allSubtestAccuracy = (progress) =>
-  Object.keys(SUBTEST_BY_CODE).map((code) => subtestAccuracy(progress, code));
-
 /** How many recent drills the headline accuracy is averaged over. */
 export const RECENT_RUN_WINDOW = 10;
 

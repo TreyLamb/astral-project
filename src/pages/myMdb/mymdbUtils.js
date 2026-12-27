@@ -48,8 +48,3 @@ export function readFileAsDataUrl(file) {
   });
 }
 
-export const STATUS_LABELS = {
-  plan:        'Plan to Watch / Read',
-  'in-progress': 'In Progress',
-  completed:   'Completed',
-};

@@ -203,5 +203,4 @@ export { ERROR_LABELS } from './errorModes.js';
 export const hasFullRing = (x, y) =>
   inGrid(x - 1, y) && inGrid(x + 1, y) && inGrid(x, y - 1) && inGrid(x, y + 1);
 
-export const coordLabel = (x, y) => `X = ${x >= 0 ? '+' : ''}${x}, Y = ${y >= 0 ? '+' : ''}${y}`;
 export const signed = (n) => `${n >= 0 ? '+' : ''}${n}`;

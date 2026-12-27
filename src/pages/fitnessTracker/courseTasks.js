@@ -19,12 +19,3 @@ export const kindAbbr = (kind) => KIND_ABBR[kind] ?? (kind || 'item');
 /** { byDate, inRange, tasks, upcoming, doNext, missing, pastUnverified, undated, meta, actions } */
 export const useCourseTasks = useCoursework;
 
-/** [[dayISO, Task[]], …] in date order — the rail renders day headers off this. */
-export function groupByDay(tasks) {
-  const map = new Map();
-  for (const t of tasks) {
-    if (!map.has(t.due)) map.set(t.due, []);
-    map.get(t.due).push(t);
-  }
-  return [...map.entries()];
-}

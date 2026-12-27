@@ -44,9 +44,3 @@ export function startHint(task, todayISO) {
   return `start ${shortDay(task.startBy, todayISO)}`;
 }
 
-/** Why an item is in "do next", in words. */
-export function nextReason(t) {
-  const when = t.daysLeft === 0 ? 'due today' : t.daysLeft === 1 ? 'due tomorrow' : `due in ${t.daysLeft} days`;
-  const pts = t.points != null ? `${t.points} pts` : 'points unknown';
-  return `${pts} · ${when}`;
-}

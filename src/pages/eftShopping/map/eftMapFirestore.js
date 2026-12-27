@@ -81,7 +81,6 @@ export const deleteWaypoint = waypointSync.remove;
 export const pushWaypoints = waypointSync.pushAll;
 
 export const fetchSavedRoutes = routeSync.fetchAll;
-export const saveSavedRoute = routeSync.save;
 export const deleteSavedRoute = routeSync.remove;
 export const pushSavedRoutes = routeSync.pushAll;
 

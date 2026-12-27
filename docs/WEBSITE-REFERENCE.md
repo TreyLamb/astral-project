@@ -198,7 +198,7 @@ lists again; they drifted before.
 | `src/components/Navbar.jsx` | All nav links. Link vs a distinction matters here. |
 | `src/pages/qaTracker/data/qaSkillsTracker.json` | Data for QA Tracker. Skills are `item.tool` inside `cat.items[]`. |
 | `src/pages/qaTracker/data/toolsToAdd.txt` | Scratch pad for skills to add to QA tracker later. Not used by app. |
-| `src/pages/myMdb/mymdbStorage.js` | Reference for localStorage data layer pattern |
+| `src/pages/pogoTracker/pgoStorage.js` | Reference for localStorage data layer pattern |
 | `src/shared/FlipDeck.jsx` | **Every flashcard deck uses this** (Trey, 2026-10-30: the Gemini Notebook card, dark card on a glowing background that flips, back / ✗ / ✓ / next). AFROTC Knowledge cards, Knowledge list cards, Rank drill flashcards use it outright; AFOQT word cards and the original TKB review only take its look (`FlipDeck.css` + a turn animation) because their controls were specified separately. A new deck uses FlipDeck, never its own card. |
 | `src/components/SiteGate.jsx` | **The one password wall** (2026-12-02, Trey: TKB behind the same password as the EFT map and QA, one login for all). Wrap a route element in `<SiteGate>` (TKB is wrapped in `App.jsx`). `readUnlock` / `writeUnlock` / `checkPassword` are shared with `QATracker.jsx` and the EFT `MapView.jsx`, so unlocking any one unlocks all. Saved in localStorage plus a one-year cookie; it also honours the old `eftmap-unlocked` and `qa-unlocked` keys. A soft barrier, not security: the password is in the client bundle. A new walled page uses this, never a fourth copy. |
 | `public/lexicon/words.json` | Word list for Lexicon page |
@@ -208,7 +208,7 @@ lists again; they drifted before.
 
 ## State and data patterns
 - **Page-local state**: `useState` / `useEffect` directly in the page component
-- **Persistent data**: localStorage via a storage module (see mymdbStorage.js)
+- **Persistent data**: localStorage via a storage module (see pgoStorage.js)
 - **Shared state within a sub-app**: React Context (see ToastContext in MymdbApp.jsx)
 - **Static data**: JSON files in the page's own `data/` folder imported directly, or in `public/` fetched at runtime
 

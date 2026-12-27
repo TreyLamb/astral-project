@@ -24,8 +24,6 @@ const Impl = () => (typeof window === 'undefined'
   ? null
   : window.SpeechRecognition || window.webkitSpeechRecognition || null);
 
-export const listeningSupported = () => !!Impl();
-
 /**
  * @param {{
  *   enabled: boolean,

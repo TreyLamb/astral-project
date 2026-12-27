@@ -127,10 +127,6 @@ export async function fetchLivePrices(mode) {
   }
 }
 
-export function clearPriceOverlay(mode) {
-  try { localStorage.removeItem(priceKey(mode)); } catch { /* nothing to do */ }
-}
-
 // The committed flea/trader price snapshot (`npm run eft:prices`). Separate from the
 // overlay above, which is the live tarkov.dev fetch and has an entirely different shape.
 //

@@ -93,5 +93,3 @@ export const CoursesStorage = {
     storeRaw(KEYS.courses, loadRaw(KEYS.courses, []).filter(c => c.id !== id));
   },
 };
-
-export { KEYS as COURSES_STORAGE_KEYS };

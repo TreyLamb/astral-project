@@ -116,13 +116,6 @@ export function isSpeaking() {
   return activeAudioSources.length > 0 && activeAudioCtx?.state === 'running';
 }
 
-export function isSupported(providerId) {
-  if (providerId === 'webspeech') return !!synth;
-  // Piper/Kokoro need WASM at minimum; actual availability is only known once
-  // the dynamic import resolves, so this is best-effort.
-  return typeof WebAssembly !== 'undefined';
-}
-
 // Chrome returns [] from getVoices() on the very first call and only fills the
 // list in asynchronously via 'voiceschanged' — sometimes never, if the page
 // never touches audio again. A short timeout fallback means listVoices()
@@ -225,9 +218,6 @@ function markLoading(on) {
 /** A provider that has already failed to initialise on this device. Retrying a module whose
  *  evaluation threw gets the same failure and the same delay, every question. */
 const brokenProviders = new Set();
-export function providerBroken(id) {
-  return brokenProviders.has(id);
-}
 
 async function loadModule(id, importer) {
   if (modelCache.has(id)) return modelCache.get(id);
@@ -719,7 +709,3 @@ export async function synthesizeClip(text, opts = {}) {
   throw new Error(`synthesizeClip: ${opts.provider} makes no clips`);
 }
 
-/** Which compute the Kokoro model ended up on ('webgpu' or 'wasm'), or null before it has loaded. */
-export function kokoroDevice() {
-  return resolvedKokoroDevice;
-}

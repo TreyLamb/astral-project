@@ -52,7 +52,7 @@ code or a test where you can. Say in your reply which file got the rule.
   | A tool's own top bar | `src/components/HubLink.jsx` + `OWN_TOPBAR_ROUTES` in `Navbar.jsx` |
   | A nav entry / Home card | one entry in `src/siteLinks.js` |
   | Random numbers, shuffles, spaced queues | `src/pages/knowledgeBase/engine/` (`rng.js`, `queue.js`, `selection.js`, `cycle.js`) |
-  | localStorage + Firestore sync | the per-sub-app storage module pattern (`mymdbStorage.js`, `rotcStore.jsx`) |
+  | localStorage + Firestore sync | the per-sub-app storage module pattern (`pgoStorage.js`, `rotcStore.jsx`) |
 - **New page = 5 steps** (full text in `docs/WEBSITE-REFERENCE.md`): `Name.jsx` + `Name.css` in `src/pages/`; import and
   `<Route>` in `src/App.jsx`; ONE entry in `src/siteLinks.js` (gives the navbar item and the Home card); a page with its
   own top bar puts `<HubLink />` first and is added to `OWN_TOPBAR_ROUTES` in `Navbar.jsx` (both or neither); tools named

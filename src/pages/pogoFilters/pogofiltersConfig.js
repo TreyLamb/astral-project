@@ -76,8 +76,6 @@ export function detectCpTier(query) {
 // ERR_IMPORT_ATTRIBUTE_MISSING.
 import searchTerms from './data/searchTerms.json' with { type: 'json' };
 
-export const SEARCH_TERMS = searchTerms;
-
 export const GAME_KEYWORDS = new Set(searchTerms.keywords.map((k) => k.term));
 
 // term -> its record, so the linter can report confidence and notes rather than
@@ -102,9 +100,6 @@ export function matchPattern(text) {
 // Note: attack/defense/hp are NUMBER-FIRST (`15attack`), so they are not in
 // this prefix list — the spacing rule below only applies to true prefixes.
 export const NUMERIC_OPERATORS = ['cp', 'hp', 'age', 'year', 'distance'];
-
-// Suffix form for IV stats. There is no `stamina` term — stamina IV is `hp`.
-export const IV_SUFFIXES = ['attack', 'defense', 'hp'];
 
 // ---------------------------------------------------------------------------
 // Label colours

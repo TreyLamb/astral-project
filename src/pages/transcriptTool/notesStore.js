@@ -31,10 +31,6 @@ export function saveLocal(entry) {
   catch { /* private mode / quota — local persistence just doesn't happen */ }
 }
 
-export function clearLocal() {
-  try { localStorage.removeItem(LS_KEY); } catch { /* ignore */ }
-}
-
 function cloudRef(uid) { return doc(db, 'users', uid, 'prefs', 'ttNotes'); }
 
 export async function loadCloud(uid) {

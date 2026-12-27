@@ -50,21 +50,6 @@ export function acwrRolling(workouts, asOfISO = todayISO()) {
   return { acute, chronic, ratio: chronic > 0 ? acute / chronic : null };
 }
 
-export function acwrEwma(workouts, asOfISO = todayISO()) {
-  const totals = dailyTotals(workouts);
-  if (!totals.size) return { acute: 0, chronic: 0, ratio: null };
-  const today = dayIndex(asOfISO);
-  const start = Math.min(...totals.keys());
-  const lambdaA = 2 / (7 + 1), lambdaC = 2 / (28 + 1);
-  let ewmaA = 0, ewmaC = 0;
-  for (let d = start; d <= today; d++) {
-    const l = totals.get(d) || 0;
-    ewmaA = l * lambdaA + (1 - lambdaA) * ewmaA;
-    ewmaC = l * lambdaC + (1 - lambdaC) * ewmaC;
-  }
-  return { acute: ewmaA, chronic: ewmaC, ratio: ewmaC > 0 ? ewmaA / ewmaC : null };
-}
-
 export function acwrStatus(ratio) {
   if (ratio == null) return { label: '—', level: 'none' };
   if (ratio < 0.8) return { label: 'Detraining', level: 'low' };

@@ -625,5 +625,3 @@ export const CH2_FACT_ITEMS = CH2_FACT_LITERALS.map((item) => ({
     `Written by agent from the assigned reading — AcademiQ ch02-atoms-molecules-and-ions.md §${item.section}, cross-checked against OpenStax Chemistry 2e Ch2. Not a real quiz question.`,
 }));
 
-/** Every Chapter 2 item — real (textbook exercises) + fact pools combined. */
-export const CH2_ALL_ITEMS = [...CH2_REAL_ITEMS, ...CH2_FACT_ITEMS];

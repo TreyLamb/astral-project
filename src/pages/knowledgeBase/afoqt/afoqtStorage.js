@@ -121,7 +121,6 @@ export function applyAnswer(progress, { templateId, seed, correct, elapsedMs }) 
 }
 
 export const accuracy = (s) => (s && s.seen ? s.correct / s.seen : null);
-export const avgMs = (s) => (s && s.seen ? Math.round(s.totalMs / s.seen) : null);
 
 /** Templates currently owed extra reps. */
 export const missPoolIds = (progress) => Object.keys(progress.missPool ?? {});
@@ -239,10 +238,6 @@ export function removeCardFlag(progress, id) {
 }
 
 export const isCardFlagged = (progress, id) => id in (progress.flaggedCards ?? {});
-
-/** Most recently flagged first. */
-export const flaggedCardEntries = (progress) =>
-  Object.values(progress.flaggedCards ?? {}).sort((a, b) => new Date(b.flaggedAt) - new Date(a.flaggedAt));
 
 export function addRun(progress, run) {
   return { ...progress, runs: [run, ...(progress.runs ?? [])].slice(0, MAX_RUNS) };

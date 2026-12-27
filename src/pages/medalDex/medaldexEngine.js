@@ -181,9 +181,6 @@ function buildFormList() {
 // deep as species.json's form roster, no deeper (see MedalDexPlan.md).
 export const FORM_LIST = buildFormList();
 const FORM_BY_ID = new Map(FORM_LIST.map((f) => [f.id, f]));
-export function getFormEntry(formId) {
-  return FORM_BY_ID.get(formId) || null;
-}
 
 export const FORM_GROUP_ORDER = ['alolan', 'galarian', 'hisuian', 'paldean', 'other'];
 
