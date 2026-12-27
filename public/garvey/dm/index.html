@@ -164,7 +164,7 @@ function kidCard(id){const D=kdata();if(!D)return'<p class="mute">The fight trac
   const it=G.items[id],on=found(id),kv=(ws.kid||{})[id]||{},f=sh&&sh.fight,cd=f&&f.cd&&f.cd[id],b=D.kids.find(x=>x.id===k.buddy),six=D.stats.filter((n,i)=>k.s[i]===6),allr=k.s.every(v=>v>=3);
   return`<h2 id="shh">${esc(k.name)} <span class="mute" style="font-weight:500">· ${esc(k.hero)}</span></h2>
   <div class="kgrid"><div><b>${k.hp}/${k.max}</b><span>HP</span></div>${D.stats.map((n,i)=>`<div><b>${k.s[i]}</b><span>${n}</span></div>`).join('')}<div><b>${k.move}</b><span>Move (tiles)</span></div><div><b>${k.init||'?'}</b><span>Initiative</span></div></div>
-  <p><b>Role:</b> ${esc(k.role)}. ${esc(D.role[k.role])} ${esc(D.can[k.role])}</p>
+  <p><b>Role:</b> ${esc(k.role)}. ${esc(D.role[k.role])} ${esc({Ranger:'Dodge one hit a fight.',Melee:'Guard their buddy once a round.'}[k.role]||'')}</p>
   <p><b>Buddy:</b> ${esc(b?b.name:'')}</p>
   ${six.length||allr||D.perk[id]?`<p><b>Perks:</b> ${[...six.map(n=>`One free ${n} job per stop, no roll.`),allr?'All-rounder: reroll one die each fight, and on puzzles too.':''].filter(Boolean).join(' ')}</p>`:''}
   <p><b>Shake off a monster's effect:</b> ${D.stats.map((n,i)=>`${n} ${shake(k.s[i])}`).join(', ')}.</p>
