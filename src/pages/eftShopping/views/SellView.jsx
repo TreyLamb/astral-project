@@ -19,6 +19,19 @@ const NAMES = new Map(itemNames.rows.map((r) => [r[0], r[1]]));
 const KIND_CLASS = { hideout: 'eft-is-info', quest: 'eft-is-quest', craft: 'eft-is-craft', barter: 'eft-is-trader' };
 const MODE_LABEL = { pve: 'PvE', regular: 'PvP' };
 
+// A made-up stash so the page can be seen before the bag scanner has sent a real one. Never saved.
+const SAMPLE_SCAN = {
+  at: '', mode: 'pve', shots: 3, sample: true,
+  rows: [
+    ['59faff1d86f7746c51718c9c', 2, 2], ['57347ca924597744596b4e71', 3, 1], ['59faf7ca86f7740dbe19f6c2', 1, 1],
+    ['5734758f24597738025ee253', 4, 4], ['590de71386f774347051a052', 2, 2], ['590a3efd86f77437d351a25b', 3, 0],
+    ['57347c5b245977448d35f6e1', 6, 6], ['57347c1124597737fb1379e3', 5, 2], ['59e35cbb86f7741778269d83', 4, 4],
+    ['5d0378d486f77420421a5ff4', 2, 2], ['5734779624597737e04bf329', 3, 3], ['5d1b392c86f77425243e98fe', 2, 0],
+    ['577e1c9d2459773cd707c525', 3, 3], ['5c13cef886f774072e618e82', 2, 2], ['5af0484c86f7740f02001f7f', 2, 2],
+    ['544fb45d4bdc2dee738b4568', 3, 1, false],
+  ].map(([itemId, count, fir, sure = true]) => ({ itemId, count, fir, sure })),
+};
+
 function Reasons({ reasons }) {
   return (
     <div className="eft-sell-reasons">
@@ -75,6 +88,9 @@ export default function SellView() {
     navigate(location.pathname, { replace: true });
   }, [arrival, update, navigate, location.pathname]);
 
+  const [sample, setSample] = useState(null);
+  const scan = stash || sample;
+
   const [snapshot, setSnapshot] = useState(null);
   useEffect(() => {
     let live = true;
@@ -112,9 +128,9 @@ export default function SellView() {
   }, [arrival, stations.length, hideoutRows, inventory, update]);
 
   const nameOf = (id) => items[id]?.name || NAMES.get(id) || id;
-  const plan = useMemo(() => (stash ? planSale({
-    stash: stash.rows, hideoutRows, questRows, keeps, priceOf, nameOf: (id) => items[id]?.name || NAMES.get(id) || id,
-  }) : null), [stash, hideoutRows, questRows, keeps, priceOf, items]);
+  const plan = useMemo(() => (scan ? planSale({
+    stash: scan.rows, hideoutRows, questRows, keeps, priceOf, nameOf: (id) => items[id]?.name || NAMES.get(id) || id,
+  }) : null), [scan, hideoutRows, questRows, keeps, priceOf, items]);
 
   const undoFill = () => {
     update('inventory', stash.haveFill.prev);
@@ -132,7 +148,7 @@ export default function SellView() {
     </>
   );
 
-  if (!stash) {
+  if (!scan) {
     return (
       <div className="eft-sell-page">
         <div className="eft-sell-main">
@@ -143,14 +159,18 @@ export default function SellView() {
               <li>Use Tally mode and scan your stash a screen at a time.</li>
               <li>Press <strong>Send to Sell page</strong>. This page opens with your stash.</li>
             </ol>
+            <div className="eft-sell-sample">
+              <button type="button" className="eft-btn" onClick={() => setSample(SAMPLE_SCAN)}>Show a sample stash</button>
+              <span className="eft-sell-where">See how the page works before you scan. Nothing is saved.</span>
+            </div>
           </Panel>
         </div>
       </div>
     );
   }
 
-  const fill = stash.haveFill;
-  const when = stash.at ? new Date(stash.at).toLocaleString() : 'unknown time';
+  const fill = scan.haveFill;
+  const when = scan.at ? new Date(scan.at).toLocaleString() : 'unknown time';
   const destinations = whereItGoes(plan.sell);
 
   return (
@@ -173,13 +193,19 @@ export default function SellView() {
           )}
         >
           {arrival && !arrival.ok ? <div className="eft-banner eft-is-error">{arrival.error}</div> : null}
+          {scan.sample ? (
+            <div className="eft-banner">
+              This is a sample stash, not yours. Scan your stash with the bag scanner to see your own.{' '}
+              <button type="button" className="eft-btn eft-btn-sm" onClick={() => setSample(null)}>Hide the sample</button>
+            </div>
+          ) : null}
           <p className="eft-sell-meta">
-            Scan from {when}: {stash.rows.length} kinds of item from {stash.shots} screenshot{stash.shots === 1 ? '' : 's'}.
+            {scan.sample ? 'Sample' : `Scan from ${when}`}: {scan.rows.length} kinds of item from {scan.shots} screenshot{scan.shots === 1 ? '' : 's'}.
             {' '}{plan.sell.length} to sell, keep every copy of {plan.keep.length}
             {plan.unsure.length ? `, ${plan.unsure.length} the scanner was not sure of` : ''}.
             {snapshot ? '' : ' Loading quests…'}
           </p>
-          {stash.mode !== gameMode ? (
+          {!scan.sample && scan.mode !== gameMode ? (
             <div className="eft-banner">
               This scan used {MODE_LABEL[stash.mode]} prices and the page is on {MODE_LABEL[gameMode]}.{' '}
               <button type="button" className="eft-btn eft-btn-sm" onClick={() => setGameMode(stash.mode)}>Switch to {MODE_LABEL[stash.mode]}</button>

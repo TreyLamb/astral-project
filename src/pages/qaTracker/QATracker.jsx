@@ -149,79 +149,77 @@ function TrackerContent() {
           </div>
         </div>
 
-        <div className="qa-cats">
-          {trackerData.categories.map(cat => {
-            const isOpen = !collapsedCats[cat.category];
-            const readyCount = cat.items.filter(item =>
-              (comfort[item.tool] ?? item.comfort) >= 5
-            ).length;
+        {trackerData.categories.map(cat => {
+          const isOpen = !collapsedCats[cat.category];
+          const readyCount = cat.items.filter(item =>
+            (comfort[item.tool] ?? item.comfort) >= 5
+          ).length;
 
-            return (
-              <div key={cat.category} className="qa-cat">
-                <div className="qa-cat-header" onClick={() => toggleCat(cat.category)}>
-                  <span className="qa-cat-name">{cat.category}</span>
-                  <div className="qa-cat-meta">
-                    <span className="qa-cat-ready">{readyCount}/{cat.items.length} ready</span>
-                    <span className="qa-cat-chevron">{isOpen ? '▲' : '▼'}</span>
-                  </div>
+          return (
+            <div key={cat.category} className="qa-cat">
+              <div className="qa-cat-header" onClick={() => toggleCat(cat.category)}>
+                <span className="qa-cat-name">{cat.category}</span>
+                <div className="qa-cat-meta">
+                  <span className="qa-cat-ready">{readyCount}/{cat.items.length} ready</span>
+                  <span className="qa-cat-chevron">{isOpen ? '▲' : '▼'}</span>
                 </div>
-
-                {isOpen && (
-                  <div className="qa-skills">
-                    {cat.items.map(item => {
-                      const level = comfort[item.tool] ?? item.comfort;
-                      const pathOpen = openPaths[item.tool];
-
-                      return (
-                        <div key={item.tool} className="qa-row">
-                          <div className="qa-row-main">
-                            <div className="qa-row-info">
-                              <span className="qa-tool-name">{item.tool}</span>
-                              <span className="qa-tool-notes">{item.notes}</span>
-                            </div>
-                            <div className="qa-row-controls">
-                              <select
-                                className="qa-select"
-                                value={level}
-                                onChange={e => setSkillComfort(item.tool, e.target.value)}
-                              >
-                                {SELECT_OPTIONS.map((label, i) => (
-                                  <option key={i} value={i}>{label}</option>
-                                ))}
-                              </select>
-                              <span
-                                className="qa-badge"
-                                style={{ background: COMFORT_COLORS[level] }}
-                              >
-                                {COMFORT_LABELS[level]}
-                              </span>
-                              <button
-                                className={`qa-path-btn${pathOpen ? ' active' : ''}`}
-                                onClick={() => togglePath(item.tool)}
-                              >
-                                study path
-                              </button>
-                            </div>
-                          </div>
-
-                          {pathOpen && (
-                            <div className="qa-path">
-                              <ul>
-                                {item.study_path.map((step, i) => (
-                                  <li key={i}>{step}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
               </div>
-            );
-          })}
-        </div>
+
+              {isOpen && (
+                <div className="qa-skills">
+                  {cat.items.map(item => {
+                    const level = comfort[item.tool] ?? item.comfort;
+                    const pathOpen = openPaths[item.tool];
+
+                    return (
+                      <div key={item.tool} className="qa-row">
+                        <div className="qa-row-main">
+                          <div className="qa-row-info">
+                            <span className="qa-tool-name">{item.tool}</span>
+                            <span className="qa-tool-notes">{item.notes}</span>
+                          </div>
+                          <div className="qa-row-controls">
+                            <select
+                              className="qa-select"
+                              value={level}
+                              onChange={e => setSkillComfort(item.tool, e.target.value)}
+                            >
+                              {SELECT_OPTIONS.map((label, i) => (
+                                <option key={i} value={i}>{label}</option>
+                              ))}
+                            </select>
+                            <span
+                              className="qa-badge"
+                              style={{ background: COMFORT_COLORS[level] }}
+                            >
+                              {COMFORT_LABELS[level]}
+                            </span>
+                            <button
+                              className={`qa-path-btn${pathOpen ? ' active' : ''}`}
+                              onClick={() => togglePath(item.tool)}
+                            >
+                              study path
+                            </button>
+                          </div>
+                        </div>
+
+                        {pathOpen && (
+                          <div className="qa-path">
+                            <ul>
+                              {item.study_path.map((step, i) => (
+                                <li key={i}>{step}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
