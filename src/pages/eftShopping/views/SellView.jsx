@@ -250,7 +250,7 @@ export default function SellView() {
         <p className="eft-sell-meta">Or with the bag scanner on your PC:</p>
         <ol className="eft-sell-steps">
           <li>Open the <strong>EFT Bag Scan</strong> app on your PC.</li>
-          <li>Use Tally mode and scan your stash a screen at a time.</li>
+          <li>Use Tally mode and scan your stash a screen at a time, or press <strong>Add screenshot files</strong> on the Tally tab to add screenshots you saved.</li>
           <li>Press <strong>Send to Sell page</strong>. This page opens with your stash.</li>
         </ol>
       </Panel>
