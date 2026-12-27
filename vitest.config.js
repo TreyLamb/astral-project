@@ -31,6 +31,7 @@ export default defineConfig({
       'src/pages/shared/**/*.test.js',
       'src/pages/listen/**/*.test.js',
       'src/pages/shelfdb/**/*.test.js',
+      'src/pages/garvey/**/*.test.js',
       'api/_lib/**/*.test.js',
     ],
     environment: 'node',
