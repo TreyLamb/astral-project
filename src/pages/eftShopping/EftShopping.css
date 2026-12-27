@@ -5244,3 +5244,6 @@
 .eft-sell-savefor { list-style: none; margin: 0; padding: 4px 0; max-height: 320px; overflow-y: auto; display: grid; gap: 4px; }
 .eft-sell-savefor li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .eft-sell-savefor .eft-uses-star { margin-left: 0; }
+.eft-mc-hitgroup { margin-top: 10px; }
+.eft-mc-hitgroup-title { font-weight: 600; margin-bottom: 4px; }
+.eft-mc-hitgroup .eft-mc-hits li { flex-wrap: wrap; }

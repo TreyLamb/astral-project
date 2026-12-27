@@ -123,6 +123,14 @@ function SaveFor({ uses, craftOn, barterOn, onCraft, onBarter }) {
   );
 }
 
+// "nothing needs it" read as "the game has no use for it" when it meant "nothing on your lists holds it back"
+// (Trey, 2026-12-27, on Magnet: "magnet is part of a craft. it says its not used for anything").
+function NotKept({ uses }) {
+  const n = (k, word) => (k ? `${k} ${word}${k === 1 ? '' : 's'}` : null);
+  const used = [n(uses?.crafts.length, 'craft'), n(uses?.barters.length, 'barter')].filter(Boolean).join(', ');
+  return <span className="eft-sell-where">{used ? `not kept: used in ${used}, none on My Crafts or your hideout and quest lists` : 'no craft or barter uses it, and your hideout and quests do not need it'}</span>;
+}
+
 function Each({ row }) {
   const { flea, trader, vendor } = row.price;
   const atTrader = trader ? <>{fmtRub(trader)} <span className="eft-sell-where">{vendor}</span></> : <span className="eft-sell-where">no trader buys it</span>;
@@ -388,7 +396,7 @@ export default function SellView() {
                       </td>
                       <td className="eft-num-cell"><Each row={r} /></td>
                       <td className="eft-num-cell">{r.value ? fmtRub(r.value) : '—'}</td>
-                      <td>{r.keep || r.reasons.length ? <Reasons reasons={r.reasons} /> : <span className="eft-sell-where">nothing needs it</span>}</td>
+                      <td>{r.keep || r.reasons.length ? <Reasons reasons={r.reasons} /> : <NotKept uses={uses.get(r.itemId)} />}</td>
                     </tr>
                     {saveRow(r.itemId, 5)}
                   </Fragment>
