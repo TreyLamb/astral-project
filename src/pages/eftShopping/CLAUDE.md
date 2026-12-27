@@ -4,6 +4,9 @@ Loads when work touches `src/pages/eftShopping/`. The raid map has its own file:
 
 <!-- Moved word for word from the old root CLAUDE.md on 2026-12-02. Rules first; history in LESSONS.md. -->
 
+- Write "found in raid" as **FIR** anywhere on the page (Trey, 2026-12-27: "found in raid can be abbreviated to FIR at any time").
+- Sell page lists (sell, keep, not recognized) stay in one column, one under another (Trey, 2026-12-27: "they were fine the way they were in 1 column before").
+
 ## 🔄 Where each kind of EFT data comes from, and how it stays current (2026-12-22)
 Trey: *"Hit it all. Get it all as automatic as possible."* Every snapshot that can refresh without a person does, in
 `.github/workflows/eft-data.yml`: daily, each run starting with a patch watch, plus a weekly watch (BSG's Steam posts and a fingerprint of

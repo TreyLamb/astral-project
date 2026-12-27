@@ -129,7 +129,7 @@ export function planSale({ stash = [], hideoutRows = [], questRows = [], keeps =
       got = plain + fir;
     }
     if (got > 0) s.reasons.push({ ...reason, count: got });
-    else if (needFir && s.fir === 0) s.reasons.push({ ...reason, count: 0, note: 'needs found in raid; yours are not' });
+    else if (needFir && s.fir === 0) s.reasons.push({ ...reason, count: 0, note: 'needs FIR; yours are not' });
     return got;
   };
 

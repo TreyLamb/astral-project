@@ -5289,26 +5289,17 @@
 .eft-app:not(.eft-is-full) .eft-table tbody tr:hover td { background: rgba(240, 205, 130, 0.05); }
 .eft-app:not(.eft-is-full) .eft-chip { border-radius: 999px; }
 
-/* ---------- Sell: the table on the left, totals and keep lists in a rail ---------- */
+/* ---------- Sell: one column, as before ---------- */
 
-.eft-sell-page { display: flex; flex-wrap: wrap; gap: var(--ap-gap); align-items: flex-start; }
-.eft-sell-main { flex: 999 1 640px; min-width: 0; }
-.eft-sell-rail { flex: 1 1 340px; max-width: 460px; display: grid; gap: var(--ap-gap); }
-.eft-sell-page .eft-panel { margin: 0; }
-.eft-app .eft-sell-page .eft-panel { margin-bottom: 0; }
+.eft-sell-page { display: grid; gap: var(--ap-gap); }
+.eft-app .eft-sell-page .eft-panel { margin: 0; }
 .eft-sell-page .eft-sell-meta { margin-bottom: 16px; }
 .eft-sell-page .eft-banner { margin-bottom: 16px; }
 .eft-sell-page .eft-sell-table th:not(:last-child), .eft-sell-page .eft-sell-table td:not(:last-child) { padding-right: 28px; }
 .eft-sell-page .eft-sell-reasons { gap: 6px; }
 .eft-sell-page .eft-sell-reasons .eft-chip { padding: 3px 12px; }
-.eft-app .eft-sell-rail .eft-table th, .eft-app .eft-sell-rail .eft-table td { padding: 12px 16px; }
-.eft-sell-rail .eft-sell-table th:not(:last-child), .eft-sell-rail .eft-sell-table td:not(:last-child) { padding-right: 16px; }
-.eft-sell-scroll .eft-tablewrap { max-height: 60vh; overflow-y: auto; }
-.eft-app .eft-sell-page .eft-sell-warn { border-color: #4d3b14; background: #1f1a10; }
-.eft-app .eft-sell-page .eft-sell-warn .eft-panel-head { background: #1f1a10; }
-.eft-sell-warn .eft-panel-head h2 { color: #fbbf24; }
 
-.eft-sell-dest { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.eft-sell-dest { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 520px; }
 .eft-sell-dest li {
   display: flex;
   justify-content: space-between;
