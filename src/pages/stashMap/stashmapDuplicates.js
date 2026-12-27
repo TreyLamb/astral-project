@@ -43,7 +43,7 @@ function singularize(word) {
 // Falls back to the unfiltered tokens when stopword removal would empty the
 // name out — otherwise an item literally called "Spare Box" would normalize to
 // nothing and silently match every other empty-token item.
-export function nameTokens(name) {
+function nameTokens(name) {
   const raw = (name || '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
@@ -81,7 +81,7 @@ function levenshtein(a, b) {
 // 'exact' | 'similar' | null for a pair of prepared items. Every branch
 // requires a shared token of at least ANCHOR_LEN characters so short generic
 // words ("kit", "usb", "aa") can never single-handedly relate two items.
-export function matchKind(a, b) {
+function matchKind(a, b) {
   if (!a.tokens.length || !b.tokens.length) return null;
   if (a.norm === b.norm) return 'exact';
 
@@ -110,7 +110,7 @@ export function matchKind(a, b) {
 
 // Identity of a physical spot, at the finest granularity the item is placed
 // at. Two items are "in different places" when these differ.
-export function locationKey(item) {
+function locationKey(item) {
   if (!item.roomId) return 'unplaced';
   const zone = item.zoneId || '-';
   const cell = item.cell ? `${item.cell.row}.${item.cell.col}` : '-';
@@ -135,7 +135,7 @@ export function withIgnoreDefaults(raw) {
   };
 }
 
-export function patternMatches(pattern, name) {
+function patternMatches(pattern, name) {
   const hay = (name || '').toLowerCase().trim();
   const needle = (pattern.value || '').toLowerCase().trim();
   if (!needle) return false;
@@ -147,7 +147,7 @@ export function patternMatches(pattern, name) {
 // Why this specific item is exempt from dupe flagging, or null if it isn't.
 // Checked per item (not per group) so one blanket category rule can dissolve
 // a group without the user ever having seen that group.
-export function mutedReason(item, ignore) {
+function mutedReason(item, ignore) {
   if (ignore.items[item.id]) {
     return { type: 'item', label: 'Marked "not an error"' };
   }

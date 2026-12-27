@@ -72,7 +72,7 @@ const registry = new Map();
  * the miss pool keeps working untouched.
  */
 export const SHEET_BITS = 12;
-export const SHEET_ITEMS = 1 << SHEET_BITS;
+const SHEET_ITEMS = 1 << SHEET_BITS;
 export const sheetSeedOf = (seed) => (seed >>> SHEET_BITS) >>> 0;
 export const composeSeed = (sheetSeed, item) =>
   (((sheetSeed & 0xfffff) << SHEET_BITS) | (item & (SHEET_ITEMS - 1))) >>> 0;

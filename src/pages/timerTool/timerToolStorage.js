@@ -11,7 +11,7 @@ export const DEFAULT_PRESETS = [
   { id: 'preset-voice-m2', name: 'Voice - Milestone 2', type: 'voice', text: 'Timer {name} has finished' },
 ];
 
-export const DEFAULT_TIMERS = [
+const DEFAULT_TIMERS = [
   { id: 'timer-1', name: 'Timer 1', phaseOne: 65, phaseTwo: 120, phaseOneLabel: 'Milestone 1', phaseTwoLabel: 'Milestone 2', alarmOneId: 'preset-voice-m1', alarmTwoId: 'preset-voice-m2' },
   { id: 'timer-2', name: 'Timer 2', phaseOne: 45, phaseTwo: 80, phaseOneLabel: 'Milestone 1', phaseTwoLabel: 'Milestone 2', alarmOneId: 'preset-beep-single', alarmTwoId: 'preset-beep-triple' },
   { id: 'timer-3', name: 'Timer 3', phaseOne: 95, phaseTwo: 120, phaseOneLabel: 'Milestone 1', phaseTwoLabel: 'Milestone 2', alarmOneId: 'preset-voice-m1', alarmTwoId: 'preset-beep-triple' },

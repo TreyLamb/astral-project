@@ -18,7 +18,7 @@ export const TRAINING_CAL = 'Training';
 export const EVENTS_CAL = 'MFT';
 export const WINDOW = { back: 60, ahead: 120 }; // days, for the two-way calendars
 
-export const isImportedFeed = (cal) => /@import\.calendar\.google\.com$/.test(cal?.id || '');
+const isImportedFeed = (cal) => /@import\.calendar\.google\.com$/.test(cal?.id || '');
 
 /** Role a calendar gets before Trey picks one himself. */
 export function defaultRole(cal, ownIds = []) {

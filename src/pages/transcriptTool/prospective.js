@@ -46,7 +46,7 @@ export const EMPTY_PROSPECTIVE = {
   dated: true,
 };
 
-export function newProspectiveId() {
+function newProspectiveId() {
   return `extra-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 

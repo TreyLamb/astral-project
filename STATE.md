@@ -11,7 +11,9 @@
   (`/code-trials`, `/planning-sheet`, `/POGO-RAIDS`); TKB Subjects are now Decks; Lexicon merged into Vocab Vault;
   shared code in `src/shared/`, `src/lib/`, `tests/`; every CLAUDE.md and SKILL.md under 200 lines.
 - Also done: `src/data/` moved into page folders, 61 scripts renamed, phase 1 lazy routes (first-visit bundle 16.2M -> 616K;
-  `/TKB` 8.2M -> 748K, AFOQT and courses load when opened). Next: phase 2, delete dead code.
+  `/TKB` 8.2M -> 748K, AFOQT and courses load when opened). Phase 2 done 2026-12-27: dead files and 77 unused
+  functions deleted, `export` dropped from 197 own-file-only ones; unsure items kept (`astral-refactor/DELETIONS.md`).
+  Next: phase 3, move non-site files out.
 
 ## Questions waiting on Trey
 - AFROTC PDFs: 6 files (39.9M) wait for Firebase Storage, which needs the Firebase project on the Blaze plan. Then

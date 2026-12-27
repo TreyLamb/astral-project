@@ -9,7 +9,7 @@
 //     Calendar event links, so they redirect instead of 404ing.
 
 // old path segment -> canonical segment
-export const LEGACY_SEGMENTS = {
+const LEGACY_SEGMENTS = {
   'fitness-tracker': 'MFT',
   'fitnesstracker': 'MFT',
   'myfitnesstracker': 'MFT',

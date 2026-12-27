@@ -21,7 +21,7 @@ export const OATTS = {
 };
 
 /** "twice" reads like English; "2 times" reads like a calculator. The test uses the words. */
-export const MULT_WORD = { 2: 'twice', 3: 'three times', 4: 'four times', 5: 'five times',
+const MULT_WORD = { 2: 'twice', 3: 'three times', 4: 'four times', 5: 'five times',
   6: 'six times', 7: 'seven times', 8: 'eight times', 9: 'nine times' };
 export const times = (k) => MULT_WORD[k] ?? `${k} times`;
 

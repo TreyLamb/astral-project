@@ -48,7 +48,7 @@ export const AREA_HARD_CAP = 12;
 // to change it. Matched by name (case-insensitive) rather than a stored id so
 // it survives a reseed/import; falls back to the first area, then null, so a
 // renamed or deleted Home can't break task creation.
-export const DEFAULT_AREA_NAME = 'Home';
+const DEFAULT_AREA_NAME = 'Home';
 
 export function defaultAreaId(areas = []) {
   const open = (areas || []).filter((a) => a && !a.archived);
@@ -237,14 +237,14 @@ export function nextBaseColor(index) {
   return PEARL_EASTER_COLORS[Math.floor(Math.random() * PEARL_EASTER_COLORS.length)];
 }
 
-export const DEFAULT_HOME_BASE = {
+const DEFAULT_HOME_BASE = {
   id: 'home', tag: 'OREM', query: 'Orem, Utah', color: BASE_COLOR_SLOTS[0],
   lat: 40.2969, lng: -111.6946, zip: null, isHome: true, geocodedAt: 0, createdAt: 0,
 };
 
 // A second starter base the owner asked for — Paris, IDAHO (not France, not the
 // Utah one). Pre-geocoded like home so it works offline + feeds travel/weather.
-export const DEFAULT_PARIS_BASE = {
+const DEFAULT_PARIS_BASE = {
   id: 'paris-id', tag: 'PARIS', query: 'Paris, Idaho', color: BASE_COLOR_SLOTS[1],
   lat: 42.2255, lng: -111.4013, zip: null, isHome: false, geocodedAt: 0, createdAt: 0,
 };

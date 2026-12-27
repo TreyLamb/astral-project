@@ -3,10 +3,10 @@
 // React) so both views run the exact same drag/resize/snap math instead of
 // two implementations quietly drifting apart.
 
-export const CANVAS_MIN = 0;
+const CANVAS_MIN = 0;
 export const CANVAS_MAX = 1000;
-export const SNAP_GRID = 20;
-export const SNAP_THRESHOLD = 10;
+const SNAP_GRID = 20;
+const SNAP_THRESHOLD = 10;
 export const DRAG_THRESHOLD = 4;
 export const MIN_ROOM_SIZE = 60;
 export const MIN_ZONE_SIZE = 30;

@@ -89,7 +89,7 @@ function questionBlock(items, heading) {
 // picture therefore never needs an article, which is what keeps the exported
 // document answerable without the picture in front of you.
 /** Plain-English description of a pictorial item's scene, for the text export. */
-export function describeScene(scene) {
+function describeScene(scene) {
   const bits = [scene.count > 1 ? String(scene.count) : 'one'];
   if (scene.size) bits.push(scene.size);
   if (scene.color) bits.push(scene.color);
@@ -126,7 +126,7 @@ function answerKey(test) {
  * That is accurate but unreadable — the run is collapsed with a count so the
  * explanation stays honest about how many times it applied.
  */
-export function dedupeTrace(trace) {
+function dedupeTrace(trace) {
   const out = [];
   for (const step of trace) {
     const prev = out[out.length - 1];
@@ -147,7 +147,7 @@ export function dedupeTrace(trace) {
  * @param {{includeKey?: boolean}} [opts]
  * @returns {string}
  */
-export function writtenTestToMarkdown(test, { includeKey = true } = {}) {
+function writtenTestToMarkdown(test, { includeKey = true } = {}) {
   const written = poolItems(test, 'written');
   const audio = poolItems(test, 'audio');
 
@@ -196,7 +196,7 @@ export function writtenTestToMarkdown(test, { includeKey = true } = {}) {
  * @param {object} test
  * @returns {string}
  */
-export function audioDrillToText(test) {
+function audioDrillToText(test) {
   return audioScriptToText(test);
 }
 

@@ -26,7 +26,7 @@ function store(key, val) {
   localStorage.setItem(key, JSON.stringify(val));
 }
 
-export const DEFAULT_SETTINGS = {
+const DEFAULT_SETTINGS = {
   voiceProvider: 'webspeech',
   voiceName: null,
   rate: 0.95,

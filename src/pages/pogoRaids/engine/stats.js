@@ -19,7 +19,7 @@ export function moveOf(movesData, id) {
   return (movesData.moves || movesData)[id] || null;
 }
 
-export function cpmForLevel(level, cpMultipliers) {
+function cpmForLevel(level, cpMultipliers) {
   // JSON keys are "20" for whole levels and "20.5" for halves; String() yields
   // exactly that (String(20) === "20", String(20.5) === "20.5").
   const map = cpMultipliers.multipliers || cpMultipliers;
@@ -56,7 +56,7 @@ export function levelFromCp(species, cp, ivs, cpMultipliers) {
 
 // species/cpMultipliers are optional — supplied they let a CP-only entry resolve
 // its level by inversion; without them a CP-only entry degrades to DEFAULT_LEVEL.
-export function effectiveLevel(entry, species, cpMultipliers) {
+function effectiveLevel(entry, species, cpMultipliers) {
   let level;
   if (entry.level != null) {
     level = entry.level;

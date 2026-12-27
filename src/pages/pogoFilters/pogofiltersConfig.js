@@ -41,7 +41,7 @@ export const STAR_BANDS = {
 // Trey's preferred form is the exclusive one — "filter the good ones OUT".
 // `0*,1*,2*` is logically identical to `!3*&!4*`; the normaliser rewrites the
 // former into the latter so every trash tier reads the same way.
-export const STAR_BAND_PATTERNS = [
+const STAR_BAND_PATTERNS = [
   { band: 'low', test: /^!3\*&!4\*/, canonical: true },
   { band: 'low', test: /^0\*,1\*,2\*/, canonical: false, rewriteTo: '!3*&!4*' },
   { band: 'high', test: /^3\*,4\*/, canonical: true },
@@ -86,7 +86,7 @@ export const GAME_TYPES = new Set(searchTerms.types);
 
 // Parameterised terms (mega1, cp1500-, 15attack, @1grass, #tag …). Compiled
 // once; each carries its provenance so a warning can say how sure we are.
-export const TERM_PATTERNS = searchTerms.patterns.map((p) => ({
+const TERM_PATTERNS = searchTerms.patterns.map((p) => ({
   ...p,
   re: new RegExp(p.regex, 'i'),
 }));
@@ -114,7 +114,7 @@ export const LABEL_PALETTE = [
   '#5eead4', '#93c5fd', '#fdba74', '#d8b4fe',
 ];
 
-export function colorForLabel(name, index = null) {
+function colorForLabel(name, index = null) {
   if (index !== null) return LABEL_PALETTE[index % LABEL_PALETTE.length];
   let h = 0;
   for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
@@ -175,7 +175,7 @@ export const SPECIES_STAR_CHOICES = [0, 1, 2];
 
 // Normalises the per-star CP map. Every rating gets an explicit key so the UI
 // never has to distinguish "absent" from "deliberately null".
-export function withStarRules(raw) {
+function withStarRules(raw) {
   const out = {};
   for (const s of STAR_RATINGS) {
     const v = raw?.[s];

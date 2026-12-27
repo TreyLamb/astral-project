@@ -12,14 +12,14 @@ import { db } from '../../../firebase';
 import { MISS_INJECTION_RATE } from './engine/afoqtSpec';
 import { WORDS_PER_DAY } from './engine/cards';
 
-export const AFOQT_SCHEMA_VERSION = 1;
+const AFOQT_SCHEMA_VERSION = 1;
 const KEY = 'afoqt_progress_v1';
 
 export { MISS_INJECTION_RATE };
 /** Distinct days of correct answers before a template graduates out of the miss pool.
  *  Separate DAYS, not repetitions - the same rule tkbStorage uses for quick-fact promotion,
  *  which exists to stop short-term memory faking mastery. */
-export const GRADUATION_DAYS = 3;
+const GRADUATION_DAYS = 3;
 
 export const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -313,7 +313,7 @@ export const latestDiagnostic = (progress) => progress?.diagnosticRuns?.[0] ?? n
 
 /** @typedef {'locked'|'available'|'reading'|'drilling'|'complete'} ChapterStatus */
 
-export const emptyChapter = () => ({
+const emptyChapter = () => ({
   status: 'available',
   testedOut: false,
   lessonRead: false,

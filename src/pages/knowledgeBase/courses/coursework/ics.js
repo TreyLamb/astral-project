@@ -20,7 +20,7 @@ export function unfold(text) {
 }
 
 /** TEXT-value escapes: \\ \; \, \n \N */
-export function unescapeText(v) {
+function unescapeText(v) {
   return String(v ?? '').replace(/\\([\\;,nN])/g, (_, c) => (c === 'n' || c === 'N' ? '\n' : c));
 }
 

@@ -12,7 +12,7 @@
 // unranked and falls to the bottom of its section.
 import { BAND_RETAKE, BAND_PROSPECTIVE } from './creditBlocks';
 
-export const ORDERABLE_BANDS = [BAND_RETAKE, BAND_PROSPECTIVE];
+const ORDERABLE_BANDS = [BAND_RETAKE, BAND_PROSPECTIVE];
 
 export const EMPTY_ORDER = { [BAND_RETAKE]: [], [BAND_PROSPECTIVE]: [] };
 

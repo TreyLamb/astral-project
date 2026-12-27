@@ -20,10 +20,10 @@ const DAY = 86_400_000;
 const pad = (n) => String(n).padStart(2, '0');
 const localISO = (d) => `${isoOf(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
-export const browserTz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Denver';
+const browserTz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Denver';
 
 /** The Google event body for one MFT entry. Performance data rides in the description only. */
-export function eventBodyFor(w, { activityTypes, units, tz }) {
+function eventBodyFor(w, { activityTypes, units, tz }) {
   const t = activityType(activityTypes, w.activityType);
   const isEvent = t.kind === 'event';
   let times;

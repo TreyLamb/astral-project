@@ -20,7 +20,7 @@ export function savePlayer(state) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-export function computeLevel(xp, tiers) {
+function computeLevel(xp, tiers) {
   let level = 1;
   for (const tier of tiers) {
     if (xp >= tier.xpRequired) level = tier.level;

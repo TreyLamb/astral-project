@@ -113,7 +113,7 @@ const PATTERN_KIND = {
   family: TOKEN_KINDS.FAMILY,
 };
 
-export function classifyTerm(text, vocab) {
+function classifyTerm(text, vocab) {
   const t = String(text ?? '').trim();
   if (!t) return { kind: TOKEN_KINDS.BLANK };
 

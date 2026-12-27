@@ -12,7 +12,7 @@ export function karvonen(hrMax, hrRest, intensity) {
   return (hrMax - hrRest) * intensity + hrRest;
 }
 
-export const HR_ZONES = [
+const HR_ZONES = [
   { id: 'z1', name: 'Z1 Recovery', lo: 0.50, hi: 0.60 },
   { id: 'z2', name: 'Z2 Aerobic', lo: 0.60, hi: 0.70 },
   { id: 'z3', name: 'Z3 Tempo', lo: 0.70, hi: 0.80 },

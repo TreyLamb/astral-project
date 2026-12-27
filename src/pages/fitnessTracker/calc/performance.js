@@ -28,16 +28,16 @@ import { vdotFromRace, trainingPaces } from './vdot';
 import { isTimeTrial, MAX_EFFORT_RPE } from './fitness';
 
 export const DEFAULT_EXPONENT = 1.08;
-export const SINGLE_DISTANCE_BAND = [1.04, 1.12];
-export const EXPONENT_BOUNDS = [1.01, 1.2];
+const SINGLE_DISTANCE_BAND = [1.04, 1.12];
+const EXPONENT_BOUNDS = [1.01, 1.2];
 // Efforts older than this (relative to the newest one) don't shape the curve.
-export const FIT_WINDOW_DAYS = 42;
+const FIT_WINDOW_DAYS = 42;
 // Tests further apart than this mix fitness change into the fitted exponent.
-export const TIGHT_PAIR_DAYS = 14;
+const TIGHT_PAIR_DAYS = 14;
 // The newest test older than this means the whole model needs a retest.
-export const STALE_DAYS = 42;
+const STALE_DAYS = 42;
 // Two distances closer than this ratio can't separate k from noise.
-export const MIN_DISTANCE_SPREAD = 1.25;
+const MIN_DISTANCE_SPREAD = 1.25;
 
 const MARATHON_M = 42195;
 const MILE_M = 1609.344;

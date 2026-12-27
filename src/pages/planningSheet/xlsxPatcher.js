@@ -29,7 +29,7 @@ function contentsEqual(a, b) {
 // isn't byte-identical to the original file's formula text (e.g. it
 // rewrites -0.0000001 as -1e-7) — diffing against the raw pre-parse text
 // instead would false-positive on those.
-export function computeEditsForDownload(hf, sheetNames, pristineGrids) {
+function computeEditsForDownload(hf, sheetNames, pristineGrids) {
   const edits = new Map(); // key `${sheetName}::${addr}` -> raw content string|number|null
   for (const sheetName of sheetNames) {
     const sheetId = hf.getSheetId(sheetName);

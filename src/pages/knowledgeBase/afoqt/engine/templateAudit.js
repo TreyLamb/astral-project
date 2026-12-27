@@ -10,14 +10,14 @@ import { getSubtest } from './afoqtSpec.js';
 
 export const DEFAULT_SAMPLES = 400;
 /** A template with no declared bound must vary its stem in at least this share of samples. */
-export const MIN_STEM_RATIO = 0.1;
+const MIN_STEM_RATIO = 0.1;
 /**
  * ...but the requirement stops climbing here. A ratio alone would mean raising --samples
  * silently raises the bar, so a template with 60 legitimate parameter combinations would
  * pass at 400 samples and fail at 1500 without anything about it having changed. 40 distinct
  * stems is plenty to prove a template is not a static question in disguise.
  */
-export const STEM_FLOOR_CAP = 40;
+const STEM_FLOOR_CAP = 40;
 
 /**
  * Which seeds a sample walks.

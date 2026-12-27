@@ -58,7 +58,7 @@ function guideRef(topic, ref) {
 }
 
 export const TOPICS = [...TOPICS_T0, ...TOPICS_T1, ...TOPICS_T2, ...TOPICS_T3, ...TOPICS_T4, ...TOPICS_T5, ...TOPICS_T6, ...TOPICS_T7, ...TOPICS_T8];
-export const topicById = (id) => TOPICS.find((t) => t.id === id);
+const topicById = (id) => TOPICS.find((t) => t.id === id);
 /** Course chapter a topic belongs to (from its first book section). */
 export const courseChapterOf = (topic) => Number(String(topic.sections[0]).split('-')[0]);
 

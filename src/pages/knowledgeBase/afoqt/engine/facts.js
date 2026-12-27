@@ -84,7 +84,7 @@ export function registerFacts(rows) {
 
 export const allFacts = () => [...REGISTRY.values()];
 export const getFact = (id) => REGISTRY.get(id) ?? null;
-export const factsFor = (chapter, band = null) =>
+const factsFor = (chapter, band = null) =>
   allFacts().filter((f) => f.chapter === chapter && (band == null || f.band === band));
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);

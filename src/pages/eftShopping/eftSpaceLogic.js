@@ -85,7 +85,7 @@ export function assemblySize(index, tree) {
 }
 
 /** Sum of the loose footprints of every item in a tree, root included. */
-export function looseArea(index, tree) {
+function looseArea(index, tree) {
   let n = footprint(index.mods[tree.m]);
   for (const kid of tree.kids || []) n += looseArea(index, kid);
   return n;

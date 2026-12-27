@@ -33,7 +33,7 @@ const VOWEL_RESPELL = {
 };
 
 /** @param {import('./phonology.js').Syllable} syl */
-export function respellSyllable(syl) {
+function respellSyllable(syl) {
   const nucleus = VOWEL_RESPELL[syl.nucleus] || syl.nucleus;
   return `${syl.onset}${nucleus}${syl.coda}`;
 }

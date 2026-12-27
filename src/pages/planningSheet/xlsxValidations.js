@@ -29,7 +29,7 @@ function parseSqref(sqref) {
 // literal list looks like formula1 = `"A,B,C"`; a range reference looks
 // like `Sheet1!$A$1:$A$10` and is resolved live via HyperFormula so it
 // stays current if the source range changes.
-export function parseSheetValidations(sheetXmlText, parser, hf, sheetId) {
+function parseSheetValidations(sheetXmlText, parser, hf, sheetId) {
   const doc = parser.parseFromString(sheetXmlText, 'application/xml');
   const results = [];
   for (const dvEl of Array.from(doc.getElementsByTagName('dataValidation'))) {

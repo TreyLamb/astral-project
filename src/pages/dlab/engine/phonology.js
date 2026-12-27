@@ -25,8 +25,8 @@ const CODA_POOL = ['p', 't', 'k', 'm', 'n', 's', 'l', 'r', 'ng'];
 const SIMPLE_VOWELS = ['a', 'e', 'i', 'o', 'u'];
 const DIPHTHONGS = ['ai', 'au', 'ei', 'ou'];
 
-export const SYLLABLE_TEMPLATES = ['CV', 'CVC', 'CV(C)', '(C)V(C)'];
-export const STRESS_RULES = ['initial', 'penultimate', 'final', 'antepenultimate', 'heavy'];
+const SYLLABLE_TEMPLATES = ['CV', 'CVC', 'CV(C)', '(C)V(C)'];
+const STRESS_RULES = ['initial', 'penultimate', 'final', 'antepenultimate', 'heavy'];
 
 export const STRESS_RULE_LABELS = {
   initial: 'always on the first syllable',
@@ -106,7 +106,7 @@ export function rollPhonology(rng) {
  * @param {() => number} rng
  * @returns {Syllable}
  */
-export function makeSyllable(phon, rng) {
+function makeSyllable(phon, rng) {
   const t = phon.template;
   const wantsOnset = t === '(C)V(C)' ? rng() < 0.75 : true;
   const wantsCoda = t === 'CVC' ? true : t === 'CV' ? false : rng() < 0.5;
@@ -131,7 +131,7 @@ export function makeStem(phon, syllableCount, rng) {
 }
 
 /** @param {Syllable} syl */
-export function renderSyllable(syl) {
+function renderSyllable(syl) {
   return syl.onset + syl.nucleus + syl.coda;
 }
 
@@ -157,7 +157,7 @@ export function renderSyllabified(syllables) {
  * @param {Syllable} syl
  * @returns {boolean}
  */
-export function isHeavy(syl) {
+function isHeavy(syl) {
   return syl.coda !== '' || syl.nucleus.length > 1;
 }
 

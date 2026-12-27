@@ -5,10 +5,10 @@
 // source shape only needs its own adapter feeding the same block shape into
 // WorksheetViewer — the engine and the viewer don't know about "chapters".
 
-export const MARK_NONE = null;
-export const MARK_CIRCLE = 'circle';
-export const MARK_X = 'x';
-export const MARK_QUESTION = 'question';
+const MARK_NONE = null;
+const MARK_CIRCLE = 'circle';
+const MARK_X = 'x';
+const MARK_QUESTION = 'question';
 
 // null -> circle -> x -> question -> null, looping (4 clicks to cycle
 // through every state and land back at blank). Called once per click; no

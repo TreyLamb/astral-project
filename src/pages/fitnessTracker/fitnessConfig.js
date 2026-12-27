@@ -6,7 +6,7 @@
 //   2. All measurements are stored CANONICAL: distance in meters, weight in
 //      kilograms, duration in seconds. units.js converts to the display preference.
 
-export const DEFAULT_UNITS = { distance: 'mi', pool: 'yd', weight: 'lb' }; // US-based default
+const DEFAULT_UNITS = { distance: 'mi', pool: 'yd', weight: 'lb' }; // US-based default
 
 // `kind` selects which rich metric set a type gets in later phases (run/swim/lift
 // are built out in Phases 2–3); 'generic' is the extensible fallback. `color`
@@ -154,7 +154,7 @@ export function withSettingsDefaults(s) {
 // Numbered, coloured workout groups ("Group #3") — a lightweight tag so several
 // related planned sessions (e.g. a taper week) can be moved together instead of
 // blindly cascading everything chronologically after one date.
-export const GROUP_COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#a78bfa', '#fb7185', '#2dd4bf', '#facc15'];
+const GROUP_COLORS = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#a78bfa', '#fb7185', '#2dd4bf', '#facc15'];
 
 export function resolveGroups(settings) {
   return Array.isArray(settings?.groups) ? settings.groups : [];

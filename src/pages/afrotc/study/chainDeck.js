@@ -16,7 +16,7 @@ const ROWS = chain.rows;
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export function buildChainCards(rows = ROWS) {
+function buildChainCards(rows = ROWS) {
   const out = [];
   for (const r of rows) {
     const id = `chain-${slug(r.k)}`;

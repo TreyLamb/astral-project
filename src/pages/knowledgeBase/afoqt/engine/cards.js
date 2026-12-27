@@ -50,7 +50,7 @@ export const WINDOW_DAYS = 5;
 const cardsOf = (progress) => progress?.cards ?? { days: {} };
 
 /** Day keys that have words, oldest first. */
-export const dayKeys = (progress) =>
+const dayKeys = (progress) =>
   Object.keys(cardsOf(progress).days ?? {}).filter((d) => (cardsOf(progress).days[d] ?? []).length).sort();
 
 /** Every word id ever introduced, in introduction order. */

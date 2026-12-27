@@ -13,7 +13,7 @@
 /** Excel's grid bounds. Row 3 = 4am, two rows per hour, last row 42 = 11:30pm. */
 export const GRID_START_HOUR = 4;
 export const GRID_END_HOUR = 24;
-export const SLOT_MINUTES = 30;
+const SLOT_MINUTES = 30;
 export const SLOTS_PER_HOUR = 60 / SLOT_MINUTES;
 export const SLOT_COUNT = (GRID_END_HOUR - GRID_START_HOUR) * SLOTS_PER_HOUR;
 

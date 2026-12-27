@@ -19,7 +19,7 @@ export function vo2AtVelocity(vMetersPerMin) {
 }
 
 // invert VO2(v) for v > 0 (positive root of the quadratic C v^2 + B v + (A-vo2)=0)
-export function velocityAtVo2(vo2) {
+function velocityAtVo2(vo2) {
   const disc = B * B - 4 * C * (A - vo2);
   if (disc < 0) return null;
   return (-B + Math.sqrt(disc)) / (2 * C);

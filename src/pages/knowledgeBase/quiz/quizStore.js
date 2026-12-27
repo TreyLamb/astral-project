@@ -10,7 +10,7 @@ export const loadRun = (quizKey) => read(RUN_PREFIX + quizKey, null);
 export const saveRun = (quizKey, run) => write(RUN_PREFIX + quizKey, run);
 export const clearRun = (quizKey) => { try { localStorage.removeItem(RUN_PREFIX + quizKey); } catch { /* nothing saved */ } };
 
-export const loadMisses = (bankId) => read(MISS_PREFIX + bankId, {});
+const loadMisses = (bankId) => read(MISS_PREFIX + bankId, {});
 export const missIds = (bankId) => Object.keys(loadMisses(bankId));
 
 // A miss stays in the pool until it is answered right on `clearDays` separate days.

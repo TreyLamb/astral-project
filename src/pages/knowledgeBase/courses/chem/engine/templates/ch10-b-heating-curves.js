@@ -25,7 +25,7 @@ const rndInt = (h, lo, hi) => h.int(lo, hi);
 const kJ = (x) => `${sig(x)} kJ`;
 const deg = (c) => `${fix(c, 0)} °C`;
 
-export const HEAT_SUBSTANCES = {
+const HEAT_SUBSTANCES = {
   water: { name: 'water', f: 'H₂O', M: 18.02, mp: 0, bp: 100, cs: 2.09, cl: 4.18, cg: 1.86, fus: 6.01, vap: 40.67, hasSolid: true },
   ethanol: { name: 'ethanol', f: 'C₂H₅OH', M: 46.07, mp: -114, bp: 78, cl: 2.44, cg: 1.43, fus: 4.93, vap: 38.6 },
   benzene: { name: 'benzene', f: 'C₆H₆', M: 78.11, mp: 6, bp: 80, cl: 1.74, cg: 1.05, fus: 9.87, vap: 30.7 },

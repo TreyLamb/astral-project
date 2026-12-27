@@ -133,7 +133,7 @@ export const project = (p) => ({ x: dot(p, CAM_RIGHT), y: -dot(p, CAM_UP), depth
  * profile through it guarantees that whatever angle the aircraft is seen from, at least one
  * surface still presents area. The fin and tailplane are already crossed for the same reason.
  */
-export const AIRCRAFT_PARTS = [
+const AIRCRAFT_PARTS = [
   {
     id: 'fuselage-plan',
     poly: [[1.15, 0, 0], [0.35, 0.09, 0], [-1.0, 0.07, 0],
@@ -187,14 +187,14 @@ export const pointerAngle = (bank) => (bank === 0 ? 0 : -bank); // ⚠ inverted:
 export const horizonOffset = (pitch) => pitch / 90;
 
 const deg360 = (d) => ((d % 360) + 360) % 360;
-export const headingName = (deg) => HEADINGS.find((h) => h.deg === deg360(deg))?.name ?? `${deg360(deg)} degrees`;
-export const bankName = (deg) => BANKS.find((b) => b.deg === deg)?.name ?? `banked ${Math.abs(deg)} degrees ${deg > 0 ? 'right' : 'left'}`;
-export const pitchName = (deg) => (deg > 0 ? 'climbing' : deg < 0 ? 'diving' : 'neither climbing nor diving');
+const headingName = (deg) => HEADINGS.find((h) => h.deg === deg360(deg))?.name ?? `${deg360(deg)} degrees`;
+const bankName = (deg) => BANKS.find((b) => b.deg === deg)?.name ?? `banked ${Math.abs(deg)} degrees ${deg > 0 ? 'right' : 'left'}`;
+const pitchName = (deg) => (deg > 0 ? 'climbing' : deg < 0 ? 'diving' : 'neither climbing nor diving');
 
 export const describe = (a) =>
   `${pitchName(a.pitch)}, ${bankName(a.bank)}, heading ${headingName(a.heading)}`;
 
-export const sameAttitude = (a, b) =>
+const sameAttitude = (a, b) =>
   deg360(a.heading) === deg360(b.heading) && a.pitch === b.pitch && a.bank === b.bank;
 
 /**

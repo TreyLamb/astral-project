@@ -300,7 +300,7 @@ function finalizeStatBucket(bucket) {
 }
 
 // dexProgress: { [speciesId]: { normal, lucky, shadow, purified, mega, shiny } }
-export function categoryStats(dexProgress, category, speciesList = DEX_LIST) {
+function categoryStats(dexProgress, category, speciesList = DEX_LIST) {
   const bucket = emptyStatBucket();
   bucket.totalSpecies = speciesList.length;
   speciesList.forEach((s) => {
@@ -317,7 +317,7 @@ export function categoryStats(dexProgress, category, speciesList = DEX_LIST) {
   return finalizeStatBucket(bucket);
 }
 
-export function allCategoryStats(dexProgress) {
+function allCategoryStats(dexProgress) {
   const out = {};
   CATEGORY_KEYS.forEach((cat) => { out[cat] = categoryStats(dexProgress, cat); });
   return out;
@@ -410,7 +410,7 @@ export const MEDALS = medalsJson.medals;
 export const MEDALS_META = medalsJson._meta;
 const MEDAL_BY_ID = new Map(MEDALS.map((m) => [m.id, m]));
 
-export function getMedal(medalId) {
+function getMedal(medalId) {
   return MEDAL_BY_ID.get(medalId) || null;
 }
 

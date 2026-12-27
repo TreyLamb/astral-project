@@ -12,7 +12,7 @@ export const GAME_MODES = [
   { id: 'pve', label: 'PVE', blurb: 'PVE co-op economy' },
 ];
 
-export const ITEM_FIELDS = `
+const ITEM_FIELDS = `
   id name shortName basePrice width height backgroundColor wikiLink
   avg24hPrice lastLowPrice low24hPrice high24hPrice
   types
@@ -58,31 +58,6 @@ function pick(list, { exclude, lowest }) {
 /** Just the price fields, for the opt-in live-price overlay. */
 export function normalizePrices(raw) {
   return {
-    fleaAvailable: (raw.buyFor || []).some((p) => isFlea(p.vendor?.normalizedName)),
-    avg24hPrice: raw.avg24hPrice ?? null,
-    lastLowPrice: raw.lastLowPrice ?? null,
-    bestTraderSell: pick(raw.sellFor, { exclude: isFlea, lowest: false }),
-    bestTraderBuy: pick(raw.buyFor, { exclude: isFlea, lowest: true }),
-    fleaBuy: pick(raw.buyFor, { exclude: (v) => !isFlea(v), lowest: true }),
-  };
-}
-
-export function normalizeItem(raw) {
-  const w = raw.width ?? 1;
-  const h = raw.height ?? 1;
-  return {
-    id: raw.id,
-    name: raw.name,
-    shortName: raw.shortName || raw.name,
-    basePrice: raw.basePrice ?? 0,
-    width: w,
-    height: h,
-    slots: w * h,
-    backgroundColor: raw.backgroundColor || 'default',
-    wikiLink: raw.wikiLink || null,
-    category: raw.category?.name || null,
-    types: raw.types || [],
-    // No flea buy offer = banned from the flea (or quest/craft-only).
     fleaAvailable: (raw.buyFor || []).some((p) => isFlea(p.vendor?.normalizedName)),
     avg24hPrice: raw.avg24hPrice ?? null,
     lastLowPrice: raw.lastLowPrice ?? null,

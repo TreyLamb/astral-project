@@ -9,7 +9,7 @@
  * A waypoint with no category stays a plain pin that always shows.
  */
 
-export const MY_MARKER_NOTE = '**Note:** Your own marker, saved to your account.';
+const MY_MARKER_NOTE = '**Note:** Your own marker, saved to your account.';
 
 /** The category a waypoint belongs to on this map, or null for a plain pin. */
 export function myMarkerCategory(record, waypoint) {

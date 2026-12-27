@@ -47,7 +47,7 @@ function curves(s) {
 }
 
 /** The phase at (T in °C, P in kPa), or null when the point is within reach of a boundary and so not worth asking. */
-export function phaseOf(s, T, P) {
+function phaseOf(s, T, P) {
   const { vp, sub } = curves(s);
   const lnr = (a, b) => Math.abs(Math.log(a / b));
   if (T >= s.Tc && P >= s.Pc) return T > s.Tc + 12 && P > s.Pc * 1.25 ? 'supercritical fluid' : null;

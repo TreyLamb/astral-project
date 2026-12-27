@@ -13,7 +13,7 @@ import ch06 from './lessons/ch06-heat-enthalpy.md?raw';
 import ch07 from './lessons/ch07-structure-bonding.md?raw';
 import ch08 from './lessons/ch08-states-of-matter.md?raw';
 
-export const CHEM_LESSONS = {
+const CHEM_LESSONS = {
   'chem1-00-toolbox': toolbox,
   'chem1-01-atomic-structure': ch01,
   'chem1-02-electronic-structure': ch02,

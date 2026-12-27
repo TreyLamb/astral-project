@@ -30,7 +30,7 @@ export function clamp(v, lo, hi) {
  * @param {string} today - YYYY-MM-DD
  * @returns {number}
  */
-export function subjectFactor(subjectId, weights, settings, today) {
+function subjectFactor(subjectId, weights, settings, today) {
   const base = effectiveWeight(weights.subject[subjectId]);
   const focusWeek = (settings.focusWeeks || []).find(
     (fw) => fw.subjectId === subjectId && today < fw.revertDate
@@ -45,7 +45,7 @@ export function subjectFactor(subjectId, weights, settings, today) {
  * @param {{timesShown:number, timesCorrect:number, timesWrong:number}} stats
  * @returns {number} clamped to [0.5, 2]
  */
-export function autoAdjustFactor(stats) {
+function autoAdjustFactor(stats) {
   const missRate = stats.timesShown > 0 ? stats.timesWrong / stats.timesShown : 0;
   const streakBonus = stats.timesShown > 0 ? stats.timesCorrect / stats.timesShown : 0;
   return clamp(1 + missRate - 0.5 * streakBonus, 0.5, 2);
@@ -56,7 +56,7 @@ export function autoAdjustFactor(stats) {
  * @param {import('../tkbStorage.js').Weights} weights
  * @returns {number}
  */
-export function questionEffectiveWeight(question, weights) {
+function questionEffectiveWeight(question, weights) {
   const tagFactor =
     question.styleTags.length === 0
       ? 1.0

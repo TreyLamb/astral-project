@@ -11,7 +11,7 @@ function escapeRegExp(s) {
 //     single-quoted, even in formulas where Excel itself doesn't require it.
 //  2. TRUE/FALSE must be written as function calls TRUE()/FALSE() — bare
 //     literals (which Excel allows) are parsed as unresolved named expressions.
-export function fixFormulaForHyperFormula(formula, sheetNames) {
+function fixFormulaForHyperFormula(formula, sheetNames) {
   let out = formula;
   for (const name of sheetNames) {
     if (/^\w+$/.test(name)) continue; // plain names never need quoting

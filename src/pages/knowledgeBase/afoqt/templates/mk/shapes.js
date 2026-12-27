@@ -29,7 +29,7 @@ export const distinct = (list) => new Set(list).size === list.length;
 export const LABELS = [['A', 'B', 'C', 'D'], ['P', 'Q', 'R', 'S'], ['W', 'X', 'Y', 'Z'], ['J', 'K', 'L', 'M']];
 
 /** Side vectors whose LENGTH is a whole number (3-4-5, 6-8-10, 5-12-13), so a tilted figure has clean sides. */
-export const LATTICE = [[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5]];
+const LATTICE = [[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5]];
 
 /** A random lattice vector with a random sign on each part, e.g. (-3, 4). */
 export function latticeVec(h) {

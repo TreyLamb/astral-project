@@ -10,7 +10,7 @@ import { M_PER_MILE, M_PER_KM, M_PER_YARD } from '../units';
 // Standard distances a runner actually solves for. `m` is canonical meters.
 // Track distances are included per the spec ("not just road-race distances") so
 // a 500m split can be turned into a mile pace.
-export const TRACK_DISTANCES = [
+const TRACK_DISTANCES = [
   { id: '200m', name: '200 m', m: 200 },
   { id: '400m', name: '400 m', m: 400 },
   { id: '500m', name: '500 m', m: 500 },
@@ -24,7 +24,7 @@ export const TRACK_DISTANCES = [
   { id: '3200m', name: '3200 m', m: 3200 },
 ];
 
-export const ROAD_DISTANCES = [
+const ROAD_DISTANCES = [
   { id: '1mi', name: '1 mile', m: M_PER_MILE },
   { id: '2mi', name: '2 mile', m: 2 * M_PER_MILE },
   { id: '5k', name: '5K', m: 5000 },
@@ -40,7 +40,7 @@ export const ROAD_DISTANCES = [
   { id: '50k', name: '50K', m: 50000 },
 ];
 
-export const ALL_DISTANCES = [...TRACK_DISTANCES, ...ROAD_DISTANCES];
+const ALL_DISTANCES = [...TRACK_DISTANCES, ...ROAD_DISTANCES];
 
 export function distancePreset(id) {
   return ALL_DISTANCES.find((d) => d.id === id) || null;

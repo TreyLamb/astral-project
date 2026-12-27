@@ -33,7 +33,7 @@ function sanitize(s) {
 }
 
 /** Per-key merge: newer check-off wins, newer user item wins, newer feed pull wins. */
-export function mergeStates(a, b) {
+function mergeStates(a, b) {
   const x = sanitize(a);
   const y = sanitize(b);
   const done = { ...x.done };

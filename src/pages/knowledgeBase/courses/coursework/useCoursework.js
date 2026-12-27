@@ -18,7 +18,7 @@ const SYLLABUS_TOTALS = Object.fromEntries(
     .map(([k, v]) => [k, v.grading.totalPoints]),
 );
 
-export const SNAPSHOT_CAPTURED_AT = SNAPSHOT.generatedAt || null;
+const SNAPSHOT_CAPTURED_AT = SNAPSHOT.generatedAt || null;
 
 export function useCoursework() {
   const { user } = useAuth() ?? {};

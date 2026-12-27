@@ -57,7 +57,7 @@ export function paceCheck({ elapsedMs, answeredCount, totalMs, questionCount }) 
  * The 5-second abandon rule: on the fast subtests, dwelling is the failure mode. Guess
  * within 5 seconds rather than leaving a blank. Only nag where the pace demands it.
  */
-export const ABANDON_NUDGE_MS = 5000;
+const ABANDON_NUDGE_MS = 5000;
 export function shouldNudgeAbandon(subtestCode, questionElapsedMs) {
   const s = getSubtest(subtestCode);
   if (!s) return false;
@@ -66,7 +66,7 @@ export function shouldNudgeAbandon(subtestCode, questionElapsedMs) {
 }
 
 /** Rights-only scoring means an unanswered question is strictly worse than a guess. */
-export const GUESS_SWEEP_WARNING_MS = 15000;
+const GUESS_SWEEP_WARNING_MS = 15000;
 export const shouldWarnGuessSweep = (remainingMs, unansweredCount) =>
   remainingMs <= GUESS_SWEEP_WARNING_MS && unansweredCount > 0;
 

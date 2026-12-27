@@ -30,7 +30,7 @@ const norm = (s) => String(s ?? '').toLowerCase().replace(/\s+/g, '');
 // A custom CP always wins over a preset tier — it's the more specific statement.
 // Returns null when the species has no assignment at all, which means "skip",
 // never "assume zero".
-export function effectiveThreshold(species) {
+function effectiveThreshold(species) {
   if (species?.customCp != null) return species.customCp;
   if (species?.tier != null) return species.tier;
   return null;
@@ -61,7 +61,7 @@ export function effectiveStars(species, settings) {
 //
 // They differ for e.g. a 3-4★ band against a 2★+ species: 'atOrAbove' protects,
 // 'exact' does not. Flagged in the report so he can pick.
-export function starBandEndangers(bandId, starThreshold, mode = 'atOrAbove') {
+function starBandEndangers(bandId, starThreshold, mode = 'atOrAbove') {
   const covers = STAR_BANDS[bandId]?.covers ?? STAR_BANDS.any.covers;
   if (starThreshold == null) return true;
   return mode === 'exact'
@@ -80,7 +80,7 @@ export function starBandEndangers(bandId, starThreshold, mode = 'atOrAbove') {
 //   a cp1300 filter over the 0-2★ band  -> 1★ rule is 2000, not below 1300 -> safe
 //   a cp1300 filter over the 3-4★ band  -> 4★ rule is 1000, below 1300     -> PROTECT
 //   a cp2300 filter over the 0-2★ band  -> 1★ rule is 2000, below 2300     -> PROTECT
-export function perStarEndangers(bandId, starRules) {
+function perStarEndangers(bandId, starRules) {
   const covers = STAR_BANDS[bandId]?.covers ?? STAR_BANDS.any.covers;
   return (cpTier) => covers.some((s) => {
     const rule = starRules?.[s];

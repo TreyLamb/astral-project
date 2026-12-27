@@ -62,8 +62,8 @@ export const Y_VALUES = Array.from({ length: ROWS }, (_, i) => Y_TOP - i);
 
 export const colIndex = (x) => x - X_MIN;
 export const rowIndex = (y) => Y_TOP - y;
-export const inRangeX = (x) => x >= X_MIN && x <= X_MAX;
-export const inRangeY = (y) => y >= Y_BOTTOM && y <= Y_TOP;
+const inRangeX = (x) => x >= X_MIN && x <= X_MAX;
+const inRangeY = (y) => y >= Y_BOTTOM && y <= Y_TOP;
 export const inGrid = (x, y) => inRangeX(x) && inRangeY(y);
 
 /** murmur3 fmix32 over three inputs. Well-mixed, so the jitter shows no visible pattern. */

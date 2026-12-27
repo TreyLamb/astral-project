@@ -10,7 +10,7 @@
 // constants (see calc/bodyComposition.js).
 import { dailyTotals } from './nutrition';
 
-export const MET_BY_ACTIVITY_TYPE = {
+const MET_BY_ACTIVITY_TYPE = {
   run: 9.8,      // running ~6mph / 10-min-mile pace — vigorous
   swim: 6.0,     // swimming, moderate/recreational
   lift: 5.0,     // resistance training, vigorous effort

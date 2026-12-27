@@ -7,7 +7,7 @@
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from '../../../../firebase';
 
-export const CHEM_SCHEMA_VERSION = 1;
+const CHEM_SCHEMA_VERSION = 1;
 const KEY = 'chem_progress_v1';
 
 export function defaultChemProgress() {
@@ -25,7 +25,7 @@ export function defaultChemProgress() {
 
 const MAX_RUNS = 100;
 
-export function migrateChemProgress(p) {
+function migrateChemProgress(p) {
   if (!p || typeof p !== 'object') return defaultChemProgress();
   return { ...defaultChemProgress(), ...p, schemaVersion: CHEM_SCHEMA_VERSION };
 }
@@ -36,7 +36,7 @@ export function addChemRun(progress, run) {
 
 /** @typedef {'available'|'reading'|'drilling'|'complete'} ChemChapterStatus */
 
-export const emptyChemChapter = () => ({
+const emptyChemChapter = () => ({
   status: 'available',
   testedOut: false,
   lessonRead: false,
@@ -111,7 +111,7 @@ export const emptyGateState = () => ({
   passedAt: null,
 });
 
-export const emptyChemSection = () => ({ course: emptyGateState(), acs: emptyGateState() });
+const emptyChemSection = () => ({ course: emptyGateState(), acs: emptyGateState() });
 
 export function chemSectionState(progress, section) {
   const s = progress?.sections?.[section];

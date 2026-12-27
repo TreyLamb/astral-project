@@ -27,7 +27,7 @@ export function pointInPolygon(p, ring) {
 }
 
 /** Perpendicular distance to a segment, plus how far along it the foot lands. */
-export function distanceToSegment(p, a, b) {
+function distanceToSegment(p, a, b) {
   const vy = b[0] - a[0];
   const vx = b[1] - a[1];
   const len2 = vy * vy + vx * vx;
@@ -116,7 +116,7 @@ export function nearestSegment(p, pts, threshold) {
  * The normal is oriented so a positive bulge curves toward increasing y —
  * otherwise scrolling "up" would bend the line downward.
  */
-export function bulgeControl(a, b, bulge) {
+function bulgeControl(a, b, bulge) {
   const chord = dist(a, b);
   if (chord < EPS) return [a[0], a[1]];
   const ny = (b[1] - a[1]) / chord;
@@ -132,7 +132,7 @@ export function bulgeControl(a, b, bulge) {
  * only describe a symmetric arc. That is exact for a half split and a close
  * approximation elsewhere, which is all a split needs.
  */
-export function controlToBulge(a, b, control) {
+function controlToBulge(a, b, control) {
   const chord = dist(a, b);
   if (chord < EPS) return 0;
   const ny = (b[1] - a[1]) / chord;

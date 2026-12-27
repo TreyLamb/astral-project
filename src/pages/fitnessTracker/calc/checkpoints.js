@@ -22,7 +22,7 @@ export function daysBetween(aISO, bISO) {
 // 0..1 elapsed-time fraction of dateISO between startISO and endISO — the
 // input every curve function takes, computed from real dates (not a week
 // index) so irregular/rest-shifted cadences still produce a correct shape.
-export function fracOf(startISO, endISO, dateISO) {
+function fracOf(startISO, endISO, dateISO) {
   const span = daysBetween(startISO, endISO);
   if (span <= 0) return 1;
   return daysBetween(startISO, dateISO) / span;
@@ -43,7 +43,7 @@ export function interpolatedTarget(goal, dateISO) {
 // Multi-month/year goals default to a coarser cadence rather than daily
 // checkpoint fatigue (guidelinesForecast.md §5) — still user-adjustable via
 // goal.cadence, this is only the 'auto' suggestion.
-export function suggestCadence(durationDays) {
+function suggestCadence(durationDays) {
   if (durationDays <= 21) return { type: 'everyNDays', n: 3 };
   if (durationDays <= 90) return { type: 'weekly' };
   return { type: 'monthly' };

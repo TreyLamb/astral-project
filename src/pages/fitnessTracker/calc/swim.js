@@ -30,7 +30,7 @@ export function css(d1, t1, d2, t2) {
 }
 
 // Zones as fractions of CSS speed; pace scales inversely (slower = larger pace).
-export const CSS_ZONES = [
+const CSS_ZONES = [
   { id: 'rec', name: 'Recovery', frac: 0.85 },
   { id: 'aer', name: 'Aerobic (A2)', frac: 0.92 },
   { id: 'css', name: 'Threshold (CSS)', frac: 1.00 },

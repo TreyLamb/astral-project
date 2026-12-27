@@ -146,7 +146,7 @@ export function visibleOnlyCount(pile, id, visibleIds) {
 
 const COS30 = Math.cos(Math.PI / 6);
 
-export const projectPoint = ([x, y, z]) => [(x - y) * COS30, (x + y) * 0.5 - z];
+const projectPoint = ([x, y, z]) => [(x - y) * COS30, (x + y) * 0.5 - z];
 
 const depthOf = (b) => b.x + b.dx / 2 + b.y + b.dy / 2 + b.z + b.dz / 2;
 

@@ -211,7 +211,7 @@ export function registerWords(rows) {
 }
 
 /** The full slate, correct answer FIRST. Order here is the order `h.choices` prefers. */
-export function optionsFor(r) {
+function optionsFor(r) {
   return [
     { value: r.answer, error: null, why: null },
     { value: r.confusable.meaning, error: 'confused-with', why: `that is what "${r.confusable.word}" means` },

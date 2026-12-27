@@ -20,13 +20,13 @@ function typeEffectiveness(atkType, defenderTypes, typeChart) {
   return defenderTypes.reduce((acc, dt) => acc * typeMultiplier(atkType, dt, typeChart), 1);
 }
 
-export function moveDamage(attackerAtk, move, defenderDef, attackerTypes, defenderTypes, typeChart) {
+function moveDamage(attackerAtk, move, defenderDef, attackerTypes, defenderTypes, typeChart) {
   const stab = attackerTypes.includes(move.type) ? 1.2 : 1;
   const eff = typeEffectiveness(move.type, defenderTypes, typeChart);
   return Math.floor(0.5 * move.power * (attackerAtk / defenderDef) * stab * eff) + 1;
 }
 
-export function cycleDps(fastMove, chargedMove, atk, def, atkTypes, defTypes, typeChart) {
+function cycleDps(fastMove, chargedMove, atk, def, atkTypes, defTypes, typeChart) {
   const fastDmg = moveDamage(atk, fastMove, def, atkTypes, defTypes, typeChart);
   const chargedDmg = moveDamage(atk, chargedMove, def, atkTypes, defTypes, typeChart);
   const n = Math.ceil(chargedMove.energyCost / fastMove.energyGain);
@@ -39,7 +39,7 @@ export function cycleDps(fastMove, chargedMove, atk, def, atkTypes, defTypes, ty
 // its move pool + types), the resolved attacker Attack, and the box entry (for
 // any player-chosen moves). `boss` is a resolved bossStats() object (defense +
 // types). Returns { fastMove, chargedMove, dps } or null if no usable moves.
-export function bestMoveset(speciesEntry, boss, movesData, typeChart) {
+function bestMoveset(speciesEntry, boss, movesData, typeChart) {
   const { species, attack, types, entry } = speciesEntry;
 
   const fastIds = dedupe([
@@ -67,7 +67,7 @@ export function bestMoveset(speciesEntry, boss, movesData, typeChart) {
   return best;
 }
 
-export function timeToFaint(defenderHp, bossDps) {
+function timeToFaint(defenderHp, bossDps) {
   return bossDps > 0 ? defenderHp / bossDps : Infinity;
 }
 
@@ -89,7 +89,7 @@ function bossDpsAgainst(boss, bossSpecies, bStats, attackerDef, attackerTypes, m
   );
 }
 
-export function scoreAttacker(entry, speciesData, boss, bossSpeciesEntry, movesData, typeChart, cpMultipliers, raidConstants) {
+function scoreAttacker(entry, speciesData, boss, bossSpeciesEntry, movesData, typeChart, cpMultipliers, raidConstants) {
   const species = speciesOf(speciesData, entry.speciesId);
   if (!species) return null;
   const aStats = statsForEntry(entry, speciesData, cpMultipliers, raidConstants);
@@ -113,7 +113,7 @@ export function scoreAttacker(entry, speciesData, boss, bossSpeciesEntry, movesD
 // Picks up to 6 attacker "slots" from a box. Each entry contributes up to its
 // `count` copies; entries are taken best-first (by dps weighted by survivable
 // uptime) so a mixed box fills its slots with its strongest individuals.
-export function bestLineup(box, boss, data) {
+function bestLineup(box, boss, data) {
   const { speciesData, movesData, typeChart, cpMultipliers, raidConstants } = data;
   const bStats = bossStats(boss, speciesData, raidConstants);
   if (!bStats) return { slots: [], bossHp: 0, timerSec: 0 };
@@ -152,7 +152,7 @@ function lineupDamage(slots, timerSec) {
   return damage;
 }
 
-export function rateLineup(lineup, boss, raidConstants) {
+function rateLineup(lineup, boss, raidConstants) {
   const tier = raidConstants.tiers[boss.tier];
   if (!tier) return 0;
   const slots = lineup.slots || lineup;

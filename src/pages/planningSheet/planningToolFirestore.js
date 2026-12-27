@@ -14,7 +14,7 @@
 import { collection, doc, getDocs, getDoc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../firebase';
 
-export const MAX_FILE_BYTES = 700_000;
+const MAX_FILE_BYTES = 700_000;
 
 function filesRef(uid) { return collection(db, 'users', uid, 'planningtool_files'); }
 function fileDocRef(uid, id) { return doc(db, 'users', uid, 'planningtool_files', id); }

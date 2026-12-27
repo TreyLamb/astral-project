@@ -141,7 +141,7 @@ export const GASES = [
 /** Gases whose molar mass no other gas in the table is within about 7% of, so "which gas is it?" has one answer. */
 export const UNIQUE_MASS_GASES = GASES.filter((g) => GASES.every((o) => o === g || Math.abs(Math.log(o.M / g.M)) > 0.07));
 export const gasById = (id) => GASES.find((g) => g.id === id);
-export const gasesOf = (ids) => ids.map(gasById);
+const gasesOf = (ids) => ids.map(gasById);
 
 /** Gases a student can reasonably meet in a lab or at home, for scenario stems. */
 export const COMMON_GASES = gasesOf(['He', 'Ne', 'Ar', 'N2', 'O2', 'CO2', 'CH4', 'NH3', 'H2', 'C3H8', 'SO2', 'Cl2']);

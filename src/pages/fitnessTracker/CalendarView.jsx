@@ -132,7 +132,7 @@ function weekTrackedDistanceM(workouts, sunISO, satISO) {
 // distanceM: null unconditionally, and doc-derived sessions ("Easy 1.5 mi @
 // 11:10/mi") never had the field filled in — so the Miles column summed to 0.0
 // no matter how many runs got marked done. See parseDistanceTotalM.
-export function workoutDistanceM(w) {
+function workoutDistanceM(w) {
   if (w.distanceM != null) return w.distanceM;
   return parseDistanceTotalM(w.title || '') || parseDistanceTotalM(w.note || '');
 }

@@ -38,7 +38,7 @@ const POOLS = [
 
 const sectionInfo = new Map(SECTIONS.map((s) => [s.section, s]));
 
-export const REAL_ITEM_TEMPLATE_IDS = [];
+const REAL_ITEM_TEMPLATE_IDS = [];
 
 for (const pool of POOLS) {
   const groups = new Map();

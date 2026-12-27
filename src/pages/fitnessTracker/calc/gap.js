@@ -11,7 +11,7 @@
 
 const COEF = [155.4, -30.4, -43.3, 46.3, 19.5, 3.6]; // i^5 .. i^0
 export const FLAT_COST = 3.6;
-export const GRADE_MIN = -0.45, GRADE_MAX = 0.45;
+const GRADE_MIN = -0.45, GRADE_MAX = 0.45;
 
 export function costOfRunning(grade) {
   const i = clampGrade(grade);

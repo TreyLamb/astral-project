@@ -1,8 +1,8 @@
 // Real card colors — Antiquities and Treasures are separate 5-color suits that
 // partially overlap by name (both have Blue and Red), so the valid color list
 // depends on which type is selected, not one shared flat list.
-export const AQ_ANTIQUITY_COLORS = ['Yellow', 'Blue', 'Green', 'Red', 'Purple'];
-export const AQ_TREASURE_COLORS = ['Copper', 'Pink', 'Blue', 'Red', 'Silver'];
+const AQ_ANTIQUITY_COLORS = ['Yellow', 'Blue', 'Green', 'Red', 'Purple'];
+const AQ_TREASURE_COLORS = ['Copper', 'Pink', 'Blue', 'Red', 'Silver'];
 export const AQ_NUMBERS = [1, 2, 3, 4, 5];
 export const AQ_TYPES = ['antiquity', 'treasure'];
 

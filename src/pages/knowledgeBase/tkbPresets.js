@@ -75,7 +75,7 @@ export function pickAccent(rng = Math.random) {
 
 // Fixed 10-hue palette for the "fixed color per subject" experiment toggle
 // (colorMode: 'subject'). Muted so they don't compete with the accent pool.
-export const SUBJECT_COLOR_PALETTE = [
+const SUBJECT_COLOR_PALETTE = [
   'hsl(203, 55%, 50%)', // blue
   'hsl(9, 55%, 55%)',   // coral/red
   'hsl(140, 40%, 42%)', // green

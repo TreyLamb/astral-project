@@ -22,7 +22,7 @@ export const BANK = [
   ...CH11, ...CH12, ...CH13, ...CH14, ...CH15, ...CH16, ...CH17, ...CH19,
 ];
 
-export const CHAPTER_TITLES = {
+const CHAPTER_TITLES = {
   1: 'The Study of Life',
   2: 'The Chemical Foundation of Life',
   3: 'Biological Macromolecules',

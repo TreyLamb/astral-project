@@ -82,7 +82,7 @@ export function clockToSec(str) {
 // ---- elevation ----
 // Stored canonical in meters; displayed in feet for US (mile) preference, meters
 // for metric. 1 international foot = 0.3048 m exactly (1959 agreement).
-export const M_PER_FOOT = 0.3048;
+const M_PER_FOOT = 0.3048;
 const elevIsMetric = (distanceUnit) => distanceUnit === 'km' || distanceUnit === 'm';
 
 export function metersToElev(m, distanceUnit) {
@@ -104,7 +104,7 @@ export function elevUnitLabel(distanceUnit) {
 // settings.units.weight (kg = metric, lb = imperial) — same derived-not-a-
 // separate-preference pattern as elevation above. 1 international inch =
 // 2.54 cm exactly (1959 agreement).
-export const CM_PER_INCH = 2.54;
+const CM_PER_INCH = 2.54;
 const heightIsMetric = (weightUnit) => weightUnit === 'kg';
 
 export function cmToHeight(cm, weightUnit) {

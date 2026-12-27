@@ -27,7 +27,7 @@ export const ROOM_COLORS = ['#e3a857', '#4fb0a5', '#7c93e8', '#c86b85', '#8fbf6a
 
 // Category color-dots are hashed rather than index-assigned so they stay
 // stable even if `settings.categories` is reordered or extended later.
-export const CATEGORY_COLORS = [
+const CATEGORY_COLORS = [
   '#e3a857', '#4fb0a5', '#7c93e8', '#c86b85', '#8fbf6a', '#d9636c', '#c9a5e8', '#e8c56b',
 ];
 

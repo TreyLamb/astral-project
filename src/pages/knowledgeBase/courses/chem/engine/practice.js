@@ -17,7 +17,7 @@ const TRIES = 12;
 export const sameTemplateCount = (x) => Math.ceil(x / 2);
 
 /** Generators other than `templateId` that test one of `concepts`, nearest first. */
-export function siblingTemplates(templateId, concepts, section) {
+function siblingTemplates(templateId, concepts, section) {
   const want = new Set(concepts ?? []);
   const sibs = allChemTemplates().filter((t) => t.id !== templateId && (t.concepts ?? []).some((c) => want.has(c)));
   return sibs.sort((a, b) => (b.section === section) - (a.section === section) || shared(b, want) - shared(a, want));

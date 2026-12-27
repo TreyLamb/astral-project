@@ -45,7 +45,7 @@ export function slotAllows(spec, value, values) {
   return false;
 }
 
-export function drawValues(clone, h) {
+function drawValues(clone, h) {
   const v = {};
   for (const [k, s] of Object.entries(clone.slots)) {
     if (s.pool) v[k] = h.pick(s.pool);

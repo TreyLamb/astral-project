@@ -86,10 +86,10 @@ const TITLE_COURSES = [
   [/\bESFF 1120\b/, 'ESFF 1120'], [/\bESMG 3200\b/, 'ESMG 3200'], [/\bAERO 2100\b|\bAEROS 210\b/, 'AERO 2100'],
   [/\bAERO 1100\b/, 'AERO 1100'],
 ];
-export const courseInTitle = (title) => TITLE_COURSES.find(([re]) => re.test(title || ''))?.[1] ?? null;
+const courseInTitle = (title) => TITLE_COURSES.find(([re]) => re.test(title || ''))?.[1] ?? null;
 
 export const COLOR_DUE = '#f87171';
-export const COLOR_STAR = '#f8fafc';
+const COLOR_STAR = '#f8fafc';
 export const COLOR_ROTC = '#38bdf8';
 
 /**

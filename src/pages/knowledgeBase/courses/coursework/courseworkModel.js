@@ -41,7 +41,7 @@ const BUCKET = /\battendance\b|participation score|roll call|^homework$/i;
 
 const pad = (n) => String(n).padStart(2, '0');
 export const isoOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-export const todayLocalISO = () => isoOf(new Date());
+const todayLocalISO = () => isoOf(new Date());
 
 export function addDaysISO(iso, n) {
   const d = new Date(`${iso}T00:00:00`);
@@ -132,7 +132,7 @@ export function fromSnapshot(snapshot) {
 }
 
 /** Canvas course id -> course code, learned from the snapshot's own URLs. */
-export function canvasCourseIds(snapshot) {
+function canvasCourseIds(snapshot) {
   const map = {};
   for (const course of Object.values(snapshot?.courses ?? {})) {
     for (const r of course.schedule ?? []) {
@@ -160,7 +160,7 @@ export const stripCourseTag = (summary) => String(summary ?? '').replace(/\s*\[[
  * Fold one Canvas feed into the item list in place. Matching is by Canvas assignment id, so the
  * feed refreshes a snapshot item's due date without losing its status/points/open date.
  */
-export function mergeCanvasFeed(items, events, courseIds) {
+function mergeCanvasFeed(items, events, courseIds) {
   const byId = new Map(items.map((it) => [it.id, it]));
   for (const ev of events) {
     if (!ev.start) continue;
@@ -200,7 +200,7 @@ export function mergeCanvasFeed(items, events, courseIds) {
 }
 
 /** One Learning Suite course feed. Every entry is treated as work: hiding owed work costs points. */
-export function mergeLearningSuiteFeed(items, events, feed) {
+function mergeLearningSuiteFeed(items, events, feed) {
   for (const ev of events) {
     if (!ev.start) continue;
     const key = ev.uid || `${ev.summary}|${ev.start.date}`;
@@ -228,7 +228,7 @@ export function mergeLearningSuiteFeed(items, events, feed) {
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
-export function applyPatches(items, patches) {
+function applyPatches(items, patches) {
   for (const p of patches ?? []) {
     for (const it of items) {
       if (it.code === p.match.course && norm(it.name) === norm(p.match.title)) {
@@ -241,7 +241,7 @@ export function applyPatches(items, patches) {
   return items;
 }
 
-export function addExtras(items, extras, origin) {
+function addExtras(items, extras, origin) {
   for (const x of extras ?? []) {
     items.push({
       lms: origin,
@@ -317,7 +317,7 @@ export function enrich(item, todayISO, done = {}, courseTotals = {}) {
   };
 }
 
-export function byDueThenCourse(a, b) {
+function byDueThenCourse(a, b) {
   if (a.due !== b.due) return String(a.due ?? '9999').localeCompare(String(b.due ?? '9999'));
   const t = minutesOf(a.dueTime) - minutesOf(b.dueTime);
   if (t) return t;

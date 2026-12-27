@@ -6,7 +6,7 @@
 // that is exactly what the book's own propane example turns on.
 
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
-export const ATOMIC_MASS = {
+const ATOMIC_MASS = {
   H: 1.008, C: 12.01, N: 14.01, O: 16.00, F: 19.00, Na: 22.99, Mg: 24.31, Al: 26.98, S: 32.06, Cl: 35.45,
   K: 39.10, Ca: 40.08, Fe: 55.85, Zn: 65.38, Ga: 69.72, Hg: 200.59,
 };
@@ -43,7 +43,7 @@ export function parseFormula(text) {
   return readGroup();
 }
 
-export function molarMassOf(formula) {
+function molarMassOf(formula) {
   const counts = parseFormula(formula);
   return Object.entries(counts).reduce((s, [el, n]) => {
     if (!(el in ATOMIC_MASS)) throw new Error(`no atomic mass for ${el} in ${formula}`);
@@ -54,7 +54,7 @@ export function molarMassOf(formula) {
 const TERM = /^(\d*)\s*([A-Za-z0-9₀-₉()]+)\((g|l|s|aq)\)$/;
 
 /** 'C₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O(l)' -> structured, balance-checked reaction. */
-export function parseReaction(equation, extra = {}) {
+function parseReaction(equation, extra = {}) {
   const [lhs, rhs] = equation.split('→').map((s) => s.trim());
   const side = (s) => s.split(' + ').map((t) => {
     const m = TERM.exec(t.trim());

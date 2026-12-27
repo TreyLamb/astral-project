@@ -202,7 +202,7 @@ export function write(name, value) {
   }
 }
 
-export function readAll() {
+function readAll() {
   return Object.fromEntries(Object.keys(DEFAULTS).map((k) => [k, read(k)]));
 }
 

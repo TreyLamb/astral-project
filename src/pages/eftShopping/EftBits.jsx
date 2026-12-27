@@ -16,7 +16,7 @@ import { useEft } from './eftContext';
  * Left click adds to the ongoing list. Right click offers the other two, since
  * a menu on every row would be noise for the common case.
  */
-export function AddToList({ itemId, name, className = '' }) {
+function AddToList({ itemId, name, className = '' }) {
   const { addToShoppingList } = useEft();
   const [menu, setMenu] = useState(false);
   if (!name) return null;

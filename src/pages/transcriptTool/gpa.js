@@ -110,7 +110,7 @@ export function creditsToReach(courses, goal, opts = {}) {
 // 3.91. 2013 SPRING (1.909 -> 1.90) and 2016 SPRING (3.6263 -> 3.62) agree.
 // The epsilon is for float drift: 34.5 / 10 * 100 lands at 344.99999999999994,
 // which a bare floor() would turn into 3.44.
-export function truncGpa(n) {
+function truncGpa(n) {
   return Number.isFinite(n) ? Math.floor(n * 100 + 1e-9) / 100 : 0;
 }
 

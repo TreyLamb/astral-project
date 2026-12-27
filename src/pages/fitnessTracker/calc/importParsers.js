@@ -89,7 +89,7 @@ const localTags = (el, name) => Array.from(el.getElementsByTagName('*')).filter(
 const firstLocal = (el, name) => localTags(el, name)[0];
 const numText = (el, name) => { const n = firstLocal(el, name); return n ? Number(n.textContent) : null; };
 
-export function parseGPX(text) {
+function parseGPX(text) {
   const doc = parseXml(text);
   const trkpts = localTags(doc.documentElement, 'trkpt');
   const points = trkpts.map((pt) => {
@@ -109,7 +109,7 @@ export function parseGPX(text) {
   return { format: 'gpx', points, summary: pointsToSummary(points) };
 }
 
-export function parseTCX(text) {
+function parseTCX(text) {
   const doc = parseXml(text);
   const tps = localTags(doc.documentElement, 'Trackpoint');
   const points = tps.map((pt) => {

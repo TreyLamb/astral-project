@@ -35,7 +35,7 @@ export const DIRECTIONS = [
 // A recipe graph can loop and it can fan out hard, so both are bounded. These
 // are generous — the deepest real chain is a handful of steps — and exist only
 // so a data change can never hang the page.
-export const MAX_DEPTH = 24;
+const MAX_DEPTH = 24;
 export const MAX_NODES = 6000;
 
 const clean = (s) => String(s || '').toLowerCase();

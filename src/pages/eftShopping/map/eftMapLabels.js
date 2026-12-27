@@ -98,14 +98,14 @@ export const drawsPin = (category) => hasPin(category?.displayType)
 // Matched on the category ICON for the same reason BTR stops are — ids are mapgenie's and
 // have been reshuffled before.
 const LOCK_ICON = 'locked_door';
-export const isLockedDoor = (category) => category?.icon === LOCK_ICON;
+const isLockedDoor = (category) => category?.icon === LOCK_ICON;
 
 // Brass, so it reads as a key against terrain and is distinct from every colour already in
 // use: extracts are cyan/orange/green, transits yellow, BTR stops red, place names white.
-export const LOCK_COLOR = '#ffc046';
+const LOCK_COLOR = '#ffc046';
 // A lock with no key behind it (a keypad, a breachable door, an unknown) is drawn in a
 // cooler grey so it never looks like a key you should be carrying.
-export const LOCK_COLOR_NOKEY = '#9fb3c8';
+const LOCK_COLOR_NOKEY = '#9fb3c8';
 
 /**
  * The callout for a locked door, or null for every other category.
@@ -244,7 +244,7 @@ export function autoLabel(marker, category) {
  * continuous at the hold: multiplying everything past zoom 13 would make the
  * text jump larger the instant it started shrinking.
  */
-export const LABEL_HOLD_TO = 13;
+const LABEL_HOLD_TO = 13;
 export const LABEL_HIDE_AT = 15;
 export const FLOOR_SCALE = 0.7 * 1.15;
 

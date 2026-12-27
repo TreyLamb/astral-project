@@ -24,7 +24,7 @@
 import { KG_PER_LB } from '../units';
 
 export const KCAL_PER_LB_ADIPOSE = 3500;
-export const KCAL_PER_KG_ADIPOSE = KCAL_PER_LB_ADIPOSE / KG_PER_LB; // ~7716 kcal/kg
+const KCAL_PER_KG_ADIPOSE = KCAL_PER_LB_ADIPOSE / KG_PER_LB; // ~7716 kcal/kg
 
 export const LOSS_RATE_PCT_PER_WEEK = { min: 0.005, max: 0.0075, default: 0.006 };
 export const GAIN_RATE_PCT_PER_WEEK = { min: 0.0025, max: 0.005, default: 0.00375 };
