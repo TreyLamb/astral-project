@@ -81,6 +81,18 @@ describe('planSale', () => {
     expect(plan.sell[0].reasons.map((r) => r.label)).toEqual(['Lavatory 2', 'Debut']);
   });
 
+  it('copies saved on the Sell page are held back on top of everything else', () => {
+    const plan = planSale({
+      ...base,
+      stash: [{ itemId: 'a', count: 5, fir: null, sure: true }, { itemId: 'c', count: 2, fir: null, sure: true }],
+      hideoutRows: [{ itemId: 'a', sources: [{ stationName: 'Lavatory', level: 2, count: 2, foundInRaid: false }] }],
+      saves: { a: 2, c: 9 },
+    });
+    expect(plan.sell[0]).toMatchObject({ itemId: 'a', sell: 1, keep: 4 });
+    expect(plan.sell[0].reasons.map((r) => [r.label, r.count])).toEqual([['Lavatory 2', 2], ['You saved', 2]]);
+    expect(plan.keep.map((r) => r.itemId)).toEqual(['c']);
+  });
+
   it('a found-in-raid hand-in takes only found-in-raid copies; the rest sell to a trader only', () => {
     const plan = planSale({
       ...base,

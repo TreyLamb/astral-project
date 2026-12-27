@@ -38,6 +38,7 @@ export const STORE_KEYS = {
   myList: `${P}mylist_v1`,
   myCrafts: `${P}mycrafts_v1`,
   myBarters: `${P}mybarters_v1`,
+  sellSaves: `${P}sellsaves_v1`,
   stash: `${P}stash_v1`,
 };
 
@@ -141,6 +142,8 @@ export const DEFAULTS = {
   // runs = how many runs' worth of ingredients to keep; null = keep all of them.
   myCrafts: SEED_MY_CRAFTS,
   myBarters: SEED_MY_BARTERS,
+  // { [itemId]: copies } he typed on the Sell page to save on top of everything else that page holds back.
+  sellSaves: {},
   // The last stash scan the bag scanner sent: { at, mode, shots, rows: [{ itemId, count, fir, sure }], receivedAt,
   // haveFill: { changed, prev, undone? } } (see eftSellLogic.js). null until the first scan arrives.
   stash: null,
