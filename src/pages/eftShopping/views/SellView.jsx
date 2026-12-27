@@ -1,8 +1,8 @@
 // Sell (/EFTsh/sell): what in the scanned stash is safe to sell, and what it is worth. The bag scanner
 // (trey-ops/eft/eftscan, "Send to Sell page") opens this page with the stash in the link; the rules are in
 // eftSellLogic.js. The quests you have finished come from the Quest Tree, the hideout goals from the Shopping List,
-// the keep numbers from My Crafts.
-import { useEffect, useMemo, useRef, useState } from 'react';
+// the keep numbers from My Crafts. Stash screenshots can also be dropped straight on this page (SellShots).
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { useEft } from '../eftContext';
@@ -13,6 +13,8 @@ import { pendingLevels, buildShoppingList } from '../eftHideoutLogic';
 import { keepCounts, resolveCraft, resolveBarter } from '../eftKeepLists';
 import { decodeScan, questHandIns, planSale, haveCountsFromScan, storageKindOf } from '../eftSellLogic';
 import { loadSpaceIndex } from '../eftSpaceLogic';
+import { buildNameIndex, toScanRows } from '../eftStashRead';
+import { imagesFrom } from '../map/questScreenshot';
 import gearCatalog from '../data/gearCatalog.json';
 import barterSnapshot from '../data/barterSnapshot.json';
 import itemNames from '../data/itemNames.json';
@@ -20,6 +22,64 @@ import itemNames from '../data/itemNames.json';
 const NAMES = new Map(itemNames.rows.map((r) => [r[0], r[1]]));
 const KIND_CLASS = { hideout: 'eft-is-info', quest: 'eft-is-quest', craft: 'eft-is-craft', barter: 'eft-is-trader' };
 const MODE_LABEL = { pve: 'PvE', regular: 'PvP' };
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+// Stash screenshots read in the browser (Trey, 2026-12-25: "the sell page also needs a method to just opload
+// screenshots en-mass the same as the quest page"), the quest page's Fill from screenshots on this page: each paste
+// adds to the list, a wrong picture comes off with ×, and nothing changes until "Use these screenshots".
+function SellShots({ shots, reading, message, onImages, onRemove, onUse, onClear }) {
+  const fileRef = useRef(null);
+  const [dragging, setDragging] = useState(false);
+  const labels = shots.flatMap((s) => s.labels || []);
+  return (
+    <div className="eft-qt-shot">
+      <div
+        className={`eft-qt-shot-drop${dragging ? ' eft-is-on' : ''}`}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => { e.preventDefault(); setDragging(false); const f = imagesFrom(e.dataTransfer); if (f.length) onImages(f); }}
+      >
+        {reading ? <span className="eft-qt-shot-status">{reading}</span> : (
+          <>
+            <span>
+              Screenshot your stash in game a screen at a time, then press <b>Ctrl+V</b>, drop the screenshots here, or
+              choose them. Each one adds to the list. Two screenshots that show the same items count them twice.
+            </span>
+            <button type="button" className="eft-btn eft-btn-sm" onClick={() => fileRef.current?.click()}>Choose images</button>
+          </>
+        )}
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+          onChange={(e) => { const f = [...(e.target.files || [])]; e.target.value = ''; if (f.length) onImages(f); }}
+        />
+      </div>
+      {message ? <div className={`eft-qt-shot-msg${message.error ? ' eft-is-bad' : ''}`}>{message.text}</div> : null}
+      {shots.length ? (
+        <>
+          <ul className="eft-qt-shot-list" aria-label="Screenshots read">
+            {shots.map((s) => (
+              <li key={s.id}>
+                {s.name}: {s.labels ? plural(s.labels.filter((l) => l.lookup).length, 'item') : 'no stash grid found'}
+                <button type="button" className="eft-qt-shot-x" onClick={() => onRemove(s.id)} aria-label={`Remove ${s.name}`} title="Remove this screenshot">×</button>
+              </li>
+            ))}
+          </ul>
+          <div className="eft-qt-shot-actions">
+            <button type="button" className="eft-btn eft-btn-sm" disabled={!labels.length || !!reading} onClick={onUse}>
+              Use {shots.length === 1 ? 'this screenshot' : `these ${shots.length} screenshots`}
+            </button>
+            <span className="eft-qt-shot-plan">This replaces the scan below. Found in raid is not read from screenshots.</span>
+            <button type="button" className="eft-btn eft-btn-sm" onClick={onClear}>Clear list</button>
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
+}
 
 function Reasons({ reasons }) {
   return (
@@ -62,6 +122,39 @@ export default function SellView() {
     if (arrival.ok) update('stash', { ...arrival.scan, receivedAt: Date.now(), haveFill: null });
     navigate(location.pathname, { replace: true });
   }, [arrival, update, navigate, location.pathname]);
+
+  // --- stash screenshots ---------------------------------------------------------------------------------------------
+  const nameIndex = useMemo(() => buildNameIndex(itemNames.rows), []);
+  const [shots, setShots] = useState([]);
+  const [shotReading, setShotReading] = useState('');
+  const [shotMsg, setShotMsg] = useState(null);
+  const shotId = useRef(0);
+  const readShots = useCallback(async (files) => {
+    setShotMsg(null);
+    try {
+      const { readStashScreenshots } = await import('../stashOcr');
+      const read = await readStashScreenshots(files, nameIndex, (p) => setShotReading(
+        p.loading ? 'Loading the text reader (about 20 MB the first time)…' : `Reading screenshot ${p.shot} of ${p.of}…`,
+      ));
+      setShots((prev) => [...prev, ...read.map((r) => { shotId.current += 1; return { ...r, id: shotId.current }; })]);
+      const none = read.filter((r) => !r.labels).length;
+      if (none) setShotMsg({ error: true, text: `${plural(none, 'screenshot')} showed no stash grid. Are they screenshots of your stash?` });
+    } catch (err) {
+      setShotMsg({ error: true, text: `Could not read those images (${err?.message || err}).` });
+    } finally {
+      setShotReading('');
+    }
+  }, [nameIndex]);
+  useEffect(() => {
+    const onPaste = (e) => {
+      const files = imagesFrom(e.clipboardData);
+      if (!files.length) return;
+      e.preventDefault();
+      readShots(files);
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, [readShots]);
 
   const [snapshot, setSnapshot] = useState(null);
   useEffect(() => {
@@ -117,6 +210,27 @@ export default function SellView() {
     update('stash', (s) => ({ ...s, haveFill: { ...s.haveFill, undone: true } }));
   };
 
+  const applyShots = () => {
+    const { rows, unread } = toScanRows(shots.flatMap((sh) => sh.labels || []), (id) => !!priceOf(id));
+    const scan = { at: new Date().toISOString(), mode: gameMode, shots: shots.length, rows };
+    const { next, changed } = haveCountsFromScan(scan, hideoutRows, inventory);
+    if (changed.length) update('inventory', next);
+    update('stash', { ...scan, receivedAt: Date.now(), haveFill: { changed: changed.length, prev: inventory } });
+    setShots([]);
+    setShotMsg({ text: `Read ${plural(rows.reduce((n, r) => n + r.count, 0), 'item')}${unread.length ? `; ${plural(unread.length, 'label')} named no item and ${unread.length === 1 ? 'was' : 'were'} left out` : ''}.` });
+  };
+  const shotPanel = (
+    <SellShots
+      shots={shots}
+      reading={shotReading}
+      message={shotMsg}
+      onImages={readShots}
+      onRemove={(id) => setShots((prev) => prev.filter((x) => x.id !== id))}
+      onUse={applyShots}
+      onClear={() => { setShots([]); setShotMsg(null); }}
+    />
+  );
+
   const cell = (id) => <ItemCell item={items[id] || { id, name: nameOf(id) }} noAdd />;
   const help = (
     <>
@@ -132,6 +246,8 @@ export default function SellView() {
     return (
       <Panel title="Sell" help={help}>
         {arrival && !arrival.ok ? <div className="eft-banner eft-is-error">{arrival.error}</div> : null}
+        {shotPanel}
+        <p className="eft-sell-meta">Or with the bag scanner on your PC:</p>
         <ol className="eft-sell-steps">
           <li>Open the <strong>EFT Bag Scan</strong> app on your PC.</li>
           <li>Use Tally mode and scan your stash a screen at a time.</li>
@@ -165,6 +281,7 @@ export default function SellView() {
         )}
       >
         {arrival && !arrival.ok ? <div className="eft-banner eft-is-error">{arrival.error}</div> : null}
+        {shotPanel}
         <p className="eft-sell-meta">
           Scan from {when}: {stash.rows.length} kinds of item from {stash.shots} screenshot{stash.shots === 1 ? '' : 's'}.
           {' '}{plan.sell.length} to sell, keep every copy of {plan.keep.length}
@@ -240,9 +357,12 @@ export default function SellView() {
             <table className="eft-table eft-sell-table">
               <thead><tr><th>Scanner&apos;s best guess</th><th>Count</th><th>Found in raid</th></tr></thead>
               <tbody>
-                {plan.unsure.map((r) => (
-                  <tr key={r.itemId}>
-                    <td>{cell(r.itemId)}</td>
+                {plan.unsure.map((r, i) => (
+                  <tr key={`${r.itemId}-${i}`}>
+                    <td>
+                      {cell(r.itemId)}
+                      {r.maybe ? <div className="eft-sell-where">could be {r.maybe.join(', ')}</div> : null}
+                    </td>
                     <td className="eft-num-cell">{r.count}</td>
                     <td className="eft-sell-where">{r.fir == null ? 'not read' : r.fir}</td>
                   </tr>
