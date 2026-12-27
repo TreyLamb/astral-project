@@ -50,11 +50,13 @@ jobs:
         run: node scripts/eft-audit-data.mjs
 
       # Only the EFT suites gate this commit: a broken test elsewhere on the site must not
-      # stop the EFT data from refreshing. The full build still has to pass.
+      # stop the EFT data from refreshing. The full build still has to pass. If the new prices
+      # fail it, the gate puts the committed prices back and tries again, so one bad price day
+      # cannot hold back new recipes, barters and quests (scripts/eft-gate.mjs).
       - name: EFT tests and build
         id: gate
         if: steps.refresh.outcome == 'success'
-        run: npx vitest run src/pages/eftShopping && npm run build
+        run: node scripts/eft-gate.mjs
 
       # Commits to the branch the run started on: main for the schedule, the chosen branch for a
       # manual run (so a side branch can be refreshed and checked in its preview first).
@@ -65,6 +67,6 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git config user.name "eft-data-refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "EFT data: automatic refresh $(date -u +%Y-%m-%d)"
+          git commit -m "EFT data: automatic refresh $(date -u +%Y-%m-%d)${{ steps.gate.outputs.held && format(' (held back: {0})', steps.gate.outputs.held) || '' }}"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
