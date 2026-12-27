@@ -45,6 +45,20 @@ function Each({ row }) {
   return atFlea;
 }
 
+// The same split Each shows: found-in-raid copies to the flea when it pays more, the rest to the best trader.
+function whereItGoes(rows) {
+  const totals = new Map();
+  const add = (where, rub) => { if (rub > 0) totals.set(where, (totals.get(where) || 0) + rub); };
+  for (const r of rows) {
+    const { flea, trader, vendor } = r.price;
+    const toTrader = vendor || 'No trader';
+    if (flea <= trader || (r.fir != null && r.sellFir === 0)) add(toTrader, r.sell * trader);
+    else if (r.fir == null) add('Flea market', r.sell * flea);
+    else { add('Flea market', r.sellFir * flea); add(toTrader, r.sellPlain * trader); }
+  }
+  return [...totals].sort((a, b) => b[1] - a[1]);
+}
+
 export default function SellView() {
   const {
     data, items, stations, levels, targets, disabled, inventory, stash, questsDone, profile, prefs, setPref,
@@ -120,123 +134,143 @@ export default function SellView() {
 
   if (!stash) {
     return (
-      <Panel title="Sell" help={help}>
-        {arrival && !arrival.ok ? <div className="eft-banner eft-is-error">{arrival.error}</div> : null}
-        <ol className="eft-sell-steps">
-          <li>Open the <strong>EFT Bag Scan</strong> app on your PC.</li>
-          <li>Use Tally mode and scan your stash a screen at a time.</li>
-          <li>Press <strong>Send to Sell page</strong>. This page opens with your stash.</li>
-        </ol>
-      </Panel>
+      <div className="eft-sell-page">
+        <div className="eft-sell-main">
+          <Panel title="Sell" help={help}>
+            {arrival && !arrival.ok ? <div className="eft-banner eft-is-error">{arrival.error}</div> : null}
+            <ol className="eft-sell-steps">
+              <li>Open the <strong>EFT Bag Scan</strong> app on your PC.</li>
+              <li>Use Tally mode and scan your stash a screen at a time.</li>
+              <li>Press <strong>Send to Sell page</strong>. This page opens with your stash.</li>
+            </ol>
+          </Panel>
+        </div>
+      </div>
     );
   }
 
   const fill = stash.haveFill;
   const when = stash.at ? new Date(stash.at).toLocaleString() : 'unknown time';
+  const destinations = whereItGoes(plan.sell);
 
   return (
-    <>
-      <Panel
-        title={`Sell: ${fmtRub(plan.total)} to sell`}
-        help={help}
-        actions={(
-          <>
-            <label className="eft-sell-switch" title="Collector: Fence's 44 found-in-raid collectibles">
-              <input type="checkbox" checked={collector} onChange={(e) => setPref('sellCollector', e.target.checked)} />
-              Keep Collector items
-            </label>
-            <label className="eft-sell-switch" title="The Lightkeeper's quests">
-              <input type="checkbox" checked={lightkeeper} onChange={(e) => setPref('sellLightkeeper', e.target.checked)} />
-              Keep Lightkeeper items
-            </label>
-          </>
-        )}
-      >
-        {arrival && !arrival.ok ? <div className="eft-banner eft-is-error">{arrival.error}</div> : null}
-        <p className="eft-sell-meta">
-          Scan from {when}: {stash.rows.length} kinds of item from {stash.shots} screenshot{stash.shots === 1 ? '' : 's'}.
-          {' '}{plan.sell.length} to sell, keep every copy of {plan.keep.length}
-          {plan.unsure.length ? `, ${plan.unsure.length} the scanner was not sure of` : ''}.
-          {snapshot ? '' : ' Loading quests…'}
-        </p>
-        {stash.mode !== gameMode ? (
-          <div className="eft-banner">
-            This scan used {MODE_LABEL[stash.mode]} prices and the page is on {MODE_LABEL[gameMode]}.{' '}
-            <button type="button" className="eft-btn eft-btn-sm" onClick={() => setGameMode(stash.mode)}>Switch to {MODE_LABEL[stash.mode]}</button>
-          </div>
-        ) : null}
-        {fill && !fill.undone ? (
-          <div className="eft-banner">
-            {fill.changed
-              ? `Filled your hideout "have" counts for ${fill.changed} item${fill.changed === 1 ? '' : 's'} from this scan (only items the scanner was sure of). `
-              : 'Your hideout "have" counts already matched this scan. '}
-            {fill.changed ? <button type="button" className="eft-btn eft-btn-sm" onClick={undoFill}>Undo</button> : null}
-          </div>
-        ) : null}
-
-        {plan.sell.length ? (
-          <div className="eft-tablewrap">
-            <table className="eft-table eft-sell-table">
-              <thead><tr><th>Item</th><th>Sell</th><th>Each</th><th>Worth</th><th>Keeping back</th></tr></thead>
-              <tbody>
-                {plan.sell.map((r) => (
-                  <tr key={r.itemId}>
-                    <td>{cell(r.itemId)}</td>
-                    <td className="eft-num-cell">
-                      {r.sell}{r.keep ? <span className="eft-sell-where"> of {r.have}</span> : null}
-                      {r.fir != null ? <div className="eft-sell-where">{r.sellFir} found in raid</div> : null}
-                    </td>
-                    <td className="eft-num-cell"><Each row={r} /></td>
-                    <td className="eft-num-cell">{r.value ? fmtRub(r.value) : '—'}</td>
-                    <td>{r.keep || r.reasons.length ? <Reasons reasons={r.reasons} /> : <span className="eft-sell-where">nothing needs it</span>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : <div className="eft-empty">Nothing in this scan is safe to sell.</div>}
-      </Panel>
-
-      <Panel title="Keep all of these" collapsible minimize defaultOpen={false} summary={`${plan.keep.length} items`}>
-        {plan.keep.length ? (
-          <div className="eft-tablewrap">
-            <table className="eft-table eft-sell-table">
-              <thead><tr><th>Item</th><th>Have</th><th>Needed for</th></tr></thead>
-              <tbody>
-                {plan.keep.map((r) => (
-                  <tr key={r.itemId}>
-                    <td>{cell(r.itemId)}</td>
-                    <td className="eft-num-cell">{r.have}</td>
-                    <td><Reasons reasons={r.reasons} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : <div className="eft-empty">Nothing.</div>}
-      </Panel>
-
-      {plan.unsure.length ? (
-        <Panel title="Check these yourself" collapsible minimize summary={`${plan.unsure.length} items`}>
+    <div className="eft-sell-page">
+      <div className="eft-sell-main">
+        <Panel
+          title={`Sell: ${fmtRub(plan.total)} to sell`}
+          help={help}
+          actions={(
+            <>
+              <label className="eft-sell-switch" title="Collector: Fence's 44 found-in-raid collectibles">
+                <input type="checkbox" checked={collector} onChange={(e) => setPref('sellCollector', e.target.checked)} />
+                Keep Collector items
+              </label>
+              <label className="eft-sell-switch" title="The Lightkeeper's quests">
+                <input type="checkbox" checked={lightkeeper} onChange={(e) => setPref('sellLightkeeper', e.target.checked)} />
+                Keep Lightkeeper items
+              </label>
+            </>
+          )}
+        >
+          {arrival && !arrival.ok ? <div className="eft-banner eft-is-error">{arrival.error}</div> : null}
           <p className="eft-sell-meta">
-            The scanner was not sure what these are, so they are not on the sell list and did not change your have counts.
+            Scan from {when}: {stash.rows.length} kinds of item from {stash.shots} screenshot{stash.shots === 1 ? '' : 's'}.
+            {' '}{plan.sell.length} to sell, keep every copy of {plan.keep.length}
+            {plan.unsure.length ? `, ${plan.unsure.length} the scanner was not sure of` : ''}.
+            {snapshot ? '' : ' Loading quests…'}
           </p>
-          <div className="eft-tablewrap">
-            <table className="eft-table eft-sell-table">
-              <thead><tr><th>Scanner&apos;s best guess</th><th>Count</th><th>Found in raid</th></tr></thead>
-              <tbody>
-                {plan.unsure.map((r) => (
-                  <tr key={r.itemId}>
-                    <td>{cell(r.itemId)}</td>
-                    <td className="eft-num-cell">{r.count}</td>
-                    <td className="eft-sell-where">{r.fir == null ? 'not read' : r.fir}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {stash.mode !== gameMode ? (
+            <div className="eft-banner">
+              This scan used {MODE_LABEL[stash.mode]} prices and the page is on {MODE_LABEL[gameMode]}.{' '}
+              <button type="button" className="eft-btn eft-btn-sm" onClick={() => setGameMode(stash.mode)}>Switch to {MODE_LABEL[stash.mode]}</button>
+            </div>
+          ) : null}
+          {fill && !fill.undone ? (
+            <div className="eft-banner">
+              {fill.changed
+                ? `Filled your hideout "have" counts for ${fill.changed} item${fill.changed === 1 ? '' : 's'} from this scan (only items the scanner was sure of). `
+                : 'Your hideout "have" counts already matched this scan. '}
+              {fill.changed ? <button type="button" className="eft-btn eft-btn-sm" onClick={undoFill}>Undo</button> : null}
+            </div>
+          ) : null}
+
+          {plan.sell.length ? (
+            <div className="eft-tablewrap">
+              <table className="eft-table eft-sell-table">
+                <thead><tr><th>Item</th><th>Sell</th><th>Each</th><th>Worth</th><th>Keeping back</th></tr></thead>
+                <tbody>
+                  {plan.sell.map((r) => (
+                    <tr key={r.itemId}>
+                      <td>{cell(r.itemId)}</td>
+                      <td className="eft-num-cell">
+                        {r.sell}{r.keep ? <span className="eft-sell-where"> of {r.have}</span> : null}
+                        {r.fir != null ? <div className="eft-sell-where">{r.sellFir} found in raid</div> : null}
+                      </td>
+                      <td className="eft-num-cell"><Each row={r} /></td>
+                      <td className="eft-num-cell">{r.value ? fmtRub(r.value) : '—'}</td>
+                      <td>{r.keep || r.reasons.length ? <Reasons reasons={r.reasons} /> : <span className="eft-sell-where">nothing needs it</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : <div className="eft-empty">Nothing in this scan is safe to sell.</div>}
         </Panel>
-      ) : null}
-    </>
+      </div>
+
+      <aside className="eft-sell-rail">
+        {destinations.length ? (
+          <Panel title="Where it goes">
+            <ul className="eft-sell-dest">
+              {destinations.map(([where, rub]) => (
+                <li key={where}><span>{where}</span><strong>{fmtRub(rub)}</strong></li>
+              ))}
+              <li className="eft-sell-dest-total"><span>Total</span><strong>{fmtRub(plan.total)}</strong></li>
+            </ul>
+          </Panel>
+        ) : null}
+
+        <Panel title="Keep all of these" collapsible minimize summary={`${plan.keep.length} items`} className="eft-sell-scroll">
+          {plan.keep.length ? (
+            <div className="eft-tablewrap">
+              <table className="eft-table eft-sell-table">
+                <thead><tr><th>Item</th><th>Have</th><th>Needed for</th></tr></thead>
+                <tbody>
+                  {plan.keep.map((r) => (
+                    <tr key={r.itemId}>
+                      <td>{cell(r.itemId)}</td>
+                      <td className="eft-num-cell">{r.have}</td>
+                      <td><Reasons reasons={r.reasons} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : <div className="eft-empty">Nothing.</div>}
+        </Panel>
+
+        {plan.unsure.length ? (
+          <Panel title="Check these yourself" collapsible minimize className="eft-sell-scroll eft-sell-warn" summary={`${plan.unsure.length} items`}>
+            <p className="eft-sell-meta">
+              The scanner was not sure what these are, so they are not on the sell list and did not change your have counts.
+            </p>
+            <div className="eft-tablewrap">
+              <table className="eft-table eft-sell-table">
+                <thead><tr><th>Scanner&apos;s best guess</th><th>Count</th><th>Found in raid</th></tr></thead>
+                <tbody>
+                  {plan.unsure.map((r) => (
+                    <tr key={r.itemId}>
+                      <td>{cell(r.itemId)}</td>
+                      <td className="eft-num-cell">{r.count}</td>
+                      <td className="eft-sell-where">{r.fir == null ? 'not read' : r.fir}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Panel>
+        ) : null}
+      </aside>
+    </div>
   );
 }

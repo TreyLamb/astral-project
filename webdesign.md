@@ -18,7 +18,7 @@ screen, and it reads as an unfinished template.
 
 **Rules:**
 
-- **Tool and app pages get the full window.** Padding is a gutter (12–24px), not
+- **Tool and app pages get the full window.** Padding is a gutter (24px, see "How much gutter" below), not
   a design feature. No `max-width` on the outer shell of a working tool.
 - **A `max-width` is only justified for long-form prose**, where line length
   genuinely affects readability (~70ch). An article page may centre. A dashboard,
@@ -38,9 +38,10 @@ window is doing work. If the answer is "about half", it is wrong.
 Raised again 2026-08-14 on `/EFTsh`, which shipped with
 `max-width: 1500px; margin: 0 auto`. The number is not a matter of taste:
 
-- **5–10px of side padding.** That is the whole budget for a tool page. `8px` is
-  the default; `18px` is already too much; anything with a `max-width` on the
-  outer shell is wrong.
+- **24px of side padding, the `--ap-gutter` token in `src/index.css`** (Trey, 2026-12-27, when he
+  picked the "Clean dark" base). It replaced the old 5–10px budget, which left content touching
+  the window edge. Gaps between cards and panels are 24px too (`--ap-gap`). Anything with a
+  `max-width` on the outer shell is still wrong. Story: `LESSONS.md`.
 - **`width: 100%`, never `margin: 0 auto`.** Auto margins on a capped shell are
   exactly the pattern being banned. If you catch yourself writing
   `max-width: NNNNpx; margin: 0 auto;` on a shell, stop.
