@@ -239,7 +239,7 @@ exactly one copy of every event and no app needs to know about any other.
   the snapshot is >7 days old and no feed is connected, re-ask §5.
 - **When he tells you a date** (exam, deadline): add it to `data/manualCoursework.js` as a patch
   (if the LMS has the item undated) or an extra, with `source: 'Trey, <date>'`. Commit + push.
-- **When a chem quiz PDF lands:** mine it (`theknowledgebase/CLAUDE.md` recipe — no text layer,
+- **When a chem quiz PDF lands:** mine it (`theknowledgebase/courses/COURSE-RULES.md` recipe — no text layer,
   questions start on page 3) into the real-item pool; update the quiz center's export list.
 - **Before each chem quiz:** check coverage for its sections (`npm run chem:coverage`, the quiz
   center); build templates for a thin section *before* the due date, not after.

@@ -30,3 +30,19 @@ Loads when work touches `src/pages/afrotc/`.
   say so plainly and mark the result "from listening, unconfirmed", line by line where unsure; never fill a garbled line with the
   "usual wording" and present it as what the recording says. Trey, after a speech-to-text pass on a cadence video came out wrong:
   *"i dont like that method if it is inaccurate."* (2026-11-10)
+
+## ℹ️ AFROTC moved out of TKB (2026-10-25); moved here from the TKB CLAUDE.md on 2026-12-23
+
+Trey, 2026-10-25: *"Get all of my AFROTC stuff out of TKB AND into the AFROTC page itself."* AFROTC is coursework, not an
+AFOQT subtest, and it never belonged under TKB. **Do not build or add anything AFROTC under `src/pages/theknowledgebase/`.**
+
+- **Where it lives:** the `/AFROTC` page, `src/pages/afrotc/`. The study pages (recitation sheet, rank drill, knowledge cards,
+  song and creed memorizer, airframe briefs) are tabs there (`study/`), and the reference material from `afrotc-fundamentals/` is now
+  `src/pages/afrotc/fundamentals/`. Add a tab with one entry in `DOCS` in `AfrotcApp.jsx`.
+- **Old URLs still work.** `/TKB/afoqt/afrotc?view=song` redirects to `/AFROTC?doc=song` (`AfrotcMoved` in `AfoqtApp.jsx`).
+- **Their data is no longer in AFOQT progress.** `study/rotcStore.jsx` keeps it in localStorage (`arc_study_v1`) and
+  `users/{uid}/prefs/afrotcStudy`, and copies the old `settings.afrotc / afrotcCards / afrotcSong` and `flaggedCards` across once.
+- **CSS prefix is `arc-s-`** (it was `afq-rotc-`) on the AFROTC page's dark `--arc-*` tokens.
+- **Facts that still bind** (unchanged by the move): `rankData.js` stays at exactly eight grades (AFROTCI 36-2011 Vol 3 para 10.7.5
+  forbids cadet enlisted rank); the recitation sheet's flags are load-bearing, so do not delete one to tidy the page, and treat
+  leadership names as perishable.

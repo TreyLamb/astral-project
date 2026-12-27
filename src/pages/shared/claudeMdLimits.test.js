@@ -16,7 +16,6 @@ const HARD = { 'CLAUDE.md': 100, 'PREFERENCES.md': 40 };
 // split happened (2026-12-02): they may not grow, and each cap should be LOWERED as its backstories move to LESSONS.md.
 const DEFAULT_AREA_LIMIT = 150;
 const GRANDFATHERED = {
-  'src/pages/theknowledgebase/CLAUDE.md': 860,
   'src/pages/eftShopping/map/CLAUDE.md': 470,
   'src/pages/pokeredPage/CLAUDE.md': 445,
   'src/pages/eftShopping/CLAUDE.md': 285,
