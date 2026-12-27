@@ -118,6 +118,16 @@ export function ItemCell({ item, itemId, sub, onClick, noAdd }) {
   );
 }
 
+// The star puts a craft or barter on My Crafts, where its keep number lives (eftKeepLists.js).
+export function MineStar({ on, onClick, what }) {
+  return (
+    <button type="button" className={`eft-chip eft-chip-btn eft-uses-star${on ? ' eft-is-on' : ''}`} onClick={onClick}
+      aria-pressed={on} title={on ? `On My Crafts: click to remove this ${what}` : `Add this ${what} to My Crafts`}>
+      {on ? '★ Mine' : '☆ Add to mine'}
+    </button>
+  );
+}
+
 export function Counter({ value, onChange, max, step = 1 }) {
   const set = (n) => onChange(Math.max(0, max == null ? n : Math.min(max, n)));
   return (

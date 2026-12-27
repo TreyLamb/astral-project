@@ -60,6 +60,29 @@ export function searchBarters(barters, query, limit = 12) {
 }
 
 /**
+ * Every craft and barter that uses each item, for the Sell page's "Save for" list. A craft's tool counts as a use.
+ * @returns {Map<string, {crafts: {craft, tool: boolean, count}[], barters: {barter, count}[]}>} keyed by item id
+ */
+export function usesByItem(craftIndex, barters) {
+  const out = new Map();
+  const add = (id, list, row) => {
+    if (!id) return;
+    if (!out.has(id)) out.set(id, { crafts: [], barters: [] });
+    const rows = out.get(id)[list];
+    const same = rows.find((r) => r.craft === row.craft && r.barter === row.barter);
+    if (same) same.count += row.count; else rows.push(row);
+  };
+  for (const craft of craftIndex?.crafts || []) {
+    for (const i of craft.inputs) add(i.itemId, 'crafts', { craft, tool: false, count: i.count || 1 });
+    for (const t of craft.tools) add(t.itemId, 'crafts', { craft, tool: true, count: 1 });
+  }
+  for (const barter of barters || []) {
+    for (const g of barter.give || []) add(g.itemId, 'barters', { barter, count: g.count || 1 });
+  }
+  return out;
+}
+
+/**
  * How many of each item the starred crafts and barters keep back from selling.
  * A craft's ingredients count once per run; a tool is needed but not used up, so one is kept however many runs.
  *

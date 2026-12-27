@@ -2,15 +2,15 @@
 // (trey-ops/eft/eftscan, "Send to Sell page") opens this page with the stash in the link; the rules are in
 // eftSellLogic.js. The quests you have finished come from the Quest Tree, the hideout goals from the Shopping List,
 // the keep numbers from My Crafts. Stash screenshots can also be dropped straight on this page (SellShots).
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { useEft } from '../eftContext';
-import { Panel, ItemCell, fmtRub } from '../EftBits';
+import { Panel, ItemCell, MineStar, fmtRub } from '../EftBits';
 import { buildCraftIndex } from '../eftCraftGraph';
 import { buildQuestTree } from '../eftQuestTree';
 import { pendingLevels, buildShoppingList } from '../eftHideoutLogic';
-import { keepCounts, resolveCraft, resolveBarter } from '../eftKeepLists';
+import { keepCounts, resolveCraft, resolveBarter, usesByItem, barterSig } from '../eftKeepLists';
 import { decodeScan, questHandIns, planSale, haveCountsFromScan, storageKindOf } from '../eftSellLogic';
 import { loadSpaceIndex } from '../eftSpaceLogic';
 import { buildNameIndex, toScanRows } from '../eftStashRead';
@@ -94,6 +94,35 @@ function Reasons({ reasons }) {
   );
 }
 
+// "Save for" under each item (Trey, 2026-12-27: "There's nothing made for marking what common barters/crafts i want
+// saved for"): the crafts and barters that use it, starred onto My Crafts from here. A new star keeps every copy until
+// its number is set on My Crafts, the same as a star on Item Uses.
+function SaveFor({ uses, craftOn, barterOn, onCraft, onBarter }) {
+  const rows = [
+    ...uses.crafts.map((u) => ({
+      key: `c${u.craft.id}`, on: craftOn(u.craft), toggle: () => onCraft(u.craft), what: 'craft',
+      text: `${u.tool ? 'Tool for' : `${u.count}× into`} ${u.craft.outputs.map((o) => o.name).join(' + ')}`,
+      where: `${u.craft.stationName} ${u.craft.level}`, sort: `0${u.craft.stationName}${u.craft.level}`,
+    })),
+    ...uses.barters.map((u) => ({
+      key: `b${u.barter.id}`, on: barterOn(u.barter), toggle: () => onBarter(u.barter), what: 'barter',
+      text: `Pay ${u.count}× for ${u.barter.get?.name}`,
+      where: `${u.barter.trader} LL${u.barter.level}`, sort: `1${u.barter.trader}${u.barter.level}`,
+    })),
+  ].sort((a, b) => (b.on - a.on) || a.sort.localeCompare(b.sort));
+  return (
+    <ul className="eft-sell-savefor">
+      {rows.map((r) => (
+        <li key={r.key}>
+          <MineStar on={r.on} onClick={r.toggle} what={r.what} />
+          <span>{r.text}</span>
+          <span className="eft-sell-where">{r.where}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Each({ row }) {
   const { flea, trader, vendor } = row.price;
   const atTrader = trader ? <>{fmtRub(trader)} <span className="eft-sell-where">{vendor}</span></> : <span className="eft-sell-where">no trader buys it</span>;
@@ -110,7 +139,7 @@ function Each({ row }) {
 export default function SellView() {
   const {
     data, items, stations, levels, targets, disabled, inventory, stash, questsDone, profile, prefs, setPref,
-    gameMode, setGameMode, priceOf, myCrafts, myBarters, update,
+    gameMode, setGameMode, priceOf, myCrafts, myBarters, update, showToast,
   } = useEft();
   const location = useLocation();
   const navigate = useNavigate();
@@ -231,7 +260,45 @@ export default function SellView() {
     />
   );
 
-  const cell = (id) => <ItemCell item={items[id] || { id, name: nameOf(id) }} noAdd />;
+  const uses = useMemo(() => usesByItem(craftIndex, barterSnapshot.barters), [craftIndex]);
+  const [openSave, setOpenSave] = useState(() => new Set());
+  const craftOn = (c) => (myCrafts || []).some((e) => e.id === c.id);
+  const barterOn = (b) => (myBarters || []).some((e) => e.id === b.id || e.sig === barterSig(b));
+  const onCraft = (c) => {
+    const on = craftOn(c);
+    const name = c.outputs.map((o) => o.name).join(' + ');
+    update('myCrafts', (prev) => (on ? prev.filter((e) => e.id !== c.id) : [...prev, { id: c.id, runs: null }]));
+    showToast(on ? `Removed the ${name} craft from My Crafts` : `${name} craft added to My Crafts: it keeps every copy until you set its number there`);
+  };
+  const onBarter = (b) => {
+    const on = barterOn(b);
+    const sig = barterSig(b);
+    update('myBarters', (prev) => (on ? prev.filter((e) => e.id !== b.id && e.sig !== sig) : [...prev, { id: b.id, sig, runs: null }]));
+    showToast(on ? `Removed the ${b.get?.name} barter from My Crafts` : `${b.get?.name} barter added to My Crafts: it keeps every copy until you set its number there`);
+  };
+  const saveToggle = (id) => setOpenSave((prev) => {
+    const next = new Set(prev);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
+  const cell = (id) => {
+    const u = uses.get(id);
+    const n = u ? u.crafts.length + u.barters.length : 0;
+    const sub = n ? (
+      <button type="button" className="eft-btn eft-btn-sm eft-sell-savebtn" aria-expanded={openSave.has(id)} onClick={() => saveToggle(id)}
+        title="The crafts and barters that use this item. Star one to keep this item for it.">
+        Save for… ({n})
+      </button>
+    ) : null;
+    return <ItemCell item={items[id] || { id, name: nameOf(id) }} noAdd sub={sub} />;
+  };
+  const saveRow = (id, cols) => (openSave.has(id) && uses.get(id) ? (
+    <tr className="eft-sell-saverow">
+      <td colSpan={cols}>
+        <SaveFor uses={uses.get(id)} craftOn={craftOn} barterOn={barterOn} onCraft={onCraft} onBarter={onBarter} />
+      </td>
+    </tr>
+  ) : null);
   const help = (
     <>
       What in your stash is safe to sell. It holds back what your hideout still needs (the stations and goal levels on
@@ -312,16 +379,19 @@ export default function SellView() {
               <thead><tr><th>Item</th><th>Sell</th><th>Each</th><th>Worth</th><th>Keeping back</th></tr></thead>
               <tbody>
                 {plan.sell.map((r) => (
-                  <tr key={r.itemId}>
-                    <td>{cell(r.itemId)}</td>
-                    <td className="eft-num-cell">
-                      {r.sell}{r.keep ? <span className="eft-sell-where"> of {r.have}</span> : null}
-                      {r.fir != null ? <div className="eft-sell-where">{r.sellFir} found in raid</div> : null}
-                    </td>
-                    <td className="eft-num-cell"><Each row={r} /></td>
-                    <td className="eft-num-cell">{r.value ? fmtRub(r.value) : '—'}</td>
-                    <td>{r.keep || r.reasons.length ? <Reasons reasons={r.reasons} /> : <span className="eft-sell-where">nothing needs it</span>}</td>
-                  </tr>
+                  <Fragment key={r.itemId}>
+                    <tr>
+                      <td>{cell(r.itemId)}</td>
+                      <td className="eft-num-cell">
+                        {r.sell}{r.keep ? <span className="eft-sell-where"> of {r.have}</span> : null}
+                        {r.fir != null ? <div className="eft-sell-where">{r.sellFir} found in raid</div> : null}
+                      </td>
+                      <td className="eft-num-cell"><Each row={r} /></td>
+                      <td className="eft-num-cell">{r.value ? fmtRub(r.value) : '—'}</td>
+                      <td>{r.keep || r.reasons.length ? <Reasons reasons={r.reasons} /> : <span className="eft-sell-where">nothing needs it</span>}</td>
+                    </tr>
+                    {saveRow(r.itemId, 5)}
+                  </Fragment>
                 ))}
               </tbody>
             </table>
@@ -336,11 +406,14 @@ export default function SellView() {
               <thead><tr><th>Item</th><th>Have</th><th>Needed for</th></tr></thead>
               <tbody>
                 {plan.keep.map((r) => (
-                  <tr key={r.itemId}>
-                    <td>{cell(r.itemId)}</td>
-                    <td className="eft-num-cell">{r.have}</td>
-                    <td><Reasons reasons={r.reasons} /></td>
-                  </tr>
+                  <Fragment key={r.itemId}>
+                    <tr>
+                      <td>{cell(r.itemId)}</td>
+                      <td className="eft-num-cell">{r.have}</td>
+                      <td><Reasons reasons={r.reasons} /></td>
+                    </tr>
+                    {saveRow(r.itemId, 3)}
+                  </Fragment>
                 ))}
               </tbody>
             </table>
