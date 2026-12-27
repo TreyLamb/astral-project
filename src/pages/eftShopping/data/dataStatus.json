@@ -1,21 +1,21 @@
 {
  "categories": {
   "hideout": {
-   "generatedAt": "2026-12-25T16:39:40.488Z",
+   "generatedAt": "2026-12-27T16:19:36.940Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-25T16:39:40.502Z",
+    "at": "2026-12-27T16:19:36.961Z",
     "ok": true,
     "changed": true,
-    "seconds": 0,
+    "seconds": 6,
     "error": null
    }
   },
   "barters": {
-   "generatedAt": "2026-12-25T16:39:40.944Z",
+   "generatedAt": "2026-12-27T16:19:37.409Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-25T16:39:40.954Z",
+    "at": "2026-12-27T16:19:37.428Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -23,24 +23,24 @@
    }
   },
   "prices": {
-   "generatedAt": "2026-12-25T16:39:46.503Z",
+   "generatedAt": "2026-12-27T16:19:39.197Z",
    "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
    "lastRun": {
-    "at": "2026-12-25T16:39:47.518Z",
+    "at": "2026-12-27T16:19:39.834Z",
     "ok": true,
     "changed": true,
-    "seconds": 5,
+    "seconds": 1,
     "error": null
    }
   },
   "quests": {
-   "generatedAt": "2026-12-25T16:39:54.815Z",
+   "generatedAt": "2026-12-27T16:19:45.659Z",
    "source": "fandom-wiki",
    "lastRun": {
-    "at": "2026-12-25T16:39:54.845Z",
+    "at": "2026-12-27T16:19:45.695Z",
     "ok": true,
     "changed": true,
-    "seconds": 7,
+    "seconds": 6,
     "error": null
    }
   },
@@ -48,29 +48,29 @@
    "generatedAt": "2026-12-25T16:39:55.218Z",
    "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.195 (2026-11-28T23:06:40.088Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
    "lastRun": {
-    "at": "2026-12-25T16:39:55.376Z",
-    "ok": true,
-    "changed": true,
-    "seconds": 1,
-    "error": null
+    "at": "2026-12-27T16:19:45.812Z",
+    "ok": false,
+    "changed": false,
+    "seconds": 0,
+    "error": "    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-build-quest-tree.mjs:215:44)"
    }
   },
   "items": {
-   "generatedAt": "2026-12-25T16:39:41.675Z",
-   "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
+   "generatedAt": "2026-12-27T16:19:37.835Z",
+   "source": "json.tarkov.dev/regular/items_en",
    "lastRun": {
-    "at": "2026-12-25T16:39:41.686Z",
+    "at": "2026-12-27T16:19:37.849Z",
     "ok": true,
     "changed": true,
-    "seconds": 1,
+    "seconds": 0,
     "error": null
    }
   },
   "gear": {
-   "generatedAt": "2026-12-25T16:39:42.034Z",
+   "generatedAt": "2026-12-27T16:19:38.329Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-25T16:39:42.046Z",
+    "at": "2026-12-27T16:19:38.347Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -78,10 +78,10 @@
    }
   },
   "ammo": {
-   "generatedAt": "2026-12-25T16:39:55.566Z",
+   "generatedAt": "2026-12-27T16:19:46.048Z",
    "source": "eft-ammo.com",
    "lastRun": {
-    "at": "2026-12-25T16:39:55.600Z",
+    "at": "2026-12-27T16:19:46.091Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -92,21 +92,21 @@
    "generatedAt": "2026-12-25T16:39:59.717Z",
    "source": "SP-Tushonka/server-csharp templates/items.json (BSG item templates)",
    "lastRun": {
-    "at": "2026-12-25T16:39:59.732Z",
-    "ok": true,
-    "changed": true,
-    "seconds": 4,
-    "error": null
+    "at": "2026-12-27T16:19:46.199Z",
+    "ok": false,
+    "changed": false,
+    "seconds": 0,
+    "error": "    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-fetch-space.mjs:53:17)"
    }
   },
   "gameSpots": {
-   "generatedAt": "2026-12-25T16:40:00.040Z",
+   "generatedAt": "2026-12-27T16:19:46.746Z",
    "source": "questDetail.json objectives (Fandom wiki); spots from the committed map markers + gameSpots.json",
    "lastRun": {
-    "at": "2026-12-25T16:40:02.579Z",
+    "at": "2026-12-27T16:19:48.675Z",
     "ok": true,
     "changed": true,
-    "seconds": 3,
+    "seconds": 2,
     "error": null
    }
   },
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-25T16:40:02.734Z",
+  "at": "2026-12-27T16:19:48.891Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -168,9 +168,9 @@
     "message": "Quests (wiki text): 0 days old."
    },
    {
-    "check": "fresh:questTree",
-    "level": "ok",
-    "message": "Quest tree (unlock order): 0 days old."
+    "check": "refresh:questTree",
+    "level": "error",
+    "message": "Quest tree (unlock order): the last automatic refresh failed (    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-build-quest-tree.mjs:215:44)); the data is 2 days old."
    },
    {
     "check": "fresh:items",
@@ -188,9 +188,9 @@
     "message": "Ammo: 0 days old."
    },
    {
-    "check": "fresh:space",
-    "level": "ok",
-    "message": "Item sizes (stash space): 0 days old."
+    "check": "refresh:space",
+    "level": "error",
+    "message": "Item sizes (stash space): the last automatic refresh failed (    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-fetch-space.mjs:53:17)); the data is 2 days old."
    },
    {
     "check": "fresh:gameSpots",
@@ -199,29 +199,29 @@
    },
    {
     "check": "fresh:mapMarkers",
-    "level": "ok",
-    "message": "Map markers and locks: 9 days old."
+    "level": "warn",
+    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 11 days old."
    },
    {
     "check": "barters",
     "level": "ok",
-    "message": "Barters vs the live trader scan: 852 of 888 match; 7 have different inputs, 29 are not in the scan (quest-locked or changed).",
+    "message": "Barters vs the live trader scan: 822 of 856 match; 7 have different inputs, 27 are not in the scan (quest-locked or changed).",
     "samples": [
-     "Therapist LL3: LEDX Skin Transilluminator",
      "Ragman LL3: Gruppa 99 T30 backpack (MultiCam)",
      "Therapist LL2: Lucky Scav Junk box",
      "Therapist LL3: Item case",
      "Peacekeeper LL1: SIG MPX 9x19 submachine gun",
+     "Jaeger LL1: Killer's knife",
      "Ragman LL4: Altyn helmet face shield",
      "Ragman LL4: ANA Tactical M2 plate carrier (OD Green)",
-     "Jaeger LL3: 20/70 flechette",
-     "Jaeger LL2: 20/70 Dangerous Game Slug",
      "Jaeger LL3: 20/70 TSS Armor Piercing Slug",
-     "Mechanic LL3: .300 Blackout CBJ",
+     "Jaeger LL2: 20/70 Dangerous Game Slug",
+     "Jaeger LL3: 20/70 flechette",
+     "Ref LL4: .338 Lapua Magnum FMJ",
+     "Skier LL4: .338 Lapua Magnum FMJ",
+     "Ref LL4: 7.62x54mm R BT gzh",
      "Mechanic LL2: .308 ME",
-     "Prapor LL3: 9x39mm SPP gs",
-     "Prapor LL2: 7.62x39mm PS gzh",
-     "Prapor LL2: 5.45x39mm BT gs"
+     "Ref LL3: 7.62x51mm M80"
     ]
    },
    {
@@ -245,16 +245,18 @@
    },
    {
     "check": "itemNames",
-    "level": "ok",
-    "message": "Every item a recipe, barter or quest uses is in the item table. 12 references are to a category or \"any dogtag\", not one item.",
-    "samples": []
+    "level": "warn",
+    "message": "1 items used by recipes, barters or quests are missing from the item table. 13 references are to a category or \"any dogtag\", not one item.",
+    "samples": [
+     "Electronics (Lay the Cable)"
+    ]
    }
   ]
  },
  "lastPatch": {
-  "at": "2026-11-24T12:33:03.000Z",
-  "title": "Patch 1.3.5.0",
+  "at": "2026-12-26T16:21:17.000Z",
+  "title": "Update 1.4.0.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-25T16:40:02.580Z"
+ "lastRefreshAt": "2026-12-27T16:19:48.676Z"
 }
