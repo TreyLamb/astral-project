@@ -54,7 +54,7 @@ export function traderTable(tradersFile, tradersEn) {
 }
 
 /** The hideout snapshot's per-item record, static fields only (prices come from the price snapshot). */
-export function snapshotItem(it, fallbackName) {
+function snapshotItem(it, fallbackName) {
   const w = it?.width ?? 1;
   const h = it?.height ?? 1;
   const name = it?.name || fallbackName || it?.id;

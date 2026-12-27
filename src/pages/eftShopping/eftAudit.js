@@ -1,6 +1,6 @@
 // Cross-checks between the EFT snapshots. Each check compares two sources that were built
 // independently, so a disagreement points at a real error in one of them rather than at our
-// own transform agreeing with itself. Pure; scripts/auditEftData.mjs runs it on the
+// own transform agreeing with itself. Pure; scripts/eft-audit-data.mjs runs it on the
 // committed files and writes the findings into data/dataStatus.json.
 //
 // A finding is { check, level: 'ok'|'warn'|'error', message, samples? }.

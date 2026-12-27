@@ -217,23 +217,6 @@ function loadSheet() {
   return sheetPromise;
 }
 
-export const hasSprite = (catId) => !!POSITIONS[catId];
-
-/** Sheet rectangle for a category, as a CSS-pixel background offset. */
-export function spriteStyle(catId, height = 20) {
-  const p = POSITIONS[catId];
-  if (!p) return null;
-  const scale = height / (p.height / p.pixelRatio);
-  const cssW = (p.width / p.pixelRatio) * scale;
-  return {
-    width: `${cssW}px`,
-    height: `${height}px`,
-    backgroundImage: `url(${sheetUrl})`,
-    backgroundPosition: `-${(p.x / p.pixelRatio) * scale}px -${(p.y / p.pixelRatio) * scale}px`,
-    backgroundSize: `${(spriteData.sheetWidth || 462) / p.pixelRatio * scale}px auto`,
-  };
-}
-
 export const SpriteMarkerLayer = L.Layer.extend({
   initialize(options) {
     L.setOptions(this, options);

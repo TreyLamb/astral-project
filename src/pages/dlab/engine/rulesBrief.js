@@ -25,7 +25,7 @@ function affixForm(lang, id) {
  * @param {import('./language.js').Language} lang
  * @returns {{ruleId: string, title: string, body: string, examples: string[]}[]}
  */
-export function buildSections(lang) {
+function buildSections(lang) {
   const { grammar, phon, lex } = lang;
   const s = [];
   const noun = 'dog';

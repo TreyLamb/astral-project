@@ -11,8 +11,6 @@
 import questIndexData from './data/questIndex.json';
 import ammoSnapshot from './data/ammoSnapshot.json';
 
-export const LIST_KEYS = ['ongoing', 'raid', 'value'];
-
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
 let seq = 0;

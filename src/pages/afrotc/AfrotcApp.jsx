@@ -27,6 +27,7 @@ import HowToDoc from './library/HowToDoc';
 import { getLibraryEntries } from './library/libraryData';
 import { HOWTOS, howToSearchText } from './library/howTos';
 import { PUBS } from './library/pubCatalog';
+import { fileUrl } from './cloudFiles';
 import './Afrotc.css';
 
 // To add a document: drop its pages/markdown in, then add one entry here.
@@ -187,7 +188,7 @@ function PagesDoc({ doc, zoomDef, zoom, setZoom }) {
         <div className="arc-tools">
           <ZoomBar zoom={zoom} setZoom={setZoom} />
           {doc.practice && <a className="arc-btn" href={doc.practice.href}>{doc.practice.label}</a>}
-          <a className="arc-btn" href={doc.pdf} target="_blank" rel="noreferrer">Open / download PDF</a>
+          <a className="arc-btn" href={fileUrl(doc.pdf)} target="_blank" rel="noreferrer">Open / download PDF</a>
         </div>
       </div>
       <nav className="arc-jump" aria-label={`Jump to a ${doc.noun ?? 'card'}`}>
@@ -290,7 +291,7 @@ function SlidesDoc({ doc, zoomDef, zoom, setZoom }) {
         <p className="arc-blurb">{doc.blurb}</p>
         <div className="arc-tools">
           <ZoomBar zoom={zoom} setZoom={setZoom} />
-          <a className="arc-btn" href={doc.pptx} download>Download PowerPoint</a>
+          <a className="arc-btn" href={fileUrl(doc.pptx)} download>Download PowerPoint</a>
         </div>
       </div>
       <nav className="arc-jump" aria-label="Jump to a slide">

@@ -26,7 +26,7 @@ import {
 // to delete. There used to be a `routeMode` switch between the two; nothing
 // ever set it, and the only thing it still did was hide the edit hint.
 
-export const TOOLS = {
+const TOOLS = {
   none: null,
   zoneRect: 'zone-rect',
   zonePoly: 'zone-poly',
@@ -83,7 +83,7 @@ const BULGE_MAX = 1.6;
 // that coincide, counting inward from both joining ends, each pair inside
 // MERGE_METRES. The run is then merged in full, so three shared points collapse
 // three and thirty collapse thirty.
-export const MIN_MERGE_POINTS = 3;
+const MIN_MERGE_POINTS = 3;
 
 // A ground distance, not a screen one. Screen tolerance would mean zooming out
 // makes two separate places mergeable, which is exactly the wrong direction for

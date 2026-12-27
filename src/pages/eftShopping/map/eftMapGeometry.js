@@ -26,17 +26,8 @@ export function pointInPolygon(p, ring) {
   return inside;
 }
 
-export function polygonArea(ring) {
-  if (!ring || ring.length < 3) return 0;
-  let sum = 0;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    sum += (ring[j][1] + ring[i][1]) * (ring[j][0] - ring[i][0]);
-  }
-  return Math.abs(sum / 2);
-}
-
 /** Perpendicular distance to a segment, plus how far along it the foot lands. */
-export function distanceToSegment(p, a, b) {
+function distanceToSegment(p, a, b) {
   const vy = b[0] - a[0];
   const vx = b[1] - a[1];
   const len2 = vy * vy + vx * vx;
@@ -125,7 +116,7 @@ export function nearestSegment(p, pts, threshold) {
  * The normal is oriented so a positive bulge curves toward increasing y —
  * otherwise scrolling "up" would bend the line downward.
  */
-export function bulgeControl(a, b, bulge) {
+function bulgeControl(a, b, bulge) {
   const chord = dist(a, b);
   if (chord < EPS) return [a[0], a[1]];
   const ny = (b[1] - a[1]) / chord;
@@ -141,7 +132,7 @@ export function bulgeControl(a, b, bulge) {
  * only describe a symmetric arc. That is exact for a half split and a close
  * approximation elsewhere, which is all a split needs.
  */
-export function controlToBulge(a, b, control) {
+function controlToBulge(a, b, control) {
   const chord = dist(a, b);
   if (chord < EPS) return 0;
   const ny = (b[1] - a[1]) / chord;
@@ -306,30 +297,6 @@ export function nearestRouteSegment(p, route, threshold, samplesPerArc = 24) {
     }
   }
   return best;
-}
-
-/** Catmull-Rom through every waypoint, for the smooth-spline route mode. */
-export function catmullRom(points, samplesPerSpan = 16) {
-  if (!points || points.length < 3) return points ? [...points] : [];
-  const pad = [points[0], ...points, points[points.length - 1]];
-  const out = [points[0]];
-  for (let i = 1; i < pad.length - 2; i++) {
-    const [p0, p1, p2, p3] = [pad[i - 1], pad[i], pad[i + 1], pad[i + 2]];
-    for (let s = 1; s <= samplesPerSpan; s++) {
-      const t = s / samplesPerSpan;
-      const t2 = t * t;
-      const t3 = t2 * t;
-      out.push([
-        0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t
-          + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2
-          + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
-        0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t
-          + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2
-          + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
-      ]);
-    }
-  }
-  return out;
 }
 
 /** Axis-aligned box as a closed ring, for rectangle zones. */

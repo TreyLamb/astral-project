@@ -10,7 +10,7 @@ This is **doc §17 Phases 3 + 4** of `src/pages/orbit/guidelinesScheduler.md` (r
 
 > You are extending an already-built deterministic task-scheduler inside the **Orbit** sub-app of a React SPA. **Phases 1–6 are done and green** (339 tests): there is a working timed solver (`calc/scheduler.js`), pure energy/travel/weather modules, an AI-annotation flow, and a staged-plan preview UI (`views/AutoScheduleView.jsx`). Your job is Phase 7: **soft optimization** (Milestone A) and the **feedback→rules loop** (Milestone B), exactly as specified below.
 >
-> **You can only see the `src/pages/orbit/` and `src/pages/fitnesstracker/` folders.** Everything you need for this phase lives in `src/pages/orbit/` — you do **not** need to create or edit any file outside it (no `api/`, no `App.jsx`, no `package.json`). If you ever think you do, STOP and flag it in your report instead.
+> **You can only see the `src/pages/orbit/` and `src/pages/fitnessTracker/` folders.** Everything you need for this phase lives in `src/pages/orbit/` — you do **not** need to create or edit any file outside it (no `api/`, no `App.jsx`, no `package.json`). If you ever think you do, STOP and flag it in your report instead.
 >
 > **Definition of done:** every checklist MUST item implemented; new pure logic unit-tested; `npx vitest run` all-green; `npm run build` clean; `npx eslint <your changed/new files>` clean; and a coverage-matrix report (see §8). Do **not** regress the existing 339 tests — if a change to `buildTimedPlan` intentionally alters output, update the affected tests in `calc/scheduler.test.js` deliberately and say so.
 >
@@ -20,7 +20,7 @@ This is **doc §17 Phases 3 + 4** of `src/pages/orbit/guidelinesScheduler.md` (r
 
 ## 1. Repo & environment constraints
 
-- **Editable, in-scope:** anything under `src/pages/orbit/`. Also `src/pages/fitnesstracker/` if you genuinely need to surface something on the fitness calendar (you probably don't for Phase 7).
+- **Editable, in-scope:** anything under `src/pages/orbit/`. Also `src/pages/fitnessTracker/` if you genuinely need to surface something on the fitness calendar (you probably don't for Phase 7).
 - **Out of scope / you cannot see it:** the astral-project root (`api/`, `src/App.jsx`, `src/components/Navbar.jsx`, `src/pages/Home.jsx`, `package.json`, `vitest.config.js`). Phase 7 needs **none** of these. New Orbit views/routes register inside `src/pages/orbit/OrbitApp.jsx` (in-scope) — but Phase 7 adds **no new route**; it extends existing files.
 - **Commands run from the astral-project root** (they work even though your file view is scoped): `npx vitest run`, `npm run build`, `npx eslint <files>`. Test files must live under `src/pages/orbit/**/*.test.js` or they will NOT be picked up (the vitest `include` glob is scoped — you cannot change it, so just put tests in the orbit tree).
 - **Do NOT touch the Firestore write-coalescing machinery** in `orbitContext.js` (`emptyDirty`/`emptyDeletes`/`flush`/`COLLECTIONS`). The scheduler DBs (`rules`, etc.) are deliberately localStorage-only for now (spec §3.2). Rules already have working local persistence — reuse it (see §2).

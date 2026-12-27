@@ -3,13 +3,15 @@
 import { PUBS } from './pubCatalog.js';
 import status from './pubStatus.json';
 import { sectionRef } from './pubText.js';
+import { fileUrl } from '../cloudFiles.js';
 
 export const isHosted = (slug) => Boolean(status[slug]);
 export const hostedInfo = (slug) => status[slug] ?? null;
 export const pdfUrl = (slug, page) => {
   const s = status[slug];
   if (!s) return null;
-  return page ? `${s.pdf}#page=${page}` : s.pdf;
+  const url = fileUrl(s.pdf);
+  return page ? `${url}#page=${page}` : url;
 };
 
 const cache = new Map();

@@ -7,7 +7,7 @@ import { canonicalPathFor } from '../routeAliases';
 //
 // That second half matters more than it looks: vercel.json rewrites EVERY path
 // to index.html, so before this existed an unrouted URL rendered a blank white
-// page with no error anywhere. /planning-tool shipped in that state — the page
+// page with no error anywhere. /planning-sheet shipped in that state — the page
 // files were committed but the <Route> wasn't, and the only symptom was
 // nothing at all. A 404 screen makes that class of mistake self-reporting.
 export default function RouteFallback() {

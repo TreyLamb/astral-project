@@ -26,10 +26,6 @@ export function project(cal, lat, lng) {
   return [lat * cal.sy + cal.ty, lng * cal.sx + cal.tx];
 }
 
-export function unproject(cal, y, x) {
-  return { lat: (y - cal.ty) / cal.sy, lng: (x - cal.tx) / cal.sx };
-}
-
 const bbox = (pts, get) => {
   let min = Infinity;
   let max = -Infinity;
@@ -174,9 +170,3 @@ export function metresPerSourceUnit(data) {
   return 1e5 / scale;
 }
 
-/** Game-world coordinates for a projected point, when the map supports it. */
-export function toGameCoords(mapConfig, y, x) {
-  const t = mapConfig?.transform;
-  if (!t || !t[0] || !t[2]) return null;
-  return { x: (x - t[1]) / t[0], z: (y - t[3]) / t[2] };
-}

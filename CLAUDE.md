@@ -1,18 +1,25 @@
 # CLAUDE.md: Astral Project (the website)
 
-Loads every session in this repo. **Hard limit: 100 lines (a test enforces it).** A rule about one tool lives in that
+Loads every session in this repo. **Hard limit: 100 lines (a test enforces it).** No CLAUDE.md or SKILL.md anywhere passes
+200 lines (Trey, 2026-12-25; `tests/claudeMdLimits.test.js`): one that reaches it means stopping to talk with him about
+re-organizing it, never trimming it silently or raising the limit. A rule about one tool lives in that
 tool's own folder and loads only when work touches it. Backstories live in `LESSONS.md` files that never load by
 themselves. How to work with Trey in any repo: the global `C:\Users\Trey\.claude\CLAUDE.md`.
+Read `PROJECT.md` (what the site is for) and `STATE.md` (RESUME HERE, active work, questions) first.
+
+## Protected (never move, rename, reformat or clean; `tests/protectedPaths.test.js` enforces it)
+- `pokemonOg/`, `src/pages/pokeredPage/`, `public/pokered/`, `tools/extract-pokered.cjs`: game files (Trey, 2026-12-22).
+  A deliberate change to one needs Trey's yes, then `npm run protected:stamp` (2026-12-25).
 
 ## Where things live
 | If the work is about | Read this (it loads when you work in that folder) |
 |---|---|
 | Escape from Tarkov: hideout, crafts, quests, barters, prices, loops | `src/pages/eftShopping/CLAUDE.md` |
 | The EFT raid map: markers, routes, basemaps, BTR stops, Leaflet | `src/pages/eftShopping/map/CLAUDE.md` |
-| AFOQT, any quiz, test, drill or question engine | `src/pages/theknowledgebase/CLAUDE.md` (quiz rules are in it) |
-| Course material, school dashboards, calendar, ROTC schedule | `src/pages/theknowledgebase/courses/CLAUDE.md` + the `chief-of-staff` skill |
-| Fitness tracker, running plan, the calendar | `src/pages/fitnesstracker/CLAUDE.md` |
-| Transcript / GPA tool | `src/pages/TranscriptTool/CLAUDE.md` |
+| AFOQT, any quiz, test, drill or question engine | `src/pages/knowledgeBase/CLAUDE.md` (quiz rules are in it) |
+| Course material, school dashboards, calendar, ROTC schedule | `src/pages/knowledgeBase/courses/CLAUDE.md` + the `chief-of-staff` skill |
+| Fitness tracker, running plan, the calendar | `src/pages/fitnessTracker/CLAUDE.md` |
+| Transcript / GPA tool | `src/pages/transcriptTool/CLAUDE.md` |
 | BashMon, GitMon (branching: red and blue branches) | `src/pages/bashmon/CLAUDE.md` |
 | Pokered, PogoFilters, ShelfDB | the `CLAUDE.md` in each folder |
 | Error boundaries (every page has one; do not remove) | `src/components/errors/CLAUDE.md` |
@@ -37,21 +44,24 @@ code or a test where you can. Say in your reply which file got the rule.
   open-source code, permissive licence credited in a comment, with ours built on top. Shared pieces to use:
   | Need | Use |
   |---|---|
-  | A quiz, drill or test | the shared runner `src/pages/theknowledgebase/quiz/QuizRunner.jsx`; features come from `quiz/quizDefaults.js`, a quiz names only its overrides (2026-12-20) |
-  | A flashcard deck | `src/pages/shared/FlipDeck.jsx` |
-  | Text to speech | `src/pages/shared/ttsEngine.js` + `ttsCache.js` |
-  | A battle screen (games) | `src/pages/shared/GameBattle.jsx` |
+  | A quiz, drill or test | the shared runner `src/pages/knowledgeBase/quiz/QuizRunner.jsx`; features come from `quiz/quizDefaults.js`, a quiz names only its overrides (2026-12-20) |
+  | A flashcard deck | `src/shared/FlipDeck.jsx` |
+  | Text to speech | `src/lib/ttsEngine.js` + `ttsCache.js` |
+  | A battle screen (games) | `src/shared/GameBattle.jsx` |
   | Error handling for a risky panel | `src/components/errors/Boundary.jsx` |
   | A tool's own top bar | `src/components/HubLink.jsx` + `OWN_TOPBAR_ROUTES` in `Navbar.jsx` |
   | A nav entry / Home card | one entry in `src/siteLinks.js` |
-  | Random numbers, shuffles, spaced queues | `src/pages/theknowledgebase/engine/` (`rng.js`, `queue.js`, `selection.js`, `cycle.js`) |
-  | localStorage + Firestore sync | the per-sub-app storage module pattern (`mymdbStorage.js`, `rotcStore.jsx`) |
+  | Random numbers, shuffles, spaced queues | `src/pages/knowledgeBase/engine/` (`rng.js`, `queue.js`, `selection.js`, `cycle.js`) |
+  | localStorage + Firestore sync | the per-sub-app storage module pattern (`pgoStorage.js`, `rotcStore.jsx`) |
 - **New page = 5 steps** (full text in `docs/WEBSITE-REFERENCE.md`): `Name.jsx` + `Name.css` in `src/pages/`; import and
   `<Route>` in `src/App.jsx`; ONE entry in `src/siteLinks.js` (gives the navbar item and the Home card); a page with its
   own top bar puts `<HubLink />` first and is added to `OWN_TOPBAR_ROUTES` in `Navbar.jsx` (both or neither); tools named
   by an abbreviation use an UPPERCASE `caseSensitive` route listed in `src/routeAliases.js`.
 - **CSS:** one scoped CSS file per page; a sub-app prefixes every class (mymdb `mdb-`, RS Market `rs-`); global styles only
   in `src/index.css` and `src/App.css`.
+- **One thing, one name** (Trey, 2026-12-25): no two features with near-identical names, and a folder, its entry file, its
+  route and its nav name all say the same thing. Rename the label and the folder, never a storage key or Firestore path;
+  old routes redirect through `src/routeAliases.js`. Story: `LESSONS.md`.
 - **Never edit** `dist/` or `node_modules/`. `public/` is served byte for byte (standalone tools, plain `<a href>`).
 - Windows resolves imports case-insensitively: never two files in one folder whose names differ only by case.
 ## Code style preferences

@@ -1,13 +1,13 @@
 // Receives workouts relayed from an iOS Shortcut (Apple Watch -> Apple Fitness
 // -> Health -> a Shortcuts automation -> here) and writes them into the SAME
 // Firestore path FitnessTracker's client code reads
-// (users/{uid}/fitness_workouts/{workoutId} — see src/pages/fitnesstracker/
+// (users/{uid}/fitness_workouts/{workoutId} — see src/pages/fitnessTracker/
 // fitnessFirestore.js), matching newWorkout()'s shape from fitnessConfig.js
 // field-for-field. That parity is why imported records just appear in the
 // calendar with no app-side changes, exactly as import-meals.js does for meals.
 //
 // WHAT THIS CAN AND CANNOT CARRY (verified 2026-08-19, see
-// src/pages/fitnesstracker/IMPORT.md): Shortcuts' `Find Health Samples` exposes
+// src/pages/fitnessTracker/IMPORT.md): Shortcuts' `Find Health Samples` exposes
 // workout TOTALS only — start, end, duration, distance, calories. Laps and
 // splits exist in HealthKit as HKWorkoutEvent but Shortcuts cannot read them,
 // so a rep session arrives here as one undifferentiated blob. Per-rep splits

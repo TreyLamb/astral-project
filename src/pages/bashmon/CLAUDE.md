@@ -24,7 +24,7 @@ There are three branches:
 5. Never put bash/git command logic, move data, or area data on `main`
 
 **What stays on main (shared):**
-- `src/pages/shared/GameBattle.jsx` — unified battle component (NEVER put game-specific content here)
+- `src/shared/GameBattle.jsx` — unified battle component (NEVER put game-specific content here)
 - `src/pages/bashmon/BashmonBattle.jsx` — thin wrapper, passes config to GameBattle
 - `src/pages/gitmon/GitmonBattle.jsx` — thin wrapper, passes config to GameBattle
 - All overworld JSX, starter select JSX, app shells

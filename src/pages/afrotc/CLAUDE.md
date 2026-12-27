@@ -34,7 +34,7 @@ Loads when work touches `src/pages/afrotc/`.
 ## ℹ️ AFROTC moved out of TKB (2026-10-25); moved here from the TKB CLAUDE.md on 2026-12-23
 
 Trey, 2026-10-25: *"Get all of my AFROTC stuff out of TKB AND into the AFROTC page itself."* AFROTC is coursework, not an
-AFOQT subtest, and it never belonged under TKB. **Do not build or add anything AFROTC under `src/pages/theknowledgebase/`.**
+AFOQT subtest, and it never belonged under TKB. **Do not build or add anything AFROTC under `src/pages/knowledgeBase/`.**
 
 - **Where it lives:** the `/AFROTC` page, `src/pages/afrotc/`. The study pages (recitation sheet, rank drill, knowledge cards,
   song and creed memorizer, airframe briefs) are tabs there (`study/`), and the reference material from `afrotc-fundamentals/` is now

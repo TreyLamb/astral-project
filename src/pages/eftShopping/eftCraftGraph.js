@@ -35,7 +35,7 @@ export const DIRECTIONS = [
 // A recipe graph can loop and it can fan out hard, so both are bounded. These
 // are generous — the deepest real chain is a handful of steps — and exist only
 // so a data change can never hang the page.
-export const MAX_DEPTH = 24;
+const MAX_DEPTH = 24;
 export const MAX_NODES = 6000;
 
 const clean = (s) => String(s || '').toLowerCase();
@@ -68,7 +68,7 @@ export function buildCraftIndex(data) {
     for (const c of st.crafts || []) push(c, st.name, st.normalizedName, st.normalizedName);
   }
   // Areas with recipes but no build stages (the Christmas Tree) live here so
-  // their recipes are not lost — see scripts/fetchEftHideout.mjs.
+  // their recipes are not lost — see scripts/eft-fetch-hideout.mjs.
   for (const group of data?.extraCrafts || []) {
     for (const c of group.crafts || []) push(c, group.stationName, group.stationKey, null);
   }
@@ -109,9 +109,6 @@ export function buildCraftIndex(data) {
 }
 
 export const isCraftable = (index, itemId) => (index.byOutput.get(itemId)?.length || 0) > 0;
-export const isConsumed = (index, itemId) => (index.byInput.get(itemId)?.some(
-  (c) => c.inputs.some((i) => i.itemId === itemId),
-) || false);
 
 /** Item id -> display name, falling back to whatever the recipe called it. */
 export function itemName(index, itemId, fallback) {

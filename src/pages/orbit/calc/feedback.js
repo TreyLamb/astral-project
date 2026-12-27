@@ -26,8 +26,6 @@ export const REASON_CODES = [
   { code: 'not-today', label: 'Not today', hint: 'Skip it for this planning session' },
 ];
 
-export const REASON_BY_CODE = new Map(REASON_CODES.map((r) => [r.code, r]));
-
 const WINDOW_BANDS = {
   morning: [5, 11],
   midday: [11, 14],

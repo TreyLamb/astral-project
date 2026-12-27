@@ -5,7 +5,7 @@
 // same items and the same answers, forever — which is what makes a test
 // shareable, retakeable, and fuzz-testable.
 
-import { mulberry32, makeSeedCode, seedFromString } from './rng.js';
+import { mulberry32, makeSeedCode } from './rng.js';
 import { rollPhonology } from './phonology.js';
 import { rollGrammar, isDistinctEnough, GRAMMAR_AXES } from './grammar.js';
 import { buildLexicon } from './lexicon.js';
@@ -30,11 +30,6 @@ export function rollLanguage(seed) {
   const grammar = rollGrammar(rng, phon);
   const lex = buildLexicon(phon, grammar, rng);
   return { seed, seedCode, phon, grammar, lex };
-}
-
-/** @param {string} code */
-export function rollLanguageFromCode(code) {
-  return rollLanguage(seedFromString(String(code).trim().toUpperCase()));
 }
 
 /**

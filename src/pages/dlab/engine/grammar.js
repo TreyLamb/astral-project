@@ -9,17 +9,17 @@
 import { makeStem, renderWord, stressIndex, vowelClass } from './phonology.js';
 import { pick, randInt } from './rng.js';
 
-export const WORD_ORDERS = ['SOV', 'SVO', 'VSO', 'VOS', 'OSV', 'OVS'];
-export const ADJ_PLACEMENTS = ['pre', 'post'];
-export const POSSESSION_MODES = ['possessorSuffix', 'possessorPrefix', 'particle', 'headMarked'];
-export const PLURAL_MODES = ['suffix', 'prefix', 'reduplication', 'ablaut', 'numeralOnly'];
-export const CASE_MODES = ['nomAccSuffix', 'ergative', 'particle', 'prefix', 'wordOrderOnly'];
-export const TENSE_MODES = ['suffix', 'prefix', 'auxiliary', 'vowelChange'];
-export const NEGATION_MODES = ['prefix', 'suffix', 'preverbalParticle', 'finalParticle', 'circumfix'];
-export const QUESTION_MODES = ['initialParticle', 'finalParticle', 'inversion', 'verbSuffix'];
-export const AGREEMENT_MODES = ['verbSubject', 'adjNoun', 'none'];
-export const DEFINITENESS_MODES = ['prefix', 'suffix', 'clitic', 'none'];
-export const MORPHOPHONOLOGY_MODES = ['none', 'vowelHarmony', 'assimilation', 'linkingVowel', 'syllableAllomorph', 'stressAllomorph'];
+const WORD_ORDERS = ['SOV', 'SVO', 'VSO', 'VOS', 'OSV', 'OVS'];
+const ADJ_PLACEMENTS = ['pre', 'post'];
+const POSSESSION_MODES = ['possessorSuffix', 'possessorPrefix', 'particle', 'headMarked'];
+const PLURAL_MODES = ['suffix', 'prefix', 'reduplication', 'ablaut', 'numeralOnly'];
+const CASE_MODES = ['nomAccSuffix', 'ergative', 'particle', 'prefix', 'wordOrderOnly'];
+const TENSE_MODES = ['suffix', 'prefix', 'auxiliary', 'vowelChange'];
+const NEGATION_MODES = ['prefix', 'suffix', 'preverbalParticle', 'finalParticle', 'circumfix'];
+const QUESTION_MODES = ['initialParticle', 'finalParticle', 'inversion', 'verbSuffix'];
+const AGREEMENT_MODES = ['verbSubject', 'adjNoun', 'none'];
+const DEFINITENESS_MODES = ['prefix', 'suffix', 'clitic', 'none'];
+const MORPHOPHONOLOGY_MODES = ['none', 'vowelHarmony', 'assimilation', 'linkingVowel', 'syllableAllomorph', 'stressAllomorph'];
 
 // The axes compared when rejecting a language for being too similar to a recent
 // one. Stress rule lives in phonology but is a structural axis, so it counts.
@@ -32,8 +32,8 @@ export const GRAMMAR_AXES = [
 // How many past parameter vectors to remember, and how many axes must differ
 // before a candidate is accepted. 5 of 13 is strict enough that a repeat feels
 // like a different language, loose enough that generation still terminates fast.
-export const RECENT_PARAM_MEMORY = 20;
-export const MIN_AXIS_DIFFERENCE = 5;
+const RECENT_PARAM_MEMORY = 20;
+const MIN_AXIS_DIFFERENCE = 5;
 
 /**
  * Count of axes on which two parameter vectors differ.

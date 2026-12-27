@@ -42,7 +42,7 @@ const VERB_FORMS = {
 const NO_ARTICLE = new Set(['water', 'fire', 'sun', 'moon']);
 
 /** @param {string} n */
-export function pluralOf(n) {
+function pluralOf(n) {
   return PLURALS[n] || `${n}s`;
 }
 

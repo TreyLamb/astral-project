@@ -12,7 +12,7 @@
 
 // Route prefix -> the localStorage prefixes that tool owns. Derived by reading
 // the storage modules, not guessed. Longest route wins, which is why
-// /POGO-ACCS resolves before /POGO.
+// /POGO-RAIDS resolves before /POGO.
 export const PREFIXES = {
   '/TT': ['tt-'],
   '/AFROTC': ['arc_'],
@@ -23,7 +23,7 @@ export const PREFIXES = {
   '/VV': ['lang_'],
   '/QA': ['qa-'],
   '/RS': ['rs_'],
-  '/POGO-ACCS': ['pogoaccs_'],
+  '/POGO-RAIDS': ['pogoaccs_'],
   '/POGO': ['pgo_'],
   '/pogo-filters': ['pogofilters_'],
   '/mymdb': ['mymdb_'],
@@ -32,11 +32,11 @@ export const PREFIXES = {
   '/stashmap': ['stashmap_'],
   '/league-build': ['league_build_'],
   '/timer-tool': ['astral_timer_tool_'],
-  '/lexicon': ['lexicon_'],
+  '/VV/lexicon': ['lexicon_'],
   '/daily-idiom': ['chineseIdiom'],
-  '/planning-tool': ['planningTool.'],
+  '/planning-sheet': ['planningTool.'],
   '/antiquityquest': ['aq_'],
-  '/python-game': ['ct_'],
+  '/code-trials': ['ct_'],
   '/pokered': ['pkr_'],
   '/bashmon': ['bashmon_'],
   '/gitmon': ['gitmon_'],

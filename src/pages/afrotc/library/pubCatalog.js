@@ -8,6 +8,10 @@
 // e-Publishing (and every other .mil host) answers 403 to scripts, so the official copies have to be saved from a
 // browser by hand. Do not try to get around that block.
 //
+// `linkSource: true`: the copy at `href` is the same edition as the file on Drive, so the site links it instead of
+// hosting the PDF (Trey, 2026-12-25: PDFs go to a cloud service, not the repo). The text is still extracted and searched,
+// and `#page=` links open that copy. Every other PDF waits for Firebase Storage (cloudFiles.json).
+//
 // `official: false` marks material that is not an Air Force publication (another detachment's manual): it is
 // useful, it is searchable, and it is labelled so it is never mistaken for the regulation.
 
@@ -55,14 +59,14 @@ export const PUBS = [
     slug: 'dafi36-2903-afrotcsup', id: 'DAFI 36-2903 AFROTC Supplement', title: 'Dress and Personal Appearance: Air Force ROTC Supplement', dated: '18 Nov 2021', category: 'dress',
     use: 'The AFROTC rules layered on DAFI 36-2903: which uniform items cadets wear, cadet insignia and badges, and cadet appearance standards. Read it together with DAFI 36-2903.',
     file: `${PUB_FOLDER}/DAFI36-2903_AFROTCSup.pdf`,
-    href: 'https://afrotc.d.umn.edu/sites/afrotc.d.umn.edu/files/2023-03/DAFI%2036-2903_AFROTCSup.pdf',
+    href: 'https://afrotc.d.umn.edu/sites/afrotc.d.umn.edu/files/2023-03/DAFI%2036-2903_AFROTCSup.pdf', linkSource: true,
     copy: 'University of Minnesota Duluth copy, the link posted in the Det 855 Teams on 13 Oct',
   },
   {
     slug: 'afrotci36-2011v3', id: 'AFROTCI 36-2011 Vol 3', title: 'Cadet Operations', dated: '13 Jan 2025', category: 'rotc',
     use: 'Cadet grades and positions, conduct and discipline, the Cadet Wing, and the rules cadets are held to.',
     file: `${PUB_FOLDER}/AFROTCI36-2011V3_Cadet_Operations_13Jan2025.pdf`,
-    href: 'https://manhattan.edu/admissions/rotc-dept/AFROTCI-36-2011-Vol-3---Cadet-Operations---21%20June%202023.pdf',
+    href: 'https://manhattan.edu/admissions/rotc-dept/AFROTCI-36-2011-Vol-3---Cadet-Operations---21%20June%202023.pdf', linkSource: true,
     copy: 'Manhattan University copy (the file is the 13 Jan 2025 edition despite its address)',
     newer: 'The Det 855 handbook (page 41) lists a 24 Jun 2026 edition. This 13 Jan 2025 copy is the newest one found online; ask cadre for the current file.',
   },
@@ -70,7 +74,7 @@ export const PUBS = [
     slug: 'afrotci36-2011v1', id: 'AFROTCI 36-2011 Vol 1', title: 'Leadership Laboratory Curriculum', dated: '3 Sep 2024', category: 'rotc',
     use: 'What each Leadership Laboratory teaches: every training objective and the sample of behavior a cadet must show.',
     file: `${PUB_FOLDER}/AFROTCI36-2011V1_LLAB_Curriculum_03Sep2024.pdf`,
-    href: 'https://usm.edu/aerospace-studies/afrotci36-2011_vol1_llab_curriculum_2024_09_03.pdf',
+    href: 'https://usm.edu/aerospace-studies/afrotci36-2011_vol1_llab_curriculum_2024_09_03.pdf', linkSource: true,
     copy: 'University of Southern Mississippi copy',
     newer: 'The Det 855 handbook (page 41) lists an 18 Aug 2026 edition. This 3 Sep 2024 copy is the newest one found online; ask cadre for the current file.',
   },
@@ -78,7 +82,7 @@ export const PUBS = [
     slug: 'afi1-1', id: 'AFI 1-1', title: 'Air Force Culture, Air Force Standards', dated: '18 Aug 2023', category: 'standards',
     use: 'The standards of conduct, performance and discipline expected of every Airman. Check e-Publishing for a newer edition.',
     file: `${PUB_FOLDER}/AFI1-1_Air_Force_Standards.pdf`,
-    href: 'https://afrotc.utah.edu/_resources/documents/afi1-1.pdf',
+    href: 'https://afrotc.utah.edu/_resources/documents/afi1-1.pdf', linkSource: true,
     copy: 'University of Utah AFROTC copy',
   },
   {
@@ -132,14 +136,14 @@ export const PUBS = [
     slug: 'afman36-2203-2013', id: 'AFMAN 36-2203 (2013)', title: 'Drill and Ceremonies, the 20 November 2013 edition', dated: '20 Nov 2013 (superseded twice)', category: 'superseded', superseded: true,
     use: 'The predecessor of DAFPAM 34-1203. Superseded by AFMAN 36-2203 (2018) and then by DAFPAM 34-1203 (2022), which changed references and added the Space Force but did not rewrite the movements. Hosted only so the drill procedures are searchable until DAFPAM 34-1203 is saved here; check anything you rely on against the current pamphlet.',
     file: `${PUB_FOLDER}/AFMAN36-2203_Drill_and_Ceremonies_20Nov2013_SUPERSEDED.pdf`,
-    href: 'https://www.gocivilairpatrol.com/media/cms/afman3622031_7A853B1DF6091.pdf',
+    href: 'https://www.gocivilairpatrol.com/media/cms/afman3622031_7A853B1DF6091.pdf', linkSource: true,
     copy: 'Civil Air Patrol copy',
   },
   {
     slug: 'det025-manual', id: 'Det 025 Training Manual', title: 'Arizona State University AFROTC Det 025 Training Manual, version 1.2', category: 'other', official: false,
     use: 'Another detachment’s cadet manual: reveille and retreat by position, open ranks inspection, flight commander duties, drill evaluation. Useful for detail; Det 855 may do things differently.',
     file: `${PUB_FOLDER}/Det025_ASU_Training_Manual_v1.2.pdf`,
-    href: 'https://afrotc.asu.edu/sites/default/files/det_025_training_manual_1.2.pdf',
+    href: 'https://afrotc.asu.edu/sites/default/files/det_025_training_manual_1.2.pdf', linkSource: true,
     copy: 'Arizona State University AFROTC',
   },
 ];

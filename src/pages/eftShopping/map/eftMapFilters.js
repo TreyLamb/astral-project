@@ -237,7 +237,3 @@ export function routeManifest(markers, opts, { metresPerUnit = null, speeds = []
   };
 }
 
-/** Category ids present in a set of markers, for "only what's actually here". */
-export function categoriesPresent(markers) {
-  return new Set((markers || []).map((m) => m.cat));
-}

@@ -64,7 +64,7 @@ export function hasReloaded(storage) {
  * yet", reloads, and does it again forever. So this reads the value back
  * rather than trusting setItem not to throw.
  */
-export function markReloaded(storage, at = Date.now()) {
+function markReloaded(storage, at = Date.now()) {
   const s = safeStorage(storage);
   if (!s) return false;
   try {

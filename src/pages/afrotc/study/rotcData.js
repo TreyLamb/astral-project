@@ -3,7 +3,7 @@
 
 export const KEY = 'arc_study_v1';
 export const LEGACY_KEY = 'afoqt_progress_v1';
-export const SETTING_KEYS = ['afrotc', 'afrotcCards', 'afrotcSong'];
+const SETTING_KEYS = ['afrotc', 'afrotcCards', 'afrotcSong'];
 export const emptyState = () => ({ v: 1, updatedAt: '', settings: {}, flaggedCards: {} });
 
 // --- card flags (same behaviour as the old afoqtStorage helpers) ---
