@@ -13,7 +13,7 @@
  *
  * Read straight off SPT's InventoryHelper.GetSizeByInventoryItemHash (which
  * mirrors the client) rather than inferred from examples — see
- * scripts/fetchEftSpace.mjs. Folding is the one branch not modelled: it only
+ * scripts/eft-fetch-space.mjs. Folding is the one branch not modelled: it only
  * applies to folded stocks/weapons, and a stash of mods has neither.
  */
 
@@ -85,7 +85,7 @@ export function assemblySize(index, tree) {
 }
 
 /** Sum of the loose footprints of every item in a tree, root included. */
-export function looseArea(index, tree) {
+function looseArea(index, tree) {
   let n = footprint(index.mods[tree.m]);
   for (const kid of tree.kids || []) n += looseArea(index, kid);
   return n;

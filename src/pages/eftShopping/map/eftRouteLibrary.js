@@ -39,7 +39,7 @@ export function routeSnapshot(route) {
 
 /** Zones as stored alongside a route. Same rule as the route: geometry and
  *  rules, not the live id. */
-export function zoneSnapshot(zone) {
+function zoneSnapshot(zone) {
   return {
     name: zone.name,
     ring: (zone.ring || []).map((p) => [...p]),

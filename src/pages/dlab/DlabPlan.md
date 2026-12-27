@@ -242,7 +242,7 @@ the medium band, so it never appeared once. The selftest now asserts every
 expected type actually appears — this class of bug otherwise surfaces months
 later as "the tests feel samey."
 
-**`rng.js` is a deliberate local copy** of `src/pages/theknowledgebase/engine/rng.js`,
+**`rng.js` is a deliberate local copy** of `src/pages/knowledgeBase/engine/rng.js`,
 not an import. Importing across sub-app boundaries couples TKB's release cadence
 to DLAB's; the repo convention is to duplicate tiny pure helpers (`uid()` lives
 independently in every storage module).
@@ -308,7 +308,7 @@ Piper and Kokoro are **lazy `import()`** so they cost zero bytes unless selected
 
 | Provider | Package | Notes |
 |---|---|---|
-| **Web Speech** *(default)* | none | Built into Chrome/Edge; on Windows exposes Microsoft Natural neural voices. Zero deps, offline. Precedent: `src/pages/TimerTool/timerToolAudio.js`, `src/pages/lang/LangQuiz.jsx` |
+| **Web Speech** *(default)* | none | Built into Chrome/Edge; on Windows exposes Microsoft Natural neural voices. Zero deps, offline. Precedent: `src/pages/timerTool/timerToolAudio.js`, `src/pages/vocabVault/LangQuiz.jsx` |
 | **Piper** | `@mintplex-labs/piper-tts-web` | VITS via ONNX/WASM, ~75 MB cached once, no WebGPU |
 | **Kokoro-82M** | `kokoro-js` | Apache-2.0, transformers.js, WASM/WebGPU, best quality, heaviest |
 

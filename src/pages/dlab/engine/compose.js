@@ -11,7 +11,7 @@
 // validator uses that correspondence to prove no item ever needs a rule the
 // test-taker was not shown.
 
-import { renderWord, renderWithStress, stressIndex } from './phonology.js';
+import { renderWord, renderWithStress } from './phonology.js';
 import { resolveAffix } from './grammar.js';
 import { ablaut } from './lexicon.js';
 
@@ -392,14 +392,6 @@ function finish(words, trace) {
  */
 export function renderStressed(words, lang) {
   return words.map((w) => renderWithStress(w.syllables, lang.phon)).join(' ');
-}
-
-/**
- * @param {Word} w
- * @param {import('./language.js').Language} lang
- */
-export function wordStressIndex(w, lang) {
-  return stressIndex(w.syllables, lang.phon);
 }
 
 /** Distinct rule IDs a trace touched — the input to the coverage validator. */

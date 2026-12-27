@@ -60,9 +60,13 @@ describe('publication catalog', () => {
     PUBS.forEach((p) => { expect(cats.has(p.category), p.slug).toBe(true); expect(Boolean(p.file || p.local), p.slug).toBe(true); });
   });
 
-  it('every hosted publication has its PDF and its text on disk', () => {
+  it('every hosted publication has its PDF (on disk, or its source copy) and its text on disk', () => {
     for (const [slug, s] of Object.entries(status)) {
-      expect(fs.existsSync(path.join(ROOT, 'public', s.pdf)), `${slug} pdf`).toBe(true);
+      const pub = PUBS.find((p) => p.slug === slug);
+      if (pub.linkSource) {
+        expect(s.pdf, `${slug} links its source copy`).toBe(pub.href);
+        expect(fs.existsSync(path.join(ROOT, 'public/afrotc/pubs', `${slug}.pdf`)), `${slug} has no hosted PDF`).toBe(false);
+      } else expect(fs.existsSync(path.join(ROOT, 'public', s.pdf)), `${slug} pdf`).toBe(true);
       expect(fs.existsSync(path.join(ROOT, 'public/afrotc/pubs', `${slug}.json`)), `${slug} json`).toBe(true);
     }
   });

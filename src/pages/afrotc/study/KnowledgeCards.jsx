@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo } from 'react';
 import { useRotc } from './rotcContext';
 import { SUBJECTS, SUBJECT_IDS, CARDS, PRESETS, cardsFor, bySubject } from './cardData';
 import { addCardFlag, removeCardFlag, isCardFlagged } from './rotcData';
-import FlipDeck from '../../shared/FlipDeck';
+import FlipDeck from '../../../shared/FlipDeck';
 
 /**
  * AFROTC knowledge-card drill: mission/values, creeds/oaths/songs, real AF/Space Force officer

@@ -14,7 +14,7 @@ import { normalizeAnswer } from './grade.js';
  * the strongest of the four: it makes it structurally impossible to ask a
  * question whose answer depends on something the test-taker was never told.
  */
-export function checkCoverage(item, briefRuleIds) {
+function checkCoverage(item, briefRuleIds) {
   const missing = (item.ruleIds || []).filter((id) => !briefRuleIds.includes(id));
   return missing.length === 0
     ? { ok: true }
@@ -115,7 +115,7 @@ function* neighbourhood(spec, lang) {
  * A fill-in-the-blank prompt that already contains its own answer somewhere
  * else in the visible sentence gives the answer away.
  */
-export function checkNoLeak(item) {
+function checkNoLeak(item) {
   if (!item.prompt || !item.answer) return { ok: true };
   if (item.type === 'vocabReverse') return { ok: true };
   const promptWords = normalizeAnswer(item.prompt.replace(/_+/g, ' ')).split(/\s+/);

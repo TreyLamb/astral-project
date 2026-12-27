@@ -1,7 +1,7 @@
 import { useBashmon } from './BashmonApp';
 import * as engine from './bashmonEngine';
 import ITEMS_DATA from '../gitmon/content/items.json';
-import GameBattle from '../shared/GameBattle';
+import GameBattle from '../../shared/GameBattle';
 
 const ITEMS_MAP = Object.fromEntries(ITEMS_DATA.items.map(i => [i.id, i]));
 

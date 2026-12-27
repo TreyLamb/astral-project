@@ -16,7 +16,7 @@ import { useEft } from './eftContext';
  * Left click adds to the ongoing list. Right click offers the other two, since
  * a menu on every row would be noise for the common case.
  */
-export function AddToList({ itemId, name, className = '' }) {
+function AddToList({ itemId, name, className = '' }) {
   const { addToShoppingList } = useEft();
   const [menu, setMenu] = useState(false);
   if (!name) return null;
@@ -115,6 +115,16 @@ export function ItemCell({ item, itemId, sub, onClick, noAdd }) {
         {sub ? <div className="eft-item-sub">{sub}</div> : null}
       </div>
     </div>
+  );
+}
+
+// The star puts a craft or barter on My Crafts, where its keep number lives (eftKeepLists.js).
+export function MineStar({ on, onClick, what }) {
+  return (
+    <button type="button" className={`eft-chip eft-chip-btn eft-uses-star${on ? ' eft-is-on' : ''}`} onClick={onClick}
+      aria-pressed={on} title={on ? `On My Crafts: click to remove this ${what}` : `Add this ${what} to My Crafts`}>
+      {on ? '★ Mine' : '☆ Add to mine'}
+    </button>
   );
 }
 

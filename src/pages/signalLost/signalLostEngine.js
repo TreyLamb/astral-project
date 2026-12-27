@@ -1,7 +1,7 @@
 let _wordIdCounter = 0;
 function nextId() { return ++_wordIdCounter; }
 
-export const WORD_POOLS = {
+const WORD_POOLS = {
   SHORT: [
     'void', 'flux', 'dark', 'emit', 'ping', 'sync', 'data', 'wave', 'core',
     'lock', 'node', 'echo', 'scan', 'link', 'beam', 'code', 'grid', 'null',

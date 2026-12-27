@@ -8,14 +8,13 @@
 
 import { makeStem, renderWord } from './phonology.js';
 import { makeAffix, rootLength } from './grammar.js';
-import { pick } from './rng.js';
 
-export const NOUNS = [
+const NOUNS = [
   'dog', 'cat', 'house', 'tree', 'water', 'stone', 'bird', 'fish', 'man', 'woman',
   'child', 'river', 'mountain', 'road', 'book', 'fire', 'sun', 'moon', 'horse', 'door',
 ];
 
-export const VERBS = [
+const VERBS = [
   'see', 'eat', 'run', 'give', 'take', 'make', 'sleep', 'walk',
   'hear', 'want', 'find', 'carry', 'know', 'break',
 ];
@@ -24,10 +23,10 @@ export const ADJECTIVES = [
   'big', 'small', 'red', 'old', 'new', 'good', 'bad', 'tall', 'cold', 'hot', 'heavy', 'fast',
 ];
 
-export const PRONOUNS = ['I', 'you', 'he', 'we', 'they'];
-export const NUMERALS = ['one', 'two', 'three', 'many'];
-export const QUESTION_WORDS = ['who', 'what', 'where'];
-export const PREPOSITIONS = ['in', 'on', 'near', 'with'];
+const PRONOUNS = ['I', 'you', 'he', 'we', 'they'];
+const NUMERALS = ['one', 'two', 'three', 'many'];
+const QUESTION_WORDS = ['who', 'what', 'where'];
+const PREPOSITIONS = ['in', 'on', 'near', 'with'];
 
 /**
  * Cyclic vowel shift. WHY cyclic rather than "replace with vowel X": a fixed
@@ -40,7 +39,7 @@ export const PREPOSITIONS = ['in', 'on', 'near', 'with'];
  * @param {1|-1} direction
  * @returns {string}
  */
-export function shiftVowel(nucleus, series, direction) {
+function shiftVowel(nucleus, series, direction) {
   const idx = series.indexOf(nucleus);
   if (idx === -1) return series[0];
   const next = (idx + direction + series.length) % series.length;
@@ -181,11 +180,3 @@ export function allContentWords(lex) {
   return out;
 }
 
-/**
- * @param {Lexicon} lex
- * @param {() => number} rng
- * @returns {string} a meaning key from NOUNS
- */
-export function pickNoun(lex, rng) { return pick(Object.keys(lex.nouns), rng); }
-export function pickVerb(lex, rng) { return pick(Object.keys(lex.verbs), rng); }
-export function pickAdjective(lex, rng) { return pick(Object.keys(lex.adjectives), rng); }

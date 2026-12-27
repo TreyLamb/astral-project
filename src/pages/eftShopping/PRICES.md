@@ -119,7 +119,7 @@ asking us not to. Contrast tarkov-market below, which explicitly says no.
 ## What is wired up (2026-09-10)
 
 `npm run eft:prices` → `data/prices/<mode>.json` (~500 KB each, dynamically imported so only
-the economy in play is ever fetched). `scripts/fetchEftPrices.mjs` pulls both endpoints per
+the economy in play is ever fetched). `scripts/eft-fetch-prices.mjs` pulls both endpoints per
 mode and strips them to what we use:
 
 | key | shape | what it is |

@@ -3,7 +3,7 @@
 // and testable without a DOM.
 //
 // The data behind it is scraped from the Fandom wiki rather than taken from
-// tarkov.dev or the SPT mirror — see scripts/fetchEftQuests.mjs for why (short
+// tarkov.dev or the SPT mirror — see scripts/eft-fetch-quests.mjs for why (short
 // version: tarkov.dev is down, SPT's quest table is pinned to a 2025 build).
 // Because it is parsed prose, every quest keeps its raw lines too, and anything
 // the parser could not resolve to a BSG template id is flagged rather than

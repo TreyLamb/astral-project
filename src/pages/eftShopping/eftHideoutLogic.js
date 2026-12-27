@@ -116,7 +116,7 @@ export function unitCost(item) {
  *
  * ⚠ `item.backgroundColor` only carries real data when the snapshot was last
  * regenerated while tarkov.dev's API was reachable — it is a SPT-fallback gap
- * (see FALLBACK_GAPS in fetchEftHideout.mjs) otherwise, and every item comes
+ * (see FALLBACK_GAPS in eft-fetch-hideout.mjs) otherwise, and every item comes
  * back 'default'. When that's the case this quietly degrades to a pure price
  * sort, which is still a reasonable "rare to common" ordering on its own.
  */

@@ -5,7 +5,7 @@
 // Mirrors Settings' importanceWeight/urgencyWeight/costWeight defaults —
 // used whenever a real settings object isn't available yet (e.g. a factory
 // call before settings has loaded).
-export const DEFAULT_WEIGHTS = { importanceWeight: 2, urgencyWeight: 2, costWeight: 1 };
+const DEFAULT_WEIGHTS = { importanceWeight: 2, urgencyWeight: 2, costWeight: 1 };
 
 // An axis the user hasn't scored is null, NOT 3 (see AxisChips). Storing a
 // fabricated 3 would make an unscored task indistinguishable from a deliberately

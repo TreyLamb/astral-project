@@ -9,7 +9,7 @@
 // is exactly the staleness he suspected.
 //
 // The descriptions are hand-written wiki-flavoured markdown, not a schema, so this
-// module parses them the way `fetchEftQuests.mjs` parses the wiki: every lock keeps its
+// module parses them the way `eft-fetch-quests.mjs` parses the wiki: every lock keeps its
 // raw description alongside the parsed fields, and a parse miss degrades to "shown
 // verbatim", never to "silently gone".
 
@@ -61,7 +61,7 @@ export function stripBareUrls(text) {
 }
 
 /** `**Bold:**` / `_italic_` / `*em*` markers, for text that is going into a plain node. */
-export function stripEmphasis(text) {
+function stripEmphasis(text) {
   return String(text ?? '')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/(^|\W)_([^_]+)_(?=\W|$)/g, '$1$2')
@@ -293,14 +293,14 @@ export function normalizeName(text) {
 /** Crude singularisation, enough for "barracks" -> "barrack" and "keys" -> "key". */
 const singular = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
 
-export const tokensOf = (text) => normalizeName(text).split(' ').filter(Boolean).map(singular);
+const tokensOf = (text) => normalizeName(text).split(' ').filter(Boolean).map(singular);
 
 /**
  * Names mapgenie uses that no amount of token overlap will reach, because the game calls
  * the item something structurally different. Kept as data, next to the reason, in the same
- * spirit as `KNOWN_ERRATA` in `fetchEftHideout.mjs`.
+ * spirit as `KNOWN_ERRATA` in `eft-fetch-hideout.mjs`.
  */
-export const KEY_ALIASES = {
+const KEY_ALIASES = {
   // The Labs keycards are "Lab. <Colour> Keycard" on mapgenie and the wiki.
   'lab black keycard': 'TerraGroup Labs keycard (Black)',
   'lab blue keycard': 'TerraGroup Labs keycard (Blue)',
@@ -336,14 +336,14 @@ export const KEY_ALIASES = {
  * Door-level corrections where mapgenie's own marker names no key (or the wrong one) and a
  * second source does. Keyed by mapgenie location id, applied BEFORE the item join so the
  * normal matcher still resolves the name to a real item id. Same spirit as `KNOWN_ERRATA`
- * in `fetchEftHideout.mjs`: the reason sits next to the data.
+ * in `eft-fetch-hideout.mjs`: the reason sits next to the data.
  *
  * Source for all of these: Piranha's Tarkov Key List (the Google Sheet behind
  * bit.ly/Piranha-EFT-Keys-List), cross-checked against item names that exist in SPT's
  * locale. That sheet is OLDER than mapgenie (no Icebreaker, no Labyrinth) so it is used
  * only to fill a blank or fix a name, never to override a key mapgenie already names.
  */
-export const LOCK_ERRATA = {
+const LOCK_ERRATA = {
   // Customs "Factory Exit" gates: mapgenie's text says only "Factory Exit Key", which is not
   // an item name. Piranha lists "Factory Emergency Exit Key" under Customs.
   30163: { keyName: 'Factory Emergency Exit Key' },

@@ -1,6 +1,6 @@
 // Pure PRNG + sampling helpers. No imports, no side effects.
 //
-// Deliberately a local copy of src/pages/theknowledgebase/engine/rng.js rather
+// Deliberately a local copy of src/pages/knowledgeBase/engine/rng.js rather
 // than an import: importing across sub-app boundaries couples TKB's release
 // cadence to DLAB's, and the repo's established convention is to duplicate tiny
 // pure helpers (uid() lives independently in every storage module). If the two

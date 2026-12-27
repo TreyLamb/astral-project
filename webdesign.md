@@ -130,7 +130,7 @@ screen the numbers land ~1,000px from the names they belong to.
 - Size the name column to its content (cap it around 400px; ellipsis past that), put the numbers right after it, and
   give the leftover width to the LAST column (stations, notes) or to more useful columns.
 - A list of short rows fits the left ~3/4 of a wide screen; the right quarter does something useful.
-- Enforced by `src/pages/shared/rowLayout.test.js` (a "row" class whose only stretchy column is the first one fails).
+- Enforced by `tests/rowLayout.test.js` (a "row" class whose only stretchy column is the first one fails).
 
 ---
 

@@ -1,7 +1,7 @@
 // Receives nutrition entries relayed from an iOS Shortcut (MyFitnessPal ->
 // Apple Health -> a Shortcuts automation -> here) and writes them straight
 // into the SAME Firestore path FitnessTracker's own client code reads
-// (users/{uid}/fitness_meals/{mealId} — see src/pages/fitnesstracker/
+// (users/{uid}/fitness_meals/{mealId} — see src/pages/fitnessTracker/
 // fitnessFirestore.js's mealDocRef/getMeals), matching the newMeal() shape
 // from fitnessConfig.js field-for-field. No app-side changes needed for
 // imported meals to just show up in the Meals tab / calendar.

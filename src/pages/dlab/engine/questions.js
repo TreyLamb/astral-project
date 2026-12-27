@@ -17,14 +17,14 @@ import { pick, randInt, shuffle } from './rng.js';
 
 export const TIERS = ['easy', 'medium', 'hard', 'extreme'];
 
-export const TIER_BANDS = {
+const TIER_BANDS = {
   easy: [0, 2],
   medium: [3, 5],
   hard: [6, 7],
   extreme: [8, Infinity],
 };
 
-export function tierForDepth(depth) {
+function tierForDepth(depth) {
   for (const t of TIERS) {
     const [lo, hi] = TIER_BANDS[t];
     if (depth >= lo && depth <= hi) return t;
@@ -38,7 +38,7 @@ export function tierForDepth(depth) {
 const COUNTABLE = ['dog', 'cat', 'house', 'tree', 'stone', 'bird', 'man', 'woman', 'child', 'river', 'mountain', 'road', 'book', 'horse', 'door'].filter(hasDistinctPlural);
 
 // Nouns SceneSvg can actually draw. Pictorial items are restricted to these.
-export const DRAWABLE = ['tree', 'house', 'sun', 'moon', 'bird', 'fish', 'stone', 'fire'];
+const DRAWABLE = ['tree', 'house', 'sun', 'moon', 'bird', 'fish', 'stone', 'fire'];
 
 let itemCounter = 0;
 function nextId(seed) {

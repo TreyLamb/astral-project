@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import champions from '../../data/leagueBuild/champions.json';
-import ddragonMeta from '../../data/leagueBuild/ddragonMeta.json';
+import champions from './data/champions.json';
+import ddragonMeta from './data/ddragonMeta.json';
 import { Storage } from './leagueBuildStorage';
 import HubLink from '../../components/HubLink';
 
