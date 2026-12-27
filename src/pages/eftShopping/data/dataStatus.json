@@ -1,10 +1,10 @@
 {
  "categories": {
   "hideout": {
-   "generatedAt": "2026-12-25T16:39:40.488Z",
+   "generatedAt": "2026-12-27T04:52:07.643Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-25T16:39:40.502Z",
+    "at": "2026-12-27T04:52:07.661Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -12,10 +12,10 @@
    }
   },
   "barters": {
-   "generatedAt": "2026-12-25T16:39:40.944Z",
+   "generatedAt": "2026-12-27T04:52:08.048Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-25T16:39:40.954Z",
+    "at": "2026-12-27T04:52:08.064Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -23,32 +23,32 @@
    }
   },
   "prices": {
-   "generatedAt": "2026-12-25T16:39:46.503Z",
+   "generatedAt": "2026-12-27T04:52:10.566Z",
    "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
    "lastRun": {
-    "at": "2026-12-25T16:39:47.518Z",
+    "at": "2026-12-27T04:52:11.235Z",
     "ok": true,
     "changed": true,
-    "seconds": 5,
+    "seconds": 2,
     "error": null
    }
   },
   "quests": {
-   "generatedAt": "2026-12-25T16:39:54.815Z",
+   "generatedAt": "2026-12-27T04:52:18.958Z",
    "source": "fandom-wiki",
    "lastRun": {
-    "at": "2026-12-25T16:39:54.845Z",
+    "at": "2026-12-27T04:52:18.991Z",
     "ok": true,
     "changed": true,
-    "seconds": 7,
+    "seconds": 8,
     "error": null
    }
   },
   "questTree": {
-   "generatedAt": "2026-12-25T16:39:55.218Z",
-   "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.195 (2026-11-28T23:06:40.088Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
+   "generatedAt": "2026-12-27T04:52:19.322Z",
+   "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.235 (2026-12-23T13:36:22.315Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
    "lastRun": {
-    "at": "2026-12-25T16:39:55.376Z",
+    "at": "2026-12-27T04:52:19.499Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -56,10 +56,10 @@
    }
   },
   "items": {
-   "generatedAt": "2026-12-25T16:39:41.675Z",
+   "generatedAt": "2026-12-27T04:52:08.827Z",
    "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
    "lastRun": {
-    "at": "2026-12-25T16:39:41.686Z",
+    "at": "2026-12-27T04:52:08.845Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -67,10 +67,10 @@
    }
   },
   "gear": {
-   "generatedAt": "2026-12-25T16:39:42.034Z",
+   "generatedAt": "2026-12-27T04:52:09.237Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-25T16:39:42.046Z",
+    "at": "2026-12-27T04:52:09.312Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -78,10 +78,10 @@
    }
   },
   "ammo": {
-   "generatedAt": "2026-12-25T16:39:55.566Z",
+   "generatedAt": "2026-12-27T04:52:19.728Z",
    "source": "eft-ammo.com",
    "lastRun": {
-    "at": "2026-12-25T16:39:55.600Z",
+    "at": "2026-12-27T04:52:19.766Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -89,10 +89,10 @@
    }
   },
   "space": {
-   "generatedAt": "2026-12-25T16:39:59.717Z",
+   "generatedAt": "2026-12-27T04:52:23.801Z",
    "source": "SP-Tushonka/server-csharp templates/items.json (BSG item templates)",
    "lastRun": {
-    "at": "2026-12-25T16:39:59.732Z",
+    "at": "2026-12-27T04:52:23.822Z",
     "ok": true,
     "changed": true,
     "seconds": 4,
@@ -100,10 +100,10 @@
    }
   },
   "gameSpots": {
-   "generatedAt": "2026-12-25T16:40:00.040Z",
+   "generatedAt": "2026-12-27T04:52:24.216Z",
    "source": "questDetail.json objectives (Fandom wiki); spots from the committed map markers + gameSpots.json",
    "lastRun": {
-    "at": "2026-12-25T16:40:02.579Z",
+    "at": "2026-12-27T04:52:26.682Z",
     "ok": true,
     "changed": true,
     "seconds": 3,
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-25T16:40:02.734Z",
+  "at": "2026-12-27T04:52:27.149Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -199,40 +199,39 @@
    },
    {
     "check": "fresh:mapMarkers",
-    "level": "ok",
-    "message": "Map markers and locks: 9 days old."
+    "level": "warn",
+    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 10 days old."
    },
    {
     "check": "barters",
     "level": "ok",
-    "message": "Barters vs the live trader scan: 852 of 888 match; 7 have different inputs, 29 are not in the scan (quest-locked or changed).",
+    "message": "Barters vs the live trader scan: 822 of 856 match; 7 have different inputs, 27 are not in the scan (quest-locked or changed).",
     "samples": [
-     "Therapist LL3: LEDX Skin Transilluminator",
      "Ragman LL3: Gruppa 99 T30 backpack (MultiCam)",
      "Therapist LL2: Lucky Scav Junk box",
      "Therapist LL3: Item case",
      "Peacekeeper LL1: SIG MPX 9x19 submachine gun",
+     "Jaeger LL1: Killer's knife",
      "Ragman LL4: Altyn helmet face shield",
      "Ragman LL4: ANA Tactical M2 plate carrier (OD Green)",
-     "Jaeger LL3: 20/70 flechette",
-     "Jaeger LL2: 20/70 Dangerous Game Slug",
      "Jaeger LL3: 20/70 TSS Armor Piercing Slug",
-     "Mechanic LL3: .300 Blackout CBJ",
+     "Jaeger LL2: 20/70 Dangerous Game Slug",
+     "Jaeger LL3: 20/70 flechette",
+     "Ref LL4: .338 Lapua Magnum FMJ",
+     "Skier LL4: .338 Lapua Magnum FMJ",
+     "Ref LL4: 7.62x54mm R BT gzh",
      "Mechanic LL2: .308 ME",
-     "Prapor LL3: 9x39mm SPP gs",
-     "Prapor LL2: 7.62x39mm PS gzh",
-     "Prapor LL2: 5.45x39mm BT gs"
+     "Ref LL3: 7.62x51mm M80"
     ]
    },
    {
     "check": "quests",
     "level": "ok",
-    "message": "Quest hand-ins, tarkov.dev vs the wiki (pve): 225 of 232 agree, 36 \"any of\" hand-ins not comparable; 26 tarkov.dev quests have no wiki page in the snapshot.",
+    "message": "Quest hand-ins, tarkov.dev vs the wiki (pve): 225 of 231 agree, 36 \"any of\" hand-ins not comparable; 26 tarkov.dev quests have no wiki page in the snapshot.",
     "samples": [
      "The Punisher - Part 5: the wiki does not list the item tarkov.dev asks for (x1)",
      "Fair Price - Part 1: the wiki does not list the item tarkov.dev asks for (x50000)",
      "Compensation for Damage - Trust: the wiki does not list the item tarkov.dev asks for (x5)",
-     "Small Business - Part 1: the wiki does not list the item tarkov.dev asks for (x1)",
      "Compensation for Damage - Wergild: the wiki does not list the item tarkov.dev asks for (x1000000)",
      "Make Amends - Buyout: the wiki does not list the item tarkov.dev asks for (x1000000)",
      "Make Amends - Equipment: the wiki does not list the item tarkov.dev asks for (x4)",
@@ -252,9 +251,9 @@
   ]
  },
  "lastPatch": {
-  "at": "2026-11-24T12:33:03.000Z",
-  "title": "Patch 1.3.5.0",
+  "at": "2026-12-26T16:21:17.000Z",
+  "title": "Update 1.4.0.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-25T16:40:02.580Z"
+ "lastRefreshAt": "2026-12-27T04:52:26.683Z"
 }
