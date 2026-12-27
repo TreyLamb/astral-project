@@ -56,7 +56,8 @@ describe('study plan', () => {
 
   it('every timed entry has a valid, ordered time range on a real day', () => {
     for (const e of PLAN) {
-      expect(e.date).toMatch(/^2026-1[012]-\d\d$/);
+      expect(e.date).toMatch(/^(2026-1[012]|2027-0[1-5])-\d\d$/);
+      expect(new Date(`${e.date}T12:00:00`).toISOString().slice(0, 10)).toBe(e.date);
       if (e.start) {
         expect(e.start).toMatch(/^\d\d:\d\d$/);
         if (e.end) expect(minutesOf(e)).toBeGreaterThan(0);

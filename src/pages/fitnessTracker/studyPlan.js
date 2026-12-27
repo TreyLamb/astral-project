@@ -11,6 +11,8 @@
 
 const pad = (n) => String(n).padStart(2, '0');
 let seq = 0;
+const REVEILLE_NOTE = 'You signed up on the Reveille and Retreat (Winter 2027) sheet. PT ends 7:20 AM, so go straight there. How long a detail takes is not confirmed; 30 minutes is blocked.';
+const REVEILLE_EVE = 'The sign-up post asks every cadet to set a reminder one full day ahead so nothing gets double-booked.';
 const E = (date, start, end, kind, title, extra = {}) => ({ id: `p${++seq}`, date, start, end, kind, title, ...extra });
 const ALL = (date, kind, title, extra = {}) => ({ id: `p${++seq}`, date, start: null, end: null, kind, title, ...extra });
 
@@ -832,6 +834,17 @@ export const PLAN = [
   ALL('2026-12-29', 'fixed', 'Workout: easy run', { course: 'Fitness' }),
   ALL('2026-12-30', 'fixed', 'Workout: quality run per the PFRA plan', { course: 'Fitness' }),
   ALL('2026-12-31', 'fixed', 'Workout: easy run', { course: 'Fitness' }),
+
+  // Reveille flag duty, Winter 2027 sign-up sheet (Teams, DET 855 Cadets > Announcements 2 Sign-ups), signed 12-22.
+  // The sign-up post asks for a reminder one full day ahead, so each duty gets a Wednesday heads-up.
+  ALL('2027-01-06', 'fixed', 'Tomorrow: Reveille flag duty 0730 (Thu 1/7). Watch the training video on the sheet\'s Instructions tab tonight', { course: 'AFROTC', note: REVEILLE_EVE }),
+  E('2027-01-07', '07:30', '08:00', 'fixed', 'Reveille flag duty, 0730 (straight after PT)', { course: 'AFROTC', note: REVEILLE_NOTE }),
+  ALL('2027-01-13', 'fixed', 'Tomorrow: Reveille flag duty 0730 (Thu 1/14)', { course: 'AFROTC', note: REVEILLE_EVE }),
+  E('2027-01-14', '07:30', '08:00', 'fixed', 'Reveille flag duty, 0730 (straight after PT)', { course: 'AFROTC', note: REVEILLE_NOTE }),
+  ALL('2027-01-27', 'fixed', 'Tomorrow: Reveille flag duty 0730 (Thu 1/28)', { course: 'AFROTC', note: REVEILLE_EVE }),
+  E('2027-01-28', '07:30', '08:00', 'fixed', 'Reveille flag duty, 0730 (straight after PT)', { course: 'AFROTC', note: REVEILLE_NOTE }),
+  ALL('2027-02-03', 'fixed', 'Tomorrow: Reveille flag duty 0730 (Thu 2/4)', { course: 'AFROTC', note: REVEILLE_EVE }),
+  E('2027-02-04', '07:30', '08:00', 'fixed', 'Reveille flag duty, 0730 (straight after PT)', { course: 'AFROTC', note: REVEILLE_NOTE }),
 ];
 
 // Dates that matter beyond the day-by-day blocks: exams, ROTC events, windows. Drawn on the MFT calendar
