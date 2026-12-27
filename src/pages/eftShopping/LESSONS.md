@@ -124,3 +124,9 @@ pool; counters shown as "have/need" and never ticked; trader loyalty set on each
 needed only one finished earlier quest between them: since patch 1.1.0 most quests open on trader loyalty and player
 level, not on a link. So ticking link chains alone fills little; the fill also raises level and each trader's loyalty to
 what the listed quests (and the quests they required) needed, never lowering either. Counters still tick nothing.
+
+**2026-12-27, Magnet "not used".** The Sell page said "nothing needs it" for Magnet while its own Save for list showed 11
+uses (6 crafts, 5 barters). It meant nothing on his lists held it back; he read it as the game having no use for it and
+thought the recipe data was wrong. The data matched tarkovforge.com and xgamingserver.com on all 6 crafts. The label now
+names the uses. Same day: the daily refresh had held back patch 1.4.0.0's recipes because one stale flea scan failed the
+craft-loop tests; scripts/eft-gate.mjs now retries with the committed prices.

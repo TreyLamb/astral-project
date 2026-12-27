@@ -47,25 +47,27 @@ function KeepInput({ runs, onChange, label }) {
   );
 }
 
-function AddSearch({ placeholder, search, has, label, sub, onAdd }) {
-  const [q, setQ] = useState('');
-  const hits = useMemo(() => search(q), [search, q]);
+// One search bar for the page (Trey, 2026-12-27: "I NEED a search bar on this page"): every craft and barter in the
+// game that makes, uses or needs as a tool what you type, each with what it takes, and your own lists below narrow to
+// the same words.
+function SearchHits({ title, hits, has, label, sub, needs, onAdd }) {
   return (
-    <div className="eft-mc-add">
-      <input className="eft-input" type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} />
-      {q.trim().length >= 2 ? (
+    <div className="eft-mc-hitgroup">
+      <div className="eft-mc-hitgroup-title">{title} ({hits.length})</div>
+      {hits.length ? (
         <ul className="eft-mc-hits">
-          {hits.length ? hits.map((row) => (
+          {hits.map((row) => (
             <li key={row.id}>
-              <button type="button" className="eft-btn eft-btn-sm" disabled={has(row)} onClick={() => { onAdd(row); setQ(''); }}>
-                {has(row) ? 'Added' : '+ Add'}
+              <button type="button" className="eft-btn eft-btn-sm" disabled={has(row)} onClick={() => onAdd(row)}>
+                {has(row) ? 'On your list' : '+ Add'}
               </button>
               <span className="eft-mc-hitname">{label(row)}</span>
               <span className="eft-mc-hitsub">{sub(row)}</span>
+              <span className="eft-mc-needs">{needs(row)}</span>
             </li>
-          )) : <li className="eft-empty">Nothing matches "{q.trim()}".</li>}
+          ))}
         </ul>
-      ) : null}
+      ) : <div className="eft-empty">None.</div>}
     </div>
   );
 }
@@ -88,8 +90,22 @@ export default function MyCraftsView() {
   };
   const addCraft = (c) => update('myCrafts', (prev) => [...prev, { id: c.id, runs: null }]);
   const addBarter = (b) => update('myBarters', (prev) => [...prev, { id: b.id, sig: barterSig(b), runs: null }]);
-  const searchC = useMemo(() => (q) => searchCrafts(craftIndex, q, 8), [craftIndex]);
-  const searchB = useMemo(() => (q) => searchBarters(BARTERS, q, 8), []);
+  const [q, setQ] = useState('');
+  const searching = q.trim().length >= 2;
+  const craftHits = useMemo(() => (searching ? searchCrafts(craftIndex, q, Infinity) : []), [craftIndex, q, searching]);
+  const barterHits = useMemo(() => (searching ? searchBarters(BARTERS, q, Infinity) : []), [q, searching]);
+  const shownCrafts = useMemo(() => {
+    if (!searching) return crafts;
+    const hit = new Set(searchCrafts({ crafts: crafts.map((c) => c.craft).filter(Boolean) }, q, Infinity));
+    return crafts.filter((c) => hit.has(c.craft));
+  }, [crafts, q, searching]);
+  const shownBarters = useMemo(() => {
+    if (!searching) return barters;
+    const hit = new Set(searchBarters(barters.map((b) => b.barter).filter(Boolean), q, Infinity));
+    return barters.filter((b) => hit.has(b.barter));
+  }, [barters, q, searching]);
+  const hasCraft = (c) => crafts.some((x) => x.entry.id === c.id);
+  const hasBarter = (b) => barters.some((x) => x.barter?.id === b.id);
 
   const help = (
     <>
@@ -102,17 +118,26 @@ export default function MyCraftsView() {
 
   return (
     <>
+      <Panel title="Search crafts and barters">
+        <div className="eft-mc-add">
+          <input className="eft-input" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+            placeholder="Item or product name, e.g. Magnet" aria-label="Search crafts and barters" />
+        </div>
+        {searching ? (
+          <>
+            <SearchHits title="Crafts" hits={craftHits} has={hasCraft} label={craftTitle} onAdd={addCraft}
+              sub={(c) => `${c.stationName} ${c.level}`}
+              needs={(c) => <>{c.inputs.map((i) => <Need key={`i${i.itemId || i.name}`} {...i} />)}{c.tools.map((t) => <Need key={`t${t.itemId || t.name}`} {...t} tool />)}</>} />
+            <SearchHits title="Barters" hits={barterHits} has={hasBarter} label={barterTitle} onAdd={addBarter}
+              sub={(b) => `${b.trader} LL${b.level}`}
+              needs={(b) => (b.give || []).map((g) => <Need key={g.itemId || g.name} {...g} />)} />
+          </>
+        ) : <div className="eft-empty">Type at least 2 letters. Your lists below narrow to the same search.</div>}
+      </Panel>
+
       <Panel title="My Crafts" help={help}>
-        <AddSearch
-          placeholder="Add a craft: type what it makes or what it uses"
-          search={searchC}
-          has={(c) => crafts.some((x) => x.entry.id === c.id)}
-          label={craftTitle}
-          sub={(c) => `${c.stationName} ${c.level}`}
-          onAdd={addCraft}
-        />
         <div className="eft-mc-list">
-          {crafts.map(({ entry, craft }) => (craft ? (
+          {shownCrafts.map(({ entry, craft }) => (craft ? (
             <div key={entry.id} className="eft-mc-row">
               <ItemCell item={items[craft.outputs[0]?.itemId] || { id: craft.outputs[0]?.itemId, name: craftTitle(craft) }} noAdd
                 sub={`${craft.stationName} ${craft.level}`} />
@@ -131,21 +156,13 @@ export default function MyCraftsView() {
               <button type="button" className="eft-iconbtn" onClick={() => remove('myCrafts', entry.id, 'that craft')} aria-label="Remove">×</button>
             </div>
           )))}
-          {!crafts.length ? <div className="eft-empty">No crafts yet. Search above to add one.</div> : null}
+          {!shownCrafts.length ? <div className="eft-empty">{searching && crafts.length ? 'None of yours match.' : 'No crafts yet. Search above to add one.'}</div> : null}
         </div>
       </Panel>
 
       <Panel title="My Barters">
-        <AddSearch
-          placeholder="Add a barter: type what you get or what you pay"
-          search={searchB}
-          has={(b) => barters.some((x) => x.barter?.id === b.id)}
-          label={barterTitle}
-          sub={(b) => `${b.trader} LL${b.level}`}
-          onAdd={addBarter}
-        />
         <div className="eft-mc-list">
-          {barters.map(({ entry, barter }) => (barter ? (
+          {shownBarters.map(({ entry, barter }) => (barter ? (
             <div key={entry.id} className="eft-mc-row">
               <ItemCell item={items[barter.get?.itemId] || { id: barter.get?.itemId, name: barterTitle(barter) }} noAdd
                 sub={`${barter.trader} LL${barter.level}`} />
@@ -164,7 +181,7 @@ export default function MyCraftsView() {
               <button type="button" className="eft-iconbtn" onClick={() => remove('myBarters', entry.id, 'that barter')} aria-label="Remove">×</button>
             </div>
           )))}
-          {!barters.length ? <div className="eft-empty">No barters yet. Search above to add one.</div> : null}
+          {!shownBarters.length ? <div className="eft-empty">{searching && barters.length ? 'None of yours match.' : 'No barters yet. Search above to add one.'}</div> : null}
         </div>
       </Panel>
 

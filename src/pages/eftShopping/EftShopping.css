@@ -5241,3 +5241,6 @@
 .eft-sell-reasons .eft-chip { text-transform: none; letter-spacing: 0.02em; font-size: 14px; }
 .eft-sell-save { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 14px; color: var(--eft-text-dim); }
 .eft-sell-save .eft-input { width: 64px; }
+.eft-mc-hitgroup { margin-top: 10px; }
+.eft-mc-hitgroup-title { font-weight: 600; margin-bottom: 4px; }
+.eft-mc-hitgroup .eft-mc-hits li { flex-wrap: wrap; }
