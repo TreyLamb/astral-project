@@ -5,7 +5,7 @@ import barterData from './data/barterSnapshot.json';
 import { buildCraftIndex } from './eftCraftGraph';
 import { SEED_MY_CRAFTS, SEED_MY_BARTERS } from './data/eftSeeds';
 import {
-  barterSig, resolveCraft, resolveBarter, searchCrafts, searchBarters, keepCounts,
+  barterSig, resolveCraft, resolveBarter, searchCrafts, searchBarters, keepCounts, usesByItem,
 } from './eftKeepLists';
 
 const index = buildCraftIndex(snapshot);
@@ -73,5 +73,33 @@ describe('keepCounts', () => {
     const k = keepCounts({ crafts: [{ craft, runs: 0 }] });
     expect(k.get('a').keep).toBe(0);
     expect(k.get('t').keep).toBe(0);
+  });
+});
+
+describe('usesByItem (Sell page "Save for")', () => {
+  const uses = usesByItem(index, barters);
+  const peroxide = resolveBarter(barters, SEED_MY_BARTERS[0]).give[0].itemId;
+
+  it('lists the hydrogen peroxide barter under hydrogen peroxide', () => {
+    expect(uses.get(peroxide).barters.some((u) => u.barter.trader === 'Therapist' && /water/i.test(u.barter.get.name))).toBe(true);
+  });
+
+  it('lists every seeded craft under each of its ingredients and tools', () => {
+    for (const e of SEED_MY_CRAFTS) {
+      const craft = resolveCraft(index, e);
+      for (const i of [...craft.inputs, ...craft.tools].filter((x) => x.itemId)) {
+        expect(uses.get(i.itemId).crafts.some((u) => u.craft === craft)).toBe(true);
+      }
+    }
+  });
+
+  it('marks a tool as a tool and counts an ingredient once per craft', () => {
+    const craft = index.crafts.find((c) => c.tools.some((t) => t.itemId));
+    const tool = craft.tools.find((t) => t.itemId);
+    expect(uses.get(tool.itemId).crafts.find((u) => u.craft === craft).tool).toBe(true);
+    for (const rows of uses.values()) {
+      expect(new Set(rows.crafts.map((u) => u.craft)).size).toBe(rows.crafts.length);
+      expect(new Set(rows.barters.map((u) => u.barter)).size).toBe(rows.barters.length);
+    }
   });
 });

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useEft } from '../eftContext';
-import { Panel, ItemCell, fmtRub } from '../EftBits';
+import { Panel, ItemCell, MineStar as Star, fmtRub } from '../EftBits';
 import { buildCraftIndex } from '../eftCraftGraph';
 import { buildQuestIndex } from '../eftQuestLogic';
 import { buildItemUsesIndex, searchItemUses } from '../eftItemUses';
@@ -51,16 +51,6 @@ function applyFilters(rec, filters) {
   if (rec.uses.barter.length) tags.push('Barter');
   if (rec.uses.gear) tags.push('Armor');
   return { ...rec, uses: { ...rec.uses, craft: craftRows, hideout: hideoutRows }, tags };
-}
-
-// The star puts a craft or barter on My Crafts, where its keep number lives (eftKeepLists.js).
-function Star({ on, onClick, what }) {
-  return (
-    <button type="button" className={`eft-chip eft-chip-btn eft-uses-star${on ? ' eft-is-on' : ''}`} onClick={onClick}
-      aria-pressed={on} title={on ? `On My Crafts: click to remove this ${what}` : `Add this ${what} to My Crafts`}>
-      {on ? '★ Mine' : '☆ Add to mine'}
-    </button>
-  );
 }
 
 function Detail({ rec }) {
