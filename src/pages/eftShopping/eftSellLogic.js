@@ -125,11 +125,12 @@ function unitPrices(price) {
  * @param args.priceOf      (itemId) => price fields
  * @param args.nameOf       (itemId) => display name
  * @param args.storageKind  storageKindOf(...): bags, rigs and cases are left out entirely
+ * @param args.saves        { [itemId]: copies } typed on the Sell page, held back after everything else
  * @returns {{sell: object[], keep: object[], unsure: object[], skipped: object[], total: number}}
  */
 export function planSale({
   stash = [], hideoutRows = [], questRows = [], keeps = new Map(), priceOf = () => null, nameOf = (id) => id,
-  storageKind = () => null,
+  storageKind = () => null, saves = {},
 }) {
   const state = new Map();
   const unsure = [];
@@ -197,6 +198,8 @@ export function planSale({
       want -= take(id, want, q.fir, { kind: 'quest', label: `${q.questName} (any of ${q.items.length} items)` });
     }
   }
+
+  for (const [itemId, n] of Object.entries(saves)) take(itemId, n, false, { kind: 'saved', label: 'You saved' });
 
   const sell = [];
   const keep = [];
