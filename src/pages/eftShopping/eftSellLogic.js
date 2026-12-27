@@ -125,12 +125,12 @@ function unitPrices(price) {
  * @param args.priceOf      (itemId) => price fields
  * @param args.nameOf       (itemId) => display name
  * @param args.storageKind  storageKindOf(...): bags, rigs and cases are left out entirely
- * @param args.saves        { [itemId]: copies } typed on the Sell page, held back after everything else
+ * @param args.stars        { [itemId]: { keep } } starred items: never sell below keep copies (null = keep every copy)
  * @returns {{sell: object[], keep: object[], unsure: object[], skipped: object[], total: number}}
  */
 export function planSale({
   stash = [], hideoutRows = [], questRows = [], keeps = new Map(), priceOf = () => null, nameOf = (id) => id,
-  storageKind = () => null, saves = {},
+  storageKind = () => null, stars = {},
 }) {
   const state = new Map();
   const unsure = [];
@@ -199,12 +199,18 @@ export function planSale({
     }
   }
 
-  for (const [itemId, n] of Object.entries(saves)) take(itemId, n, false, { kind: 'saved', label: 'You saved' });
+  const leftOf = (s) => (s.fir == null ? s.any : s.firLeft + s.plainLeft);
+  for (const [itemId, star] of Object.entries(stars)) {
+    const s = state.get(itemId);
+    if (!s) continue;
+    const held = s.have - leftOf(s);
+    take(itemId, star.keep == null ? Infinity : star.keep - held, false, { kind: 'saved', label: 'Starred' });
+  }
 
   const sell = [];
   const keep = [];
   for (const s of state.values()) {
-    const left = s.fir == null ? s.any : s.firLeft + s.plainLeft;
+    const left = leftOf(s);
     const value = s.fir == null
       ? left * s.price.best
       : s.firLeft * s.price.best + s.plainLeft * s.price.trader;

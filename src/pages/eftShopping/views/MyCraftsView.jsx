@@ -12,6 +12,7 @@ import {
   barterSig, resolveCraft, resolveBarter, searchCrafts, searchBarters, keepCounts,
 } from '../eftKeepLists';
 import { UNMATCHED_KEEP_NOTES } from '../data/eftSeeds';
+import StationPicker from './StationPicker';
 import barterSnapshot from '../data/barterSnapshot.json';
 
 const BARTERS = barterSnapshot.barters;
@@ -118,6 +119,7 @@ export default function MyCraftsView() {
 
   return (
     <>
+      <StationPicker craftIndex={craftIndex} />
       <Panel title="Search crafts and barters">
         <div className="eft-mc-add">
           <input className="eft-input" type="search" value={q} onChange={(e) => setQ(e.target.value)}

@@ -5244,3 +5244,24 @@
 .eft-mc-hitgroup { margin-top: 10px; }
 .eft-mc-hitgroup-title { font-weight: 600; margin-bottom: 4px; }
 .eft-mc-hitgroup .eft-mc-hits li { flex-wrap: wrap; }
+
+/* ---------- Item star (Sell page keep), station picker ---------- */
+.eft-star-wrap { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
+.eft-starbtn { width: 22px; height: 22px; padding: 0; flex: none; line-height: 1; background: none; border: 0; color: var(--eft-text-dim); font-size: 18px; cursor: pointer; }
+.eft-starbtn:hover { color: var(--eft-gold); }
+.eft-starbtn.eft-is-on { color: var(--eft-gold); }
+.eft-star-menu { min-width: 0; padding: 8px; }
+.eft-star-keep { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--eft-text-dim); white-space: nowrap; }
+.eft-star-keep .eft-input { width: 64px; }
+.eft-sp-stations { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.eft-sp-column { display: grid; gap: 8px; max-height: 70vh; overflow-y: auto; padding-right: 4px; }
+.eft-sp-craft { border: 1px solid var(--eft-line); border-radius: var(--eft-r-sm); padding: 8px 10px; background: var(--eft-panel-2); }
+.eft-sp-craft-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eft-sp-level { font-size: 14px; color: var(--eft-text-dim); }
+.eft-sp-needs { list-style: none; margin: 6px 0 0 18px; padding: 0; display: grid; gap: 4px; }
+.eft-sp-needs li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.eft-sp-needs img, .eft-sp-craft-head img { width: 28px; height: 28px; object-fit: contain; }
+.eft-sp-count { color: var(--eft-text-dim); min-width: 28px; }
+.eft-sp-wipes { display: flex; flex-wrap: wrap; gap: 8px; }
+.eft-sell-simple td { font-size: 16px; }
+.eft-sell-simple .eft-num-cell { font-weight: 600; white-space: nowrap; }

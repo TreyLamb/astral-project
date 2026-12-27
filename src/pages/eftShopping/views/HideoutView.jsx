@@ -9,7 +9,7 @@ import {
 import { resetAll } from '../eftStorage';
 import { buildCraftIndex } from '../eftCraftGraph';
 import { buildQuestIndex, toggleQuestDone } from '../eftQuestLogic';
-import { Seg, Panel, Counter, fmtDuration } from '../EftBits';
+import { Seg, Panel, Counter, fmtDuration, StarItem } from '../EftBits';
 import { itemIcon } from '../eftApi';
 import itemNames from '../data/itemNames.json';
 import barterSnapshot from '../data/barterSnapshot.json';
@@ -326,6 +326,7 @@ function ItemSearch({
                     <div className="eft-need-body">
                       <div className="eft-need-head">
                         <span className="eft-need-name">{row.name}</span>
+                        <StarItem itemId={row.itemId} name={row.name} />
                         {row.totalOutstanding ? (
                           <span className="eft-chip eft-is-unmet">
                             need {row.totalOutstanding}

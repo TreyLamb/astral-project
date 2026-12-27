@@ -39,6 +39,7 @@ export const STORE_KEYS = {
   myCrafts: `${P}mycrafts_v1`,
   myBarters: `${P}mybarters_v1`,
   sellSaves: `${P}sellsaves_v1`,
+  stars: `${P}stars_v1`,
   stash: `${P}stash_v1`,
 };
 
@@ -143,7 +144,11 @@ export const DEFAULTS = {
   myCrafts: SEED_MY_CRAFTS,
   myBarters: SEED_MY_BARTERS,
   // { [itemId]: copies } he typed on the Sell page to save on top of everything else that page holds back.
+  // Old Save x numbers from the Sell page; moved into `stars` on first load (see eftStars.js), then left empty.
   sellSaves: {},
+  // Starred items (Trey, 2026-12-27): { [itemId]: { keep, from } }. keep = copies the Sell page holds back (null = all),
+  // from = 'craft' when starred in the station picker on My Crafts, 'site' anywhere else.
+  stars: {},
   // The last stash scan the bag scanner sent: { at, mode, shots, rows: [{ itemId, count, fir, sure }], receivedAt,
   // haveFill: { changed, prev, undone? } } (see eftSellLogic.js). null until the first scan arrives.
   stash: null,

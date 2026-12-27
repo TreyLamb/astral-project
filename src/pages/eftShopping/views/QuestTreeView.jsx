@@ -16,7 +16,7 @@ import {
 } from '../eftQuestTree';
 import { readQuestNames } from '../map/eftQuestLayer';
 import { readScreenshotLines, imagesFrom } from '../map/questScreenshot';
-import { Seg } from '../EftBits';
+import { Seg, WipeButton } from '../EftBits';
 import { QuestDetail } from './QuestLookup';
 
 const ZOOM_MIN = 0.15;
@@ -533,6 +533,7 @@ export default function QuestTreeView() {
           title="Read screenshots of your in-game quest list and tick what those quests prove you finished">
           Fill from screenshots
         </button>
+        <WipeButton label="Reset quests" done="Every quest set back to not done" onWipe={() => update('questsDone', [])} />
         <span className="eft-qt-counts">
           <b>{counts.done}</b> done · <b>{counts.open}</b> open · <b>{counts.locked}</b> locked
         </span>

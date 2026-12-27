@@ -4,6 +4,7 @@ import {
   questNeedsForItem, questTree, questGate, prerequisiteIds, loadQuestDetail,
 } from '../eftQuestLogic';
 import { itemIcon } from '../eftApi';
+import { StarItem } from '../EftBits';
 
 /**
  * The quest half of "do I need this?".
@@ -302,6 +303,7 @@ export function QuestDetail({ index, questId, items, done, onToggleDone, onOpen,
                     <span className="eft-quest-itemname">
                       {(need.itemId && items[need.itemId]?.name) || need.name}
                     </span>
+                    <StarItem itemId={need.itemId} name={(need.itemId && items[need.itemId]?.name) || need.name} />
                     <span className="eft-chip">{need.count}×</span>
                     {need.foundInRaid ? <span className="eft-chip eft-is-fir">FIR</span> : null}
                     {need.anyOf ? <span className="eft-chip" title="Any one of the items marked this way satisfies the objective">or</span> : null}

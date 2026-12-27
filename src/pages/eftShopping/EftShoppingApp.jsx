@@ -6,6 +6,7 @@ import { loadEftData, fetchLivePrices, refreshPriceSnapshot, clearPriceSnapshot 
 import { priceFieldsFrom } from './eftPrices';
 import { GAME_MODES } from './eftNormalize';
 import { read, write, DEFAULTS } from './eftStorage';
+import { starsFromSaves } from './eftStars';
 import { addToList } from './eftListLogic';
 import { withLaterDefaults } from './eftHideoutLogic';
 import { fmtAgo } from './EftBits';
@@ -130,6 +131,13 @@ export default function EftShoppingApp() {
       return { ...prev, [name]: next };
     });
   }, []);
+
+  // The Sell page's old Save x numbers become stars once (Trey, 2026-12-27: limits are set where an item is starred).
+  useEffect(() => {
+    if (!Object.keys(store.sellSaves || {}).length) return;
+    update('stars', (prev) => starsFromSaves(prev, store.sellSaves));
+    update('sellSaves', {});
+  }, [store.sellSaves, update]);
 
   const reloadStore = useCallback(() => {
     setStore(Object.fromEntries(SLICES.map((k) => [k, read(k)])));

@@ -12,7 +12,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 
 import { useEft } from '../eftContext';
 import { itemIcon } from '../eftApi';
-import { Seg, fmtDuration, fmtRub } from '../EftBits';
+import { Seg, fmtDuration, fmtRub, StarItem } from '../EftBits';
 import {
   buildCraftIndex, buildTree, layoutForest, layoutBidirectional, rootItems, allGraphItems,
   searchItems, totalRawInputs, itemName, LAYOUT, DIRECTIONS,
@@ -503,6 +503,7 @@ function DetailPanel({ selected, index, onFocus, onDirection, direction }) {
           onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
         />
         {selected.name}
+        <StarItem itemId={selected.id} name={selected.name} />
       </h3>
 
       <div className="eft-blockchips" style={{ marginBottom: 10 }}>

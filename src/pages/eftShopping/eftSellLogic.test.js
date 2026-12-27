@@ -81,16 +81,30 @@ describe('planSale', () => {
     expect(plan.sell[0].reasons.map((r) => r.label)).toEqual(['Lavatory 2', 'Debut']);
   });
 
-  it('copies saved on the Sell page are held back on top of everything else', () => {
+  it('a starred item is never sold below its keep number, counting what else holds it back', () => {
     const plan = planSale({
       ...base,
-      stash: [{ itemId: 'a', count: 5, fir: null, sure: true }, { itemId: 'c', count: 2, fir: null, sure: true }],
+      stash: [
+        { itemId: 'a', count: 5, fir: null, sure: true },
+        { itemId: 'b', count: 6, fir: null, sure: true },
+        { itemId: 'c', count: 2, fir: null, sure: true },
+      ],
       hideoutRows: [{ itemId: 'a', sources: [{ stationName: 'Lavatory', level: 2, count: 2, foundInRaid: false }] }],
-      saves: { a: 2, c: 9 },
+      stars: { a: { keep: 3 }, b: { keep: 1 }, c: { keep: null } },
     });
-    expect(plan.sell[0]).toMatchObject({ itemId: 'a', sell: 1, keep: 4 });
-    expect(plan.sell[0].reasons.map((r) => [r.label, r.count])).toEqual([['Lavatory 2', 2], ['You saved', 2]]);
+    expect(plan.sell.find((r) => r.itemId === 'a')).toMatchObject({ sell: 2, keep: 3 });
+    expect(plan.sell.find((r) => r.itemId === 'b')).toMatchObject({ sell: 5, keep: 1 });
     expect(plan.keep.map((r) => r.itemId)).toEqual(['c']);
+  });
+
+  it('a star below what the hideout already holds back changes nothing', () => {
+    const plan = planSale({
+      ...base,
+      stash: [{ itemId: 'a', count: 5, fir: null, sure: true }],
+      hideoutRows: [{ itemId: 'a', sources: [{ stationName: 'Lavatory', level: 2, count: 3, foundInRaid: false }] }],
+      stars: { a: { keep: 1 } },
+    });
+    expect(plan.sell[0]).toMatchObject({ sell: 2, keep: 3 });
   });
 
   it('a found-in-raid hand-in takes only found-in-raid copies; the rest sell to a trader only', () => {

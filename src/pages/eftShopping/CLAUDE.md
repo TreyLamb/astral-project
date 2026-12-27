@@ -67,8 +67,10 @@ and that reasoning is worth keeping:
   no flea or trader price (VSS Vintorez, Medicine case). `items` itself is NOT widened. A row never
   reads "safe to sell" while a quest, craft or barter still uses the item.
 
-- **A "not kept" label never reads as "not used" (Trey, 2026-12-27).** The Sell page names the crafts and barters that
-  use an item it is not holding back; only an item nothing in the game uses may say so. Story: `LESSONS.md`.
+- **The Sell list says only what to sell and how many (Trey, 2026-12-27).** No keep counts, reasons or "not kept"
+  labels on it. What stays off it is set where the item is starred (`StarItem`, keep number on the star; the station
+  picker on My Crafts is the main place), and every `ItemCell` carries the star. Wipes live in Settings > Account reset.
+  Story: `LESSONS.md`.
 
 ---
 

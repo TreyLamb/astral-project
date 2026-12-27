@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useEft } from '../eftContext';
 import {
-  Panel, Seg, EditableLines, fmtAgo,
+  Panel, Seg, EditableLines, fmtAgo, WipeButton,
 } from '../EftBits';
+import { wipeStars } from '../eftStars';
 import { exportAll, importAll, resetAll } from '../eftStorage';
 import { SEED_HIDEOUT_NEEDS } from '../data/eftSeeds';
 import { statusRows } from '../eftDataStatus';
@@ -80,7 +81,7 @@ const LL_OPTIONS = [
 export default function SettingsView() {
   const {
     profile, sights, traders, stations, update, reloadStore, showToast,
-    status, gameMode, refreshPrices,
+    status, gameMode, refreshPrices, prefs, setPref,
   } = useEft();
 
   const [importText, setImportText] = useState('');
@@ -332,6 +333,32 @@ export default function SettingsView() {
               ))}
             </tbody>
           </table>
+        </div>
+      </Panel>
+
+      <Panel title="Sell list">
+        <label className="eft-sell-switch" title="Collector: Fence's 44 found-in-raid collectibles">
+          <input type="checkbox" checked={prefs.sellCollector !== false} onChange={(e) => setPref('sellCollector', e.target.checked)} />
+          Keep Collector items off the Sell list
+        </label>{' '}
+        <label className="eft-sell-switch" title="The Lightkeeper's quests">
+          <input type="checkbox" checked={prefs.sellLightkeeper !== false} onChange={(e) => setPref('sellLightkeeper', e.target.checked)} />
+          Keep Lightkeeper items off the Sell list
+        </label>
+      </Panel>
+
+      {/* Trey, 2026-12-27: wipe buttons "in case i do an account reset". Each one clears one thing; Reset everything
+          under Backup clears them all at once. */}
+      <Panel title="Account reset">
+        <div className="eft-sp-wipes">
+          <WipeButton label="Wipe all craft stars" done="Craft stars wiped" onWipe={() => update('stars', (prev) => wipeStars(prev, 'craft'))} />
+          <WipeButton label="Wipe all stars" done="Every star wiped" onWipe={() => update('stars', {})} />
+          <WipeButton label="Clear My Crafts and My Barters" done="My Crafts and My Barters cleared"
+            onWipe={() => { update('myCrafts', []); update('myBarters', []); }} />
+          <WipeButton label="Reset quests" done="Every quest set back to not done" onWipe={() => update('questsDone', [])} />
+          <WipeButton label="Reset hideout levels and counts" done="Hideout levels and have counts reset"
+            onWipe={() => { update('levels', {}); update('inventory', {}); }} />
+          <WipeButton label="Clear the stash scan" done="Stash scan cleared" onWipe={() => update('stash', null)} />
         </div>
       </Panel>
 

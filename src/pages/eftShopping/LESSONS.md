@@ -130,3 +130,9 @@ uses (6 crafts, 5 barters). It meant nothing on his lists held it back; he read 
 thought the recipe data was wrong. The data matched tarkovforge.com and xgamingserver.com on all 6 crafts. The label now
 names the uses. Same day: the daily refresh had held back patch 1.4.0.0's recipes because one stale flea scan failed the
 craft-loop tests; scripts/eft-gate.mjs now retries with the committed prices.
+
+**2026-12-27, stars and a bare Sell list.** Even the "not kept: used in..." label was too much: Trey wants the Sell list
+to read "sell this many" and nothing else, and to set what he keeps when he saves an item. So every item lookup got a
+star with its own keep number (blank keeps all, a number is a floor the Sell list never goes under), My Crafts got a
+station picker laid out like the game's craft screen for starring ingredients, and the old Save x numbers moved into
+stars. Collector and Lightkeeper switches moved to Settings.

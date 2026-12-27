@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { itemIcon, itemImage } from './eftApi';
 import { useEft } from './eftContext';
+import { setStar, parseKeep, keepLabel } from './eftStars';
 
 /**
  * The corner plus that puts any item on the hand-built shopping list.
@@ -48,6 +49,75 @@ function AddToList({ itemId, name, className = '' }) {
   );
 }
 
+/**
+ * The star that saves an item from the Sell page (Trey, 2026-12-27: "a little icon somewhere that i can click to
+ * 'star' the item so it will be saved in my sell page"), with its limit set right there: the Sell page never sells
+ * below the keep number, and a blank number keeps every copy. `from` marks where it was starred (eftStars.js);
+ * `inline` shows the keep box beside a starred item instead of in a pop-up, for the station picker's long column.
+ */
+export function StarItem({ itemId, name, from = 'site', inline = false }) {
+  const { stars, update } = useEft();
+  const [menu, setMenu] = useState(false);
+  if (!itemId) return null;
+  const star = stars?.[itemId] || null;
+  const save = (next) => update('stars', (prev) => setStar(prev, itemId, next));
+  const click = (e) => {
+    e.stopPropagation();
+    if (!star) save({ keep: null, from });
+    if (!inline) setMenu((v) => !v);
+  };
+  const box = (
+    <KeepBox key={keepLabel(star?.keep)} keep={star?.keep ?? null} name={name}
+      onSave={(keep) => { save({ keep }); setMenu(false); }}
+      onUnstar={() => { save(null); setMenu(false); }} />
+  );
+  return (
+    <span className="eft-addwrap eft-star-wrap">
+      <button type="button" className={`eft-starbtn${star ? ' eft-is-on' : ''}`} onClick={click}
+        title={star ? `Starred: keep ${keepLabel(star.keep)}` : `Star ${name || 'this item'} to keep it off the Sell list`}
+        aria-pressed={!!star} aria-label={star ? `${name}: starred, keep ${keepLabel(star.keep)}` : `Star ${name}`}>
+        {star ? '★' : '☆'}
+      </button>
+      {inline && star ? box : null}
+      {!inline && menu && star ? (
+        <>
+          <span className="eft-addmenu-back" onClick={(e) => { e.stopPropagation(); setMenu(false); }} />
+          <span className="eft-addmenu eft-star-menu" role="dialog" onClick={(e) => e.stopPropagation()}>{box}</span>
+        </>
+      ) : null}
+    </span>
+  );
+}
+
+function KeepBox({ keep, name, onSave, onUnstar }) {
+  const [x, setX] = useState(keep == null ? '' : String(keep));
+  const next = parseKeep(x);
+  return (
+    <form className="eft-star-keep" onSubmit={(e) => { e.preventDefault(); onSave(next); }}>
+      <span>Keep</span>
+      <input className="eft-input" type="number" min="0" inputMode="numeric" placeholder="all" value={x}
+        onChange={(e) => setX(e.target.value)} aria-label={`Copies of ${name} to keep`} />
+      <button type="submit" className="eft-btn eft-btn-sm" disabled={next === keep}>Save</button>
+      <button type="button" className="eft-btn eft-btn-sm" onClick={onUnstar}>Unstar</button>
+    </form>
+  );
+}
+
+/** A wipe or reset button that takes a second click to go through, and says what it did. */
+export function WipeButton({ label, done, onWipe }) {
+  const { showToast } = useEft();
+  const [armed, setArmed] = useState(false);
+  return (
+    <span className="eft-addwrap">
+      <button type="button" className={`eft-btn eft-btn-sm eft-is-danger${armed ? ' eft-is-on' : ''}`}
+        onClick={() => { if (!armed) { setArmed(true); return; } onWipe(); setArmed(false); showToast(done); }}>
+        {armed ? `Click again: ${label.toLowerCase()}` : label}
+      </button>
+      {armed ? <button type="button" className="eft-btn eft-btn-sm" style={{ marginLeft: 6 }} onClick={() => setArmed(false)}>Cancel</button> : null}
+    </span>
+  );
+}
+
 export const fmtRub = (n) => {
   if (n == null || Number.isNaN(n)) return '—';
   return `₽${Math.round(n).toLocaleString('en-US')}`;
@@ -84,13 +154,14 @@ export function fmtAgo(ts) {
   return `${Math.round(h / 24)}d ago`;
 }
 
-export function ItemCell({ item, itemId, sub, onClick, noAdd }) {
+export function ItemCell({ item, itemId, sub, onClick, noAdd, noStar }) {
   const id = item?.id || itemId;
   const bg = `eft-bg-${item?.backgroundColor || 'default'}`;
   const name = item?.name || null;
   return (
     <div className="eft-item">
       {noAdd || !name ? null : <AddToList itemId={id} name={name} className="eft-item-add" />}
+      {noStar ? null : <StarItem itemId={id} name={name || id} />}
       <img
         className={`eft-item-icon ${bg}`}
         src={itemIcon(id)}
