@@ -1,21 +1,21 @@
 {
  "categories": {
   "hideout": {
-   "generatedAt": "2026-12-27T16:19:36.940Z",
+   "generatedAt": "2026-12-28T20:07:52.124Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-27T16:19:36.961Z",
+    "at": "2026-12-28T20:07:52.145Z",
     "ok": true,
     "changed": true,
-    "seconds": 6,
+    "seconds": 0,
     "error": null
    }
   },
   "barters": {
-   "generatedAt": "2026-12-27T16:19:37.409Z",
+   "generatedAt": "2026-12-28T20:07:52.513Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-27T16:19:37.428Z",
+    "at": "2026-12-28T20:07:52.536Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -23,10 +23,10 @@
    }
   },
   "prices": {
-   "generatedAt": "2026-12-27T16:19:39.197Z",
+   "generatedAt": "2026-12-28T20:07:54.767Z",
    "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
    "lastRun": {
-    "at": "2026-12-27T16:19:39.834Z",
+    "at": "2026-12-28T20:07:55.329Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -34,54 +34,54 @@
    }
   },
   "quests": {
-   "generatedAt": "2026-12-27T16:19:45.659Z",
+   "generatedAt": "2026-12-28T20:08:03.769Z",
    "source": "fandom-wiki",
    "lastRun": {
-    "at": "2026-12-27T16:19:45.695Z",
+    "at": "2026-12-28T20:08:03.795Z",
     "ok": true,
     "changed": true,
-    "seconds": 6,
+    "seconds": 8,
     "error": null
    }
   },
   "questTree": {
-   "generatedAt": "2026-12-25T16:39:55.218Z",
-   "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.195 (2026-11-28T23:06:40.088Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
+   "generatedAt": "2026-12-28T20:08:03.979Z",
+   "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.235 (2026-12-23T13:36:22.315Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
    "lastRun": {
-    "at": "2026-12-27T16:19:45.812Z",
-    "ok": false,
-    "changed": false,
-    "seconds": 0,
-    "error": "    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-build-quest-tree.mjs:215:44)"
-   }
-  },
-  "items": {
-   "generatedAt": "2026-12-27T16:19:37.835Z",
-   "source": "json.tarkov.dev/regular/items_en",
-   "lastRun": {
-    "at": "2026-12-27T16:19:37.849Z",
+    "at": "2026-12-28T20:08:04.158Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
+    "error": null
+   }
+  },
+  "items": {
+   "generatedAt": "2026-12-28T20:07:53.392Z",
+   "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
+   "lastRun": {
+    "at": "2026-12-28T20:07:53.433Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 1,
     "error": null
    }
   },
   "gear": {
-   "generatedAt": "2026-12-27T16:19:38.329Z",
+   "generatedAt": "2026-12-28T20:07:54.016Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-27T16:19:38.347Z",
+    "at": "2026-12-28T20:07:54.031Z",
     "ok": true,
     "changed": true,
-    "seconds": 0,
+    "seconds": 1,
     "error": null
    }
   },
   "ammo": {
-   "generatedAt": "2026-12-27T16:19:46.048Z",
+   "generatedAt": "2026-12-28T20:08:04.483Z",
    "source": "eft-ammo.com",
    "lastRun": {
-    "at": "2026-12-27T16:19:46.091Z",
+    "at": "2026-12-28T20:08:04.503Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -89,21 +89,21 @@
    }
   },
   "space": {
-   "generatedAt": "2026-12-25T16:39:59.717Z",
+   "generatedAt": "2026-12-28T20:08:07.885Z",
    "source": "SP-Tushonka/server-csharp templates/items.json (BSG item templates)",
    "lastRun": {
-    "at": "2026-12-27T16:19:46.199Z",
-    "ok": false,
-    "changed": false,
-    "seconds": 0,
-    "error": "    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-fetch-space.mjs:53:17)"
+    "at": "2026-12-28T20:08:07.904Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 3,
+    "error": null
    }
   },
   "gameSpots": {
-   "generatedAt": "2026-12-27T16:19:46.746Z",
+   "generatedAt": "2026-12-28T20:08:08.304Z",
    "source": "questDetail.json objectives (Fandom wiki); spots from the committed map markers + gameSpots.json",
    "lastRun": {
-    "at": "2026-12-27T16:19:48.675Z",
+    "at": "2026-12-28T20:08:09.696Z",
     "ok": true,
     "changed": true,
     "seconds": 2,
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-27T16:19:48.891Z",
+  "at": "2026-12-28T20:08:09.837Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -168,9 +168,9 @@
     "message": "Quests (wiki text): 0 days old."
    },
    {
-    "check": "refresh:questTree",
-    "level": "error",
-    "message": "Quest tree (unlock order): the last automatic refresh failed (    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-build-quest-tree.mjs:215:44)); the data is 2 days old."
+    "check": "fresh:questTree",
+    "level": "ok",
+    "message": "Quest tree (unlock order): 0 days old."
    },
    {
     "check": "fresh:items",
@@ -188,9 +188,9 @@
     "message": "Ammo: 0 days old."
    },
    {
-    "check": "refresh:space",
-    "level": "error",
-    "message": "Item sizes (stash space): the last automatic refresh failed (    at async main (file:///home/runner/work/astral-project/astral-project/scripts/eft-fetch-space.mjs:53:17)); the data is 2 days old."
+    "check": "fresh:space",
+    "level": "ok",
+    "message": "Item sizes (stash space): 0 days old."
    },
    {
     "check": "fresh:gameSpots",
@@ -200,7 +200,7 @@
    {
     "check": "fresh:mapMarkers",
     "level": "warn",
-    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 11 days old."
+    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 12 days old."
    },
    {
     "check": "barters",
@@ -221,18 +221,17 @@
      "Skier LL4: .338 Lapua Magnum FMJ",
      "Ref LL4: 7.62x54mm R BT gzh",
      "Mechanic LL2: .308 ME",
-     "Ref LL3: 7.62x51mm M80"
+     "Ref LL4: 7.62x51mm M61"
     ]
    },
    {
     "check": "quests",
     "level": "ok",
-    "message": "Quest hand-ins, tarkov.dev vs the wiki (pve): 225 of 232 agree, 36 \"any of\" hand-ins not comparable; 26 tarkov.dev quests have no wiki page in the snapshot.",
+    "message": "Quest hand-ins, tarkov.dev vs the wiki (pve): 225 of 231 agree, 36 \"any of\" hand-ins not comparable; 26 tarkov.dev quests have no wiki page in the snapshot.",
     "samples": [
      "The Punisher - Part 5: the wiki does not list the item tarkov.dev asks for (x1)",
      "Fair Price - Part 1: the wiki does not list the item tarkov.dev asks for (x50000)",
      "Compensation for Damage - Trust: the wiki does not list the item tarkov.dev asks for (x5)",
-     "Small Business - Part 1: the wiki does not list the item tarkov.dev asks for (x1)",
      "Compensation for Damage - Wergild: the wiki does not list the item tarkov.dev asks for (x1000000)",
      "Make Amends - Buyout: the wiki does not list the item tarkov.dev asks for (x1000000)",
      "Make Amends - Equipment: the wiki does not list the item tarkov.dev asks for (x4)",
@@ -245,11 +244,9 @@
    },
    {
     "check": "itemNames",
-    "level": "warn",
-    "message": "1 items used by recipes, barters or quests are missing from the item table. 13 references are to a category or \"any dogtag\", not one item.",
-    "samples": [
-     "Electronics (Lay the Cable)"
-    ]
+    "level": "ok",
+    "message": "Every item a recipe, barter or quest uses is in the item table. 12 references are to a category or \"any dogtag\", not one item.",
+    "samples": []
    }
   ]
  },
@@ -258,5 +255,5 @@
   "title": "Update 1.4.0.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-27T16:19:48.676Z"
+ "lastRefreshAt": "2026-12-28T20:08:09.696Z"
 }
