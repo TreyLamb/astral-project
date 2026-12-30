@@ -1,54 +1,54 @@
 {
  "categories": {
   "hideout": {
-   "generatedAt": "2026-12-29T17:21:58.715Z",
+   "generatedAt": "2026-12-30T17:09:16.247Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-29T17:21:58.736Z",
+    "at": "2026-12-30T17:09:16.276Z",
     "ok": true,
     "changed": true,
-    "seconds": 1,
+    "seconds": 0,
     "error": null
    }
   },
   "barters": {
-   "generatedAt": "2026-12-29T17:21:59.390Z",
+   "generatedAt": "2026-12-30T17:09:16.678Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-29T17:21:59.408Z",
+    "at": "2026-12-30T17:09:16.713Z",
+    "ok": true,
+    "changed": true,
+    "seconds": 0,
+    "error": null
+   }
+  },
+  "prices": {
+   "generatedAt": "2026-12-30T17:09:18.938Z",
+   "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
+   "lastRun": {
+    "at": "2026-12-30T17:09:19.482Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
     "error": null
    }
   },
-  "prices": {
-   "generatedAt": "2026-12-29T17:22:03.862Z",
-   "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
-   "lastRun": {
-    "at": "2026-12-29T17:22:04.549Z",
-    "ok": true,
-    "changed": true,
-    "seconds": 4,
-    "error": null
-   }
-  },
   "quests": {
-   "generatedAt": "2026-12-29T17:22:12.794Z",
+   "generatedAt": "2026-12-30T17:09:27.974Z",
    "source": "fandom-wiki",
    "lastRun": {
-    "at": "2026-12-29T17:22:12.831Z",
+    "at": "2026-12-30T17:09:28.006Z",
     "ok": true,
     "changed": true,
-    "seconds": 8,
+    "seconds": 9,
     "error": null
    }
   },
   "questTree": {
-   "generatedAt": "2026-12-29T17:22:13.126Z",
+   "generatedAt": "2026-12-30T17:09:28.399Z",
    "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.235 (2026-12-23T13:36:22.315Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
    "lastRun": {
-    "at": "2026-12-29T17:22:13.400Z",
+    "at": "2026-12-30T17:09:28.773Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -56,10 +56,10 @@
    }
   },
   "items": {
-   "generatedAt": "2026-12-29T17:22:00.203Z",
+   "generatedAt": "2026-12-30T17:09:17.717Z",
    "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
    "lastRun": {
-    "at": "2026-12-29T17:22:00.221Z",
+    "at": "2026-12-30T17:09:17.733Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -67,10 +67,10 @@
    }
   },
   "gear": {
-   "generatedAt": "2026-12-29T17:22:00.717Z",
+   "generatedAt": "2026-12-30T17:09:18.217Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-29T17:22:00.734Z",
+    "at": "2026-12-30T17:09:18.233Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -78,10 +78,10 @@
    }
   },
   "ammo": {
-   "generatedAt": "2026-12-29T17:22:13.672Z",
+   "generatedAt": "2026-12-30T17:09:29.092Z",
    "source": "eft-ammo.com",
    "lastRun": {
-    "at": "2026-12-29T17:22:13.731Z",
+    "at": "2026-12-30T17:09:29.118Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -89,24 +89,24 @@
    }
   },
   "space": {
-   "generatedAt": "2026-12-29T17:22:18.249Z",
+   "generatedAt": "2026-12-30T17:09:32.665Z",
    "source": "SP-Tushonka/server-csharp templates/items.json (BSG item templates)",
    "lastRun": {
-    "at": "2026-12-29T17:22:18.272Z",
+    "at": "2026-12-30T17:09:32.686Z",
     "ok": true,
     "changed": true,
-    "seconds": 5,
+    "seconds": 4,
     "error": null
    }
   },
   "gameSpots": {
-   "generatedAt": "2026-12-29T17:22:19.189Z",
+   "generatedAt": "2026-12-30T17:09:33.099Z",
    "source": "questDetail.json objectives (Fandom wiki); spots from the committed map markers + gameSpots.json",
    "lastRun": {
-    "at": "2026-12-29T17:22:21.331Z",
+    "at": "2026-12-30T17:09:34.672Z",
     "ok": true,
     "changed": true,
-    "seconds": 3,
+    "seconds": 2,
     "error": null
    }
   },
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-29T17:22:21.560Z",
+  "at": "2026-12-30T17:09:34.826Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -200,7 +200,7 @@
    {
     "check": "fresh:mapMarkers",
     "level": "warn",
-    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 13 days old."
+    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 14 days old."
    },
    {
     "check": "barters",
@@ -214,9 +214,9 @@
      "Jaeger LL1: Killer's knife",
      "Ragman LL4: Altyn helmet face shield",
      "Ragman LL4: ANA Tactical M2 plate carrier (OD Green)",
-     "Jaeger LL3: 20/70 flechette",
      "Jaeger LL3: 20/70 TSS Armor Piercing Slug",
      "Jaeger LL2: 20/70 Dangerous Game Slug",
+     "Jaeger LL3: 20/70 flechette",
      "Ref LL4: .338 Lapua Magnum FMJ",
      "Skier LL4: .338 Lapua Magnum FMJ",
      "Ref LL4: 7.62x54mm R BT gzh",
@@ -244,9 +244,11 @@
    },
    {
     "check": "itemNames",
-    "level": "ok",
-    "message": "Every item a recipe, barter or quest uses is in the item table. 12 references are to a category or \"any dogtag\", not one item.",
-    "samples": []
+    "level": "warn",
+    "message": "1 items used by recipes, barters or quests are missing from the item table. 13 references are to a category or \"any dogtag\", not one item.",
+    "samples": [
+     "Case with Ragman's goods (No One Walks Away from This Business)"
+    ]
    }
   ]
  },
@@ -255,5 +257,5 @@
   "title": "Update 1.4.0.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-29T17:22:21.332Z"
+ "lastRefreshAt": "2026-12-30T17:09:34.673Z"
 }
