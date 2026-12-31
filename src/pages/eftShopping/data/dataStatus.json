@@ -1,10 +1,10 @@
 {
  "categories": {
   "hideout": {
-   "generatedAt": "2026-12-30T17:09:16.247Z",
+   "generatedAt": "2026-12-31T17:17:46.773Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-30T17:09:16.276Z",
+    "at": "2026-12-31T17:17:46.788Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -12,10 +12,10 @@
    }
   },
   "barters": {
-   "generatedAt": "2026-12-30T17:09:16.678Z",
+   "generatedAt": "2026-12-31T17:17:47.185Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-30T17:09:16.713Z",
+    "at": "2026-12-31T17:17:47.200Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -23,10 +23,10 @@
    }
   },
   "prices": {
-   "generatedAt": "2026-12-30T17:09:18.938Z",
+   "generatedAt": "2026-12-31T17:17:49.103Z",
    "source": "publicfleaapi.asoloproject.xyz/api/v2/flea-advanced",
    "lastRun": {
-    "at": "2026-12-30T17:09:19.482Z",
+    "at": "2026-12-31T17:17:49.779Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -34,32 +34,32 @@
    }
   },
   "quests": {
-   "generatedAt": "2026-12-30T17:09:27.974Z",
+   "generatedAt": "2026-12-31T17:17:56.796Z",
    "source": "fandom-wiki",
    "lastRun": {
-    "at": "2026-12-30T17:09:28.006Z",
+    "at": "2026-12-31T17:17:56.823Z",
     "ok": true,
     "changed": true,
-    "seconds": 9,
+    "seconds": 7,
     "error": null
    }
   },
   "questTree": {
-   "generatedAt": "2026-12-30T17:09:28.399Z",
+   "generatedAt": "2026-12-31T17:17:57.097Z",
    "source": "json.tarkov.dev {pve,regular}/tasks; TarkovTracker data overlay v1.235 (2026-12-23T13:36:22.315Z, CC BY-NC 4.0); Fandom wiki (ids, Kappa flags)",
    "lastRun": {
-    "at": "2026-12-30T17:09:28.773Z",
+    "at": "2026-12-31T17:17:57.249Z",
     "ok": true,
     "changed": true,
-    "seconds": 1,
+    "seconds": 0,
     "error": null
    }
   },
   "items": {
-   "generatedAt": "2026-12-30T17:09:17.717Z",
+   "generatedAt": "2026-12-31T17:17:47.952Z",
    "source": "SP-Tushonka/server-csharp 5.0x-dev locales/global/en.json + json.tarkov.dev/regular/items_en",
    "lastRun": {
-    "at": "2026-12-30T17:09:17.733Z",
+    "at": "2026-12-31T17:17:47.964Z",
     "ok": true,
     "changed": true,
     "seconds": 1,
@@ -67,21 +67,21 @@
    }
   },
   "gear": {
-   "generatedAt": "2026-12-30T17:09:18.217Z",
+   "generatedAt": "2026-12-31T17:17:48.302Z",
    "source": "tarkov.dev-json",
    "lastRun": {
-    "at": "2026-12-30T17:09:18.233Z",
+    "at": "2026-12-31T17:17:48.313Z",
     "ok": true,
     "changed": true,
-    "seconds": 1,
+    "seconds": 0,
     "error": null
    }
   },
   "ammo": {
-   "generatedAt": "2026-12-30T17:09:29.092Z",
+   "generatedAt": "2026-12-31T17:17:57.473Z",
    "source": "eft-ammo.com",
    "lastRun": {
-    "at": "2026-12-30T17:09:29.118Z",
+    "at": "2026-12-31T17:17:57.507Z",
     "ok": true,
     "changed": true,
     "seconds": 0,
@@ -89,10 +89,10 @@
    }
   },
   "space": {
-   "generatedAt": "2026-12-30T17:09:32.665Z",
+   "generatedAt": "2026-12-31T17:18:01.618Z",
    "source": "SP-Tushonka/server-csharp templates/items.json (BSG item templates)",
    "lastRun": {
-    "at": "2026-12-30T17:09:32.686Z",
+    "at": "2026-12-31T17:18:01.633Z",
     "ok": true,
     "changed": true,
     "seconds": 4,
@@ -100,10 +100,10 @@
    }
   },
   "gameSpots": {
-   "generatedAt": "2026-12-30T17:09:33.099Z",
+   "generatedAt": "2026-12-31T17:18:01.979Z",
    "source": "questDetail.json objectives (Fandom wiki); spots from the committed map markers + gameSpots.json",
    "lastRun": {
-    "at": "2026-12-30T17:09:34.672Z",
+    "at": "2026-12-31T17:18:04.100Z",
     "ok": true,
     "changed": true,
     "seconds": 2,
@@ -131,7 +131,7 @@
  ],
  "updatedAt": "2026-12-22T13:47:12.030Z",
  "audit": {
-  "at": "2026-12-30T17:09:34.826Z",
+  "at": "2026-12-31T17:18:04.255Z",
   "findings": [
    {
     "check": "hideoutSource",
@@ -200,7 +200,7 @@
    {
     "check": "fresh:mapMarkers",
     "level": "warn",
-    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 14 days old."
+    "message": "Map markers and locks: built before the latest patch (Update 1.4.0.0), 15 days old."
    },
    {
     "check": "barters",
@@ -245,9 +245,12 @@
    {
     "check": "itemNames",
     "level": "warn",
-    "message": "1 items used by recipes, barters or quests are missing from the item table. 13 references are to a category or \"any dogtag\", not one item.",
+    "message": "4 items used by recipes, barters or quests are missing from the item table. 12 references are to a category or \"any dogtag\", not one item.",
     "samples": [
-     "Case with Ragman's goods (No One Walks Away from This Business)"
+     "NODE-3 logistics hub invoices (Junction Station)",
+     "UNTAR mobile unit intelligence (Rerouting...)",
+     "Rostekhnadzor report (The Guiding Hand - Invitation)",
+     "Note to Pyotr (The Guiding Hand - Price of Scientific Discovery)"
     ]
    }
   ]
@@ -257,5 +260,5 @@
   "title": "Update 1.4.0.0",
   "source": "BSG on Steam"
  },
- "lastRefreshAt": "2026-12-30T17:09:34.673Z"
+ "lastRefreshAt": "2026-12-31T17:18:04.100Z"
 }
