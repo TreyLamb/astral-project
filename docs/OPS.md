@@ -71,9 +71,21 @@ Added 2026-07-22 for the first one (MyFitnessPal-via-Apple-Health import). The s
 - Shared helpers live in `api/_lib/` (Vercel does not route anything under a `_`-prefixed folder as an endpoint):
   - `api/_lib/auth.js` — `requireSecret(req, res, envVarName)`. This is a single-owner personal site, not a multi-user product, so auth is one long-lived bearer secret per endpoint (set in Vercel's env vars), not a full auth system. **Every new endpoint must call this before doing anything else** — reuse it, don't reinvent a header check per function.
   - `api/_lib/firebaseAdmin.js` — `adminDb()`, a Firebase Admin SDK Firestore handle for server-side writes. Uses `FIREBASE_SERVICE_ACCOUNT_KEY` (full JSON service-account key). This bypasses client Firestore security rules entirely (trusted server context) — that's exactly why `requireSecret()` must always run first.
-- Env vars for these functions are **plain Vercel env vars read via `process.env`**, NOT `VITE_*`/`import.meta.env` — those are build-time/client-only and don't exist in a serverless function's runtime. Set them in the Vercel dashboard (Project Settings → Environment Variables), never commit them. Current vars: `FIREBASE_SERVICE_ACCOUNT_KEY`, `MFP_IMPORT_SECRET`, `FITNESS_UID`. `api/eft-idk.js` (the bag scanner's unknown items for /EFTsh/idk, 2026-12-27) also needs `EFT_IDK_SECRET` (any long random string, the same one goes in the scanner's `config.local.json` as `idk_secret`) and `EFT_UID` (Trey's Firebase uid).
+- Env vars for these functions are **plain Vercel env vars read via `process.env`**, NOT `VITE_*`/`import.meta.env` — those are build-time/client-only and don't exist in a serverless function's runtime. Set them in the Vercel dashboard (Project Settings → Environment Variables), never commit them. Current vars: `FIREBASE_SERVICE_ACCOUNT_KEY`, `MFP_IMPORT_SECRET`, `FITNESS_UID`.
 - Local testing: `npm run dev` (Vite) does NOT run `api/` functions — you need `vercel dev` (Vercel CLI) for that, with the same env vars in a gitignored `.env.local`. Not required just to ship; only if you want to iterate on a function locally before deploying.
 - Cost/ops: Vercel Hobby (free) + Firestore Spark (free) both comfortably cover low-volume personal-use traffic like this. No server to patch or reboot — Vercel/Firebase own uptime.
+
+### To do (Trey, later): turn on the scanner and site learning store (`api/eft-idk.js`, added 2026-12-27)
+Nothing reaches the site until these are set. Trey, 2027-01-02: *"track that i need to do the vercel stuff later and the
+steps to do it"*.
+1. Pick a long random string for the key (a password manager's generator is fine).
+2. Vercel > astral-project > Settings > Environment Variables, for Production and Preview: add `EFT_IDK_SECRET` = that
+   string, and `EFT_UID` = your Firebase user id (Firebase console > Authentication > Users, the User UID column).
+3. Check `FIREBASE_SERVICE_ACCOUNT_KEY` is there too (the whole service-account JSON, Firebase console > Project
+   settings > Service accounts > Generate new private key). The Orbit AI tidy and the workout import use the same one.
+4. Redeploy (Deployments > the latest > Redeploy) so the function reads the new values.
+5. In the bag scanner: Settings > Website key, paste the same string, Save settings.
+6. Check: open /EFTsh/idk signed in; after the app's next close it lists what the scanner could not name.
 
 ---
 
